@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Lynx | Listening - Week 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding-bottom: 66px; position: relative;
+    }
+
+    .slide-stage {
+      width: 1280px; height: 720px;
+      position: relative; overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(60, 48, 36, 0.22);
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px;
+    }
+
+    .slide-quiz { padding: 20px 36px; user-select: text; }
+
+    .blob-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+    .theory-content, .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 8px 34px; border-radius: 22px;
+      font-size: 48px; font-weight: 800; color: #464646;
+      letter-spacing: -0.5px; text-align: center; line-height: 1.15;
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px 26px; border-radius: 16px;
+      font-size: 26px; font-weight: 600; font-style: italic;
+      color: #4a4a4a; text-align: center; margin-top: 6px;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px; padding: 20px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .bullet-list { list-style: disc; padding-left: 28px; font-size: 23px; line-height: 1.5; color: #3f3f3f; }
+    .bullet-list li { margin-bottom: 10px; }
+
+    .two-col { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 28px; align-items: center; flex: 1; margin-top: 16px; }
+    .pdf-visual { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 16px; display: block; }
+
+    .cover-photo-wrap {
+      position: relative; margin: 14px auto 0;
+      width: 1080px; height: 445px; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+    .cover-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-prompt-bar {
+      position: relative; z-index: 2; margin: -42px auto 0; width: 1080px;
+      background: rgba(255, 255, 255, 0.97); border-radius: 18px;
+      padding: 14px 28px; text-align: center; font-size: 22px; font-weight: 700;
+      font-style: italic; line-height: 1.4; color: #3f3f3f;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Quiz Layout */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; height: 46px; margin-bottom: 12px; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 5px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 5px 16px; border-radius: 12px; font-size: 14.5px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 5px 22px; border-radius: 14px; font-size: 16px; font-weight: 800; color: var(--ink); }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 5px 16px; border-radius: 12px; font-size: 14.5px; font-weight: 800; color: #7c3f14; }
+
+    .qz-main { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; flex: 1; min-height: 0; }
+    .qz-left-pane { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+    .qz-tabs { display: flex; gap: 8px; padding: 12px 16px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 6px 15px; border-radius: 20px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 18px 22px; overflow-y: auto; font-size: 15px; line-height: 1.65; color: #3a3a3a; }
+    .qz-pane-body h4 { font-size: 17px; font-weight: 800; color: #2c2c2c; margin-bottom: 8px; }
+    .qz-pane-body .tip-line { font-style: italic; font-size: 13.5px; color: #7c5c40; margin-bottom: 12px; }
+    .qz-pane-body p { margin-bottom: 10px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .qz-audio-dock {
+      padding: 10px 16px;
+      background: #f5ede2;
+      border-bottom: 1.5px solid #e5d8c8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qz-audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qz-audio-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #5c3a1e;
+      white-space: nowrap;
+    }
+
+    .qz-audio-row audio {
+      flex: 1;
+      height: 34px;
+      outline: none;
+    }
+
+    .glossary-item { padding: 6px 8px; border-bottom: 1px solid #efe8de; font-size: 14px; }
+    .glossary-item b { color: #9a4718; }
+
+    .vocab-hover { display: inline-block; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 8px 14px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 300px; line-height: 1.35;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .qz-right-pane { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 18px; padding: 15px 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 2px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 14px; font-weight: 700; color: #6b5e52; margin-bottom: 4px; }
+    .qz-q-text { font-size: 18px; font-weight: 800; color: #2f2f2f; line-height: 1.4; }
+
+    .qz-answer-area { flex: 1; background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 13px 18px; border: 2px solid #d8cfc4; border-radius: 14px;
+      font-size: 16px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 13.5px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #faf6f0; border: 1.5px solid #e7dfd4; padding: 10px 14px; border-radius: 12px; font-size: 15px; }
+    .drop-slot { min-width: 220px; min-height: 38px; border: 2px dashed #b9aa99; border-radius: 10px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 4px 12px; font-weight: 700; color: #8a7968; cursor: pointer; }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; padding: 12px; background: #faf5ee; border: 1.5px solid #e7dfd4; border-radius: 12px; }
+    .word-chip { background: #fff; color: #343434; border: 1.5px solid #c9b9a6; border-radius: 10px; padding: 8px 14px; font-size: 14.5px; font-weight: 800; cursor: grab; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.08); }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    .inline-fill-box { background: #faf6f0; border: 2px solid #e2d8cb; border-radius: 14px; padding: 18px 20px; font-size: 17.5px; font-weight: 700; line-height: 1.9; color: #2f2f2f; }
+    .inline-blank-input { display: inline-block; min-width: 150px; max-width: 280px; padding: 4px 12px; margin: 0 4px; border: none; border-bottom: 3px solid #9a5228; border-radius: 6px 6px 0 0; background: #fff; color: #262626; font-size: 17px; font-weight: 800; text-align: center; outline: none; }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-feedback { padding: 10px 14px; border-radius: 12px; font-size: 14.5px; font-weight: 800; display: none; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: 10px; }
+    .qz-btn-action { background: #3c3c3c; color: #fff; border: none; border-radius: 12px; padding: 9px 20px; font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Large Bottom-Center Navigation Bar */
+    .deck-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(45, 42, 38, 0.95); border: 2px solid rgba(255,255,255,0.22);
+      padding: 10px 22px; border-radius: 999px; display: flex; align-items: center; gap: 16px;
+      z-index: 100; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .deck-nav button { background: #f0cf85; color: #2f2a24; border: none; border-radius: 999px; padding: 10px 24px; font-size: 16.5px; font-weight: 800; cursor: pointer; }
+    .deck-nav select { background: #3f3b36; color: #fff; border: 1.5px solid rgba(255,255,255,0.28); border-radius: 12px; padding: 9px 14px; font-size: 16px; font-weight: 700; }
+    #slideCounter { min-width: 72px; text-align: center; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 200; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 960px; max-width: 92vw; max-height: 86vh; background: #fff; border-radius: 18px; padding: 28px 34px; overflow-y: auto; color: #27272a; }
+    .modal-card h2 { font-size: 24px; margin-bottom: 12px; }
+    .modal-card h3 { font-size: 18px; margin: 16px 0 8px; color: #9a4718; }
+    .modal-card p, .modal-card li { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .transcript-turn { margin: 0 0 10px 0; line-height: 1.65; }
+  .transcript-turn .spk { font-weight: 800; color: #24363a; margin-right: 4px; }
+</style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover">
+        <div class="theory-content">
+          <div class="pill-title">Aiden’s English Hub - Lynx</div>
+          <div class="pill-subtitle">Listening - Unit 1 - Form Completion</div>
+          <div class="cover-photo-wrap">
+            <img src="../../../../assets/slide1-town.png" alt="Accommodation and travel" />
+          </div>
+          <div class="cover-prompt-bar">
+            Warm-up: Spelling &amp; Numbers (CD1 Tracks 1 &amp; 2)<br />
+            Form Completion: Dubai Palm Apartments (Track 3) &amp; Good Moves Agency (Track 4)
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WELCOME -->
+      <section class="slide slide-paper" data-title="2. Welcome">
+        <div class="theory-content">
+          <div class="pill-title">Welcome to Listening Session!</div>
+          <div class="pill-subtitle">Sau khi hoàn thành buổi học này, bạn có thể:</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li><strong>Word Limit Control:</strong> Tuân thủ chính xác giới hạn <em>NO MORE THAN TWO WORDS AND/OR A NUMBER</em>.</li>
+                <li><strong>Prediction:</strong> Dự đoán loại thông tin cần điền (tên riêng, địa chỉ, số điện thoại, giá tiền, ngày tháng).</li>
+                <li><strong>Signalling Words:</strong> Bắt tín hiệu câu hỏi của nhân viên tiếp tân để đón đúng thời điểm đáp án xuất hiện.</li>
+                <li><strong>Spelling &amp; Numbers:</strong> Nghe và ghi chính xác tên đánh vần, số điện thoại và từ vựng B1–B2.</li>
+              </ul>
+            </div>
+            <div style="display:flex;justify-content:center;align-items:center;height:380px;">
+              <img class="pdf-visual" src="../../../../assets/slide2-girl-calligraphy.png" alt="Listening session" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOCAB INTRO -->
+      <section class="slide slide-paper" data-title="3. Vocab Intro">
+        <div class="theory-content">
+          <div class="pill-title">B1–B2 Topic Vocabulary</div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;">
+            <img class="pdf-visual" style="max-height:330px;" src="../../../../assets/slide3-girl-stars.png" alt="Study vocabulary" />
+            <div class="pill-card" style="text-align:center; font-size:28px; font-weight:700; padding:16px 38px;">
+              Ôn tập từ vựng Travel, Accommodation &amp; City Life.<br />
+              Di chuột vào từ in đậm ở Passage 1 để xem nghĩa tiếng Việt.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: QUIZ 1 (B1-B2 VOCAB) -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Quiz: B1-B2 Vocabulary" data-quiz-id="vocabListening"></section>
+
+      <!-- SLIDE 5: QUIZ 2 (AUDIO WARMUP TRACK 1 & 2) -->
+      <section class="slide slide-paper slide-quiz" data-title="5. Warm-up: Spelling & Numbers (Track 1-2)" data-quiz-id="audioWarmup"></section>
+
+      <!-- SLIDE 6: LISTENING STRATEGY -->
+      <section class="slide slide-paper" data-title="6. Strategy: Form Completion">
+        <div class="theory-content">
+          <div class="pill-title">Form Completion Strategy</div>
+          <div class="pill-subtitle">Quy trình 4 bước làm dạng bài Form Completion</div>
+          <div class="two-col" style="margin-top:20px;">
+            <div class="pill-card">
+              <ul class="bullet-list" style="font-size:22px;">
+                <li><strong>Bước 1 — Word Limit:</strong> Kiểm tra giới hạn từ (VD: <em>NO MORE THAN TWO WORDS AND/OR A NUMBER</em>).</li>
+                <li><strong>Bước 2 — Information Type:</strong> Đọc lướt nhãn trường (Name, Address, Telephone, Price) để dự đoán dữ liệu.</li>
+                <li><strong>Bước 3 — Signalling Words:</strong> Nghe câu hỏi dẫn của người tiếp tân (VD: <em>"Can I have your name first?"</em>).</li>
+                <li><strong>Bước 4 — Spelling &amp; Distractors:</strong> Chú ý đoạn đánh vần từng chữ cái và thông tin tự sửa/điều chỉnh.</li>
+              </ul>
+            </div>
+            <div style="display:flex;justify-content:center;align-items:center;height:380px;">
+              <img class="pdf-visual" src="../../../../assets/slide7-boy-math.png" alt="Form completion strategy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: QUIZ 3 (STUDENT'S BOOK - DUBAI PALM APARTMENTS) -->
+      <section class="slide slide-paper slide-quiz" data-title="7. Student's Book: Dubai Palm (Track 3)" data-quiz-id="dubaiPalm"></section>
+
+      <!-- SLIDE 8: QUIZ 4 (WORKBOOK - GOOD MOVES) -->
+      <section class="slide slide-paper slide-quiz" data-title="8. Workbook: Good Moves (Track 4)" data-quiz-id="goodMoves"></section>
+
+      <!-- SLIDE 9: WRAP-UP -->
+      <section class="slide slide-paper" data-title="9. Wrap-up">
+        <div class="theory-content" style="align-items:center; justify-content:center; gap:16px;">
+          <div class="pill-title">WRAP-UP</div>
+          <div class="pill-subtitle">What you have learnt today?</div>
+          <img class="pdf-visual" style="max-height:350px;" src="../../../../assets/slide18-magnifying.png" alt="Wrap up" />
+          <button class="qz-btn-action" onclick="openModal()">
+            Open Full Answer Key &amp; 40-Item Vocab Bank
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: HOMEWORK -->
+      <section class="slide slide-paper" data-title="10. Homework">
+        <div class="theory-content">
+          <div class="pill-title">HOMEWORK</div>
+          <div class="pill-card" style="margin-top:16px; width:640px;">
+            <ul class="bullet-list" style="font-size:24px; margin-bottom:0;">
+              <li><strong>Listening Practice:</strong> Nghe lại CD1 Tracks 1–3 &amp; Workbook Track 04, chép chính tả đoạn đánh vần.</li>
+              <li><strong>Vocabulary:</strong> Học thuộc 40 cụm từ B1–B2 (Travel, Accommodation, Directions).</li>
+              <li style="margin-bottom:0;"><strong>Self-check:</strong> Đối chiếu đáp án với Transcript ở Slide 7 &amp; Slide 8.</li>
+            </ul>
+          </div>
+          <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+            <img class="pdf-visual" style="max-height:330px;" src="../../../../assets/slide19-night-study.png" alt="Homework" />
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Large Bottom-Center Navigation Bar -->
+  <div class="deck-nav">
+    <button onclick="changeSlide(-1)">◀ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 10</span>
+    <button onclick="changeSlide(1)">Next ▶</button>
+  </div>
+
+  <!-- Answer Key Modal -->
+  <div class="modal-backdrop" id="ansModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Unit 1 Listening — Answer Key &amp; Reference</h2>
+        <button class="qz-btn-action" onclick="closeModal()">Close</button>
+      </div>
+      <h3>Student's Book: Dubai Palm Apartments (CD1 Track 3)</h3>
+      <p>1. <b>Leo Blucher</b> | 2. <b>Blumengasse</b> | 3. <b>4312 11057</b> | 4. <b>1st</b> | 5. <b>nine / 9 days</b> | 6. <b>two hundred / 200</b> | 7. <b>kitchen</b> | 8. <b>(the) sea</b> | 9. <b>quiet</b> | 10. <b>parking space / parking / space</b></p>
+      <h3>Workbook: Good Moves Accommodation Agency (Track 04)</h3>
+      <p>1. <b>Clarice Willard</b> | 2. <b>0192 8734566</b> | 3. <b>family member</b> | 4. <b>flat / apartment</b> | 5. <b>2 / two</b> | 6. <b>town centre</b> | 7. <b>350</b> | 8. <b>bills</b> | 9. <b>57 Thorney Leys</b> | 10. <b>email / e-mail</b></p>
+      <h3>CD1 Track 1 &amp; Track 2 (Spelling &amp; Numbers)</h3>
+      <p><b>Track 1:</b> 1. Romney | 2. Cairns | 3. Bragg | 4. Jickell | 5. Fawcett | 6. 50 cents | 7. 0726 05791 | 8. 30 Lovers Road</p>
+      <p><b>Track 2:</b> 1. Bracken | 2. Gower | 3. Jeremy | 4. Pollard | 5. Vernon | 6. 17 | 7. 01950 674 236 | 8. 31st</p>
+    </div>
+  </div>
+
+  <script>
+    const BLOB_SVG = `
+      <svg class="blob-layer" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <path d="M-30,-20 L185,-20 C195,45 140,85 85,115 C35,145 -10,185 -30,195 Z" fill="#faf0e6" />
+        <path d="M1110,-20 L1300,-20 L1300,175 C1245,205 1175,185 1150,130 C1130,85 1085,35 1110,-20 Z" fill="#f0cf85" />
+        <path d="M1092,-15 C1070,65 1125,115 1155,155 C1190,215 1255,225 1300,190" fill="none" stroke="#c98849" stroke-width="2.5" />
+        <path d="M-20,550 C45,535 130,540 190,585 C235,620 265,675 250,740 L-20,740 Z" fill="#f4dcc0" />
+        <path d="M-15,565 C45,515 160,520 230,575 C295,625 320,680 300,740" fill="none" stroke="#c98849" stroke-width="2" />
+        <path d="M930,740 C955,650 1035,540 1135,505 C1210,480 1270,515 1300,565 L1300,740 Z" fill="#e3a196" />
+      </svg>
+    `;
+    document.querySelectorAll('.slide-paper').forEach((s) => s.insertAdjacentHTML('afterbegin', BLOB_SVG));
+
+    const VOCAB_CONTEXT_HTML = `
+      <h4>B1–B2 Travel &amp; Accommodation Context</h4>
+      <p class="tip-line">*tips: Hover highlighted phrases for Vietnamese meanings.</p>
+      <p>When travelling <span class="vocab-hover" data-meaning="đang đi nghỉ"><strong>on holiday</strong></span>, it is wise to <span class="vocab-hover" data-meaning="đặt trước"><strong>book in advance</strong></span> or <span class="vocab-hover" data-meaning="đặt chỗ trước"><strong>make a reservation</strong></span> so you can <span class="vocab-hover" data-meaning="làm thủ tục nhận phòng"><strong>check in</strong></span> smoothly and <span class="vocab-hover" data-meaning="làm thủ tục trả phòng"><strong>check out</strong></span> <span class="vocab-hover" data-meaning="đúng lịch trình"><strong>on schedule</strong></span>.</p>
+      <p>If you <span class="vocab-hover" data-meaning="khởi hành"><strong>set off</strong></span> early and <span class="vocab-hover" data-meaning="đi về hướng"><strong>head for</strong></span> a <span class="vocab-hover" data-meaning="điểm thu hút du khách"><strong>tourist attraction</strong></span>, you can <span class="vocab-hover" data-meaning="đi tham quan"><strong>go sightseeing</strong></span> <span class="vocab-hover" data-meaning="đi bộ"><strong>on foot</strong></span> without <span class="vocab-hover" data-meaning="lạc đường"><strong>losing your way</strong></span>.</p>
+      <p>Before you <span class="vocab-hover" data-meaning="đến thành phố hoặc quốc gia"><strong>arrive in</strong></span> a new city, check the <span class="vocab-hover" data-meaning="chi phí sinh hoạt"><strong>cost of living</strong></span> in each <span class="vocab-hover" data-meaning="khu dân cư"><strong>residential area</strong></span> to find an apartment <span class="vocab-hover" data-meaning="phù hợp với"><strong>suitable for</strong></span> your family and <span class="vocab-hover" data-meaning="ở gần"><strong>close to</strong></span> work.</p>
+    `;
+
+    const VOCAB_GLOSSARY_40_HTML = `
+      <h4>40 B1–B2 Vocabulary Items (Destination B1/B2)</h4>
+      <div class="glossary-item"><b>book in advance</b> (collocation): đặt trước</div>
+      <div class="glossary-item"><b>check in / check out</b> (phr. v.): nhận phòng / trả phòng</div>
+      <div class="glossary-item"><b>drop sb off / pick sb up</b> (phr. v.): cho xuống xe / đón ai đó</div>
+      <div class="glossary-item"><b>set off / head for / make for</b> (phr. v.): khởi hành / đi về hướng / di chuyển về phía</div>
+      <div class="glossary-item"><b>get around / pull in / turn round</b> (phr. v.): đi lại / tấp xe vào lề / quay đầu xe</div>
+      <div class="glossary-item"><b>on holiday / on schedule / on foot</b> (prep. phr.): đang đi nghỉ / đúng lịch / đi bộ</div>
+      <div class="glossary-item"><b>on the coast / on board</b> (prep. phr.): ở vùng duyên hải / trên tàu xe</div>
+      <div class="glossary-item"><b>see the sights / go sightseeing</b> (collocation): ngắm cảnh / đi tham quan</div>
+      <div class="glossary-item"><b>lose one's way / find one's way</b> (phr.): lạc đường / tìm đường đi</div>
+      <div class="glossary-item"><b>off the top of one's head</b> (idiom): nhớ ngay trong đầu</div>
+      <div class="glossary-item"><b>make a reservation</b> (collocation): đặt chỗ trước</div>
+      <div class="glossary-item"><b>day trip / package holiday</b> (n. phr.): chuyến đi trong ngày / kỳ nghỉ trọn gói</div>
+      <div class="glossary-item"><b>speed limit / tourist attraction</b> (n. phr.): giới hạn tốc độ / điểm thu hút du khách</div>
+      <div class="glossary-item"><b>residential area / native town</b> (n. phr.): khu dân cư / quê quán</div>
+      <div class="glossary-item"><b>cost of living</b> (n. phr.): chi phí sinh hoạt</div>
+      <div class="glossary-item"><b>short of money / short of time</b> (phr.): thiếu tiền / thiếu thời gian</div>
+      <div class="glossary-item"><b>keep up with / catch up with</b> (phr. v.): theo kịp tốc độ / đuổi kịp</div>
+      <div class="glossary-item"><b>provide sb with / suitable for</b> (pattern): cung cấp cho ai / phù hợp với</div>
+      <div class="glossary-item"><b>arrive at / arrive in</b> (pattern): đến địa điểm nhỏ / đến thành phố hoặc quốc gia</div>
+      <div class="glossary-item"><b>keen on / far from / close to</b> (pattern): yêu thích / cách xa / ở gần</div>
+    `;
+
+    const TRACK1_2_GUIDE_HTML = `
+      <h4>CD1 Track 1 &amp; Track 2 — Audio Reference</h4>
+      <p class="tip-line">*Listen to the two audio tracks and write down the exact spellings, phone numbers, prices, and dates.</p>
+      <p><b>Track 1 (Exercise 1):</b><br/>1–5: Surnames/Names (spelled out)<br/>6: Cost<br/>7: Telephone number<br/>8: Street address</p>
+      <p><b>Track 2 (Exercise 2):</b><br/>1–5: Names/Surnames (spelled out)<br/>6: Number<br/>7: Telephone number<br/>8: Ordinal date</p>
+    `;
+
+    const DUBAI_FORM_HTML = `
+      <h4>Dubai Palm Apartments</h4>
+      <p><em>Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</em></p>
+      <p>• Enquiry taken by: Amanda<br/>
+      • Name: <b>1</b> ....................<br/>
+      • Address: 37 <b>2</b> ...................., Vienna<br/>
+      • Telephone number: <b>3</b> ....................<br/>
+      • Number of people: four<br/>
+      • Starting date: <b>4</b> .................... January<br/>
+      • Length of stay: <b>5</b> ....................<br/>
+      • Price per day: maximum <b>6</b> .................... euros</p>
+      <p class="transcript-turn"><span class="spk">Other requirements:</span> <br/>
+      • fully equipped <b>7</b> ....................<br/>
+      • view of <b>8</b> ....................<br/>
+      • air conditioning must be <b>9</b> ....................<br/>
+      • <b>10</b> .................... for car</p>
+    `;
+
+    const DUBAI_TRANSCRIPT_HTML = `
+      <h4>CD1 Track 3 — Transcript</h4>
+      <p class="tip-line">*Hover highlighted phrases for Vietnamese meanings.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Dubai Palm Apartments, Amanda speaking. How can I help you?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Oh hi, Amanda. I'm ringing to enquire about a <span class="vocab-hover" data-meaning="kỳ nghỉ"><strong>holiday</strong></span> apartment for the month after next.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> OK. Who am I speaking to, please?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> My name's Leo Blucher. Yes, it's B-L-U-C-H-E-R.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Whereabouts in Vienna do you live?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> We live in Blumengasse. B-L-U-M-E-N-G-A-S-S-E.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> Now, can you give me your phone number?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Yes, it's 4312 11057.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> When would you like it from? And how long would you like to stay?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> Ideally from the 1st of January... about nine days would be perfect.</p>
+      <p class="transcript-turn"><span class="spk">Amanda:</span> What would be your maximum price?</p>
+      <p class="transcript-turn"><span class="spk">Leo:</span> 200 euros per day... one thing we'd really appreciate is a fully equipped kitchen... we'd really like to be able to see the sea... make sure air conditioning is as quiet as possible... we'll need to have a parking space.</p>
+    `;
+
+    const GOOD_MOVES_FORM_HTML = `
+      <h4>Good Moves Accommodation Agency</h4>
+      <p><em>Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</em></p>
+      <p>• Call taken by: Ben<br/>
+      • Name: <b>1</b> ....................<br/>
+      • Telephone: <b>2</b> ....................<br/>
+      • Heard about us from: <b>3</b> ....................<br/>
+      • Type of accommodation preferred: <b>4</b> ....................<br/>
+      • Number of people: <b>5</b> ....................<br/>
+      • Preferred location: Wants to be close to <b>6</b> ....................<br/>
+      • Price: maximum <b>7</b> £ .................... per person (including <b>8</b> ....................)</p>
+      <p class="transcript-turn"><span class="spk">Additional notes:</span> <br/>
+      • I suggested Flat 3 at <b>9</b> .................... Road in Bampton.<br/>
+      • I will send further details to customer by <b>10</b> ....................</p>
+    `;
+
+    const GOOD_MOVES_TRANSCRIPT_HTML = `
+      <h4>Track 04 — Transcript</h4>
+      <p class="tip-line">*Hover highlighted phrases for Vietnamese meanings.</p>
+      <p class="transcript-turn"><span class="spk">Ben:</span> Hello, Good Moves Accommodation Agency. Can I take your name first?</p>
+      <p class="transcript-turn"><span class="spk">Woman:</span> Yes, it's Clarice Willard (C-L-A-R-I-C-E W-I-L-L-A-R-D). Contact number: 0192 8734566.</p>
+      <p class="transcript-turn"><span class="spk">Ben:</span> Where did you heard about us?</p>
+      <p class="transcript-turn"><span class="spk">Woman:</span> From a family member.</p>
+      <p class="transcript-turn"><span class="spk">Woman:</span> I think an apartment is all we can afford... me and a friend (two of us).</p>
+      <p class="transcript-turn"><span class="spk">Woman:</span> Both our jobs are in the town centre, so it would be good to be <span class="vocab-hover" data-meaning="ở gần"><strong>close to</strong></span> that.</p>
+      <p class="transcript-turn"><span class="spk">Woman:</span> £700 a month is our limit — £350 each, and that would have to include bills.</p>
+      <p class="transcript-turn"><span class="spk">Ben:</span> Apartment number 3 at 57 Thorney Leys Road (T-H-O-R-N-E-Y L-E-Y-S) in Bampton... Do you have an email address? I can send you the details.</p>
+    `;
+
+    const QUIZZES = {
+      vocabListening: {
+        title: 'Listening Unit 1 — B1–B2 Vocabulary',
+        tabs: [
+          { label: 'Passage 1 (Context)', html: VOCAB_CONTEXT_HTML },
+          { label: 'Passage 2 (40 Words)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          {
+            type: 'match',
+            badge: 'Drag & Drop (Match)',
+            step: 'Match Travel & Accommodation phrasal verbs with Vietnamese meanings:',
+            pairs: [
+              { left: 'book in advance', right: 'đặt trước' },
+              { left: 'check in', right: 'làm thủ tục nhận phòng' },
+              { left: 'set off', right: 'khởi hành' }
+            ],
+            question: 'Drag each Vietnamese meaning to its matching English phrase:'
+          },
+          {
+            type: 'match',
+            badge: 'Drag & Drop (Match)',
+            step: 'Match City Life & Directions phrases with Vietnamese meanings:',
+            pairs: [
+              { left: 'cost of living', right: 'chi phí sinh hoạt' },
+              { left: 'residential area', right: 'khu dân cư' },
+              { left: 'on schedule', right: 'đúng lịch trình' }
+            ],
+            question: 'Drag each Vietnamese meaning to its matching English phrase:'
+          },
+          {
+            type: 'mcq',
+            badge: 'Multiple Choice',
+            step: 'Choose the correct preposition for "arrive":',
+            question: 'We will _____ London late tonight, and then _____ the hotel before midnight.',
+            options: ['arrive at / arrive in', 'arrive in / arrive at', 'arrive to / arrive on'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Multiple Choice',
+            step: 'Choose the correct collocation:',
+            question: 'To get a cheaper room during peak season, travellers should _____ early.',
+            options: ['lose their way', 'make a reservation', 'turn round'],
+            answer: 1
+          },
+          {
+            type: 'fill',
+            badge: 'Fill in the Blank',
+            step: 'Complete the prepositional phrase:',
+            question: 'The apartment is only five minutes from the station, so we can go there "on _____" .',
+            answer: 'foot'
+          },
+          {
+            type: 'fill',
+            badge: 'Fill in the Blank',
+            step: 'Complete the word pattern meaning "near":',
+            question: 'Both of our jobs are in the city centre, so we want a flat "_____ to" work.',
+            answer: 'close'
+          }
+        ]
+      },
+
+      audioWarmup: {
+        title: 'CD1 Track 1 & Track 2 — Spelling & Numbers',
+        audioTracks: [
+          { label: 'CD1 Track 1', src: '../../../../assets/audio/ComIELTS_B1_CD1_01.mp3' },
+          { label: 'CD1 Track 2', src: '../../../../assets/audio/ComIELTS_B1_CD1_02.mp3' }
+        ],
+        tabs: [
+          { label: 'Audio Guide', html: TRACK1_2_GUIDE_HTML },
+          { label: 'Vocab (40 Words)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          { type: 'fill', badge: 'Track 1 - Q1', step: 'Listen to Track 1, Item 1 (R-O-M-N-E-Y).', question: 'Write the spelled name: "1. _____"', answer: 'Romney' },
+          { type: 'fill', badge: 'Track 1 - Q2', step: 'Listen to Track 1, Item 2 (C-A-I-R-N-S).', question: 'Write the spelled name: "2. _____"', answer: 'Cairns' },
+          { type: 'fill', badge: 'Track 1 - Q3', step: 'Listen to Track 1, Item 3 (B-R-A-double G).', question: 'Write the spelled name: "3. _____"', answer: 'Bragg' },
+          { type: 'fill', badge: 'Track 1 - Q6', step: 'Listen to Track 1, Item 6 ("It costs...").', question: 'Write the price: "6. _____"', answers: ['50 cents', 'fifty cents'] },
+          { type: 'fill', badge: 'Track 1 - Q7', step: 'Listen to Track 1, Item 7 ("My telephone number is...").', question: 'Write the phone number: "7. _____"', answers: ['0726 05791', '072605791'] },
+          { type: 'fill', badge: 'Track 1 - Q8', step: 'Listen to Track 1, Item 8 (Address).', question: 'Write the address: "8. _____"', answer: '30 Lovers Road' },
+          { type: 'fill', badge: 'Track 2 - Q1', step: 'Listen to Track 2, Item 1 (B-R-A-C-K-E-N).', question: 'Write the spelled name: "1. _____"', answer: 'Bracken' },
+          { type: 'fill', badge: 'Track 2 - Q4', step: 'Listen to Track 2, Item 4 (P-O-double L-A-R-D).', question: 'Write the spelled name: "4. _____"', answer: 'Pollard' },
+          { type: 'fill', badge: 'Track 2 - Q7', step: 'Listen to Track 2, Item 7 (Telephone number).', question: 'Write the phone number: "7. _____"', answers: ['01950 674 236', '01950674236'] },
+          { type: 'fill', badge: 'Track 2 - Q8', step: 'Listen to Track 2, Item 8 (Date).', question: 'Write the ordinal date: "8. _____"', answers: ['31st', 'thirty-first'] }
+        ]
+      },
+
+      dubaiPalm: {
+        title: 'Student\'s Book: Dubai Palm Apartments (Track 3)',
+        audioTracks: [
+          { label: 'CD1 Track 3', src: '../../../../assets/audio/ComIELTS_B1_CD1_03.mp3' }
+        ],
+        tabs: [
+          { label: 'Passage 1 (Form)', html: DUBAI_FORM_HTML },
+          { label: 'Passage 2 (Transcript)', html: DUBAI_TRANSCRIPT_HTML },
+          { label: 'Passage 3 (Vocab)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'True or False (Step 1)',
+            step: 'Step 1: Word Limit Check ("NO MORE THAN TWO WORDS AND/OR A NUMBER").',
+            question: 'If you write 3 words into blank 1, will your answer be marked correct?',
+            options: ['True', 'False'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Categorize (Step 2)',
+            step: 'Step 2: Identify Information Type for "Name: 1 ..........".',
+            question: 'What exact data must you listen for and write down?',
+            options: ['Tên riêng của người gọi', 'Tên một địa danh du lịch', 'Một con số chỉ số lượng người'],
+            answer: 0
+          },
+          {
+            type: 'match',
+            badge: 'Drag & Drop (Step 3)',
+            step: 'Step 3: Match receptionist signalling questions with their target data.',
+            question: 'Drag each target purpose to its matching signalling question:',
+            pairs: [
+              { left: '"Can I have your name first, please?"', right: 'Bắt đầu đọc họ tên người thuê' },
+              { left: '"And what\'s your address?"', right: 'Bắt đầu đọc số nhà và tên đường' }
+            ]
+          },
+          { type: 'fill', badge: 'Q1 (Step 4)', step: 'Listen for Name (L-E-O B-L-U-C-H-E-R).', question: 'Name: "_____"', answer: 'Leo Blucher' },
+          { type: 'fill', badge: 'Q2', step: 'Listen for Address in Vienna.', question: 'Address: "37 _____, Vienna"', answer: 'Blumengasse' },
+          { type: 'fill', badge: 'Q3', step: 'Listen for Telephone number.', question: 'Telephone number: "_____"', answers: ['4312 11057', '431211057'] },
+          { type: 'fill', badge: 'Q4', step: 'Listen for Starting date.', question: 'Starting date: "_____ January"', answers: ['1st', '1'] },
+          { type: 'fill', badge: 'Q5', step: 'Listen for Length of stay.', question: 'Length of stay: "_____"', answers: ['nine days', '9 days', 'nine', '9'] },
+          { type: 'fill', badge: 'Q6', step: 'Listen for Price per day.', question: 'Price per day: "maximum _____ euros"', answers: ['200', 'two hundred'] },
+          { type: 'fill', badge: 'Q7', step: 'Listen for Other requirements.', question: 'fully equipped "_____"', answer: 'kitchen' },
+          { type: 'fill', badge: 'Q8', step: 'Listen for Other requirements.', question: 'view of "_____"', answers: ['the sea', 'sea'] },
+          { type: 'fill', badge: 'Q9', step: 'Listen for Other requirements.', question: 'air conditioning must be "_____"', answer: 'quiet' },
+          { type: 'fill', badge: 'Q10', step: 'Listen for Other requirements.', question: '"_____" for car', answers: ['parking space', 'parking', 'space'] }
+        ]
+      },
+
+      goodMoves: {
+        title: 'Workbook: Good Moves Agency (Track 4)',
+        tabs: [
+          { label: 'Passage 1 (Form)', html: GOOD_MOVES_FORM_HTML },
+          { label: 'Passage 2 (Transcript)', html: GOOD_MOVES_TRANSCRIPT_HTML },
+          { label: 'Passage 3 (Vocab)', html: VOCAB_GLOSSARY_40_HTML }
+        ],
+        items: [
+          { type: 'fill', badge: 'Q1', step: 'Listen for Name (spelled out).', question: 'Name: "_____"', answer: 'Clarice Willard' },
+          { type: 'fill', badge: 'Q2', step: 'Listen for Telephone number.', question: 'Telephone: "_____"', answers: ['0192 8734566', '01928734566'] },
+          { type: 'fill', badge: 'Q3', step: 'Listen for how she heard about the agency.', question: 'Heard about us from: "_____"', answer: 'family member' },
+          { type: 'fill', badge: 'Q4', step: 'Listen for preferred accommodation type.', question: 'Type of accommodation preferred: "_____"', answers: ['flat', 'apartment'] },
+          { type: 'fill', badge: 'Q5', step: 'Listen for number of people.', question: 'Number of people: "_____"', answers: ['2', 'two'] },
+          { type: 'fill', badge: 'Q6', step: 'Listen for preferred location.', question: 'Wants to be close to "_____"', answers: ['town centre', 'town center'] },
+          { type: 'fill', badge: 'Q7', step: 'Listen for budget per person.', question: 'Price: "maximum £ _____ per person"', answer: '350' },
+          { type: 'fill', badge: 'Q8', step: 'Listen for what the price must include.', question: '(including "_____" )', answer: 'bills' },
+          { type: 'fill', badge: 'Q9', step: 'Listen for suggested street address.', question: 'I suggested Flat 3 at "_____" Road in Bampton.', answer: '57 Thorney Leys' },
+          { type: 'fill', badge: 'Q10', step: 'Listen for how details will be sent.', question: 'I will send further details to customer by "_____" .', answers: ['email', 'e-mail'] }
+        ]
+      }
+    };
+
+    /* Quiz Engine */
+    const quizStates = {};
+    let activeChipEl = null;
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+        renderQuiz(section, qid, QUIZZES[qid]);
+      });
+    }
+
+    function renderQuiz(section, qid, data) {
+      const state = quizStates[qid];
+      const item = data.items[state.qIndex];
+      const total = data.items.length;
+
+      let contentWrap = section.querySelector('.quiz-content');
+      if (!contentWrap) {
+        contentWrap = document.createElement('div');
+        contentWrap.className = 'quiz-content';
+        section.appendChild(contentWrap);
+        const audioDockHtml = data.audioTracks ? `
+          <div class="qz-audio-dock">
+            ${data.audioTracks.map((tr) => `
+              <div class="qz-audio-row">
+                <span class="qz-audio-label">🔊 ${tr.label}</span>
+                <audio controls preload="metadata" src="${tr.src}"></audio>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+        contentWrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-${qid}"></span>
+              <span class="qz-type-badge" id="type-${qid}"></span>
+            </div>
+            <div class="qz-title-pill">${data.title}</div>
+            <div class="qz-score-pill" id="score-${qid}"></div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs" id="tabs-${qid}"></div>
+              ${audioDockHtml}
+              <div class="qz-pane-body" id="pane-body-${qid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                <div class="qz-q-step" id="qstep-${qid}"></div>
+                <div class="qz-q-text" id="qtext-${qid}"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action secondary" id="prev-${qid}" onclick="stepQuiz('${qid}', -1)">◀ Previous</button>
+              <button class="qz-btn-action" id="next-${qid}" onclick="stepQuiz('${qid}', 1)">Next ▶</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById(`badge-${qid}`).textContent = `${state.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`score-${qid}`).textContent = `Score: ${state.score}/${total}`;
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs.map((t, idx) => `<button class="qz-tab ${idx === state.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`).join('');
+      document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[state.tabIndex].html;
+      document.getElementById(`qcounter-${qid}`).textContent = `Question ${state.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).textContent = item.question;
+      document.getElementById(`ans-area-${qid}`).innerHTML = `${renderQuestionBody(qid, item)}<div class="qz-feedback" id="fb-${qid}"></div>`;
+      document.getElementById(`prev-${qid}`).disabled = state.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = state.qIndex === total - 1;
+
+      bindQuestionEvents(qid, state.qIndex, item);
+    }
+
+    function renderQuestionBody(qid, item) {
+      if (item.type === 'mcq') {
+        return `<div class="qz-options-stack">${item.options.map((opt, i) => `<button class="qz-opt-btn tone-${i % 4}" data-opt="${i}"><span class="opt-num">${i + 1}</span><span>${opt}</span></button>`).join('')}</div>`;
+      }
+      if (item.type === 'fill') {
+        const quotedMatch = item.question.match(/"([^"]+)"/);
+        const sentence = quotedMatch ? quotedMatch[1] : item.question;
+        const sampleAns = item.answers ? item.answers[0] : item.answer;
+        const widthPx = Math.max(150, sampleAns.length * 14 + 36);
+        const inlineHtml = sentence.replace(
+          /\[\s*_{3,}\s*\]|_{3,}/,
+          `<input type="text" class="inline-blank-input" id="fill-${qid}" style="width:${widthPx}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFill('${qid}')" />`
+        );
+        return `<div class="inline-fill-box">${inlineHtml}</div><button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFill('${qid}')">Check Answer</button>`;
+      }
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map((p) => p.right)].sort(() => 0.5 - Math.random());
+        return `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:8px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onMatchDragStart(event, '${qid}', ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch('${qid}')">Check Matches</button>
+        `;
+      }
+      return '';
+    }
+
+    function bindQuestionEvents(qid, idx, item) {
+      activeChipEl = null;
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+      if (item.type === 'mcq') {
+        area.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(qid, idx, 'Correct!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Incorrect. Correct answer: ${item.options[item.answer]}`);
+            }
+          });
+        });
+      }
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+    function onMatchDragStart(e, qid, chipIdx) { e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'match', qid, chipIdx })); }
+    function onSlotDragOver(e, slotEl) { e.preventDefault(); slotEl.classList.add('drag-over'); }
+    function onSlotDragLeave(slotEl) { slotEl.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, slotEl) {
+      e.preventDefault(); slotEl.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (payload.kind !== 'match' || payload.qid !== qid) return;
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) { activeChipEl = chip; assignSlot(qid, slotIdx); }
+      } catch (_) {}
+    }
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip; delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val; slot.dataset.val = val; slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip'); activeChipEl.classList.add('used'); activeChipEl = null;
+    }
+
+    function checkFill(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const input = document.getElementById(`fill-${qid}`);
+      const val = input.value.trim().toLowerCase();
+      const validList = (item.answers || [item.answer]).map((a) => a.toLowerCase());
+      input.classList.remove('is-correct', 'is-wrong');
+      if (validList.includes(val)) {
+        input.classList.add('is-correct');
+        markCorrect(qid, state.qIndex, `Correct! "${input.value.trim()}"`);
+      } else {
+        input.classList.add('is-wrong');
+        showFeedback(qid, false, `Expected answer: "${validList.join(' / ')}"`);
+      }
+    }
+
+    function checkMatch(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      let allOk = true;
+      item.pairs.forEach((p, i) => {
+        const slot = area.querySelector(`[data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) slot.classList.add('is-correct');
+        else { slot.classList.add('is-wrong'); allOk = false; }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All matches correct!');
+      else showFeedback(qid, false, 'Some matches are incorrect.');
+    }
+
+    function showQuizAnswer(qid) {
+      const item = QUIZZES[qid].items[quizStates[qid].qIndex];
+      if (item.type === 'mcq') showFeedback(qid, true, `Answer: ${item.options[item.answer]}`);
+      else if (item.type === 'fill') showFeedback(qid, true, `Answer: ${(item.answers || [item.answer]).join(' / ')}`);
+      else if (item.type === 'match') showFeedback(qid, true, item.pairs.map((p) => `${p.left} → ${p.right}`).join(' | '));
+    }
+
+    function markCorrect(qid, qIdx, msg) {
+      const state = quizStates[qid];
+      if (!state.checked[qIdx]) {
+        state.checked[qIdx] = true; state.score += 1;
+        const scoreEl = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"] .qz-score-pill`);
+        if (scoreEl) scoreEl.textContent = `Score: ${state.score}/${QUIZZES[qid].items.length}`;
+      }
+      showFeedback(qid, true, msg);
+    }
+
+    function showFeedback(qid, ok, msg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      if (!fb) return;
+      fb.className = `qz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.textContent = msg;
+    }
+
+    function switchQuizTab(qid, tabIdx) {
+      quizStates[qid].tabIndex = tabIdx;
+      renderQuiz(document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`), qid, QUIZZES[qid]);
+    }
+
+    function stepQuiz(qid, delta) {
+      const data = QUIZZES[qid];
+      const next = quizStates[qid].qIndex + delta;
+      if (next >= 0 && next < data.items.length) {
+        quizStates[qid].qIndex = next;
+        renderQuiz(document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`), qid, data);
+      }
+    }
+
+    /* Navigation & Scaling */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx; opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('stage');
+      const scale = Math.min((window.innerWidth - 28) / 1280, (window.innerHeight - 28 - 76) / 720);
+      stage.style.transform = `scale(${Math.max(0.35, scale)})`;
+    }
+
+    function openModal() { document.getElementById('ansModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ansModal').classList.remove('open'); }
+
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+    initQuizzes();
+
+    /* Hover Vocab Tooltip */
+    const vocabTooltip = document.createElement('div');
+    vocabTooltip.className = 'vocab-tooltip';
+    document.body.appendChild(vocabTooltip);
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      let left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = `${left}px`;
+      vocabTooltip.style.top = `${top}px`;
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
