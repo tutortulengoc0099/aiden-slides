@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Tabby | Week 3 · Listening Task 1 CCQs Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-accent: #c97b4b;
+      --qz-accent-dark: #9a5228;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; position: relative; overflow: hidden;
+    }
+
+    .slide-stage {
+      width: 1280px; height: 720px;
+      position: relative; overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(60, 48, 36, 0.22);
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 18px 34px 24px;
+      user-select: text;
+    }
+
+    .blob-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+    .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px; gap: 10px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 8px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 5px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 5px 20px; border-radius: 14px; font-size: 15.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 1.5px solid #cbbba8; color: #3c3c3c;
+      padding: 5px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 16px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 8px; padding: 10px 14px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 6px 14px; border-radius: 20px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-audio-dock {
+      padding: 8px 14px; background: #f5ede2; border-bottom: 1.5px solid #e5d8c8;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qz-audio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qz-audio-label { font-size: 13px; font-weight: 800; color: #5c3a1e; white-space: nowrap; }
+    .qz-audio-row audio { flex: 1; height: 30px; outline: none; }
+
+    .qz-pane-body { padding: 16px 20px; overflow-y: auto; font-size: 15px; line-height: 1.65; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 17px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 14px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 11px; }
+    .qz-pane-body ul { margin: 8px 0 12px 20px; }
+    .qz-pane-body li { margin-bottom: 6px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .sample-box { background: #faf6f0; border: 1.5px solid #e2d8cb; border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 14.5px; }
+    .sample-box h5 { font-size: 14.5px; font-weight: 800; color: #7c3f14; margin-bottom: 6px; }
+
+    .glossary-item { padding: 7px 8px; border-bottom: 1px solid #efe8de; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 12.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; background: transparent; color: inherit; font-weight: 700; padding: 0; }
+    .vocab-tooltip {
+      position: fixed; z-index: 350; max-width: 300px;
+      background: #2f2a24; color: #fff; padding: 8px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; line-height: 1.4;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28); pointer-events: none; display: none;
+    }
+    .vocab-tooltip.visible { display: block; }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 11px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+    .qz-question-box {
+      background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 15px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); flex-shrink: 0;
+    }
+    .qz-q-counter { font-size: 13px; font-weight: 800; color: var(--qz-accent-dark); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .qz-q-step { font-size: 14.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 5px; }
+    .qz-q-text { font-size: 18px; font-weight: 800; color: #222; line-height: 1.4; }
+
+    .qz-answer-area { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .qz-opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 13px;
+      border: 2px solid var(--qz-border); font-size: 15px; font-weight: 700; color: var(--ink);
+      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform 0.1s ease;
+    }
+    .qz-opt-btn:hover { transform: translateY(-1px); }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn.selected { border-color: #9a5228; box-shadow: 0 0 0 2px #f0cf85; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .opt-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px;
+      background: rgba(45,42,38,0.12); color: #2f2a24; font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .qz-feedback { display: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+    .explain-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.18); font-weight: 500; font-size: 13.5px; color: #2c2c2c; }
+
+    /* Bottombar & Title Nav */
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 8px; }
+    .qz-nav-arrow {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1.5px solid var(--qz-border); background: rgba(255,255,255,0.96);
+      color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 12px;
+      padding: 8px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper slide-quiz active" data-title="Listening Task 1 CCQs Quiz"></section>
+    </div>
+  </div>
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min((vw - 16) / 1280, (vh - 16) / 720, 1.5);
+      stage.style.transform = 'scale(' + Math.max(0.1, scale) + ')';
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+    scaleStage();
+
+    const QUIZ_DATA = {
+      title: "Listening Task 1 CCQs — Pick from a list",
+      audioTracks: [
+        { label: "CD1 Track 10", src: "assets/ComIELTS_B2_CD1_10.mp3" }
+      ],
+      tabs: [
+        {
+          label: "P1: Passage & Excerpt",
+          html: `
+            <h4>Type 1: Pick from a list (Sample)</h4>
+            <p class="sub-heading">Instruction: Choose TWO answers.</p>
+            <p><b>Question:</b> Which TWO activities will students do as part of Amanda's assignment?</p>
+            <ul>
+              <li>analyse their own speech</li>
+              <li>record other students' speech</li>
+              <li>read something from a book</li>
+              <li>repeat part of a lecture</li>
+              <li>remember part of a lecture</li>
+            </ul>
+            <div class="sample-box">
+              <h5>Transcript Excerpt (CD1 Track 10)</h5>
+              <p><b>Tutor:</b> So, what have you decided to do? <b>Amanda:</b> Well, I thought I could base my study on pronunciation and get students to do some <span class="vocab-hover" data-meaning="sự tự đánh giá"><strong>self-assessment</strong></span> of their own pronunciation skills. <b>Tutor:</b> That's interesting. You mean get them to record themselves ... <b>Amanda:</b> That's right ... then listen back and see where their <span class="vocab-hover" data-meaning="những điểm yếu"><strong>weaknesses</strong></span> lie. <b>Tutor:</b> Good idea. You could also do some <span class="vocab-hover" data-meaning="sự đánh giá ngang hàng"><strong>peer evaluation</strong></span>. <b>Amanda:</b> Oh yes ... see whether their assessment of themselves matches what their classmates think. <b>Tutor:</b> Ah-hah. So, how are you planning to do the assignment? <b>Amanda:</b> Well, I'm going to select a short extract from somewhere and ask them to read it aloud. Maybe something from one of the textbooks we're reading. <b>Tutor:</b> Why don't you look up one of my lectures on the website and find a suitable extract there? That way, you'll be using <span class="vocab-hover" data-meaning="ngôn ngữ nói tự nhiên, xác thực"><strong>authentic spoken language</strong></span>, rather than written text, and it will be a model for students to listen to. <b>Amanda:</b> Oh yes, that's a much better idea. I'll still have to write it out, though, won't I? <b>Tutor:</b> Yes - I don't think you can expect them to remember it. Even a sentence is hard to <span class="vocab-hover" data-meaning="nhớ lại, hồi tưởng"><strong>recall</strong></span>. <b>Amanda:</b> No, and it isn't a memory test ...</p>
+            </div>
+          `
+        },
+        {
+          label: "P2: Target Glossary",
+          html: `
+            <h4>Target Vocabulary (Tabby Week 3)</h4>
+            <p class="sub-heading">Từ vựng trọng tâm cho bài nghe CD1 Track 10–11</p>
+            <div class="glossary-item"><div><b>mid-term assignment</b> <span class="glossary-pos">(n. phr.)</span></div><span>bài tập giữa kỳ</span></div>
+            <div class="glossary-item"><div><b>base something on</b> <span class="glossary-pos">(phr. v.)</span></div><span>dựa vào cái gì</span></div>
+            <div class="glossary-item"><div><b>self-assessment</b> <span class="glossary-pos">(n.)</span></div><span>sự tự đánh giá</span></div>
+            <div class="glossary-item"><div><b>weaknesses</b> <span class="glossary-pos">(n.)</span></div><span>những điểm yếu</span></div>
+            <div class="glossary-item"><div><b>peer evaluation</b> <span class="glossary-pos">(n. phr.)</span></div><span>sự đánh giá ngang hàng</span></div>
+            <div class="glossary-item"><div><b>select an extract</b> <span class="glossary-pos">(v. phr.)</span></div><span>chọn một đoạn trích</span></div>
+            <div class="glossary-item"><div><b>authentic spoken language</b> <span class="glossary-pos">(n. phr.)</span></div><span>ngôn ngữ nói tự nhiên, xác thực</span></div>
+            <div class="glossary-item"><div><b>recall</b> <span class="glossary-pos">(v.)</span></div><span>nhớ lại, hồi tưởng</span></div>
+            <div class="glossary-item"><div><b>out of context</b> <span class="glossary-pos">(prep. phr.)</span></div><span>tách khỏi ngữ cảnh</span></div>
+            <div class="glossary-item"><div><b>well-structured</b> <span class="glossary-pos">(adj.)</span></div><span>có bố cục chặt chẽ, rõ ràng</span></div>
+            <div class="glossary-item"><div><b>focus on</b> <span class="glossary-pos">(phr. v.)</span></div><span>tập trung vào</span></div>
+            <div class="glossary-item"><div><b>stand out</b> <span class="glossary-pos">(phr. v.)</span></div><span>nổi bật</span></div>
+            <div class="glossary-item"><div><b>significant</b> <span class="glossary-pos">(adj.)</span></div><span>đáng kể, quan trọng</span></div>
+          `
+        },
+        {
+          label: "P3: Transcript (Track 10)",
+          html: `
+            <h4>CD1 Track 10 — Full Transcript</h4>
+            <p class="sub-heading">Amanda and her tutor discussing the mid-term assignment</p>
+            <p><b>Tutor:</b> Come in ... <b>Amanda:</b> Hi.</p>
+            <p><b>Tutor:</b> Oh hi, Amanda ... You've come to discuss your <span class="vocab-hover" data-meaning="bài tập giữa kỳ"><strong>mid-term assignment</strong></span>, haven't you?</p>
+            <p><b>Amanda:</b> Yes, that's right.</p>
+            <p><b>Tutor:</b> So, what have you decided to do?</p>
+            <p><b>Amanda:</b> Well, I thought I could <span class="vocab-hover" data-meaning="dựa vào cái gì"><strong>base</strong></span> my study <span class="vocab-hover" data-meaning="dựa vào cái gì"><strong>on</strong></span> pronunciation and get students to do some <span class="vocab-hover" data-meaning="sự tự đánh giá"><strong>self-assessment</strong></span> of their own pronunciation skills.</p>
+            <p><b>Tutor:</b> That's interesting. You mean get them to record themselves ...</p>
+            <p><b>Amanda:</b> That's right ... then listen back and see where their <span class="vocab-hover" data-meaning="những điểm yếu"><strong>weaknesses</strong></span> lie.</p>
+            <p><b>Tutor:</b> Good idea. You could also do some <span class="vocab-hover" data-meaning="sự đánh giá ngang hàng"><strong>peer evaluation</strong></span>.</p>
+            <p><b>Amanda:</b> Oh yes ... see whether their assessment of themselves matches what their classmates think.</p>
+            <p><b>Tutor:</b> Ah-hah. So, how are you planning to do the assignment?</p>
+            <p><b>Amanda:</b> Well, I'm going to select a short extract from somewhere and ask them to read it aloud. Maybe something from one of the textbooks we're reading.</p>
+            <p><b>Tutor:</b> Why don't you look up one of my lectures on the website and find a suitable extract there? That way, you'll be using <span class="vocab-hover" data-meaning="ngôn ngữ nói tự nhiên, xác thực"><strong>authentic spoken language</strong></span>, rather than written text, and it will be a model for students to listen to.</p>
+            <p><b>Amanda:</b> Oh yes, that's a much better idea. I'll still have to write it out, though, won't I?</p>
+            <p><b>Tutor:</b> Yes - I don't think you can expect them to remember it. Even a sentence is hard to <span class="vocab-hover" data-meaning="nhớ lại, hồi tưởng"><strong>recall</strong></span>.</p>
+            <p><b>Amanda:</b> No, and it isn't a memory test ... So when I choose the extract, what features do I need to think about?</p>
+            <p><b>Tutor:</b> Um, first I'd say pick something ... well, something that's about a paragraph long but that makes sense <span class="vocab-hover" data-meaning="tách khỏi ngữ cảnh"><strong>out of context</strong></span> of the lecture.</p>
+            <p><b>Amanda:</b> Right - a clear, <span class="vocab-hover" data-meaning="có bố cục chặt chẽ, rõ ràng"><strong>well-structured</strong></span> passage ...</p>
+          `
+        }
+      ],
+      items: [
+        {
+          type: "mcq",
+          badge: "Level 1 · Nhận biết (MCQ)",
+          step: "Step 1: Read the instruction. Check how many answers you need.",
+          question: "How many options must you choose?",
+          options: [
+            "One option",
+            "Two options",
+            "Three options"
+          ],
+          answer: 1,
+          clue: "The instruction states \"Choose TWO answers.\""
+        },
+        {
+          type: "mcq",
+          badge: "Level 1 · Nhận biết (MCQ)",
+          step: "Step 2: Read the question and find the key words.",
+          question: "What are you listening for?",
+          options: [
+            "Activities students will do in Amanda's assignment",
+            "Features Amanda must check in an extract",
+            "Equipment students will use in class"
+          ],
+          answer: 0,
+          clue: "Focus on the key words: TWO activities, students do, and Amanda's assignment."
+        },
+        {
+          type: "mcq",
+          badge: "Level 2 · Thông hiểu (MCQ)",
+          step: "Step 3: Read the five options and spot the differences before you listen.",
+          question: "What is the difference between \"analyse their own speech\" and \"record other students' speech\"?",
+          options: [
+            "Both mean the same thing.",
+            "One is about the students' own speech, and the other is about other students' speech.",
+            "One is about reading, and the other is about writing."
+          ],
+          answer: 1,
+          clue: "Paying attention to their own vs. other students' helps you avoid traps when you hear the word record."
+        },
+        {
+          type: "mcq",
+          badge: "Level 2 · Thông hiểu (MCQ)",
+          step: "Step 4: Listen for similar meanings and reject ideas they decide not to use.",
+          question: "Why are \"read something from a book\" and \"remember part of a lecture\" wrong?",
+          options: [
+            "Amanda and the tutor never mention books or memory.",
+            "The tutor suggests a lecture instead of a textbook, and Amanda says it is not a memory test.",
+            "Students prefer reading books and memorising sentences."
+          ],
+          answer: 1,
+          clue: "Amanda mentions textbooks, but the tutor says \"Why don't you look up one of my lectures...\" and Amanda agrees. For memory, Amanda says \"it isn't a memory test\"."
+        },
+        {
+          type: "multi",
+          badge: "Level 2 · Thông hiểu (Multi-select)",
+          step: "Step 5: Choose the two correct answers.",
+          question: "Which TWO activities will students do as part of Amanda's assignment?",
+          options: [
+            "analyse their own speech",
+            "record other students' speech",
+            "read something from a book",
+            "repeat part of a lecture",
+            "remember part of a lecture"
+          ],
+          answers: [0, 3],
+          clue: "\"record themselves ... listen back and see where their weaknesses lie\" matches analyse their own speech. \"find a suitable extract [from one of my lectures] ... ask them to read it aloud\" matches repeat part of a lecture."
+        }
+      ]
+    };
+
+    const quizState = { qIndex: 0, tabIndex: 0, score: 0, checked: {}, multiSelected: {} };
+
+    function initQuiz() {
+      const section = document.querySelector('.slide-quiz');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;height:100%;position:relative;';
+      const audioDockHtml = QUIZ_DATA.audioTracks ? `
+        <div class="qz-audio-dock">
+          ${QUIZ_DATA.audioTracks.map(tr => `
+            <div class="qz-audio-row">
+              <span class="qz-audio-label">🔊 ${tr.label}</span>
+              <audio controls preload="metadata" src="${tr.src}"></audio>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      wrap.innerHTML = `
+        <div class="blob-layer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <path d="M-30,-20 L185,-20 C195,45 140,85 85,115 C35,145 -10,185 -30,195 Z" fill="#faf0e6" />
+            <path d="M1110,-20 L1300,-20 L1300,175 C1245,205 1175,185 1150,130 C1130,85 1085,35 1110,-20 Z" fill="#f0cf85" />
+            <path d="M1092,-15 C1070,65 1125,115 1155,155 C1190,215 1255,225 1300,190" fill="none" stroke="#c98849" stroke-width="2.5" />
+            <path d="M-20,550 C45,535 130,540 190,585 C235,620 265,675 250,740 L-20,740 Z" fill="#f4dcc0" />
+            <path d="M-15,565 C45,515 160,520 230,575 C295,625 320,680 300,740" fill="none" stroke="#c98849" stroke-width="2" />
+            <path d="M930,740 C955,650 1035,540 1135,505 C1210,480 1270,515 1300,565 L1300,740 Z" fill="#e3a196" />
+          </svg>
+        </div>
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-q"></span>
+              <span class="qz-type-badge" id="type-q"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-q" onclick="stepQuiz(-1)" title="Previous question">&lt;</button>
+              <div class="qz-title-pill">${QUIZ_DATA.title}</div>
+              <button class="qz-nav-arrow" id="next-q" onclick="stepQuiz(1)" title="Next question">&gt;</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-q">Score: 0/${QUIZ_DATA.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-q"></div></div>
+              ${audioDockHtml}
+              <div class="qz-pane-body" id="pane-body-q"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-q"></div>
+                <div class="qz-q-step" id="qstep-q"></div>
+                <div class="qz-q-text" id="qtext-q"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-q"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:8px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer()">👁 Show answer</button>
+              <button class="qz-btn-action secondary" onclick="renderQuestion()">↻ Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+      section.appendChild(wrap);
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[0].html;
+      renderTabs();
+      renderQuestion();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabs-q').innerHTML = QUIZ_DATA.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === quizState.tabIndex ? 'active' : ''}" onclick="switchTab(${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchTab(idx) {
+      quizState.tabIndex = idx;
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[idx].html;
+      renderTabs();
+    }
+
+    function stepQuiz(delta) {
+      const next = quizState.qIndex + delta;
+      if (next >= 0 && next < QUIZ_DATA.items.length) {
+        quizState.qIndex = next;
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const total = QUIZ_DATA.items.length;
+      document.getElementById('badge-q').textContent = `${quizState.qIndex + 1}/${total}`;
+      document.getElementById('type-q').textContent = item.badge;
+      document.getElementById('qcounter-q').textContent = `Step ${quizState.qIndex + 1} of ${total}`;
+      document.getElementById('qstep-q').textContent = item.step;
+      document.getElementById('qtext-q').textContent = item.question;
+      document.getElementById('prev-q').disabled = quizState.qIndex === 0;
+      document.getElementById('next-q').disabled = quizState.qIndex === total - 1;
+
+      const area = document.getElementById('ans-area-q');
+      if (item.type === 'mcq') {
+        area.innerHTML = `
+          <div class="qz-options-stack">
+            ${item.options.map((opt, i) => `
+              <button class="qz-opt-btn tone-${i % 4}" data-opt="${i}">
+                <span class="opt-num">${i + 1}</span><span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="qz-feedback" id="fb-q"></div>
+        `;
+        area.querySelectorAll('[data-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+            const clueHtml = item.clue ? `<div class="explain-box"><b>Clue:</b> ${item.clue}</div>` : '';
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(quizState.qIndex);
+              showFeedback(true, `Correct!${clueHtml}`);
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(false, `Incorrect. Correct answer: ${item.options[item.answer]}${clueHtml}`);
+            }
+          });
+        });
+      } else if (item.type === 'multi') {
+        quizState.multiSelected = new Set();
+        area.innerHTML = `
+          <div class="qz-options-stack">
+            ${item.options.map((opt, i) => `
+              <button class="qz-opt-btn tone-${i % 4}" data-opt="${i}">
+                <span class="opt-num">${i + 1}</span><span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMulti()">✓ Check Selection</button>
+          <div class="qz-feedback" id="fb-q"></div>
+        `;
+        area.querySelectorAll('[data-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.opt);
+            btn.classList.remove('is-correct', 'is-wrong');
+            if (quizState.multiSelected.has(idx)) {
+              quizState.multiSelected.delete(idx);
+              btn.classList.remove('selected');
+            } else {
+              quizState.multiSelected.add(idx);
+              btn.classList.add('selected');
+            }
+          });
+        });
+      }
+    }
+
+    function checkMulti() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const selected = [...quizState.multiSelected].sort((a, b) => a - b);
+      const expected = [...item.answers].sort((a, b) => a - b);
+      const btns = document.querySelectorAll('#ans-area-q [data-opt]');
+      btns.forEach(b => {
+        const idx = Number(b.dataset.opt);
+        b.classList.remove('is-correct', 'is-wrong', 'selected');
+        if (selected.includes(idx)) {
+          b.classList.add(expected.includes(idx) ? 'is-correct' : 'is-wrong');
+        }
+      });
+      const clueHtml = item.clue ? `<div class="explain-box"><b>Clue:</b> ${item.clue}</div>` : '';
+      const wrongPicked = selected.filter(i => !expected.includes(i));
+      const rightPicked = selected.filter(i => expected.includes(i));
+      if (rightPicked.length === expected.length && wrongPicked.length === 0) {
+        markCorrect(quizState.qIndex);
+        showFeedback(true, `All ${expected.length} correct options selected!${clueHtml}`);
+      } else if (rightPicked.length > 0 && wrongPicked.length === 0) {
+        showFeedback(false, `Partial credit: ${rightPicked.length}/${expected.length} correct — select all matching options.${clueHtml}`);
+      } else {
+        showFeedback(false, `Incorrect selection. Check the highlighted options.${clueHtml}`);
+      }
+    }
+
+    function showQuizAnswer() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const clueHtml = item.clue ? `<div class="explain-box"><b>Clue:</b> ${item.clue}</div>` : '';
+      if (item.type === 'mcq') {
+        document.querySelectorAll('#ans-area-q [data-opt]').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+        const btn = document.querySelector(`#ans-area-q [data-opt="${item.answer}"]`);
+        if (btn) btn.classList.add('is-correct');
+        showFeedback(true, `Answer: ${item.options[item.answer]}${clueHtml}`);
+      } else if (item.type === 'multi') {
+        document.querySelectorAll('#ans-area-q [data-opt]').forEach(b => {
+          b.classList.remove('is-correct', 'is-wrong', 'selected');
+          if (item.answers.includes(Number(b.dataset.opt))) b.classList.add('is-correct');
+        });
+        showFeedback(true, `Answers: ${item.answers.map(i => item.options[i]).join(' · ')}${clueHtml}`);
+      }
+    }
+
+    function markCorrect(idx) {
+      if (!quizState.checked[idx]) {
+        quizState.checked[idx] = true;
+        quizState.score += 1;
+        document.getElementById('score-q').textContent = `Score: ${quizState.score}/${QUIZ_DATA.items.length}`;
+      }
+    }
+
+    function showFeedback(ok, htmlMsg) {
+      const fb = document.getElementById('fb-q');
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>

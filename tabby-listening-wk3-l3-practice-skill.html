@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Tabby | Week 3 · Listening Task 3 Practice Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-accent: #c97b4b;
+      --qz-accent-dark: #9a5228;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; position: relative; overflow: hidden;
+    }
+
+    .slide-stage {
+      width: 1280px; height: 720px;
+      position: relative; overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(60, 48, 36, 0.22);
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 18px 34px 24px;
+      user-select: text;
+    }
+
+    .blob-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+    .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px; gap: 10px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 8px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 5px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 5px 20px; border-radius: 14px; font-size: 15.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 1.5px solid #cbbba8; color: #3c3c3c;
+      padding: 5px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 16px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 8px; padding: 10px 14px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 6px 14px; border-radius: 20px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-audio-dock {
+      padding: 8px 14px; background: #f5ede2; border-bottom: 1.5px solid #e5d8c8;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qz-audio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qz-audio-label { font-size: 13px; font-weight: 800; color: #5c3a1e; white-space: nowrap; }
+    .qz-audio-row audio { flex: 1; height: 30px; outline: none; }
+
+    .qz-pane-body { padding: 16px 20px; overflow-y: auto; font-size: 14.5px; line-height: 1.65; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 16.5px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 13.5px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 10px; }
+    .qz-pane-body ol, .qz-pane-body ul { margin: 8px 0 12px 20px; }
+    .qz-pane-body li { margin-bottom: 6px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .glossary-item { padding: 7px 8px; border-bottom: 1px solid #efe8de; font-size: 13.5px; display: flex; justify-content: space-between; gap: 12px; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 12px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; background: transparent; color: inherit; font-weight: 700; padding: 0; }
+    .vocab-tooltip {
+      position: fixed; z-index: 350; max-width: 300px;
+      background: #2f2a24; color: #fff; padding: 8px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; line-height: 1.4;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28); pointer-events: none; display: none;
+    }
+    .vocab-tooltip.visible { display: block; }
+
+    .qz-right-pane { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+    .qz-feedback { display: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+    .explain-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.18); font-weight: 500; font-size: 13.5px; color: #2c2c2c; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-shrink: 0; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 12px;
+      padding: 8px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+
+    /* Highlight & Notes Sidebar */
+    mark.user-hl { background: #fde047; color: #1f2937; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+    mark.user-hl.has-note { border-bottom: 2.5px solid #ea580c; background: #fef08a; }
+
+    .sel-toolbar, .hl-popover {
+      position: fixed; z-index: 320; background: #2f2a24; color: #fff;
+      padding: 8px 12px; border-radius: 12px; display: none; flex-direction: column;
+      gap: 6px; max-width: 280px; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+    .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+    .sel-toolbar-row, .hl-popover-actions { display: flex; align-items: center; gap: 8px; }
+    .sel-toolbar button, .hl-popover button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 8px;
+      padding: 5px 11px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .sel-toolbar button.note-btn, .hl-popover button.note-btn { background: #93c5fd; color: #1e3a8a; }
+    .hl-popover button.undo-btn { background: #fecaca; color: #7f1d1d; }
+    .hl-popover-note-text { font-size: 13.5px; line-height: 1.4; color: #fef3c7; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 6px; word-break: break-word; }
+
+    .skill-layout-wrap { display: flex; gap: 14px; flex: 1; min-height: 0; }
+    .skill-layout-wrap .qz-main { flex: 1; min-width: 0; }
+    .notes-sidebar {
+      width: 240px; min-width: 170px; max-width: 400px;
+      background: rgba(255, 251, 235, 0.98); border: 2px solid #e6cca3; border-radius: 18px;
+      display: none; flex-direction: column; overflow: hidden; resize: horizontal;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .notes-sidebar.open { display: flex; }
+    .notes-sidebar-head {
+      padding: 10px 14px; background: #fef3c7; border-bottom: 1.5px solid #e6cca3;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px; font-weight: 800; color: #7c3f14;
+    }
+    .notes-sidebar-body { padding: 10px 12px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    .note-card-item { background: #fff; border: 1.5px solid #fde68a; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 800; color: #9a4718; font-size: 13px; }
+    .note-del-btn { background: none; border: none; color: #b91c1c; font-weight: 800; cursor: pointer; font-size: 13px; }
+
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2px solid #d8cfc4; border-radius: 18px;
+      padding: 18px 22px; flex: 1; overflow-y: auto; font-size: 15.5px; line-height: 1.7;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .skill-task-card h4 { font-size: 18px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .skill-task-card .sub-inst { font-size: 14px; color: #7c3f14; font-weight: 700; margin-bottom: 14px; }
+    .sentence-item {
+      background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px; font-size: 15.5px; line-height: 1.65;
+    }
+    .task-inline-input {
+      display: inline-block; width: 220px; padding: 3px 10px; margin: 0 6px;
+      border: none; border-bottom: 2.5px solid #9a5228; border-radius: 5px 5px 0 0;
+      background: #fff; color: #262626; font-size: 15.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .task-inline-input:focus { border-bottom-color: #c97b4b; box-shadow: 0 2px 0 rgba(201,123,75,0.25); }
+    .task-inline-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .task-inline-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper slide-skill active" data-title="Listening Task 3 Practice Skills"></section>
+    </div>
+  </div>
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min((vw - 16) / 1280, (vh - 16) / 720, 1.5);
+      stage.style.transform = 'scale(' + Math.max(0.1, scale) + ')';
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+    scaleStage();
+
+    const SKILL_DATA = {
+      title: "Listening Task 3 — Short-answer Questions (Q9–10)",
+      badge: "Level 4 · Vận dụng cao (Listening)",
+      audioTracks: [
+        { label: "CD1 Track 11", src: "assets/ComIELTS_B2_CD1_11.mp3" }
+      ],
+      tabs: [
+        {
+          label: "P1: Task Guide",
+          html: `
+            <h4>03 Short-answer questions — Strategy</h4>
+            <p class="sub-heading">Now listen to the second part of the recording and answer Questions 9–10.</p>
+            <ol>
+              <li><b>Check the word limit:</b> Write <b>NO MORE THAN TWO WORDS</b> for each answer.</li>
+              <li><b>Identify what you need:</b> The question asks for <b>TWO pieces of equipment</b> students will use in the study.</li>
+              <li><b>Listen for equipment nouns:</b> Pay attention to how the tutor and Amanda agree on what devices to bring.</li>
+              <li><b>Check singular/plural &amp; word count:</b> Both answers are two-word noun phrases.</li>
+            </ol>
+          `
+        },
+        {
+          label: "P2: Glossary",
+          html: `
+            <h4>Target Vocabulary — CD1 Track 11 (Part 2)</h4>
+            <p class="sub-heading">Từ vựng trọng tâm cho phần nghe Task 3</p>
+            <div class="glossary-item"><div><b>mid-term assignment</b> <span class="glossary-pos">(n. phr.)</span></div><span>bài tập giữa kỳ</span></div>
+            <div class="glossary-item"><div><b>self-assessment</b> <span class="glossary-pos">(n.)</span></div><span>sự tự đánh giá</span></div>
+            <div class="glossary-item"><div><b>go through</b> <span class="glossary-pos">(phr. v.)</span></div><span>xem xét kỹ, đọc qua</span></div>
+            <div class="glossary-item"><div><b>sound quality</b> <span class="glossary-pos">(n. phr.)</span></div><span>chất lượng âm thanh</span></div>
+            <div class="glossary-item"><div><b>unreliable</b> <span class="glossary-pos">(adj.)</span></div><span>không đáng tin cậy</span></div>
+            <div class="glossary-item"><div><b>in advance</b> <span class="glossary-pos">(prep. phr.)</span></div><span>trước (thời hạn)</span></div>
+          `
+        },
+        {
+          label: "P3: Transcript (Track 11)",
+          html: `
+            <h4>02 CD1 Track 11 — Equipment Excerpt</h4>
+            <p class="sub-heading">Chọn chữ để Highlight hoặc + Note trong lúc kiểm tra đáp án</p>
+            <p><b>Amanda:</b> So whatever I choose, I'll need to type it out and give them a copy each and then get them to record themselves reading the paragraph aloud.</p>
+            <p><b>Tutor:</b> Yes - give them about ten minutes to prepare. You can record in next Tuesday's class if you like.</p>
+            <p><b>A:</b> Oh thanks. Do we have the equipment?</p>
+            <p><b>T:</b> That's also important - yes! They could use mobile phones, couldn't they? Though the sound quality may not be good on all of them.</p>
+            <p><b>A:</b> Technology can be unreliable at times ... but OK.</p>
+            <p><b>T:</b> Well, we can also bring in some of the department's digital recorders. You just need to book those in advance.</p>
+            <p><b>A:</b> OK, thanks.</p>
+            <p><b>T:</b> Well, good luck, and let me know if you need any more help. It will certainly be interesting to look at your findings afterwards.</p>
+            <p><b>A:</b> Thanks, Dr White.</p>
+          `
+        }
+      ],
+      questions: [
+        {
+          num: 9,
+          answers: ["mobile phones", "mobile phone"],
+          displayAnswer: "mobile phone(s)",
+          evidence: "\"They could use mobile phones, couldn't they? Though the sound quality may not be good on all of them.\" / \"Technology can be unreliable at times ... but OK.\"",
+          explain: "Thiết bị đầu tiên được giảng viên đề xuất và Amanda đồng ý dùng cho việc ghi âm là điện thoại di động (mobile phones), gồm 2 từ, đúng giới hạn đề bài."
+        },
+        {
+          num: 10,
+          answers: ["digital recorders", "digital recorder"],
+          displayAnswer: "digital recorder(s)",
+          evidence: "\"Well, we can also bring in some of the department's digital recorders. You just need to book those in advance.\"",
+          explain: "Thiết bị thứ hai là máy ghi âm kỹ thuật số của khoa (digital recorders), gồm 2 từ, đúng giới hạn NO MORE THAN TWO WORDS."
+        }
+      ]
+    };
+
+    const quizState = { tabIndex: 0, tabHtmlCache: {}, notes: [] };
+
+    function initSkill() {
+      const section = document.querySelector('.slide-skill');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;height:100%;position:relative;';
+      const audioDockHtml = SKILL_DATA.audioTracks ? `
+        <div class="qz-audio-dock">
+          ${SKILL_DATA.audioTracks.map(tr => `
+            <div class="qz-audio-row">
+              <span class="qz-audio-label">🔊 ${tr.label}</span>
+              <audio controls preload="metadata" src="${tr.src}"></audio>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      wrap.innerHTML = `
+        <div class="blob-layer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <path d="M-30,-20 L185,-20 C195,45 140,85 85,115 C35,145 -10,185 -30,195 Z" fill="#faf0e6" />
+            <path d="M1110,-20 L1300,-20 L1300,175 C1245,205 1175,185 1150,130 C1130,85 1085,35 1110,-20 Z" fill="#f0cf85" />
+            <path d="M1092,-15 C1070,65 1125,115 1155,155 C1190,215 1255,225 1300,190" fill="none" stroke="#c98849" stroke-width="2.5" />
+            <path d="M-20,550 C45,535 130,540 190,585 C235,620 265,675 250,740 L-20,740 Z" fill="#f4dcc0" />
+            <path d="M-15,565 C45,515 160,520 230,575 C295,625 320,680 300,740" fill="none" stroke="#c98849" stroke-width="2" />
+            <path d="M930,740 C955,650 1035,540 1135,505 C1210,480 1270,515 1300,565 L1300,740 Z" fill="#e3a196" />
+          </svg>
+        </div>
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge">Task 3 · Q9–10</span>
+              <span class="qz-type-badge">${SKILL_DATA.badge}</span>
+            </div>
+            <div class="qz-title-pill">${SKILL_DATA.title}</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-s">0/2</div>
+            </div>
+          </div>
+          <div class="skill-layout-wrap">
+            <div class="qz-main">
+              <div class="qz-left-pane">
+                <div class="qz-tabs">
+                  <div class="qz-tabs-group" id="tabs-s"></div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="qz-tab" onclick="toggleNotesSidebar()" title="Toggle Notes Sidebar">📝 Notes (<span id="notes-count-s">0</span>)</button>
+                    <button class="qz-tab" onclick="clearHighlights()" title="Clear all highlights">🧹 Clear</button>
+                  </div>
+                </div>
+                ${audioDockHtml}
+                <div class="qz-pane-body skill-hl-zone" id="pane-body-s"></div>
+              </div>
+              <div class="qz-right-pane">
+                <div class="skill-task-card">
+                  <h4>Questions 9–10</h4>
+                  <p class="sub-inst">Answer the questions below. Write <b>NO MORE THAN TWO WORDS</b> for each answer.<br/>Which TWO pieces of equipment will the students use in the study?</p>
+                  <div id="gap-list-s"></div>
+                </div>
+                <div class="qz-feedback" id="fb-s"></div>
+              </div>
+            </div>
+            <aside class="notes-sidebar" id="notes-sidebar-s">
+              <div class="notes-sidebar-head">
+                <span>📝 My Notes</span>
+                <button class="note-del-btn" onclick="toggleNotesSidebar()">✕</button>
+              </div>
+              <div class="notes-sidebar-body" id="notes-body-s"></div>
+            </aside>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:8px;">
+              <button class="qz-btn-action" onclick="checkSkillTask()">✓ Check Answers</button>
+              <button class="qz-btn-action secondary" onclick="showSkillAnswers()">👁 Show Answers</button>
+              <button class="qz-btn-action secondary" onclick="resetSkillTask()">↻ Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+      section.appendChild(wrap);
+      document.getElementById('pane-body-s').innerHTML = SKILL_DATA.tabs[0].html;
+      renderTabs();
+      renderGapList();
+      renderNotesStrip();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabs-s').innerHTML = SKILL_DATA.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === quizState.tabIndex ? 'active' : ''}" onclick="switchSkillTab(${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchSkillTab(tabIdx) {
+      const paneBody = document.getElementById('pane-body-s');
+      if (paneBody) quizState.tabHtmlCache[quizState.tabIndex] = paneBody.innerHTML;
+      quizState.tabIndex = tabIdx;
+      const cached = quizState.tabHtmlCache[tabIdx];
+      paneBody.innerHTML = cached !== undefined ? cached : SKILL_DATA.tabs[tabIdx].html;
+      renderTabs();
+    }
+
+    function renderGapList() {
+      const list = document.getElementById('gap-list-s');
+      list.innerHTML = SKILL_DATA.questions.map((item, idx) => `
+        <div class="sentence-item">
+          <div><b>${item.num}.</b> <input type="text" class="task-inline-input" data-qidx="${idx}" placeholder="NO MORE THAN 2 WORDS" onkeydown="if(event.key==='Enter') checkSkillTask()" /></div>
+          <div class="explain-box" id="exp-${idx}" style="display:none;">
+            <b>Bằng chứng:</b> ${item.evidence}<br/>
+            <b>Giải thích:</b> ${item.explain}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkSkillTask() {
+      let correct = 0;
+      const inputs = [...document.querySelectorAll('#gap-list-s .task-inline-input')];
+      inputs.forEach((inp, idx) => {
+        const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const valid = SKILL_DATA.questions[idx].answers.map(a => a.toLowerCase());
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (valid.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+        document.getElementById(`exp-${idx}`).style.display = 'block';
+      });
+      document.getElementById('score-s').textContent = `${correct}/2`;
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback show ' + (correct === 2 ? 'ok' : 'err');
+      fb.textContent = `Score: ${correct}/2 — Detailed explanations shown below each item.`;
+    }
+
+    function showSkillAnswers() {
+      document.querySelectorAll('#gap-list-s .task-inline-input').forEach((inp, idx) => {
+        inp.value = SKILL_DATA.questions[idx].displayAnswer;
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+        document.getElementById(`exp-${idx}`).style.display = 'block';
+      });
+      document.getElementById('score-s').textContent = `2/2`;
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'Answers: 9. mobile phone(s) | 10. digital recorder(s)';
+    }
+
+    function resetSkillTask() {
+      renderGapList();
+      document.getElementById('score-s').textContent = `0/2`;
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    function clearHighlights() {
+      quizState.tabHtmlCache = {};
+      quizState.notes = [];
+      const paneBody = document.getElementById('pane-body-s');
+      if (paneBody) paneBody.innerHTML = SKILL_DATA.tabs[quizState.tabIndex].html;
+      renderNotesStrip();
+    }
+
+    function renderNotesStrip() {
+      const body = document.getElementById('notes-body-s');
+      const countEl = document.getElementById('notes-count-s');
+      if (!body) return;
+      if (countEl) countEl.textContent = quizState.notes.length;
+      if (!quizState.notes.length) {
+        body.innerHTML = '<div style="color:#8a7968; font-style:italic;">Select text in the left pane and click "+ Note" to add notes.</div>';
+        return;
+      }
+      body.innerHTML = quizState.notes.map((n, i) => `
+        <div class="note-card-item">
+          <div class="note-card-head">
+            <span>"${n.quote}"</span>
+            <button class="note-del-btn" onclick="deleteNote(${i})">✕</button>
+          </div>
+          <div>${n.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleNotesSidebar() {
+      const sb = document.getElementById('notes-sidebar-s');
+      if (sb) sb.classList.toggle('open');
+    }
+
+    function deleteNote(idx) {
+      const removed = quizState.notes.splice(idx, 1)[0];
+      if (removed && removed.hlId) {
+        const mark = document.querySelector(`mark.user-hl[data-hl-id="${removed.hlId}"]`);
+        if (mark) {
+          mark.classList.remove('has-note');
+          delete mark.dataset.note;
+        }
+      }
+      renderNotesStrip();
+    }
+
+    const selToolbar = document.createElement('div');
+    selToolbar.className = 'sel-toolbar';
+    selToolbar.innerHTML = `
+      <div class="sel-toolbar-row">
+        <button type="button" id="btnHighlightSel">🖍 Highlight</button>
+        <button type="button" class="note-btn" id="btnNoteSel">📝 + Note</button>
+      </div>
+    `;
+    document.body.appendChild(selToolbar);
+
+    const hlPopover = document.createElement('div');
+    hlPopover.className = 'hl-popover';
+    hlPopover.innerHTML = `
+      <div class="hl-popover-note-text" id="hlPopoverText" style="display:none;"></div>
+      <div class="hl-popover-actions">
+        <button type="button" class="note-btn" id="btnPopEditNote">📝 Note</button>
+        <button type="button" class="undo-btn" id="btnPopUndoHl">✕ Undo Highlight</button>
+      </div>
+    `;
+    document.body.appendChild(hlPopover);
+
+    let pendingSelection = null;
+    let activeMark = null;
+    let hlCounter = 1;
+
+    function positionFloatingBox(box, rect) {
+      box.classList.add('visible');
+      const bRect = box.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - bRect.width) / 2, window.innerWidth - bRect.width - 12));
+      let top = rect.top - bRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      box.style.left = left + 'px';
+      box.style.top = top + 'px';
+    }
+
+    document.addEventListener('mouseup', (e) => {
+      if (e.target.closest('.sel-toolbar') || e.target.closest('.hl-popover')) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        selToolbar.classList.remove('visible');
+        pendingSelection = null;
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+      const paneBody = container && container.closest('.skill-hl-zone');
+      if (!paneBody) {
+        selToolbar.classList.remove('visible');
+        pendingSelection = null;
+        return;
+      }
+      hlPopover.classList.remove('visible');
+      pendingSelection = { range: range.cloneRange(), text: sel.toString().trim() };
+      positionFloatingBox(selToolbar, range.getBoundingClientRect());
+    });
+
+    function applyHighlightToPending(withNote) {
+      if (!pendingSelection) return;
+      const { range, text } = pendingSelection;
+      const hlId = 'hl-' + (hlCounter++);
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl';
+      mark.dataset.hlId = hlId;
+      try {
+        range.surroundContents(mark);
+      } catch (_) {
+        const frag = range.extractContents();
+        mark.appendChild(frag);
+        range.insertNode(mark);
+      }
+      if (withNote) {
+        const noteText = window.prompt(`Add note for "${text}":`);
+        if (noteText && noteText.trim()) {
+          mark.classList.add('has-note');
+          mark.dataset.note = noteText.trim();
+          quizState.notes.push({ hlId, quote: text.slice(0, 40), text: noteText.trim() });
+          renderNotesStrip();
+        }
+      }
+      window.getSelection().removeAllRanges();
+      selToolbar.classList.remove('visible');
+      pendingSelection = null;
+    }
+
+    document.getElementById('btnHighlightSel').addEventListener('click', () => applyHighlightToPending(false));
+    document.getElementById('btnNoteSel').addEventListener('click', () => applyHighlightToPending(true));
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.hl-popover') || e.target.closest('.sel-toolbar')) return;
+      const mark = e.target.closest('.skill-hl-zone mark.user-hl');
+      if (!mark) {
+        hlPopover.classList.remove('visible');
+        activeMark = null;
+        return;
+      }
+      activeMark = mark;
+      const noteTextEl = document.getElementById('hlPopoverText');
+      if (mark.dataset.note) {
+        noteTextEl.textContent = mark.dataset.note;
+        noteTextEl.style.display = 'block';
+        document.getElementById('btnPopEditNote').textContent = '📝 Edit Note';
+      } else {
+        noteTextEl.style.display = 'none';
+        document.getElementById('btnPopEditNote').textContent = '📝 + Note';
+      }
+      positionFloatingBox(hlPopover, mark.getBoundingClientRect());
+    });
+
+    document.getElementById('btnPopUndoHl').addEventListener('click', () => {
+      if (!activeMark) return;
+      const hlId = activeMark.dataset.hlId;
+      const parent = activeMark.parentNode;
+      while (activeMark.firstChild) parent.insertBefore(activeMark.firstChild, activeMark);
+      parent.removeChild(activeMark);
+      if (hlId) {
+        quizState.notes = quizState.notes.filter(n => n.hlId !== hlId);
+        renderNotesStrip();
+      }
+      hlPopover.classList.remove('visible');
+      activeMark = null;
+    });
+
+    document.getElementById('btnPopEditNote').addEventListener('click', () => {
+      if (!activeMark) return;
+      const hlId = activeMark.dataset.hlId;
+      const current = activeMark.dataset.note || '';
+      const updated = window.prompt(`Note for "${activeMark.textContent}":`, current);
+      if (updated !== null) {
+        const trimmed = updated.trim();
+        const existingIdx = quizState.notes.findIndex(n => n.hlId === hlId);
+        if (trimmed) {
+          activeMark.classList.add('has-note');
+          activeMark.dataset.note = trimmed;
+          if (existingIdx >= 0) quizState.notes[existingIdx].text = trimmed;
+          else quizState.notes.push({ hlId, quote: activeMark.textContent.slice(0, 40), text: trimmed });
+        } else {
+          activeMark.classList.remove('has-note');
+          delete activeMark.dataset.note;
+          if (existingIdx >= 0) quizState.notes.splice(existingIdx, 1);
+        }
+        renderNotesStrip();
+      }
+      hlPopover.classList.remove('visible');
+      activeMark = null;
+    });
+
+    initSkill();
+  </script>
+</body>
+</html>

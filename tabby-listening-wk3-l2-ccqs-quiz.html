@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Tabby | Week 3 · Listening Task 2 CCQs Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-accent: #c97b4b;
+      --qz-accent-dark: #9a5228;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; position: relative; overflow: hidden;
+    }
+
+    .slide-stage {
+      width: 1280px; height: 720px;
+      position: relative; overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(60, 48, 36, 0.22);
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 18px 34px 24px;
+      user-select: text;
+    }
+
+    .blob-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+    .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px; gap: 10px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 8px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 5px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 5px 20px; border-radius: 14px; font-size: 15.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 5px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 1.5px solid #cbbba8; color: #3c3c3c;
+      padding: 5px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 16px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 8px; padding: 10px 14px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 6px 14px; border-radius: 20px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-audio-dock {
+      padding: 8px 14px; background: #f5ede2; border-bottom: 1.5px solid #e5d8c8;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qz-audio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qz-audio-label { font-size: 13px; font-weight: 800; color: #5c3a1e; white-space: nowrap; }
+    .qz-audio-row audio { flex: 1; height: 30px; outline: none; }
+
+    .qz-pane-body { padding: 16px 20px; overflow-y: auto; font-size: 15px; line-height: 1.65; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 17px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 14px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 11px; }
+    .qz-pane-body ul { margin: 8px 0 12px 20px; }
+    .qz-pane-body li { margin-bottom: 6px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .sample-box { background: #faf6f0; border: 1.5px solid #e2d8cb; border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 14.5px; }
+    .sample-box h5 { font-size: 14.5px; font-weight: 800; color: #7c3f14; margin-bottom: 6px; }
+
+    .glossary-item { padding: 7px 8px; border-bottom: 1px solid #efe8de; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 12.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; background: transparent; color: inherit; font-weight: 700; padding: 0; }
+    .vocab-tooltip {
+      position: fixed; z-index: 350; max-width: 300px;
+      background: #2f2a24; color: #fff; padding: 8px 13px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700; line-height: 1.4;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28); pointer-events: none; display: none;
+    }
+    .vocab-tooltip.visible { display: block; }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 11px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+    .qz-question-box {
+      background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 15px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); flex-shrink: 0;
+    }
+    .qz-q-counter { font-size: 13px; font-weight: 800; color: var(--qz-accent-dark); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .qz-q-step { font-size: 14.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 5px; }
+    .qz-q-text { font-size: 18px; font-weight: 800; color: #222; line-height: 1.4; }
+
+    .qz-answer-area { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .qz-opt-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 13px;
+      border: 2px solid var(--qz-border); font-size: 15px; font-weight: 700; color: var(--ink);
+      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform 0.1s ease;
+    }
+    .qz-opt-btn:hover { transform: translateY(-1px); }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .opt-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px;
+      background: rgba(45,42,38,0.12); color: #2f2a24; font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .qz-feedback { display: none; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+    .explain-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.18); font-weight: 500; font-size: 13.5px; color: #2c2c2c; }
+
+    /* Bottombar & Title Nav */
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 8px; }
+    .qz-nav-arrow {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1.5px solid var(--qz-border); background: rgba(255,255,255,0.96);
+      color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 12px;
+      padding: 8px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper slide-quiz active" data-title="Listening Task 2 CCQs Quiz"></section>
+    </div>
+  </div>
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min((vw - 16) / 1280, (vh - 16) / 720, 1.5);
+      stage.style.transform = 'scale(' + Math.max(0.1, scale) + ')';
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+    scaleStage();
+
+    const QUIZ_DATA = {
+      title: "Listening Task 2 CCQs — Matching",
+      audioTracks: [
+        { label: "CD1 Track 11", src: "assets/ComIELTS_B2_CD1_11.mp3" }
+      ],
+      tabs: [
+        {
+          label: "P1: Passage & Excerpt",
+          html: `
+            <h4>Type 2: Matching (Sample)</h4>
+            <p class="sub-heading">Instruction: Choose the correct comment for the lecture.</p>
+            <p><b>Lecture:</b></p>
+            <ul>
+              <li>History of English</li>
+            </ul>
+            <p><b>Comments:</b></p>
+            <ul>
+              <li>The content is <span class="vocab-hover" data-meaning="lặp đi lặp lại"><strong>repetitive</strong></span>.</li>
+              <li>It took a long time to write.</li>
+              <li>It was shorter than the others.</li>
+              <li>It was <span class="vocab-hover" data-meaning="có bố cục chặt chẽ, rõ ràng"><strong>well structured</strong></span>.</li>
+              <li>The content is relevant.</li>
+              <li>The topic was popular.</li>
+            </ul>
+            <div class="sample-box">
+              <h5>Transcript Excerpt (CD1 Track 11)</h5>
+              <p><b>Tutor:</b> Now, let me see. Is there a lecture that I could recommend for you? <b>Amanda:</b> What about the one you did at the start of term on, on the history of English? <b>Tutor:</b> Yes, you could go for that - it had a lot of information which was <span class="vocab-hover" data-meaning="được sắp xếp theo trình tự rõ ràng"><strong>clearly sequenced</strong></span> and presented, so you might find a nice chunk you can use. The topic's a bit dull, though. <b>Amanda:</b> Uh-huh. I guess it's good to use something enjoyable.</p>
+            </div>
+          `
+        },
+        {
+          label: "P2: Target Glossary",
+          html: `
+            <h4>Target Vocabulary (Tabby Week 3)</h4>
+            <p class="sub-heading">Từ vựng trọng tâm cho bài nghe CD1 Track 11</p>
+            <div class="glossary-item"><div><b>clearly sequenced</b> <span class="glossary-pos">(adv. + adj.)</span></div><span>được sắp xếp theo trình tự rõ ràng</span></div>
+            <div class="glossary-item"><div><b>well-structured</b> <span class="glossary-pos">(adj.)</span></div><span>có bố cục chặt chẽ, rõ ràng</span></div>
+            <div class="glossary-item"><div><b>go down well</b> <span class="glossary-pos">(phr. v.)</span></div><span>được đón nhận tích cực</span></div>
+            <div class="glossary-item"><div><b>closely linked to</b> <span class="glossary-pos">(adj. phr.)</span></div><span>gắn kết chặt chẽ với</span></div>
+            <div class="glossary-item"><div><b>go through</b> <span class="glossary-pos">(phr. v.)</span></div><span>xem xét kỹ, đọc qua</span></div>
+            <div class="glossary-item"><div><b>repetitive</b> <span class="glossary-pos">(adj.)</span></div><span>lặp đi lặp lại</span></div>
+            <div class="glossary-item"><div><b>overall organisation</b> <span class="glossary-pos">(n. phr.)</span></div><span>bố cục tổng thể</span></div>
+            <div class="glossary-item"><div><b>inclusion of key ideas</b> <span class="glossary-pos">(n. phr.)</span></div><span>việc bao gồm các ý chính</span></div>
+            <div class="glossary-item"><div><b>focus on</b> <span class="glossary-pos">(phr. v.)</span></div><span>tập trung vào</span></div>
+            <div class="glossary-item"><div><b>stand out</b> <span class="glossary-pos">(phr. v.)</span></div><span>nổi bật</span></div>
+            <div class="glossary-item"><div><b>significant</b> <span class="glossary-pos">(adj.)</span></div><span>đáng kể, quan trọng</span></div>
+          `
+        },
+        {
+          label: "P3: Transcript (Track 11)",
+          html: `
+            <h4>CD1 Track 11 — Full Transcript</h4>
+            <p class="sub-heading">Recommending lectures and equipment for the study</p>
+            <p><b>Tutor:</b> Now, let me see. Is there a lecture that I could recommend for you?</p>
+            <p><b>Amanda:</b> What about the one you did at the start of term on, on the history of English?</p>
+            <p><b>Tutor:</b> Yes, you could go for that - it had a lot of information which was <span class="vocab-hover" data-meaning="được sắp xếp theo trình tự rõ ràng"><strong>clearly sequenced</strong></span> and presented, so you might find a nice chunk you can use. The topic's a bit dull, though.</p>
+            <p><b>Amanda:</b> Uh-huh. I guess it's good to use something enjoyable.</p>
+            <p><b>Tutor:</b> Yes, you might as well. You have a choice, so ... um ... the lecture on gestures and signs certainly <span class="vocab-hover" data-meaning="được đón nhận tích cực"><strong>went down well</strong></span>.</p>
+            <p><b>Amanda:</b> Oh, I really liked that one, but I'm not sure that the content is related to what I'm doing.</p>
+            <p><b>Tutor:</b> Mmm. Does that matter? ... OK - there's the one on intonation patterns - I didn't take long to put that together, though ... it might be a bit ...</p>
+            <p><b>Amanda:</b> ... the topic's certainly more <span class="vocab-hover" data-meaning="gắn kết chặt chẽ với"><strong>closely linked to</strong></span> the whole area of pronunciation.</p>
+            <p><b>Tutor:</b> OK, so could be good ... just watch out in case there are too many examples or models.</p>
+            <p><b>Amanda:</b> The assignment after that lecture was fun.</p>
+            <p><b>Tutor:</b> What about language and rhythm? That was one of my mini-lectures ...</p>
+            <p><b>Amanda:</b> Oh right, so I wouldn't have to spend too much time <span class="vocab-hover" data-meaning="xem xét kỹ, đọc qua"><strong>going through</strong></span> the content to find something.</p>
+            <p><b>Tutor:</b> No, whereas the one on intonation patterns was a lot longer. Well, you've got a few to choose from there ...</p>
+          `
+        }
+      ],
+      items: [
+        {
+          type: "mcq",
+          badge: "Level 1 · Nhận biết (MCQ)",
+          step: "Step 1: Read the question and check the list of lectures. Remember you will hear the lectures in order.",
+          question: "Which lecture name should you listen for first?",
+          options: [
+            "History of English",
+            "Gestures and signs",
+            "Intonation patterns",
+            "Language and rhythm"
+          ],
+          answer: 0,
+          clue: "Lecture titles appear in the recording in the same order as on the page, so listen for History of English first."
+        },
+        {
+          type: "mcq",
+          badge: "Level 1 · Nhận biết (MCQ)",
+          step: "Step 2: Read the comments and find the key words in each one.",
+          question: "Which comment is about how ideas are organised?",
+          options: [
+            "The topic was popular.",
+            "It was well structured.",
+            "It took a long time to write.",
+            "It was shorter than the others."
+          ],
+          answer: 1,
+          clue: "well structured refers to how clearly the information is organised."
+        },
+        {
+          type: "mcq",
+          badge: "Level 2 · Thông hiểu (MCQ)",
+          step: "Step 3: Listen for the lecture name and what the speaker says about it.",
+          question: "What does the tutor say about the \"History of English\" lecture?",
+          options: [
+            "It was very short and easy to read.",
+            "It had information that was clearly sequenced and presented, though the topic was a bit dull.",
+            "Students enjoyed the topic very much.",
+            "It repeated the same points many times."
+          ],
+          answer: 1,
+          clue: "The tutor says \"it had a lot of information which was clearly sequenced and presented\" and \"The topic's a bit dull, though.\""
+        },
+        {
+          type: "mcq",
+          badge: "Level 2 · Thông hiểu (MCQ)",
+          step: "Step 4: Match the speaker's words with the correct comment.",
+          question: "Which comment matches \"History of English\"?",
+          options: [
+            "The content is repetitive.",
+            "It took a long time to write.",
+            "It was shorter than the others.",
+            "It was well structured.",
+            "The content is relevant.",
+            "The topic was popular."
+          ],
+          answer: 3,
+          clue: "clearly sequenced and presented has the same meaning as It was well structured. Because the topic is dull, it is not popular."
+        }
+      ]
+    };
+
+    const quizState = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+
+    function initQuiz() {
+      const section = document.querySelector('.slide-quiz');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;height:100%;position:relative;';
+      const audioDockHtml = QUIZ_DATA.audioTracks ? `
+        <div class="qz-audio-dock">
+          ${QUIZ_DATA.audioTracks.map(tr => `
+            <div class="qz-audio-row">
+              <span class="qz-audio-label">🔊 ${tr.label}</span>
+              <audio controls preload="metadata" src="${tr.src}"></audio>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      wrap.innerHTML = `
+        <div class="blob-layer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <path d="M-30,-20 L185,-20 C195,45 140,85 85,115 C35,145 -10,185 -30,195 Z" fill="#faf0e6" />
+            <path d="M1110,-20 L1300,-20 L1300,175 C1245,205 1175,185 1150,130 C1130,85 1085,35 1110,-20 Z" fill="#f0cf85" />
+            <path d="M1092,-15 C1070,65 1125,115 1155,155 C1190,215 1255,225 1300,190" fill="none" stroke="#c98849" stroke-width="2.5" />
+            <path d="M-20,550 C45,535 130,540 190,585 C235,620 265,675 250,740 L-20,740 Z" fill="#f4dcc0" />
+            <path d="M-15,565 C45,515 160,520 230,575 C295,625 320,680 300,740" fill="none" stroke="#c98849" stroke-width="2" />
+            <path d="M930,740 C955,650 1035,540 1135,505 C1210,480 1270,515 1300,565 L1300,740 Z" fill="#e3a196" />
+          </svg>
+        </div>
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-q"></span>
+              <span class="qz-type-badge" id="type-q"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-q" onclick="stepQuiz(-1)" title="Previous question">&lt;</button>
+              <div class="qz-title-pill">${QUIZ_DATA.title}</div>
+              <button class="qz-nav-arrow" id="next-q" onclick="stepQuiz(1)" title="Next question">&gt;</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-q">Score: 0/${QUIZ_DATA.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-q"></div></div>
+              ${audioDockHtml}
+              <div class="qz-pane-body" id="pane-body-q"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-q"></div>
+                <div class="qz-q-step" id="qstep-q"></div>
+                <div class="qz-q-text" id="qtext-q"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-q"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:8px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer()">👁 Show answer</button>
+              <button class="qz-btn-action secondary" onclick="renderQuestion()">↻ Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+      section.appendChild(wrap);
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[0].html;
+      renderTabs();
+      renderQuestion();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabs-q').innerHTML = QUIZ_DATA.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === quizState.tabIndex ? 'active' : ''}" onclick="switchTab(${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchTab(idx) {
+      quizState.tabIndex = idx;
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[idx].html;
+      renderTabs();
+    }
+
+    function stepQuiz(delta) {
+      const next = quizState.qIndex + delta;
+      if (next >= 0 && next < QUIZ_DATA.items.length) {
+        quizState.qIndex = next;
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const total = QUIZ_DATA.items.length;
+      document.getElementById('badge-q').textContent = `${quizState.qIndex + 1}/${total}`;
+      document.getElementById('type-q').textContent = item.badge;
+      document.getElementById('qcounter-q').textContent = `Step ${quizState.qIndex + 1} of ${total}`;
+      document.getElementById('qstep-q').textContent = item.step;
+      document.getElementById('qtext-q').textContent = item.question;
+      document.getElementById('prev-q').disabled = quizState.qIndex === 0;
+      document.getElementById('next-q').disabled = quizState.qIndex === total - 1;
+
+      const area = document.getElementById('ans-area-q');
+      area.innerHTML = `
+        <div class="qz-options-stack">
+          ${item.options.map((opt, i) => `
+            <button class="qz-opt-btn tone-${i % 4}" data-opt="${i}">
+              <span class="opt-num">${i + 1}</span><span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="qz-feedback" id="fb-q"></div>
+      `;
+      area.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          area.querySelectorAll('[data-opt]').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+          const clueHtml = item.clue ? `<div class="explain-box"><b>Clue:</b> ${item.clue}</div>` : '';
+          if (chosen === item.answer) {
+            btn.classList.add('is-correct');
+            markCorrect(quizState.qIndex);
+            showFeedback(true, `Correct!${clueHtml}`);
+          } else {
+            btn.classList.add('is-wrong');
+            area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+            showFeedback(false, `Incorrect. Correct answer: ${item.options[item.answer]}${clueHtml}`);
+          }
+        });
+      });
+    }
+
+    function showQuizAnswer() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const clueHtml = item.clue ? `<div class="explain-box"><b>Clue:</b> ${item.clue}</div>` : '';
+      document.querySelectorAll('#ans-area-q [data-opt]').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+      const btn = document.querySelector(`#ans-area-q [data-opt="${item.answer}"]`);
+      if (btn) btn.classList.add('is-correct');
+      showFeedback(true, `Answer: ${item.options[item.answer]}${clueHtml}`);
+    }
+
+    function markCorrect(idx) {
+      if (!quizState.checked[idx]) {
+        quizState.checked[idx] = true;
+        quizState.score += 1;
+        document.getElementById('score-q').textContent = `Score: ${quizState.score}/${QUIZ_DATA.items.length}`;
+      }
+    }
+
+    function showFeedback(ok, htmlMsg) {
+      const fb = document.getElementById('fb-q');
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>
