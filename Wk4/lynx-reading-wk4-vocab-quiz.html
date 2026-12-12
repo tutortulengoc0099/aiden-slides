@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Lynx | Week 4 · Vocabulary Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-accent: #c97b4b;
+      --qz-accent-dark: #9a5228;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 27px 51px 36px;
+      user-select: text;
+    }
+
+    .blob-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+    .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 66px; margin-bottom: 15px; gap: 15px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 7.5px 21px; border-radius: 18px; font-size: 21px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7.5px 21px; border-radius: 18px; font-size: 20.3px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 7.5px 30px; border-radius: 21px; font-size: 23.3px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 7.5px 21px; border-radius: 18px; font-size: 21px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 1.5px solid #cbbba8; color: #3c3c3c;
+      padding: 7.5px 18px; border-radius: 18px; font-size: 20.3px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 24px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 27px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 12px; padding: 15px 21px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 9px 21px; border-radius: 30px; font-size: 20.3px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 24px 30px; overflow-y: auto; font-size: 22.5px; line-height: 1.65; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 25.5px; font-weight: 800; color: #2c2c2c; margin-bottom: 9px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 21px; color: #7c5c40; margin-bottom: 18px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 16.5px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 1px 7.5px; border-radius: 7.5px; font-weight: 800; }
+
+    .sample-box { background: #faf6f0; border: 1.5px solid #e2d8cb; border-radius: 18px; padding: 18px 21px; margin-top: 18px; font-size: 21.8px; }
+    .sample-box h5 { font-size: 21.8px; font-weight: 800; color: #7c3f14; margin-bottom: 9px; }
+
+    .glossary-item { padding: 10.5px 12px; border-bottom: 1px solid #efe8de; font-size: 21px; display: flex; justify-content: space-between; gap: 18px; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 18.8px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #9a4718; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 12px 21px; border-radius: 15px; font-size: 21px; font-weight: 700;
+      box-shadow: 0 12px 33px rgba(0,0,0,0.25); pointer-events: none;
+      opacity: 0; transform: translateY(6px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 480px; line-height: 1.35;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 15px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 27px; padding: 19.5px 27px; box-shadow: 0 6px 21px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 3px 18px; border-radius: 18px; font-size: 18.8px; font-weight: 800; margin-bottom: 7.5px; }
+    .qz-q-step { font-size: 20.3px; font-weight: 700; color: #6b5e52; margin-bottom: 4.5px; }
+    .qz-q-text { font-size: 25.5px; font-weight: 800; color: #2f2f2f; line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 27px;
+      padding: 21px 24px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; box-shadow: 0 6px 21px rgba(0,0,0,0.04);
+    }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 13.5px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 16.5px 24px; border: 2px solid #d8cfc4; border-radius: 21px;
+      font-size: 23.3px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 18px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.selected { border-color: #9a5228; background: #fef3c7 !important; box-shadow: 0 0 0 2px rgba(154,82,40,0.2); }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 36px; height: 36px; padding: 0 9px; border-radius: 12px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 19.5px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; background: #faf6f0; border: 1.5px solid #e7dfd4; padding: 9px 18px; border-radius: 16.5px; font-size: 20.3px; }
+    .drop-slot {
+      min-width: 315px; min-height: 48px; border: 2px dashed #b9aa99; border-radius: 13.5px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 4.5px 15px; font-weight: 700;
+      font-size: 20.3px; color: #8a7968; cursor: pointer; text-align: center;
+    }
+    .drop-slot.inline-slot { min-width: 255px; margin: 0 6px; vertical-align: middle; }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 10.5px; padding: 15px; background: #faf5ee; border: 1.5px solid #e7dfd4; border-radius: 18px; }
+    .word-chip {
+      background: #fff; color: #343434; border: 1.5px solid #c9b9a6; border-radius: 13.5px;
+      padding: 9px 16.5px; font-size: 20.3px; font-weight: 800; cursor: grab;
+      display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 2px 0 rgba(0,0,0,0.07);
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 4.5px solid #c97b4b; background: #fef3c7; }
+
+    /* Inline Fill & Gap sentences */
+    .gap-sentence-row { background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 18px; padding: 13.5px 19.5px; font-size: 21.8px; line-height: 1.75; color: #2f2f2f; }
+    .inline-blank-input {
+      display: inline-block; min-width: 210px; max-width: 360px; padding: 3px 15px; margin: 0 6px;
+      border: none; border-bottom: 2.5px solid #9a5228; border-radius: 9px 9px 0 0;
+      background: #fff; color: #262626; font-size: 21.8px; font-weight: 800; text-align: center; outline: none;
+    }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 15px 21px; border-radius: 18px; font-size: 21px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 12px; padding: 15px 21px; border-radius: 18px;
+      background: #fffbeb; border: 1.5px solid #fde68a; color: #78350f;
+      font-size: 20.3px; line-height: 1.55;
+    }
+    .explain-box b { color: #9a3412; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-top: 15px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 12px; }
+    .qz-nav-arrow {
+      width: 51px; height: 51px; border-radius: 15px;
+      border: 1.5px solid var(--qz-border); background: rgba(255, 255, 255, 0.96);
+      color: var(--ink); font-size: 24px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 18px;
+      padding: 12px 27px; font-size: 21px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 9px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Skill Practice Highlight & Notes Sidebar */
+    mark.user-hl { background: #fde047; color: #1f2937; padding: 1px 4.5px; border-radius: 6px; cursor: pointer; }
+    mark.user-hl.has-note { border-bottom: 2.5px solid #ea580c; background: #fef08a; }
+
+    .sel-toolbar, .hl-popover {
+      position: fixed; z-index: 320; background: #2f2a24; color: #fff;
+      padding: 12px 18px; border-radius: 18px; display: none; flex-direction: column;
+      gap: 9px; max-width: 420px; box-shadow: 0 15px 36px rgba(0,0,0,0.28);
+    }
+    .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+    .sel-toolbar-row, .hl-popover-actions { display: flex; align-items: center; gap: 12px; }
+    .sel-toolbar button, .hl-popover button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 12px;
+      padding: 7.5px 16.5px; font-size: 19.5px; font-weight: 800; cursor: pointer;
+    }
+    .sel-toolbar button.note-btn, .hl-popover button.note-btn { background: #93c5fd; color: #1e3a8a; }
+    .hl-popover button.undo-btn { background: #fecaca; color: #7f1d1d; }
+    .hl-popover-note-text { font-size: 20.3px; line-height: 1.4; color: #fef3c7; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 9px; word-break: break-word; }
+
+    .skill-layout-wrap { display: flex; gap: 21px; flex: 1; min-height: 0; }
+    .skill-layout-wrap .qz-main { flex: 1; min-width: 0; }
+    .notes-sidebar {
+      width: 360px; min-width: 255px; max-width: 600px;
+      background: rgba(255, 251, 235, 0.98); border: 2px solid #e6cca3; border-radius: 27px;
+      display: none; flex-direction: column; overflow: hidden; resize: horizontal;
+      box-shadow: 0 6px 21px rgba(0,0,0,0.05);
+    }
+    .notes-sidebar.open { display: flex; }
+    .notes-sidebar-head {
+      padding: 15px 21px; background: #fef3c7; border-bottom: 1.5px solid #e6cca3;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 21px; font-weight: 800; color: #7c3f14;
+    }
+    .notes-sidebar-body { padding: 15px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; font-size: 20.3px; }
+    .note-card-item { background: #fff; border: 1.5px solid #fde68a; border-radius: 15px; padding: 12px 15px; display: flex; flex-direction: column; gap: 6px; }
+    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 9px; font-weight: 800; color: #9a4718; font-size: 19.5px; }
+    .note-del-btn { background: none; border: none; color: #b91c1c; font-weight: 800; cursor: pointer; font-size: 19.5px; }
+
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2px solid #d8cfc4; border-radius: 27px;
+      padding: 27px 33px; flex: 1; overflow-y: auto; font-size: 23.3px; line-height: 1.7;
+      box-shadow: 0 6px 21px rgba(0,0,0,0.04);
+    }
+    .skill-task-card h4 { font-size: 27px; font-weight: 800; color: #2c2c2c; margin-bottom: 12px; }
+    .skill-task-card p { margin-bottom: 15px; }
+    .task-inline-input {
+      display: inline-block; width: 202.5px; padding: 3px 12px; margin: 0 4.5px;
+      border: none; border-bottom: 2.5px solid #9a5228; border-radius: 7.5px 7.5px 0 0;
+      background: #fdf8ef; color: #262626; font-size: 22.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .task-inline-input:focus { background: #fff; border-bottom-color: #c97b4b; }
+    .task-inline-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .task-inline-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .mcq-skill-block { background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 21px; padding: 18px 21px; margin-bottom: 18px; }
+    .mcq-skill-q { font-weight: 800; font-size: 22.5px; color: #2f2f2f; margin-bottom: 12px; }
+    .mcq-skill-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10.5px; }
+    .mcq-skill-opts .qz-opt-btn { padding: 12px 18px; font-size: 21px; border-radius: 15px; }
+</style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper slide-quiz active" data-title="Vocabulary Quiz" data-quiz-id="vocabWk4"></section>
+    </div>
+  </div>
+  <script>
+    
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      if (!stage) return;
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+    scaleStage();
+
+    
+    const QUIZ_DATA = {"title":"Vocabulary Quiz — Unit 4","tabs":[{"label":"P1: Passages","html":"\n  <h4>Air conditioning</h4>\n  <p class=\"sub-heading\">The history of an invention that makes life more pleasant</p>\n  <p>Willis Carrier designed the first <span class=\"vocab-hover\" data-meaning=\"thiết bị điều hòa không khí\"><strong>air-conditioning unit</strong></span> in 1902, just a year after graduating from Cornell University with a Masters in Engineering. At a Brooklyn printing plant, <span class=\"vocab-hover\" data-meaning=\"sự dao động, biến động về\"><strong>fluctuations in</strong></span> heat and moisture were causing the size of the printing paper to keep changing slightly, making it hard to <span class=\"vocab-hover\" data-meaning=\"căn chỉnh, sắp thẳng hàng\"><strong>align</strong></span> different colours. Carrier's invention made it possible to <span class=\"vocab-hover\" data-meaning=\"kiểm soát mức nhiệt độ và độ ẩm\"><strong>control temperature and humidity levels</strong></span> and so align the colours. The invention also allowed industries such as film, processed food, textiles and pharmaceuticals to <span class=\"vocab-hover\" data-meaning=\"cải thiện chất lượng của\"><strong>improve the quality of</strong></span> their products.</p>\n  <p>In 1914, the first air-conditioning device was installed in a private house. However, its size, similar to that of an early computer, meant it <span class=\"vocab-hover\" data-meaning=\"chiếm quá nhiều không gian\"><strong>took up too much space</strong></span> to <span class=\"vocab-hover\" data-meaning=\"được sử dụng rộng rãi\"><strong>come into widespread use</strong></span>, and later models, such as the Weathermaker, which Carrier <span class=\"vocab-hover\" data-meaning=\"tung ra, cho ra mắt\"><strong>brought out</strong></span> in the 1920s, cost too much for most people. Cooling for human comfort, rather than industrial need, really <span class=\"vocab-hover\" data-meaning=\"trở nên phổ biến, phát triển nhanh\"><strong>took off</strong></span> when three air conditioners were installed in the J.L. Hudson Department Store in Detroit, Michigan. People crowded into the shop to experience the new invention. The fashion spread from department stores to cinemas, whose income <span class=\"vocab-hover\" data-meaning=\"tăng mạnh, tăng vọt\"><strong>rose steeply</strong></span> as a result of the comfort they provided.</p>\n  <p>To start with, <span class=\"vocab-hover\" data-meaning=\"chú trọng chi phí, tiết kiệm tiền bạc\"><strong>money-conscious</strong></span> employers <span class=\"vocab-hover\" data-meaning=\"coi thứ gì là một món xa xỉ\"><strong>regarded air conditioning as a luxury</strong></span>. They considered that if they were paying people to work, they should not be paying for them to be comfortable as well. So in the 1940s and '50s, the industry started <span class=\"vocab-hover\" data-meaning=\"đưa ra một thông điệp\"><strong>putting out a different message</strong></span> about its product: according to their research, installing air conditioning <span class=\"vocab-hover\" data-meaning=\"tăng năng suất\"><strong>increased productivity</strong></span> amongst employees. They found that typists <span class=\"vocab-hover\" data-meaning=\"tăng sản lượng\"><strong>increased their output</strong></span> by 24% when transferred from a regular office to a cooled one. Another study into office <span class=\"vocab-hover\" data-meaning=\"điều kiện làm việc\"><strong>working conditions</strong></span>, which was <span class=\"vocab-hover\" data-meaning=\"tiến hành\"><strong>carried out</strong></span> in the late '50s, showed that <span class=\"vocab-hover\" data-meaning=\"phần lớn, đa số\"><strong>the majority of</strong></span> companies <span class=\"vocab-hover\" data-meaning=\"viện dẫn thứ gì như là\"><strong>cited air conditioning as</strong></span> the single most important <span class=\"vocab-hover\" data-meaning=\"nhân tố đóng góp vào\"><strong>contributor to</strong></span> efficiency in offices.</p>\n  <p>However, air conditioning has its critics. Jed Brown, an environmentalist, complains that air conditioning is <span class=\"vocab-hover\" data-meaning=\"một yếu tố dẫn đến\"><strong>a factor in</strong></span> <span class=\"vocab-hover\" data-meaning=\"sự nóng lên toàn cầu\"><strong>global warming</strong></span>. Unfortunately, he adds, because air conditioning <span class=\"vocab-hover\" data-meaning=\"dẫn đến\"><strong>leads to</strong></span> higher temperatures, people have to use it even more. However, he admits that it provides a healthier environment for many people in the heat of summer.</p>\n<hr style=\"margin:18px 0; border:none; border-top:1.5px dashed #d8cfc4;\" />\n  <h4>Rubik's Cube</h4>\n  <p class=\"sub-heading\">How the puzzle achieved success</p>\n  <p>Erno Rubik first studied sculpture and then later architecture in Budapest, where he went on to become a teacher of <span class=\"vocab-hover\" data-meaning=\"thiết kế nội thất\"><strong>interior design</strong></span>. It was while he was working as a teacher that he began the <span class=\"vocab-hover\" data-meaning=\"công việc chuẩn bị ban đầu\"><strong>preliminary work</strong></span> on an invention that he called the 'Magic Cube'.</p>\n  <p>Rubik was <span class=\"vocab-hover\" data-meaning=\"được truyền cảm hứng bởi\"><strong>inspired by</strong></span> geometric puzzles such as the Chinese tangram, a puzzle <span class=\"vocab-hover\" data-meaning=\"bao gồm, cấu tạo từ\"><strong>consisting of</strong></span> various triangles, a square and a parallelogram which can be combined to create different shapes and figures. However, unlike the tangram, which is <span class=\"vocab-hover\" data-meaning=\"hai chiều\"><strong>two-dimensional</strong></span>, Rubik was more interested in <span class=\"vocab-hover\" data-meaning=\"nghiên cứu, tìm hiểu\"><strong>investigating</strong></span> how <span class=\"vocab-hover\" data-meaning=\"ba chiều\"><strong>three-dimensional</strong></span> forms, such as the cube, could be moved and combined to produce other forms.</p>\n  <p>His design consisted of a cube <span class=\"vocab-hover\" data-meaning=\"được cấu thành từ\"><strong>made up of</strong></span> layers of individual smaller cubes, and each smaller cube could be turned in any direction except diagonally. To ensure that the cubes could <span class=\"vocab-hover\" data-meaning=\"di chuyển độc lập\"><strong>move independently</strong></span>, without <span class=\"vocab-hover\" data-meaning=\"vỡ ra, tách rời từng mảnh\"><strong>falling apart</strong></span>, Rubik first <span class=\"vocab-hover\" data-meaning=\"cố gắng, nỗ lực làm gì\"><strong>attempted to</strong></span> join them together using elastic bands. However, this <span class=\"vocab-hover\" data-meaning=\"tỏ ra là, hóa ra là\"><strong>proved to be</strong></span> impossible, so Rubik then solved the problem by <span class=\"vocab-hover\" data-meaning=\"lắp ráp\"><strong>assembling</strong></span> them using a rounded interior. This permitted them to move smoothly and easily. He <span class=\"vocab-hover\" data-meaning=\"thử nghiệm với\"><strong>experimented with</strong></span> different ways of marking the smaller cubes, but <span class=\"vocab-hover\" data-meaning=\"cuối cùng có được, đi đến kết quả\"><strong>ended up with</strong></span> the simple solution of giving a different colour to each side. The object was to twist the layers of small cubes so that each side of the large cube was an <span class=\"vocab-hover\" data-meaning=\"giống hệt nhau\"><strong>identical</strong></span> colour.</p>\n  <p>Rubik <span class=\"vocab-hover\" data-meaning=\"đăng ký bằng sáng chế\"><strong>took out a patent</strong></span> for the Cube in 1977 and started manufacturing it in the same year. The Cube <span class=\"vocab-hover\" data-meaning=\"thu hút sự chú ý của\"><strong>came to the attention of</strong></span> a Hungarian businessman, Tibor Laczi, who then demonstrated it at the Nuremberg Toy Fair. When British toy expert Tom Kremer saw it, he thought it was amazing and he <span class=\"vocab-hover\" data-meaning=\"thuyết phục ai làm gì\"><strong>persuaded a manufacturer to</strong></span> produce 1 million of them in 1979. Ideal Toys renamed the Cube after the toy's inventor, and in 1980, Rubik's Cube was shown at toy fairs all over the world. It won that year's prize in Germany for Best Puzzle. Rubik's Cube is believed to be the world's <span class=\"vocab-hover\" data-meaning=\"bán chạy nhất\"><strong>best-selling</strong></span> puzzle; since its invention, more than 300 million Cubes have been sold worldwide.</p>\n"},{"label":"P2: Glossary (42 Words)","html":"\n  <h4>Glossary — Unit 4 Vocabulary (42 Terms)</h4>\n  <p class=\"sub-heading\">Từ vựng trọng tâm Reading 1 (Air conditioning) & Reading 2 (Rubik's Cube)</p>\n  <div>\n    \n      <div class=\"glossary-item\">\n        <span><b>1. air-conditioning unit</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>thiết bị điều hòa không khí</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>2. fluctuations in</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>sự dao động, biến động về</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>3. align</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>căn chỉnh, sắp thẳng hàng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>4. control temperature and humidity levels</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>kiểm soát mức nhiệt độ và độ ẩm</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>5. improve the quality of</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>cải thiện chất lượng của</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>6. take up space</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>chiếm không gian, diện tích</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>7. come into widespread use</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>được sử dụng rộng rãi</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>8. bring out</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>tung ra, cho ra mắt</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>9. take off</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>trở nên phổ biến, phát triển nhanh</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>10. rise steeply</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tăng mạnh, tăng vọt</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>11. money-conscious</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>chú trọng chi phí, tiết kiệm tiền bạc</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>12. regard something as a luxury</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>coi thứ gì là một món xa xỉ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>13. put out a message</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>đưa ra một thông điệp</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>14. increase productivity</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tăng năng suất</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>15. increase output</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tăng sản lượng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>16. working conditions</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>điều kiện làm việc</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>17. carry out a study</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tiến hành một nghiên cứu</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>18. the majority of</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>phần lớn, đa số</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>19. cite something as</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>viện dẫn thứ gì như là</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>20. contributor to</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>nhân tố đóng góp vào</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>21. a factor in</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>một yếu tố dẫn đến</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>22. global warming</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>sự nóng lên toàn cầu</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>23. lead to</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>dẫn đến</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>24. interior design</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>thiết kế nội thất</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>25. preliminary work</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>công việc chuẩn bị ban đầu</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>26. be inspired by</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>được truyền cảm hứng bởi</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>27. consist of</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>bao gồm, cấu tạo từ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>28. two-dimensional / three-dimensional</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>hai chiều / ba chiều</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>29. investigate</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>nghiên cứu, tìm hiểu</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>30. be made up of</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>được cấu thành từ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>31. move independently</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>di chuyển độc lập</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>32. fall apart</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>vỡ ra, tách rời từng mảnh</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>33. attempt to</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>cố gắng, nỗ lực làm gì</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>34. prove to be</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tỏ ra là, hóa ra là</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>35. assemble</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>lắp ráp</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>36. experiment with</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>thử nghiệm với</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>37. end up with</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>cuối cùng có được, đi đến kết quả</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>38. identical</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>giống hệt nhau</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>39. take out a patent</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>đăng ký bằng sáng chế</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>40. come to the attention of</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>thu hút sự chú ý của</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>41. persuade someone to</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>thuyết phục ai làm gì</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>42. best-selling</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>bán chạy nhất</span>\n      </div>\n    \n  </div>\n"}],"items":[{"type":"match","badge":"Level 1 · Nhận biết (Match)","step":"Set 1 of 5 — Match each English term with its Vietnamese meaning.","question":"Matching Vocabulary Definitions — Set 1 (10 terms)","pairs":[{"left":"air-conditioning unit","right":"thiết bị điều hòa không khí"},{"left":"fluctuations in","right":"sự dao động, biến động về"},{"left":"align","right":"căn chỉnh, sắp thẳng hàng"},{"left":"control temperature and humidity levels","right":"kiểm soát mức nhiệt độ và độ ẩm"},{"left":"improve the quality of","right":"cải thiện chất lượng của"},{"left":"take up space","right":"chiếm không gian, diện tích"},{"left":"come into widespread use","right":"được sử dụng rộng rãi"},{"left":"bring out","right":"tung ra, cho ra mắt"},{"left":"take off","right":"trở nên phổ biến, phát triển nhanh"},{"left":"rise steeply","right":"tăng mạnh, tăng vọt"}],"explanation":"Đối chiếu 10 thuật ngữ đầu tiên từ Reading 1 (Air conditioning) với nghĩa tiếng Việt tương ứng."},{"type":"match","badge":"Level 1 · Nhận biết (Match)","step":"Set 2 of 5 — Match each English term with its Vietnamese meaning.","question":"Matching Vocabulary Definitions — Set 2 (10 terms)","pairs":[{"left":"money-conscious","right":"chú trọng chi phí, tiết kiệm tiền bạc"},{"left":"regard something as a luxury","right":"coi thứ gì là một món xa xỉ"},{"left":"put out a message","right":"đưa ra một thông điệp"},{"left":"increase productivity","right":"tăng năng suất"},{"left":"increase output","right":"tăng sản lượng"},{"left":"working conditions","right":"điều kiện làm việc"},{"left":"carry out a study","right":"tiến hành một nghiên cứu"},{"left":"the majority of","right":"phần lớn, đa số"},{"left":"cite something as","right":"viện dẫn thứ gì như là"},{"left":"contributor to","right":"nhân tố đóng góp vào"}],"explanation":"Đối chiếu 10 thuật ngữ tiếp theo về kinh tế và năng suất lao động trong Reading 1."},{"type":"match","badge":"Level 1 · Nhận biết (Match)","step":"Set 3 of 5 — Match each English term with its Vietnamese meaning.","question":"Matching Vocabulary Definitions — Set 3 (10 terms)","pairs":[{"left":"a factor in","right":"một yếu tố dẫn đến"},{"left":"global warming","right":"sự nóng lên toàn cầu"},{"left":"lead to","right":"dẫn đến"},{"left":"interior design","right":"thiết kế nội thất"},{"left":"preliminary work","right":"công việc chuẩn bị ban đầu"},{"left":"be inspired by","right":"được truyền cảm hứng bởi"},{"left":"consist of","right":"bao gồm, cấu tạo từ"},{"left":"two-dimensional / three-dimensional","right":"hai chiều / ba chiều"},{"left":"investigate","right":"nghiên cứu, tìm hiểu"},{"left":"be made up of","right":"được cấu thành từ"}],"explanation":"Đối chiếu 10 thuật ngữ từ cuối Reading 1 và phần đầu Reading 2 (Rubik's Cube)."},{"type":"match","badge":"Level 1 · Nhận biết (Match)","step":"Set 4 of 5 — Match each English term with its Vietnamese meaning.","question":"Matching Vocabulary Definitions — Set 4 (10 terms)","pairs":[{"left":"move independently","right":"di chuyển độc lập"},{"left":"fall apart","right":"vỡ ra, tách rời từng mảnh"},{"left":"attempt to","right":"cố gắng, nỗ lực làm gì"},{"left":"prove to be","right":"tỏ ra là, hóa ra là"},{"left":"assemble","right":"lắp ráp"},{"left":"experiment with","right":"thử nghiệm với"},{"left":"end up with","right":"cuối cùng có được, đi đến kết quả"},{"left":"identical","right":"giống hệt nhau"},{"left":"take out a patent","right":"đăng ký bằng sáng chế"},{"left":"come to the attention of","right":"thu hút sự chú ý của"}],"explanation":"Đối chiếu 10 thuật ngữ về cơ chế lắp ráp và bằng sáng chế trong Reading 2."},{"type":"match","badge":"Level 1 · Nhận biết (Match)","step":"Set 5 of 5 — Match each English term with its Vietnamese meaning.","question":"Matching Vocabulary Definitions — Set 5 (2 terms)","pairs":[{"left":"persuade someone to","right":"thuyết phục ai làm gì"},{"left":"best-selling","right":"bán chạy nhất"}],"explanation":"Đối chiếu 2 thuật ngữ cuối cùng trong danh sách 42 từ vựng Unit 4."},{"type":"dnd-gap","badge":"Level 2 · Thông hiểu (Drag & Drop)","step":"Set 1 of 4 — Drag and drop the correct terms into the gaps (2 distractors included).","question":"Drag and Drop Contextual Gap-Fill — Set 1","sentences":[{"text":"Early models of the ___ were too large and expensive for ordinary households.","answer":"air-conditioning unit"},{"text":"Sudden ___ heat and moisture caused the printing paper to expand and shrink.","answer":"fluctuations in"},{"text":"The technician adjusted the rollers to ___ the colored ink layers on the page.","answer":"align"},{"text":"Modern HVAC systems accurately ___ inside museums to protect old paintings.","answer":"control temperature and humidity levels"},{"text":"New manufacturing equipment helped factories ___ their textiles and food products.","answer":"improve the quality of"}],"options":["air-conditioning unit","fluctuations in","align","control temperature and humidity levels","improve the quality of","take up space","rise steeply"],"explanation":"<b>Giải thích Set 1:</b><br>• <b>air-conditioning unit</b>: danh từ ghép chỉ thiết bị điều hòa.<br>• <b>fluctuations in</b>: danh từ đi với giới từ \"in\" chỉ sự biến động nhiệt độ/độ ẩm.<br>• <b>align</b>: động từ căn chỉnh các lớp màu in.<br>• <b>control temperature and humidity levels</b>: chức năng cốt lõi của hệ thống HVAC.<br>• <b>improve the quality of</b>: nâng cao chất lượng sản phẩm.<br>• <i>Nhiễu:</i> \"take up space\" và \"rise steeply\" không phù hợp ngữ cảnh."},{"type":"dnd-gap","badge":"Level 2 · Thông hiểu (Drag & Drop)","step":"Set 2 of 4 — Drag and drop the correct terms into the gaps (2 distractors included).","question":"Drag and Drop Contextual Gap-Fill — Set 2","sentences":[{"text":"Old desktop computers used to ___ on almost the entire office desk.","answer":"take up space"},{"text":"Personal computers did not ___ until smaller, cheaper models became available.","answer":"come into widespread use"},{"text":"The electronics company plans to ___ a new energy-saving cooling device next spring.","answer":"bring out"},{"text":"Sales of home appliances began to ___ rapidly once retail prices dropped.","answer":"take off"},{"text":"Electricity demand tends to ___ during extreme summer heatwaves.","answer":"rise steeply"}],"options":["take up space","come into widespread use","bring out","take off","rise steeply","fall apart","move independently"],"explanation":"<b>Giải thích Set 2:</b><br>• <b>take up space</b>: chiếm diện tích bàn làm việc.<br>• <b>come into widespread use</b>: được sử dụng phổ biến rộng rãi.<br>• <b>bring out</b>: tung ra thị trường sản phẩm mới.<br>• <b>take off</b>: doanh số tăng trưởng nhanh, trở nên phổ biến.<br>• <b>rise steeply</b>: nhu cầu điện năng tăng vọt.<br>• <i>Nhiễu:</i> \"fall apart\" và \"move independently\" thuộc chủ đề cơ khí/lắp ráp."},{"type":"dnd-gap","badge":"Level 2 · Thông hiểu (Drag & Drop)","step":"Set 3 of 4 — Drag and drop the correct terms into the gaps (2 distractors included).","question":"Drag and Drop Contextual Gap-Fill — Set 3","sentences":[{"text":"Because they are ___, many shoppers compare electricity ratings before buying appliances.","answer":"money-conscious"},{"text":"Decades ago, most working-class families used to ___ if it was not strictly necessary for survival.","answer":"regard something as a luxury"},{"text":"To boost sales, the manufacturer decided to ___ highlighting how cool offices help staff focus.","answer":"put out a message"},{"text":"Installing climate control in factories proved to ___ among workers during hot months.","answer":"increase productivity"},{"text":"Upgrading the assembly line allowed the plant to ___ by twenty percent.","answer":"increase output"}],"options":["money-conscious","regard something as a luxury","put out a message","increase productivity","increase output","preliminary work","interior design"],"explanation":"<b>Giải thích Set 3:</b><br>• <b>money-conscious</b>: tính từ ghép miêu tả người tiêu dùng cân nhắc chi phí.<br>• <b>regard something as a luxury</b>: coi thứ gì là xa xỉ phẩm.<br>• <b>put out a message</b>: truyền tải thông điệp quảng bá.<br>• <b>increase productivity</b>: gia tăng năng suất lao động.<br>• <b>increase output</b>: nâng cao tổng sản lượng đầu ra.<br>• <i>Nhiễu:</i> \"preliminary work\" và \"interior design\" là danh từ ghép, sai từ loại."},{"type":"dnd-gap","badge":"Level 2 · Thông hiểu (Drag & Drop)","step":"Set 4 of 4 — Drag and drop the correct terms into the gaps (2 distractors included).","question":"Drag and Drop Contextual Gap-Fill — Set 4","sentences":[{"text":"Unions campaigned for better ___, including proper ventilation and safe temperatures.","answer":"working conditions"},{"text":"Researchers decided to ___ measuring how room temperature affects office typing speed.","answer":"carry out a study"},{"text":"Today, ___ modern office buildings rely on central cooling and heating systems.","answer":"the majority of"},{"text":"Environmentalists often ___ primary evidence when arguing against excessive fossil fuel consumption.","answer":"cite something as"},{"text":"High carbon dioxide emission is a major ___ climate instability.","answer":"contributor to"}],"options":["working conditions","carry out a study","the majority of","cite something as","contributor to","global warming","two-dimensional / three-dimensional"],"explanation":"<b>Giải thích Set 4:</b><br>• <b>working conditions</b>: điều kiện môi trường làm việc.<br>• <b>carry out a study</b>: tiến hành nghiên cứu khoa học.<br>• <b>the majority of</b>: đa số, phần lớn.<br>• <b>cite something as</b>: viện dẫn bằng chứng.<br>• <b>contributor to</b>: tác nhân góp phần vào.<br>• <i>Nhiễu:</i> \"global warming\" và \"two-dimensional / three-dimensional\" sai ngữ cảnh/từ loại."},{"type":"fill-multi","badge":"Level 3 · Vận dụng (Fill in the Blanks)","step":"Set 1 of 5 — Type the exact vocabulary phrase into each inline blank.","question":"Contextual Sentence Completion — Set 1 (5 sentences)","sentences":[{"text":"Heavy reliance on coal-fired power stations is widely recognized as ___ accelerating climate change.","answers":["a factor in"]},{"text":"Scientists warn that unchecked ___ will cause sea levels to rise and threaten coastal cities.","answers":["global warming"]},{"text":"Poor indoor ventilation can ___ fatigue, headaches, and reduced concentration among students.","answers":["lead to"]},{"text":"Before starting the renovation, the homeowner hired a specialist in ___ to plan the lighting and furniture layout.","answers":["interior design"]},{"text":"Architects must complete all ___, including site measurements and structural sketches, before construction begins.","answers":["preliminary work"]}],"explanation":"<b>Giải thích Level 3 Set 1:</b><br>• <b>a factor in</b>: yếu tố góp phần gây biến đổi khí hậu.<br>• <b>global warming</b>: hiện tượng nóng lên toàn cầu.<br>• <b>lead to</b>: dẫn đến mệt mỏi.<br>• <b>interior design</b>: lĩnh vực thiết kế nội thất.<br>• <b>preliminary work</b>: các bước chuẩn bị ban đầu."},{"type":"fill-multi","badge":"Level 3 · Vận dụng (Fill in the Blanks)","step":"Set 2 of 5 — Type the exact vocabulary phrase into each inline blank.","question":"Contextual Sentence Completion — Set 2 (5 sentences)","sentences":[{"text":"The designer's modular shelving system seemed to ___ traditional Japanese wooden joinery.","answers":["be inspired by"]},{"text":"A standard Rubik's Cube puzzle appears to ___ twenty-six smaller external plastic pieces.","answers":["consist of"]},{"text":"While blueprints are drawn on flat ___ paper, engineers build physical ___ models to test structural balance.","answers":["two-dimensional","three-dimensional"]},{"text":"Engineers had to ___ how the internal mechanism could rotate smoothly without jamming.","answers":["investigate"]},{"text":"The human skeleton can ___ more than two hundred individual bones connected by joints.","answers":["be made up of"]}],"explanation":"<b>Giải thích Level 3 Set 2:</b><br>• <b>be inspired by</b>: được truyền cảm hứng từ.<br>• <b>consist of</b>: cấu tạo gồm 26 mảnh.<br>• <b>two-dimensional / three-dimensional</b>: bản vẽ 2D và mô hình 3D.<br>• <b>investigate</b>: nghiên cứu, tìm hiểu cơ chế.<br>• <b>be made up of</b>: được hợp thành từ."},{"type":"fill-multi","badge":"Level 3 · Vận dụng (Fill in the Blanks)","step":"Set 3 of 5 — Type the exact vocabulary phrase into each inline blank.","question":"Contextual Sentence Completion — Set 3 (5 sentences)","sentences":[{"text":"Each rotating layer of the mechanical puzzle is engineered to ___ around a central core.","answers":["move independently"]},{"text":"Without a central internal pivot, the wooden blocks would immediately ___ when twisted.","answers":["fall apart"]},{"text":"Early inventors would repeatedly ___ build a working prototype before finding the right materials.","answers":["attempt to"]},{"text":"What started as a classroom teaching tool would later ___ one of the world's most famous toys.","answers":["prove to be"]},{"text":"Factory workers must ___ the tiny plastic components in the exact sequence to ensure the hinge turns smoothly.","answers":["assemble"]}],"explanation":"<b>Giải thích Level 3 Set 3:</b><br>• <b>move independently</b>: xoay độc lập từng tầng.<br>• <b>fall apart</b>: tách rời, vỡ ra từng mảnh.<br>• <b>attempt to</b>: nỗ lực chế tạo nguyên mẫu.<br>• <b>prove to be</b>: chứng minh/tỏ ra là món đồ chơi nổi tiếng.<br>• <b>assemble</b>: lắp ráp các chi tiết."},{"type":"fill-multi","badge":"Level 3 · Vận dụng (Fill in the Blanks)","step":"Set 4 of 5 — Type the exact vocabulary phrase into each inline blank.","question":"Contextual Sentence Completion — Set 4 (5 sentences)","sentences":[{"text":"The inventor spent months willing to ___ rubber bands, magnets, and wooden pegs to hold the cube together.","answers":["experiment with"]},{"text":"If you twist the colored squares randomly without a strategy, you will ___ a completely scrambled pattern.","answers":["end up with"]},{"text":"Every mass-produced unit leaving the factory must be ___ in size, weight, and color arrangement.","answers":["identical"]},{"text":"To stop competitors from copying his invention, the creator decided to ___ immediately.","answers":["take out a patent"]},{"text":"The clever mechanical puzzle soon managed to ___ international toy distributors at a trade fair.","answers":["come to the attention of"]}],"explanation":"<b>Giải thích Level 3 Set 4:</b><br>• <b>experiment with</b>: thử nghiệm nhiều vật liệu.<br>• <b>end up with</b>: kết cục nhận được mẫu lộn xộn.<br>• <b>identical</b>: giống hệt nhau.<br>• <b>take out a patent</b>: đăng ký bằng sáng chế.<br>• <b>come to the attention of</b>: thu hút sự chú ý của nhà phân phối."},{"type":"fill-multi","badge":"Level 3 · Vận dụng (Fill in the Blanks)","step":"Set 5 of 5 — Type the exact vocabulary phrase into each inline blank.","question":"Contextual Sentence Completion — Set 5 (2 sentences)","sentences":[{"text":"The inventor had to ___ invest capital in manufacturing the puzzle for the global market.","answers":["persuade someone to"]},{"text":"Within just a few years of its international launch, the Magic Cube became the ___ puzzle toy in history.","answers":["best-selling"]}],"explanation":"<b>Giải thích Level 3 Set 5:</b><br>• <b>persuade someone to</b>: thuyết phục nhà đầu tư rót vốn.<br>• <b>best-selling</b>: bán chạy nhất lịch sử."}]};
+    const quizState = { qIndex: 0, tabIndex: 0, score: 0, checked: {}, tabHtmlCache: {} };
+    let activeChipEl = null;
+
+    function initQuiz() {
+      const section = document.querySelector('.slide-quiz');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;height:100%;position:relative;';
+      wrap.innerHTML = `
+        
+  <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-q"></span>
+              <span class="qz-type-badge" id="type-q"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-q" onclick="stepQuiz(-1)" title="Previous question">⬅️</button>
+              <div class="qz-title-pill">${QUIZ_DATA.title}</div>
+              <button class="qz-nav-arrow" id="next-q" onclick="stepQuiz(1)" title="Next question">➡️</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-q">Score: 0/${QUIZ_DATA.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-q"></div></div>
+              <div class="qz-pane-body" id="pane-body-q"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-q"></div>
+                <div class="qz-q-step" id="qstep-q"></div>
+                <div class="qz-q-text" id="qtext-q"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-q"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:8px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer()">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="renderQuestion()">↻ Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+      section.appendChild(wrap);
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[0].html;
+      renderTabs();
+      renderQuestion();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabs-q').innerHTML = QUIZ_DATA.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === quizState.tabIndex ? 'active' : ''}" onclick="switchTab(${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchTab(idx) {
+      quizState.tabIndex = idx;
+      document.getElementById('pane-body-q').innerHTML = QUIZ_DATA.tabs[idx].html;
+      renderTabs();
+    }
+
+    function stepQuiz(delta) {
+      const next = quizState.qIndex + delta;
+      if (next >= 0 && next < QUIZ_DATA.items.length) {
+        quizState.qIndex = next;
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      activeChipEl = null;
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const total = QUIZ_DATA.items.length;
+      document.getElementById('badge-q').textContent = `${quizState.qIndex + 1}/${total}`;
+      document.getElementById('type-q').textContent = item.badge;
+      document.getElementById('qcounter-q').textContent = `Question ${quizState.qIndex + 1} of ${total}`;
+      document.getElementById('qstep-q').textContent = item.step;
+      document.getElementById('qtext-q').textContent = item.question;
+      document.getElementById('prev-q').disabled = quizState.qIndex === 0;
+      document.getElementById('next-q').disabled = quizState.qIndex === total - 1;
+
+      const area = document.getElementById('ans-area-q');
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map(p => p.right)].sort(() => 0.5 - Math.random());
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:7px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot(${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-q">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onChipDragStart(event, ${i})" onclick="selectChip(this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch()">✓ Check Matches</button>
+          <div class="qz-feedback" id="fb-q"></div>
+        `;
+      } else if (item.type === 'dnd-gap') {
+        const shuffled = [...item.options].sort(() => 0.5 - Math.random());
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${item.sentences.map((s, i) => {
+              const html = s.text.replace('___', `<span class="drop-slot inline-slot" data-slot="${i}" onclick="assignSlot(${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, ${i}, this)">Drop / click</span>`);
+              return `<div class="gap-sentence-row"><b>${i + 1}.</b> ${html}</div>`;
+            }).join('')}
+          </div>
+          <div class="chip-bank" id="bank-q">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onChipDragStart(event, ${i})" onclick="selectChip(this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkDndGap()">✓ Check Gaps</button>
+          <div class="qz-feedback" id="fb-q"></div>
+        `;
+      } else if (item.type === 'fill-multi') {
+        let blankCounter = 0;
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            ${item.sentences.map((s, sIdx) => {
+              let ansIdx = 0;
+              const html = s.text.replace(/___/g, () => {
+                const expected = s.answers[ansIdx++];
+                const bIdx = blankCounter++;
+                const w = Math.max(140, expected.length * 10 + 24);
+                return `<input type="text" class="inline-blank-input" data-blank="${bIdx}" data-expected="${expected.replace(/"/g, '&quot;')}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFillMulti()" />`;
+              });
+              return `<div class="gap-sentence-row"><b>${sIdx + 1}.</b> ${html}</div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFillMulti()">✓ Check Answers</button>
+          <div class="qz-feedback" id="fb-q"></div>
+        `;
+      }
+    }
+
+    function selectChip(el) {
+      document.querySelectorAll('#bank-q .word-chip').forEach(c => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onChipDragStart(e, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ chipIdx }));
+    }
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+    function onSlotDrop(e, slotIdx, el) {
+      e.preventDefault(); el.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const chip = document.querySelector(`#bank-q [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeChipEl = chip;
+          assignSlot(slotIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignSlot(slotIdx) {
+      const slot = document.querySelector(`#ans-area-q [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-q [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = slot.classList.contains('inline-slot') ? 'Drop / click' : 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip;
+          delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-q [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val;
+      slot.dataset.val = val;
+      slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip');
+      activeChipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function checkMatch() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      let correct = 0;
+      item.pairs.forEach((p, i) => {
+        const slot = document.querySelector(`#ans-area-q [data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) { slot.classList.add('is-correct'); correct++; }
+        else { slot.classList.add('is-wrong'); }
+      });
+      const ok = correct === item.pairs.length;
+      if (ok) markCorrect(quizState.qIndex);
+      showFeedback(ok, `${correct}/${item.pairs.length} matches correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function checkDndGap() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      let correct = 0;
+      item.sentences.forEach((s, i) => {
+        const slot = document.querySelector(`#ans-area-q [data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === s.answer) { slot.classList.add('is-correct'); correct++; }
+        else { slot.classList.add('is-wrong'); }
+      });
+      const ok = correct === item.sentences.length;
+      if (ok) markCorrect(quizState.qIndex);
+      showFeedback(ok, `${correct}/${item.sentences.length} gaps correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function checkFillMulti() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      const inputs = [...document.querySelectorAll('#ans-area-q .inline-blank-input')];
+      let correct = 0;
+      inputs.forEach(inp => {
+        const val = inp.value.trim().toLowerCase();
+        const exp = inp.dataset.expected.trim().toLowerCase();
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (val === exp) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      const ok = correct === inputs.length;
+      if (ok) markCorrect(quizState.qIndex);
+      showFeedback(ok, `${correct}/${inputs.length} blanks correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function showQuizAnswer() {
+      const item = QUIZ_DATA.items[quizState.qIndex];
+      if (item.type === 'match') {
+        item.pairs.forEach((p, i) => {
+          const slot = document.querySelector(`#ans-area-q [data-slot="${i}"]`);
+          slot.textContent = p.right;
+          slot.dataset.val = p.right;
+          slot.classList.remove('is-wrong');
+          slot.classList.add('filled', 'is-correct');
+        });
+        showFeedback(true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'dnd-gap') {
+        item.sentences.forEach((s, i) => {
+          const slot = document.querySelector(`#ans-area-q [data-slot="${i}"]`);
+          slot.textContent = s.answer;
+          slot.dataset.val = s.answer;
+          slot.classList.remove('is-wrong');
+          slot.classList.add('filled', 'is-correct');
+        });
+        showFeedback(true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'fill-multi') {
+        document.querySelectorAll('#ans-area-q .inline-blank-input').forEach(inp => {
+          inp.value = inp.dataset.expected;
+          inp.classList.remove('is-wrong');
+          inp.classList.add('is-correct');
+        });
+        showFeedback(true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      }
+    }
+
+    function markCorrect(idx) {
+      if (!quizState.checked[idx]) {
+        quizState.checked[idx] = true;
+        quizState.score += 1;
+        document.getElementById('score-q').textContent = `Score: ${quizState.score}/${QUIZ_DATA.items.length}`;
+      }
+    }
+
+    function showFeedback(ok, htmlMsg) {
+      const fb = document.getElementById('fb-q');
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    initQuiz();
+  
+  </script>
+</body>
+</html>
