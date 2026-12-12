@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Tabby | Week 3 · Reading 1 Practice Skill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-accent: #c97b4b;
+      --qz-accent-dark: #9a5228;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 24px 44px 44px;
+      user-select: text;
+    }
+
+    .quiz-content {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); color: var(--ink); padding: 8px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 8px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 1.5px solid var(--qz-border); padding: 8px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 1.5px solid #e2b887; padding: 8px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 1.5px solid #cbbba8; color: #3c3c3c;
+      padding: 8px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 14px 18px; background: #faf5ee; border-bottom: 1.5px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 8px 18px; border-radius: 22px; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 22px 28px; overflow-y: auto; font-size: 21px; line-height: 1.65; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 25px; font-weight: 800; color: #2c2c2c; margin-bottom: 8px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 19px; color: #7c5c40; margin-bottom: 16px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 15px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 6px; border-radius: 6px; font-weight: 800; }
+
+    .sample-box { background: #faf6f0; border: 1.5px solid #e2d8cb; border-radius: 14px; padding: 16px 20px; margin-top: 16px; font-size: 19.5px; }
+    .sample-box h5 { font-size: 20px; font-weight: 800; color: #7c3f14; margin-bottom: 8px; }
+
+    .glossary-item { padding: 10px 12px; border-bottom: 1px solid #efe8de; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 17px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #9a4718; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 18px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 440px; line-height: 1.35;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 22px; padding: 18px 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 3px 14px; border-radius: 12px; font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: #6b5e52; margin-bottom: 5px; }
+    .qz-q-text { font-size: 25px; font-weight: 800; color: #2f2f2f; line-height: 1.4; }
+
+    .qz-answer-area {
+      flex: 1; background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); border-radius: 22px;
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 14px 20px; border: 2px solid #d8cfc4; border-radius: 16px;
+      font-size: 20px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.selected { border-color: #9a5228; background: #fef3c7 !important; box-shadow: 0 0 0 2px rgba(154,82,40,0.2); }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 32px; height: 32px; padding: 0 8px; border-radius: 10px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 17px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #faf6f0; border: 1.5px solid #e7dfd4; padding: 10px 16px; border-radius: 14px; font-size: 19px; }
+    .drop-slot {
+      min-width: 360px; max-width: 480px; min-height: 44px; border: 2px dashed #b9aa99; border-radius: 11px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; font-weight: 700;
+      font-size: 18px; color: #8a7968; cursor: pointer; text-align: center;
+    }
+    .drop-slot.inline-slot { min-width: 240px; margin: 0 6px; vertical-align: middle; }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; background: #faf5ee; border: 1.5px solid #e7dfd4; border-radius: 14px; }
+    .word-chip {
+      background: #fff; color: #343434; border: 1.5px solid #c9b9a6; border-radius: 11px;
+      padding: 8px 14px; font-size: 18px; font-weight: 800; cursor: grab; text-align: left;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.07);
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    /* Inline Fill & Gap sentences */
+    .gap-sentence-row { background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 14px; padding: 12px 18px; font-size: 20px; line-height: 1.75; color: #2f2f2f; }
+    .inline-blank-input {
+      display: inline-block; min-width: 190px; max-width: 320px; padding: 3px 12px; margin: 0 6px;
+      border: none; border-bottom: 2.5px solid #9a5228; border-radius: 6px 6px 0 0;
+      background: #fff; color: #262626; font-size: 19.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .rewrite-input {
+      display: block; width: 100%; padding: 9px 14px; margin-top: 8px;
+      border: 1.5px solid #cbbba8; border-bottom: 2.5px solid #9a5228; border-radius: 10px;
+      background: #fff; color: #262626; font-size: 19px; font-weight: 700; outline: none;
+    }
+    .rewrite-input:focus { border-color: #c97b4b; }
+    .inline-blank-input.is-correct, .rewrite-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong, .rewrite-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 13px 18px; border-radius: 14px; font-size: 19px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 1.5px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 1.5px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 10px; padding: 13px 18px; border-radius: 14px;
+      background: #fffbeb; border: 1.5px solid #fde68a; color: #78350f;
+      font-size: 18px; line-height: 1.55;
+    }
+    .explain-box b { color: #9a3412; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin-top: 14px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1.5px solid var(--qz-border); background: rgba(255, 255, 255, 0.96);
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 14px;
+      padding: 11px 24px; font-size: 19px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 1.5px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Skill Practice Highlight & Notes Sidebar */
+    mark.user-hl { background: #fde047; color: #1f2937; padding: 1px 4px; border-radius: 4px; cursor: pointer; }
+    mark.user-hl.has-note { border-bottom: 2.5px solid #ea580c; background: #fef08a; }
+
+    .sel-toolbar, .hl-popover {
+      position: fixed; z-index: 320; background: #2f2a24; color: #fff;
+      padding: 10px 14px; border-radius: 14px; display: none; flex-direction: column;
+      gap: 8px; max-width: 340px; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+    .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+    .sel-toolbar-row, .hl-popover-actions { display: flex; align-items: center; gap: 10px; }
+    .sel-toolbar button, .hl-popover button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 10px;
+      padding: 7px 14px; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    .sel-toolbar button.note-btn, .hl-popover button.note-btn { background: #93c5fd; color: #1e3a8a; }
+    .hl-popover button.undo-btn { background: #fecaca; color: #7f1d1d; }
+    .hl-popover-note-text { font-size: 17px; line-height: 1.4; color: #fef3c7; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 8px; word-break: break-word; }
+
+    .skill-layout-wrap { display: flex; gap: 18px; flex: 1; min-height: 0; }
+    .skill-layout-wrap .qz-main { flex: 1; min-width: 0; }
+    .notes-sidebar {
+      width: 340px; min-width: 240px; max-width: 540px;
+      background: rgba(255, 251, 235, 0.98); border: 2px solid #e6cca3; border-radius: 22px;
+      display: none; flex-direction: column; overflow: hidden; resize: horizontal;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .notes-sidebar.open { display: flex; }
+    .notes-sidebar-head {
+      padding: 13px 18px; background: #fef3c7; border-bottom: 1.5px solid #e6cca3;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 18px; font-weight: 800; color: #7c3f14;
+    }
+    .notes-sidebar-body { padding: 14px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 18px; }
+    .note-card-item { background: #fff; border: 1.5px solid #fde68a; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; color: #9a4718; font-size: 17px; }
+    .note-del-btn { background: none; border: none; color: #b91c1c; font-weight: 800; cursor: pointer; font-size: 17px; }
+
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2px solid #d8cfc4; border-radius: 22px;
+      padding: 22px 28px; flex: 1; overflow-y: auto; font-size: 20px; line-height: 1.65;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .skill-task-card h4 { font-size: 25px; font-weight: 800; color: #2c2c2c; margin-bottom: 8px; }
+    .skill-task-card p { margin-bottom: 12px; }
+
+    .task-inline-select {
+      padding: 6px 14px; border: 2px solid #cbbba8; border-radius: 11px;
+      background: #fdf8ef; color: #262626; font-size: 19px; font-weight: 700; outline: none; cursor: pointer;
+    }
+    .task-inline-select:focus { border-color: #c97b4b; background: #fff; }
+    .task-inline-select.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .task-inline-select.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .heading-ref-box {
+      background: #faf6f0; border: 1.5px solid #e2d8cb; border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 16px; font-size: 18.5px; line-height: 1.55;
+    }
+    .heading-ref-box ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+    .heading-match-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 14px;
+      padding: 12px 18px; margin-bottom: 10px; font-size: 19.5px; font-weight: 700;
+    }
+    .mcq-skill-q {
+      background: #faf6f0; border: 1.5px solid #e7dfd4; border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 14px;
+    }
+    .mcq-skill-q-title { font-size: 20px; font-weight: 800; color: #2c2c2c; margin-bottom: 10px; }
+    .mcq-skill-opts { display: flex; flex-direction: column; gap: 8px; }
+    .mcq-skill-opt {
+      display: flex; align-items: center; gap: 12px; padding: 10px 15px;
+      background: #fff; border: 1.5px solid #d8cfc4; border-radius: 11px;
+      font-size: 19px; font-weight: 600; color: #343434; cursor: pointer; text-align: left;
+    }
+    .mcq-skill-opt:hover { border-color: #9a5228; }
+    .mcq-skill-opt.selected { background: #fef3c7; border-color: #9a5228; font-weight: 800; }
+    .mcq-skill-opt.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); font-weight: 800; }
+    .mcq-skill-opt.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+</style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper slide-skill active" data-title="Reading 1 Practice Skill" data-quiz-id="r1SkillWk3"></section>
+    </div>
+  </div>
+  <script>
+    
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+    }
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+    scaleStage();
+
+    
+    const SKILL_DATA = {"title":"Skill Practice 1 — Yes / No / Not Given (Questions 1–4)","badge":"Yes / No / Not Given","tabs":[{"label":"P1: Passage (Why don't babies talk like adults?)","html":"\n  <h4>Why don't babies talk like adults?</h4>\n  <p class=\"sub-heading\">Kids go from 'goo-goo' to talkative one step at a time — by Joshua Hartshorne</p>\n  <p><b>1.</b> A recent e-trade advertisement shows a baby speaking directly to the camera: 'Look at this,' he says, 'I'm a free man. I go anywhere I want now.' He describes his stock-buying activities, and then his phone rings. This advertisement proves what comedians have known for years: few things are as funny as a baby who talks like an adult. But it also raises an important question: Why don't young children <span class=\"vocab-hover\" data-meaning=\"diễn đạt ý kiến rõ ràng\"><strong>express themselves clearly</strong></span> like adults?</p>\n  <p><b>2.</b> Many people assume children learn to talk by copying what they hear. In other words, they listen to the words adults use and the situations in which they use them and <span class=\"vocab-hover\" data-meaning=\"bắt chước\"><strong>imitate</strong></span> <span class=\"vocab-hover\" data-meaning=\"tương ứng, theo đó\"><strong>accordingly</strong></span>. Behaviourism, the <span class=\"vocab-hover\" data-meaning=\"phương pháp tiếp cận khoa học\"><strong>scientific approach</strong></span> that <span class=\"vocab-hover\" data-meaning=\"chiếm ưu thế, thống trị\"><strong>dominated</strong></span> American <span class=\"vocab-hover\" data-meaning=\"khoa học nhận thức\"><strong>cognitive science</strong></span> for the first half of the 20th century, made exactly this argument.</p>\n  <p><b>3.</b> However, this 'copycat' theory can't explain why toddlers aren't as <span class=\"vocab-hover\" data-meaning=\"mang tính trò chuyện, đối thoại\"><strong>conversational</strong></span> as adults. After all, you never hear <span class=\"vocab-hover\" data-meaning=\"biết đọc biết viết\"><strong>literate</strong></span> adults express themselves in one-word sentences like 'bottle' or 'doggie'. In fact, it's easy for scientists to show that a copycat theory of <span class=\"vocab-hover\" data-meaning=\"sự tiếp thu ngôn ngữ\"><strong>language acquisition</strong></span> can't explain children's first words. What is hard for them to do is to explain these first words, and how they <span class=\"vocab-hover\" data-meaning=\"khớp vào, phù hợp với\"><strong>fit into</strong></span> the language acquisition pattern.</p>\n  <p><b>4.</b> Over the past half-century, scientists have <span class=\"vocab-hover\" data-meaning=\"quyết định chọn, thống nhất chọn\"><strong>settled on</strong></span> two <span class=\"vocab-hover\" data-meaning=\"khả năng hợp lý\"><strong>reasonable possibilities</strong></span>. The first of these is called the 'mental-developmental <span class=\"vocab-hover\" data-meaning=\"giả thuyết\"><strong>hypothesis</strong></span>'. It states that one-year-olds speak in baby talk because their <span class=\"vocab-hover\" data-meaning=\"chưa trưởng thành, non nớt\"><strong>immature</strong></span> brains can't handle adult speech. Children don't learn to walk until their bodies are ready. Likewise, they don't speak multi-word sentences or use word endings and <span class=\"vocab-hover\" data-meaning=\"từ chức năng\"><strong>function words</strong></span> ('Mummy opened the boxes') before their brains are ready.</p>\n  <p><b>5.</b> The second is called the 'stages-of-language hypothesis', which states that the <span class=\"vocab-hover\" data-meaning=\"các giai đoạn tiến bộ\"><strong>stages of progress</strong></span> in child speech are necessary stages in <span class=\"vocab-hover\" data-meaning=\"sự phát triển ngôn ngữ\"><strong>language development</strong></span>. A basketball player can't perfect his or her jump shot before learning to (1) jump and (2) shoot. Similarly, children learn to multiply after they have learned to add. This is the order in which children are taught – not <span class=\"vocab-hover\" data-meaning=\"điều ngược lại\"><strong>the reverse</strong></span>. There's evidence, for instance, that children don't usually begin speaking in two-word sentences until they've learned a certain number of single words. In other words, until they've crossed that <span class=\"vocab-hover\" data-meaning=\"ngưỡng ngôn ngữ\"><strong>linguistic threshold</strong></span>, the word-combination process doesn't <span class=\"vocab-hover\" data-meaning=\"bắt đầu tiến triển\"><strong>get going</strong></span>.</p>\n  <p><b>6.</b> The difference between these theories is this: under the mental-development hypothesis, language learning should <span class=\"vocab-hover\" data-meaning=\"phụ thuộc vào\"><strong>depend on</strong></span> the child's age and level of mental development when he or she starts learning a language. Under the stages-of-language hypothesis, however, it shouldn't depend on such patterns, but only on the <span class=\"vocab-hover\" data-meaning=\"sự hoàn thành\"><strong>completion</strong></span> of previous stages.</p>\n  <p><b>7.</b> In 2007, researchers at Harvard University, who were studying the two theories, found a clever way to test them. More than 20,000 <span class=\"vocab-hover\" data-meaning=\"được nhận nuôi quốc tế\"><strong>internationally adopted</strong></span> children enter the US each year. Many of them no longer hear their <span class=\"vocab-hover\" data-meaning=\"ngôn ngữ bản địa lúc mới sinh\"><strong>birth language</strong></span> after they arrive, and they must learn English more or less the same way infants do – that is, by listening and <span class=\"vocab-hover\" data-meaning=\"bằng cách thử và sai\"><strong>by trial and error</strong></span>. International adoptees don't take classes or use a dictionary when they are learning their new tongue and most of them don't have a <span class=\"vocab-hover\" data-meaning=\"phát triển hoàn thiện\"><strong>well-developed</strong></span> first language. All of these factors make them an <span class=\"vocab-hover\" data-meaning=\"nhóm đối tượng lý tưởng\"><strong>ideal population</strong></span> in which to test these <span class=\"vocab-hover\" data-meaning=\"các giả thuyết đối lập nhau\"><strong>competing hypotheses</strong></span> about how language is learned.</p>\n  <p><b>8.</b> Neuroscientists Jesse Snedeker, Joy Geren and Carissa Shafto studied the language development of 27 children adopted from China between the ages of two and five years. These children began learning English at an older age than US natives and had more mature brains with which to <span class=\"vocab-hover\" data-meaning=\"giải quyết nhiệm vụ\"><strong>tackle the task</strong></span>. Even so, just as with American-born infants, their first English sentences consisted of single words and were largely <span class=\"vocab-hover\" data-meaning=\"thiếu hụt, không có\"><strong>bereft of</strong></span> function words, word endings and verbs. The adoptees then went through the same stages as typical American-born children, <span class=\"vocab-hover\" data-meaning=\"mặc dù\"><strong>albeit</strong></span> <span class=\"vocab-hover\" data-meaning=\"với tốc độ nhanh hơn\"><strong>at a faster clip</strong></span>. The adoptees and native children started combining words in sentences when their vocabulary reached the same sizes, further suggesting that what matters is not how old you are or how mature your brain is, but the number of words you know.</p>\n  <p><b>9.</b> This <span class=\"vocab-hover\" data-meaning=\"kết quả nghiên cứu, phát hiện\"><strong>finding</strong></span> – that having more mature brains did not help the adoptees avoid the toddler-talk stage – suggests that babies speak in babytalk not because they have baby brains, but because they have only just started learning and need time to <span class=\"vocab-hover\" data-meaning=\"tích lũy đủ vốn từ vựng\"><strong>gain enough vocabulary</strong></span> to be able to <span class=\"vocab-hover\" data-meaning=\"mở rộng cuộc trò chuyện\"><strong>expand conversations</strong></span>. Before long, the one-word stage will <span class=\"vocab-hover\" data-meaning=\"nhường chỗ cho\"><strong>give way to</strong></span> the two-word stage and so on. Learning how to chat like an adult is a <span class=\"vocab-hover\" data-meaning=\"quá trình diễn ra từ từ\"><strong>gradual process</strong></span>.</p>\n  <p><b>10.</b> But this potential answer also raises an even older and more difficult question. Adult immigrants who learn a second language rarely <span class=\"vocab-hover\" data-meaning=\"đạt được sự thành thạo\"><strong>achieve proficiency</strong></span> in a foreign language as the average child raised as a <span class=\"vocab-hover\" data-meaning=\"người bản ngữ\"><strong>native speaker</strong></span>. Researchers have long suspected there is a '<span class=\"vocab-hover\" data-meaning=\"giai đoạn then chốt\"><strong>critical period</strong></span>' for language development, after which it cannot <span class=\"vocab-hover\" data-meaning=\"tiến triển, tiếp tục\"><strong>proceed</strong></span> with full success to <span class=\"vocab-hover\" data-meaning=\"sự lưu loát, trôi chảy\"><strong>fluency</strong></span>. Yet we still do not understand this critical period or know why it ends.</p>\n"},{"label":"P2: Glossary (43 Terms)","html":"\n  <h4>Glossary — Week 3 Vocabulary (43 Terms)</h4>\n  <p class=\"sub-heading\">Từ vựng trọng tâm: Why don't babies talk like adults?</p>\n  <div>\n    \n      <div class=\"glossary-item\">\n        <span><b>1. express oneself clearly</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>diễn đạt ý kiến rõ ràng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>2. imitate</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>bắt chước</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>3. accordingly</b> <span class=\"glossary-pos\">(adv.)</span></span>\n        <span>tương ứng, theo đó</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>4. scientific approach</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>phương pháp tiếp cận khoa học</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>5. dominate</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>chiếm ưu thế, thống trị</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>6. cognitive science</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>khoa học nhận thức</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>7. make an argument</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>đưa ra lập luận</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>8. conversational</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>mang tính trò chuyện, đối thoại</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>9. literate</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>biết đọc biết viết</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>10. language acquisition</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>sự tiếp thu ngôn ngữ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>11. fit into</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>khớp vào, phù hợp với</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>12. settle on</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>quyết định chọn, thống nhất chọn</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>13. reasonable possibility</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>khả năng hợp lý</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>14. hypothesis</b> <span class=\"glossary-pos\">(n.)</span></span>\n        <span>giả thuyết</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>15. immature</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>chưa trưởng thành, non nớt</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>16. function words</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>từ chức năng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>17. stages of progress</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>các giai đoạn tiến bộ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>18. language development</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>sự phát triển ngôn ngữ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>19. the reverse</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>điều ngược lại</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>20. linguistic threshold</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>ngưỡng ngôn ngữ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>21. get going</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>bắt đầu tiến triển</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>22. depend on</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>phụ thuộc vào</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>23. completion</b> <span class=\"glossary-pos\">(n.)</span></span>\n        <span>sự hoàn thành</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>24. internationally adopted</b> <span class=\"glossary-pos\">(adv. + adj.)</span></span>\n        <span>được nhận nuôi quốc tế</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>25. birth language</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>ngôn ngữ bản địa lúc mới sinh</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>26. by trial and error</b> <span class=\"glossary-pos\">(prep. phr.)</span></span>\n        <span>bằng cách thử và sai</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>27. well-developed</b> <span class=\"glossary-pos\">(adj.)</span></span>\n        <span>phát triển hoàn thiện</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>28. ideal population</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>nhóm đối tượng lý tưởng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>29. competing hypotheses</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>các giả thuyết đối lập nhau</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>30. tackle the task</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>giải quyết nhiệm vụ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>31. bereft of</b> <span class=\"glossary-pos\">(adj. phr.)</span></span>\n        <span>thiếu hụt, không có</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>32. albeit</b> <span class=\"glossary-pos\">(conj.)</span></span>\n        <span>mặc dù</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>33. at a faster clip</b> <span class=\"glossary-pos\">(prep. phr.)</span></span>\n        <span>với tốc độ nhanh hơn</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>34. finding</b> <span class=\"glossary-pos\">(n.)</span></span>\n        <span>kết quả nghiên cứu, phát hiện</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>35. gain enough vocabulary</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>tích lũy đủ vốn từ vựng</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>36. expand conversations</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>mở rộng cuộc trò chuyện</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>37. give way to</b> <span class=\"glossary-pos\">(phr. v.)</span></span>\n        <span>nhường chỗ cho</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>38. gradual process</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>quá trình diễn ra từ từ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>39. achieve proficiency</b> <span class=\"glossary-pos\">(v. phr.)</span></span>\n        <span>đạt được sự thành thạo</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>40. native speaker</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>người bản ngữ</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>41. critical period</b> <span class=\"glossary-pos\">(n. phr.)</span></span>\n        <span>giai đoạn then chốt</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>42. proceed</b> <span class=\"glossary-pos\">(v.)</span></span>\n        <span>tiến triển, tiếp tục</span>\n      </div>\n    \n      <div class=\"glossary-item\">\n        <span><b>43. fluency</b> <span class=\"glossary-pos\">(n.)</span></span>\n        <span>sự lưu loát, trôi chảy</span>\n      </div>\n    \n  </div>\n"}],"items":[{"num":1,"statement":"People are extremely amused when they see a baby talk like an adult.","answer":"YES"},{"num":2,"statement":"Behaviourists of the early 20th century argued that children learn to speak by copying adults.","answer":"YES"},{"num":3,"statement":"Children have more conversations with adults than with other children.","answer":"NOT GIVEN"},{"num":4,"statement":"Scientists have found it easy to work out why babies use one-word sentences.","answer":"NO"}],"explanations":[{"num":1,"ans":"YES","evidence":"\"This advertisement proves what comedians have known for years: few things are as funny as a baby who talks like an adult.\" (Paragraph 1)","explain":"Cụm <i>few things are as funny as</i> đồng nghĩa với việc mọi người cảm thấy vô cùng thích thú/buồn cười (<i>extremely amused</i>)."},{"num":2,"ans":"YES","evidence":"\"Behaviourism, the scientific approach that dominated American cognitive science for the first half of the 20th century, made exactly this argument.\" (Paragraph 2)","explain":"Chủ nghĩa hành vi (<i>Behaviourism</i>) thống trị nửa đầu thế kỷ 20 đưa ra đúng lập luận rằng trẻ học nói bằng cách bắt chước (<i>copying/imitate</i>) người lớn."},{"num":3,"ans":"NOT GIVEN","evidence":"\"However, this 'copycat' theory can't explain why toddlers aren't as conversational as adults.\" (Paragraph 3)","explain":"Bài đọc chỉ so sánh khả năng giao tiếp của trẻ với người lớn, không có thông tin so sánh việc trẻ trò chuyện với người lớn nhiều hơn hay ít hơn với trẻ khác."},{"num":4,"ans":"NO","evidence":"\"What is hard for them to do is to explain these first words, and how they fit into the language acquisition pattern.\" (Paragraph 3)","explain":"Bài đọc nêu rõ điều <b>khó</b> (<i>hard</i>) đối với các nhà khoa học là giải thích những từ đầu tiên (câu một từ) — trái ngược với <i>easy</i> trong câu hỏi."}]};
+    const quizState = { tabIndex: 0, tabHtmlCache: {}, notes: [] };
+
+    function initSkill() {
+      const section = document.querySelector('.slide-skill');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'width:100%;height:100%;position:relative;';
+      wrap.innerHTML = `
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-type-badge">${SKILL_DATA.badge}</span>
+            </div>
+            <div class="qz-title-pill">${SKILL_DATA.title}</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <button class="hover-toggle-btn" onclick="toggleNotesSidebar()">📝 Notes (<span id="notes-count-s">0</span>)</button>
+              <div class="qz-score-pill" id="score-s">0/${SKILL_DATA.items.length}</div>
+            </div>
+          </div>
+          <div class="skill-layout-wrap">
+            <div class="qz-main">
+              <div class="qz-left-pane">
+                <div class="qz-tabs">
+                  <div class="qz-tabs-group" id="tabs-s"></div>
+                  <button class="qz-tab" style="font-size:16px; padding:6px 14px;" onclick="clearHighlights()">Clear Highlights</button>
+                </div>
+                <div class="qz-pane-body skill-hl-zone" id="pane-body-s"></div>
+              </div>
+              <div class="qz-right-pane">
+                <div class="skill-task-card" id="skill-card-s">
+                  
+  <h4>Questions 1–4: Yes / No / Not Given</h4>
+  <p><em>Do the following statements agree with the claims of the writer in the reading passage? Choose <b>YES</b>, <b>NO</b>, or <b>NOT GIVEN</b>.</em></p>
+  <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+    ${SKILL_DATA.items.map((it, idx) => `
+      <div class="heading-match-row">
+        <span style="flex:1; font-weight:600;"><b>${it.num}.</b> ${it.statement}</span>
+        <select class="task-inline-select" data-idx="${idx}">
+          <option value="">Select...</option>
+          <option value="YES">YES</option>
+          <option value="NO">NO</option>
+          <option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+      </div>
+    `).join('')}
+  </div>
+  <div class="explain-box" id="r1-explain-box" style="display:none;">
+    <b>Giải thích đáp án chi tiết:</b>
+    <ul style="padding-left:18px; margin-top:6px;">
+      ${SKILL_DATA.explanations.map(e => `<li><b>${e.num}. ${e.ans}:</b> ${e.explain} (<i>${e.evidence}</i>)</li>`).join('')}
+    </ul>
+  </div>
+
+                </div>
+                <div class="qz-feedback" id="fb-s"></div>
+                <div style="display:flex; gap:10px;">
+                  <button class="qz-btn-action" onclick="checkSkillTask()">✓ Check Answers</button>
+                  <button class="qz-btn-action secondary" onclick="showSkillAnswers()">👁 Show Answers</button>
+                  <button class="qz-btn-action secondary" onclick="resetSkillTask()">↻ Reset</button>
+                </div>
+              </div>
+            </div>
+            <aside class="notes-sidebar" id="notes-sidebar-s">
+              <div class="notes-sidebar-head">
+                <span>📝 Notes (drag edge to resize)</span>
+                <button class="note-del-btn" style="color:#7c3f14;" onclick="toggleNotesSidebar()">✕</button>
+              </div>
+              <div class="notes-sidebar-body" id="notes-body-s">
+                <div style="color:#8a7968; font-style:italic;">Select text in the passage and click "+ Note" to add notes.</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+      section.appendChild(wrap);
+      document.getElementById('pane-body-s').innerHTML = SKILL_DATA.tabs[0].html;
+      renderTabs();
+      if (typeof afterSkillInit === 'function') afterSkillInit();
+    }
+
+    function renderTabs() {
+      document.getElementById('tabs-s').innerHTML = SKILL_DATA.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === quizState.tabIndex ? 'active' : ''}" onclick="switchSkillTab(${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchSkillTab(tabIdx) {
+      const paneBody = document.getElementById('pane-body-s');
+      if (paneBody) quizState.tabHtmlCache[quizState.tabIndex] = paneBody.innerHTML;
+      quizState.tabIndex = tabIdx;
+      const cached = quizState.tabHtmlCache[tabIdx];
+      paneBody.innerHTML = cached !== undefined ? cached : SKILL_DATA.tabs[tabIdx].html;
+      renderTabs();
+    }
+
+    
+    function checkSkillTask() {
+      const card = document.getElementById('skill-card-s');
+      let correctCount = 0;
+      card.querySelectorAll('.task-inline-select').forEach(sel => {
+        const idx = Number(sel.dataset.idx);
+        sel.classList.remove('is-correct', 'is-wrong');
+        if (sel.value === SKILL_DATA.items[idx].answer) {
+          sel.classList.add('is-correct');
+          correctCount++;
+        } else {
+          sel.classList.add('is-wrong');
+        }
+      });
+      document.getElementById('score-s').textContent = `${correctCount}/${SKILL_DATA.items.length}`;
+      document.getElementById('r1-explain-box').style.display = 'block';
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback show ' + (correctCount === SKILL_DATA.items.length ? 'ok' : 'err');
+      fb.textContent = `Score: ${correctCount}/${SKILL_DATA.items.length}`;
+    }
+
+    function showSkillAnswers() {
+      const card = document.getElementById('skill-card-s');
+      card.querySelectorAll('.task-inline-select').forEach(sel => {
+        const idx = Number(sel.dataset.idx);
+        sel.value = SKILL_DATA.items[idx].answer;
+        sel.classList.remove('is-wrong');
+        sel.classList.add('is-correct');
+      });
+      document.getElementById('score-s').textContent = `${SKILL_DATA.items.length}/${SKILL_DATA.items.length}`;
+      document.getElementById('r1-explain-box').style.display = 'block';
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'Answers: ' + SKILL_DATA.items.map(it => `${it.num}. ${it.answer}`).join(' | ');
+    }
+
+    function resetSkillTask() {
+      const card = document.getElementById('skill-card-s');
+      card.querySelectorAll('.task-inline-select').forEach(sel => {
+        sel.value = '';
+        sel.classList.remove('is-correct', 'is-wrong');
+      });
+      document.getElementById('r1-explain-box').style.display = 'none';
+      document.getElementById('score-s').textContent = `0/${SKILL_DATA.items.length}`;
+      const fb = document.getElementById('fb-s');
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    
+    function clearHighlights() {
+      quizState.tabHtmlCache = {};
+      quizState.notes = [];
+      const paneBody = document.getElementById('pane-body-s');
+      if (paneBody) paneBody.innerHTML = SKILL_DATA.tabs[quizState.tabIndex].html;
+      renderNotesStrip();
+    }
+
+    function renderNotesStrip() {
+      const body = document.getElementById('notes-body-s');
+      const countEl = document.getElementById('notes-count-s');
+      if (!body) return;
+      if (countEl) countEl.textContent = quizState.notes.length;
+      if (!quizState.notes.length) {
+        body.innerHTML = '<div style="color:#8a7968; font-style:italic;">Select text in the passage and click "+ Note" to add notes.</div>';
+        return;
+      }
+      body.innerHTML = quizState.notes.map((n, i) => `
+        <div class="note-card-item">
+          <div class="note-card-head">
+            <span>"${n.quote}"</span>
+            <button class="note-del-btn" onclick="deleteNote(${i})">✕</button>
+          </div>
+          <div>${n.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleNotesSidebar() {
+      const sb = document.getElementById('notes-sidebar-s');
+      if (sb) sb.classList.toggle('open');
+    }
+
+    function deleteNote(idx) {
+      const removed = quizState.notes.splice(idx, 1)[0];
+      if (removed && removed.hlId) {
+        const mark = document.querySelector(`mark.user-hl[data-hl-id="${removed.hlId}"]`);
+        if (mark) {
+          mark.classList.remove('has-note');
+          delete mark.dataset.note;
+        }
+      }
+      renderNotesStrip();
+    }
+
+    const selToolbar = document.createElement('div');
+    selToolbar.className = 'sel-toolbar';
+    selToolbar.innerHTML = `
+      <div class="sel-toolbar-row">
+        <button type="button" id="btnHighlightSel">🖍 Highlight</button>
+        <button type="button" class="note-btn" id="btnNoteSel">📝 + Note</button>
+      </div>
+    `;
+    document.body.appendChild(selToolbar);
+
+    const hlPopover = document.createElement('div');
+    hlPopover.className = 'hl-popover';
+    hlPopover.innerHTML = `
+      <div class="hl-popover-note-text" id="hlPopoverText" style="display:none;"></div>
+      <div class="hl-popover-actions">
+        <button type="button" class="note-btn" id="btnPopEditNote">📝 Note</button>
+        <button type="button" class="undo-btn" id="btnPopUndoHl">✕ Undo Highlight</button>
+      </div>
+    `;
+    document.body.appendChild(hlPopover);
+
+    let pendingSelection = null;
+    let activeMark = null;
+    let hlCounter = 1;
+
+    function positionFloatingBox(box, rect) {
+      box.classList.add('visible');
+      const bRect = box.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - bRect.width) / 2, window.innerWidth - bRect.width - 12));
+      let top = rect.top - bRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      box.style.left = left + 'px';
+      box.style.top = top + 'px';
+    }
+
+    document.addEventListener('mouseup', (e) => {
+      if (e.target.closest('.sel-toolbar') || e.target.closest('.hl-popover')) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        selToolbar.classList.remove('visible');
+        pendingSelection = null;
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+      const paneBody = container && container.closest('.skill-hl-zone');
+      if (!paneBody) {
+        selToolbar.classList.remove('visible');
+        pendingSelection = null;
+        return;
+      }
+      hlPopover.classList.remove('visible');
+      pendingSelection = { range: range.cloneRange(), text: sel.toString().trim() };
+      positionFloatingBox(selToolbar, range.getBoundingClientRect());
+    });
+
+    function applyHighlightToPending(withNote) {
+      if (!pendingSelection) return;
+      const { range, text } = pendingSelection;
+      const hlId = 'hl-' + (hlCounter++);
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl';
+      mark.dataset.hlId = hlId;
+      try {
+        range.surroundContents(mark);
+      } catch (_) {
+        const frag = range.extractContents();
+        mark.appendChild(frag);
+        range.insertNode(mark);
+      }
+      if (withNote) {
+        const noteText = window.prompt(`Add note for "${text}":`);
+        if (noteText && noteText.trim()) {
+          mark.classList.add('has-note');
+          mark.dataset.note = noteText.trim();
+          quizState.notes.push({ hlId, quote: text.slice(0, 40), text: noteText.trim() });
+          renderNotesStrip();
+        }
+      }
+      window.getSelection().removeAllRanges();
+      selToolbar.classList.remove('visible');
+      pendingSelection = null;
+    }
+
+    document.getElementById('btnHighlightSel').addEventListener('click', () => applyHighlightToPending(false));
+    document.getElementById('btnNoteSel').addEventListener('click', () => applyHighlightToPending(true));
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.hl-popover') || e.target.closest('.sel-toolbar')) return;
+      const mark = e.target.closest('.skill-hl-zone mark.user-hl');
+      if (!mark) {
+        hlPopover.classList.remove('visible');
+        activeMark = null;
+        return;
+      }
+      activeMark = mark;
+      const noteTextEl = document.getElementById('hlPopoverText');
+      if (mark.dataset.note) {
+        noteTextEl.textContent = mark.dataset.note;
+        noteTextEl.style.display = 'block';
+        document.getElementById('btnPopEditNote').textContent = '📝 Edit Note';
+      } else {
+        noteTextEl.style.display = 'none';
+        document.getElementById('btnPopEditNote').textContent = '📝 + Note';
+      }
+      positionFloatingBox(hlPopover, mark.getBoundingClientRect());
+    });
+
+    document.getElementById('btnPopUndoHl').addEventListener('click', () => {
+      if (!activeMark) return;
+      const hlId = activeMark.dataset.hlId;
+      const parent = activeMark.parentNode;
+      while (activeMark.firstChild) parent.insertBefore(activeMark.firstChild, activeMark);
+      parent.removeChild(activeMark);
+      if (hlId) {
+        quizState.notes = quizState.notes.filter(n => n.hlId !== hlId);
+        renderNotesStrip();
+      }
+      hlPopover.classList.remove('visible');
+      activeMark = null;
+    });
+
+    document.getElementById('btnPopEditNote').addEventListener('click', () => {
+      if (!activeMark) return;
+      const hlId = activeMark.dataset.hlId;
+      const current = activeMark.dataset.note || '';
+      const updated = window.prompt(`Note for "${activeMark.textContent}":`, current);
+      if (updated !== null) {
+        const trimmed = updated.trim();
+        const existingIdx = quizState.notes.findIndex(n => n.hlId === hlId);
+        if (trimmed) {
+          activeMark.classList.add('has-note');
+          activeMark.dataset.note = trimmed;
+          if (existingIdx >= 0) quizState.notes[existingIdx].text = trimmed;
+          else quizState.notes.push({ hlId, quote: activeMark.textContent.slice(0, 40), text: trimmed });
+        } else {
+          activeMark.classList.remove('has-note');
+          delete activeMark.dataset.note;
+          if (existingIdx >= 0) quizState.notes.splice(existingIdx, 1);
+        }
+        renderNotesStrip();
+      }
+      hlPopover.classList.remove('visible');
+      activeMark = null;
+    });
+
+    initSkill();
+  
+  </script>
+</body>
+</html>
