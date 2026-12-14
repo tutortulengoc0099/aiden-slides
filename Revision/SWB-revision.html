@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Lynx | SWB Writing Revision: Smartphones &amp; Daily Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --terra: #9a5228;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    /* Unified Light Paper Theme (Grid Paper Only, No Blobs) */
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 48px 72px 56px;
+    }
+
+    .slide-quiz {
+      padding: 28px 52px 32px;
+      user-select: text;
+    }
+
+    /* ==================== THEORY SLIDES ==================== */
+    .theory-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .theory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .theory-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #faf5ee;
+      border: 2px solid var(--qz-border);
+      color: var(--terra);
+      padding: 10px 22px;
+      border-radius: 16px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .pill-title {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--qz-border);
+      padding: 16px 36px;
+      border-radius: 22px;
+      font-size: 58px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #e6cca3;
+      padding: 10px 28px;
+      border-radius: 16px;
+      font-size: 30px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    /* Cover Layout */
+    .cover-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .meta-chip {
+      background: #fdf8ef;
+      border: 2px solid #e6cca3;
+      color: #6b3b14;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .meta-chip.sage {
+      background: #eef7f4;
+      border-color: #b7d7CC;
+      color: #1f5c4f;
+    }
+
+    .cover-prompt-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--qz-border);
+      border-left: 8px solid var(--qz-sage);
+      border-radius: 18px;
+      padding: 24px 30px;
+      font-size: 25px;
+      line-height: 1.55;
+      color: var(--ink);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .cover-prompt-label {
+      font-size: 19px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--qz-sage);
+      margin-bottom: 8px;
+    }
+
+    .illus-frame {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--qz-border);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 760px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.05);
+    }
+
+    .illus-frame img {
+      max-width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .illus-caption {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Two-column Theory Layout */
+    .theory-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .theory-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 26px 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-card h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-card.accent-cream { background: #fdf8ef; border-color: #e6cca3; }
+    .pill-card.accent-sage { background: #f4f8f6; border-color: #b7d7cc; }
+    .pill-card.accent-rose { background: #fdf3f1; border-color: #e7bdb6; }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 27px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .bullet-list li + li { margin-top: 10px; }
+    .bullet-list strong { color: var(--terra); }
+
+    .vocab-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .vocab-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .vocab-card .en { font-weight: 800; color: var(--terra); }
+    .vocab-card .vi { color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
+
+    .formula-box {
+      background: #faf5ee;
+      border: 2px dashed #c98849;
+      border-radius: 16px;
+      padding: 18px 24px;
+      font-size: 24px;
+      line-height: 1.55;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+    .formula-box .slot {
+      display: inline-block;
+      background: #fef3c7;
+      color: #9a4718;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .essay-grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .essay-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .essay-box .para-badge {
+      align-self: flex-start;
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .essay-box p {
+      font-size: 23px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .essay-box strong {
+      color: #9a4718;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* ==================== QUIZ & SKILL SLIDES ==================== */
+    .quiz-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      margin-bottom: 18px;
+    }
+
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); color: var(--ink); padding: 8px 18px; border-radius: 14px; font-size: 20px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 8px 20px; border-radius: 14px; font-size: 20px; font-weight: 800; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 12px; }
+    .qz-nav-arrow {
+      width: 48px; height: 48px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: rgba(255,255,255,0.96);
+      font-size: 22px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); padding: 8px 26px; border-radius: 16px; font-size: 22px; font-weight: 800; color: var(--ink); }
+
+    .qz-score-pill { background: #fdf6ec; border: 2px solid #e2b887; padding: 8px 20px; border-radius: 14px; font-size: 20px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid #cbbba8; color: #3c3c3c;
+      padding: 8px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    .qz-main { display: grid; grid-template-columns: 0.95fr 1.1fr; gap: 24px; flex: 1; min-height: 0; }
+    .qz-left-pane { background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.04); }
+    .qz-tabs { display: flex; gap: 10px; padding: 14px 20px; background: #faf5ee; border-bottom: 2px solid #ece3d7; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 1.5px solid #ddd3c7; color: var(--ink-muted); padding: 8px 20px; border-radius: 22px; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+
+    .qz-pane-body { padding: 24px 28px; overflow-y: auto; font-size: 21px; line-height: 1.65; color: #3a3a3a; }
+    .qz-pane-body h4 { font-size: 24px; font-weight: 800; color: #2c2c2c; margin-bottom: 10px; }
+    .qz-pane-body .tip-line { font-style: italic; font-size: 19px; color: #7c5c40; margin-bottom: 14px; }
+    .qz-pane-body p { margin-bottom: 12px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .glossary-item { padding: 8px 10px; border-bottom: 1px solid #efe8de; font-size: 19px; }
+    .glossary-item b { color: #9a4718; }
+
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c97b4b; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 360px; line-height: 1.35;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .qz-right-pane { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 20px; padding: 20px 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 4px 14px; border-radius: 12px; font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .qz-q-step { font-size: 19px; font-weight: 700; color: #6b5e52; margin-bottom: 6px; }
+    .qz-q-text { font-size: 25px; font-weight: 800; color: #2f2f2f; line-height: 1.4; }
+
+    .qz-answer-area { flex: 1; background: rgba(255,255,255,0.97); border: 2px solid var(--qz-border); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .qz-options-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 14px 20px; border: 2px solid #d8cfc4; border-radius: 16px;
+      font-size: 20px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 34px; padding: 0 8px; border-radius: 10px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 18px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #faf6f0; border: 2px solid #e7dfd4; padding: 14px 18px; border-radius: 14px; font-size: 20px; }
+    .drop-slot { min-width: 310px; min-height: 48px; border: 2.5px dashed #b9aa99; border-radius: 12px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 6px 16px; font-weight: 700; color: #8a7968; cursor: pointer; text-align: center; }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 16px; background: #faf5ee; border: 2px solid #e7dfd4; border-radius: 14px; }
+    .word-chip { background: #fff; color: #343434; border: 2px solid #c9b9a6; border-radius: 12px; padding: 10px 18px; font-size: 19px; font-weight: 800; cursor: grab; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 2px 0 rgba(0,0,0,0.08); text-align: left; }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    /* Reorder Target Box */
+    .reorder-target {
+      min-height: 110px;
+      border: 2.5px dashed #b9aa99;
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .reorder-target.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .reorder-target.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); }
+    .reorder-target.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); }
+    .reorder-placeholder { color: #8a7968; font-size: 19px; font-weight: 700; margin: auto; }
+
+    /* Inline Fill */
+    .inline-fill-box { background: #faf6f0; border: 2px solid #e2d8cb; border-radius: 16px; padding: 24px 26px; font-size: 23px; font-weight: 700; line-height: 1.9; color: #2f2f2f; }
+    .inline-blank-input { display: inline-block; min-width: 150px; max-width: 380px; padding: 4px 12px; margin: 0 6px; border: none; border-bottom: 3.5px solid #9a5228; border-radius: 6px 6px 0 0; background: #fff; color: #262626; font-size: 22px; font-weight: 800; text-align: center; outline: none; }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Open-ended */
+    .open-textarea {
+      width: 100%;
+      min-height: 190px;
+      border: 2px solid #d4c8b8;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 21px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+      outline: none;
+    }
+    .open-textarea:focus { border-color: #9a5228; }
+    .open-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .char-counter {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: #faf5ee;
+      border: 1.5px solid #e2d8cb;
+    }
+    .char-counter.warn {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .clue-pill {
+      background: #f4f8f6;
+      border: 1.5px solid #b7d7cc;
+      color: #1f5c4f;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .qz-feedback { padding: 12px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; display: none; line-height: 1.45; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: flex-start; gap: 14px; height: 52px; margin-top: 12px; }
+    .qz-btn-action { background: #3c3c3c; color: #fff; border: none; border-radius: 14px; padding: 12px 24px; font-size: 19px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .qz-btn-action:hover { background: #24363a; }
+
+    /* Full-Width Docked Bottom Navigation Bar */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .deck-nav button { background: #f0cf85; color: #2f2a24; border: none; border-radius: 10px; padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer; }
+    .deck-nav button:hover { background: #f7dc9e; }
+    .deck-nav select { background: #3f3b36; color: #fff; border: 1.5px solid rgba(255,255,255,0.28); border-radius: 10px; padding: 8px 14px; font-size: 15px; font-weight: 700; max-width: 420px; }
+    #slideCounter { min-width: 72px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover: Smartphones &amp; Daily Life">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Swinburne Program - EGC2.2 - Final Exam Revision - Writing Session</div>
+          </div>
+          <div class="cover-grid">
+            <div class="cover-left">
+              <div class="pill-title">Smartphones &amp; Daily Life</div>
+              <div class="pill-subtitle">Opinion Essay: Positive or Negative Development?</div>
+              <div class="cover-meta">
+                <span class="meta-chip">Level A2–B1</span>
+                <span class="meta-chip sage">Target IELTS 4.0</span>
+                <span class="meta-chip">GCED-2 Final Exam Prep</span>
+              </div>
+              <div class="cover-prompt-box">
+                <div class="cover-prompt-label">Selected Exam Prompt</div>
+                Over the past few decades, smartphones and mobile technology have become an essential part of daily life. Do you think this is a mostly positive or negative development? Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide1-smartphone.png" alt="Smartphone in daily life illustration" />
+              <div class="illus-caption">Smartphones &amp; Mobile Technology in Daily Life</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: LESSON OBJECTIVES -->
+      <section class="slide slide-paper" data-title="2. Lesson Objectives">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Lesson Roadmap · SWB Writing Revision</div>
+          </div>
+          <div class="pill-title">What You Will Master Today</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-cream">
+                <h3>4 Core Revision Goals</h3>
+                <ul class="bullet-list">
+                  <li><strong>1. Academic Vocabulary &amp; Linkers:</strong> Master 17 A2–B1 words and connectors (<em>because of, as a result, in order to, although, despite</em>).</li>
+                  <li><strong>2. Quantitative Prompt Analysis:</strong> Count exact prompt nouns (2), tasks (2), opinion (1), and body reasons (2).</li>
+                  <li><strong>3. Step-by-Step Essay Writing:</strong> Build Introduction, Body 1, Body 2, and Conclusion using clear templates.</li>
+                  <li><strong>4. Grammar &amp; Sentence Rewrite:</strong> Practice Past Simple vs. Present Perfect and clause-to-noun transformations.</li>
+                </ul>
+              </div>
+              <div class="pill-card accent-sage">
+                <h3>Core Essay Plan (1 + 2 Structure)</h3>
+                <div class="formula-box">
+                  Write <span class="slot">1 clear opinion</span> in the Introduction &rarr; Support with <span class="slot">2 main reasons</span> (Body 1: Communication + Body 2: Convenience) &rarr; Restate in Conclusion.
+                </div>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide2-writing.png" alt="Student studying and writing" />
+              <div class="illus-caption">Step-by-Step Essay Revision</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOCABULARY & CONNECTORS INTRO -->
+      <section class="slide slide-paper" data-title="3. Target Vocabulary &amp; Connectors">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Part 1 · Target Glossary (A2–B1)</div>
+          </div>
+          <div class="pill-title">Key Vocabulary &amp; Grammar Linkers</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="vocab-grid-2">
+                <div class="vocab-card"><div class="en">essential part (n phr)</div><div class="vi">phần thiết yếu</div></div>
+                <div class="vocab-card"><div class="en">mobile technology (n phr)</div><div class="vi">công nghệ di động</div></div>
+                <div class="vocab-card"><div class="en">screen time (n phr)</div><div class="vi">thời gian dùng thiết bị</div></div>
+                <div class="vocab-card"><div class="en">stay connected (v phr)</div><div class="vi">giữ liên lạc</div></div>
+                <div class="vocab-card"><div class="en">advanced (adj) / instantly (adv)</div><div class="vi">tiên tiến / ngay lập tức</div></div>
+                <div class="vocab-card"><div class="en">convenient (adj) / save time (v phr)</div><div class="vi">tiện lợi / tiết kiệm thời gian</div></div>
+                <div class="vocab-card"><div class="en">study materials (n phr)</div><div class="vi">tài liệu học tập</div></div>
+                <div class="vocab-card"><div class="en">passive (adj) / overuse (n)</div><div class="vi">thụ động / sự lạm dụng</div></div>
+              </div>
+              <div class="pill-card accent-cream">
+                <h3>5 Essential Grammar Linkers</h3>
+                <ul class="bullet-list" style="font-size:23px;">
+                  <li><strong>because of</strong> + noun / noun phrase &nbsp;|&nbsp; <strong>as a result,</strong> + clause (result)</li>
+                  <li><strong>in order to</strong> + base verb (purpose) &nbsp;|&nbsp; <strong>although</strong> + clause vs. <strong>despite</strong> + noun / V-ing</li>
+                </ul>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide3-dictionary.png" alt="Reading and vocabulary study" />
+              <div class="illus-caption">17 Target Items for IELTS 4.0 Writing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: QUIZ 1 - PART 1 VOCABULARY & GRAMMAR -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Quiz: Academic Vocabulary &amp; Grammar" data-quiz-id="vocabGrammar"></section>
+
+      <!-- SLIDE 5: THEORY - PROMPT ANALYSIS & BRAINSTORMING -->
+      <section class="slide slide-paper" data-title="5. Strategy: Prompt Analysis &amp; Brainstorming">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Section B · Brainstorming Strategy</div>
+          </div>
+          <div class="pill-title">Prompt Analysis: Count &amp; Compare</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-cream">
+                <h3>Method 1: Quantitative Keyword &amp; Idea Counting</h3>
+                <ul class="bullet-list">
+                  <li><strong>2 Core Topic Nouns:</strong> <em>smartphones</em>, <em>daily life</em>.</li>
+                  <li><strong>2 Question Tasks:</strong> <em>mostly positive or negative?</em> + <em>give reasons &amp; examples</em>.</li>
+                  <li><strong>1 Clear Side:</strong> Choose <em>Mostly Positive</em>.</li>
+                  <li><strong>2 Main Reasons:</strong> Body 1 (Communication) + Body 2 (Convenience).</li>
+                </ul>
+              </div>
+              <div class="pill-card accent-sage">
+                <h3>Method 2: Past vs. Present Comparison</h3>
+                <ul class="bullet-list">
+                  <li><strong>Past (Past Simple):</strong> Waited for letters, expensive landlines, heavy books.</li>
+                  <li><strong>Present (Present Simple / Continuous):</strong> Video calls, instant messages, mobile apps.</li>
+                  <li><strong>Duration (Present Perfect):</strong> <em>Over the past few decades, smartphones have become...</em></li>
+                </ul>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide5-idea.png" alt="Brainstorming ideas illustration" />
+              <div class="illus-caption">Count Exact Elements — Never Guess</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: QUIZ 2 - PROMPT ANALYSIS -->
+      <section class="slide slide-paper slide-quiz" data-title="6. Quiz: Prompt Analysis &amp; Brainstorming" data-quiz-id="promptAnalysis"></section>
+
+      <!-- SLIDE 7: THEORY - MODEL ESSAY OVERVIEW -->
+      <section class="slide slide-paper" data-title="7. Model Essay Overview (Level A2–B1)">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Section A · Full Model Essay (Target IELTS 4.0)</div>
+          </div>
+          <div class="pill-title">4-Paragraph Model Essay Structure</div>
+          <div class="essay-grid-2">
+            <div class="essay-box">
+              <span class="para-badge">1. Introduction</span>
+              <p>Over the last thirty years, smartphones and <strong>mobile technology</strong> have become a necessary part of our daily lives. <strong>Although</strong> some people worry about <strong>screen time</strong>, I believe this change is mostly positive because it improves communication and makes daily tasks much easier.</p>
+            </div>
+            <div class="essay-box">
+              <span class="para-badge">2. Body 1 (Communication)</span>
+              <p>First, mobile technology helps people <strong>stay connected</strong> with others easily. In the past, people had to wait for letters or use expensive landlines to talk to relatives far away. Now, <strong>because of</strong> <strong>advanced</strong> smartphones and fast internet, we can make video calls and send messages <strong>instantly</strong>. <strong>As a result</strong>, families and friends stay close even when they live in different countries.</p>
+            </div>
+            <div class="essay-box">
+              <span class="para-badge">3. Body 2 (Convenience)</span>
+              <p>Second, smartphones make everyday life and work very <strong>convenient</strong>. Today, people are using mobile apps to check maps, read the news, and pay bills <strong>in order to</strong> <strong>save time</strong>. For example, students can search for <strong>study materials</strong> online instead of carrying heavy books everywhere. <strong>Although</strong> spending too much time on phones can make people <strong>passive</strong> or tired, using these devices wisely brings huge benefits.</p>
+            </div>
+            <div class="essay-box">
+              <span class="para-badge">4. Conclusion</span>
+              <p>In conclusion, <strong>despite</strong> a few minor problems with <strong>overuse</strong>, I feel that the rise of mobile technology is a very positive development because it connects people and saves <strong>valuable time</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: THEORY - SECTION 1 INTRODUCTION -->
+      <section class="slide slide-paper" data-title="8. Strategy: Section 1 — Introduction">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Part 2 · Section 1 Strategy</div>
+          </div>
+          <div class="pill-title">Writing the Introduction (2 Sentences)</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-cream">
+                <h3>Key Rules for the Introduction</h3>
+                <ul class="bullet-list">
+                  <li><strong>Paraphrase the Prompt:</strong> Change <em>Over the past few decades</em> &rarr; <em>Over the last thirty years</em>; <em>essential part</em> &rarr; <em>necessary part</em>.</li>
+                  <li><strong>Use Present Perfect:</strong> <em>smartphones <strong>have become</strong>...</em></li>
+                  <li><strong>Concession + Opinion:</strong> Start with <strong>Although</strong> + negative point, then state your clear opinion (no <em>"but"</em>!).</li>
+                </ul>
+              </div>
+              <div class="pill-card">
+                <h3>P3 Template</h3>
+                <div class="formula-box">
+                  Over the last thirty years, <span class="slot">[TOPIC]</span> have become a <span class="slot">[SYNONYM]</span> of our daily lives. Although some people worry about <span class="slot">[NEGATIVE POINT]</span>, I believe this change is mostly positive because <span class="slot">[REASON 1]</span> and <span class="slot">[REASON 2]</span>.
+                </div>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide8-pen.png" alt="Pencils and writing illustration" />
+              <div class="illus-caption">Background Sentence + Clear Thesis</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: QUIZ 3 - INTRODUCTION PRACTICE -->
+      <section class="slide slide-paper slide-quiz" data-title="9. Quiz: Section 1 — Introduction Practice" data-quiz-id="sec1Intro"></section>
+
+      <!-- SLIDE 10: THEORY - SECTION 2 BODY 1 -->
+      <section class="slide slide-paper" data-title="10. Strategy: Section 2 — Body 1 (Communication)">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Part 2 · Section 2 Strategy</div>
+          </div>
+          <div class="pill-title">Body 1: Reason 1 (Communication)</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-sage">
+                <h3>Key Rules for Body 1</h3>
+                <ul class="bullet-list">
+                  <li><strong>Topic Sentence:</strong> Start with <em>First, mobile technology helps people stay connected...</em></li>
+                  <li><strong>Past Contrast:</strong> Use <em>In the past</em> + Past Simple (<em>waited for letters</em>).</li>
+                  <li><strong>Cause &amp; Result:</strong> Use <strong>because of</strong> + noun phrase (<em>advanced smartphones</em>) and <strong>As a result,</strong> + final outcome.</li>
+                </ul>
+              </div>
+              <div class="pill-card">
+                <h3>P3 Template</h3>
+                <div class="formula-box">
+                  First, mobile technology helps people <span class="slot">[MAIN IDEA 1]</span>. In the past, people <span class="slot">[PAST ACTION]</span>. Now, because of <span class="slot">[NOUN PHRASE]</span>, we can <span class="slot">[PRESENT ACTION]</span>. As a result, <span class="slot">[RESULT]</span>.
+                </div>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide10-videocall.png" alt="Video call on smartphone illustration" />
+              <div class="illus-caption">Past Letters vs. Instant Video Calls</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: QUIZ 4 - BODY 1 PRACTICE -->
+      <section class="slide slide-paper slide-quiz" data-title="11. Quiz: Section 2 — Body 1 Practice" data-quiz-id="sec2Body1"></section>
+
+      <!-- SLIDE 12: THEORY - SECTION 3 BODY 2 -->
+      <section class="slide slide-paper" data-title="12. Strategy: Section 3 — Body 2 (Convenience)">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Part 2 · Section 3 Strategy</div>
+          </div>
+          <div class="pill-title">Body 2: Reason 2 (Convenience)</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-cream">
+                <h3>Key Rules for Body 2</h3>
+                <ul class="bullet-list">
+                  <li><strong>Linker &amp; Trend:</strong> Start with <em>Second,</em> and use Present Continuous after <em>Today</em> (<em>are using</em>).</li>
+                  <li><strong>Purpose &amp; Example:</strong> Use <strong>in order to</strong> + base verb (<em>save time</em>) and give a student example (<em>study materials</em>).</li>
+                  <li><strong>Balanced Concession:</strong> Acknowledge a downside (<em>passive</em>) before concluding with huge benefits.</li>
+                </ul>
+              </div>
+              <div class="pill-card">
+                <h3>P3 Template</h3>
+                <div class="formula-box">
+                  Second, smartphones make everyday life very <span class="slot">[ADJECTIVE]</span>. Today, people are using mobile apps to <span class="slot">[EXAMPLES]</span> in order to <span class="slot">[PURPOSE]</span>. For example, students can <span class="slot">[STUDENT EXAMPLE]</span>. Although <span class="slot">[NEGATIVE SIDE]</span>, using these devices wisely brings huge benefits.
+                </div>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide12-apps.png" alt="Smartphone apps convenience illustration" />
+              <div class="illus-caption">Maps, Bills &amp; Online Study Materials</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: QUIZ 5 - BODY 2 PRACTICE -->
+      <section class="slide slide-paper slide-quiz" data-title="13. Quiz: Section 3 — Body 2 Practice" data-quiz-id="sec3Body2"></section>
+
+      <!-- SLIDE 14: THEORY - SECTION 4 CONCLUSION -->
+      <section class="slide slide-paper" data-title="14. Strategy: Section 4 — Conclusion">
+        <div class="theory-shell">
+          <div class="theory-header">
+            <div class="theory-tag">Part 2 · Section 4 Strategy</div>
+          </div>
+          <div class="pill-title">Writing the Conclusion (1 Sentence)</div>
+          <div class="theory-grid">
+            <div class="theory-col">
+              <div class="pill-card accent-rose">
+                <h3>Key Rules for the Conclusion</h3>
+                <ul class="bullet-list">
+                  <li><strong>Concluding Linker:</strong> Start with <strong>In conclusion,</strong></li>
+                  <li><strong>Use "despite" Correctly:</strong> Follow <strong>despite</strong> with a noun phrase (<em>a few minor problems with overuse</em>), NEVER a full sentence.</li>
+                  <li><strong>No New Reasons:</strong> Restate your opinion and summarize your 2 body ideas (connects people + saves valuable time).</li>
+                </ul>
+              </div>
+              <div class="pill-card">
+                <h3>P3 Template</h3>
+                <div class="formula-box">
+                  In conclusion, despite <span class="slot">[NOUN PHRASE]</span>, I feel that <span class="slot">[TOPIC]</span> is a very positive development because it <span class="slot">[REASON 1]</span> and <span class="slot">[REASON 2]</span>.
+                </div>
+              </div>
+            </div>
+            <div class="illus-frame">
+              <img src="assets/slide14-goal.png" alt="Cycle completion and goal illustration" />
+              <div class="illus-caption">Restate Opinion + Summarize 2 Reasons</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: QUIZ 6 - CONCLUSION PRACTICE -->
+      <section class="slide slide-paper slide-quiz" data-title="15. Quiz: Section 4 — Conclusion Practice" data-quiz-id="sec4Conclusion"></section>
+
+      <!-- SLIDE 16: QUIZ 7 - PART 3 EXTRA PRACTICE -->
+      <section class="slide slide-paper slide-quiz" data-title="16. Consolidation: Extra Vocabulary &amp; Grammar" data-quiz-id="extraPractice"></section>
+
+    </div>
+  </div>
+
+  <nav class="deck-nav" aria-label="Slide Navigation">
+    <button type="button" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 16</span>
+    <button type="button" onclick="changeSlide(1)">Next ➡️</button>
+  </nav>
+
+  <script>
+    const PROMPT_HTML = `
+      <h4>Essay Prompt (GCED-2 Final Exam)</h4>
+      <p class="tip-line">Hover over highlighted words for Vietnamese meanings.</p>
+      <p>Over the past few decades, smartphones and <span class="vocab-hover" data-meaning="công nghệ di động"><strong>mobile technology</strong></span> have become an <span class="vocab-hover" data-meaning="phần thiết yếu"><strong>essential part</strong></span> of daily life. Do you think this is a mostly positive or negative development? Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>
+    `;
+
+    const FULL_GLOSSARY_HTML = `
+      <h4>Target Glossary (A2–B1)</h4>
+      <div class="glossary-item"><b>essential part (n phr):</b> phần thiết yếu</div>
+      <div class="glossary-item"><b>mobile technology (n phr):</b> công nghệ di động</div>
+      <div class="glossary-item"><b>screen time (n phr):</b> thời gian sử dụng thiết bị điện tử</div>
+      <div class="glossary-item"><b>stay connected (v phr):</b> giữ liên lạc</div>
+      <div class="glossary-item"><b>advanced (adj):</b> tiên tiến, hiện đại</div>
+      <div class="glossary-item"><b>instantly (adv):</b> ngay lập tức</div>
+      <div class="glossary-item"><b>convenient (adj):</b> tiện lợi</div>
+      <div class="glossary-item"><b>save time (v phr):</b> tiết kiệm thời gian</div>
+      <div class="glossary-item"><b>study materials (n phr):</b> tài liệu học tập</div>
+      <div class="glossary-item"><b>passive (adj):</b> thụ động</div>
+      <div class="glossary-item"><b>overuse (n):</b> sự lạm dụng, sử dụng quá mức</div>
+      <div class="glossary-item"><b>valuable time (n phr):</b> thời gian quý báu</div>
+      <div class="glossary-item"><b>because of (prep):</b> bởi vì (+ danh từ/cụm danh từ)</div>
+      <div class="glossary-item"><b>as a result (adv phr):</b> kết quả là</div>
+      <div class="glossary-item"><b>in order to (conj phr):</b> để mà (+ động từ nguyên mẫu)</div>
+      <div class="glossary-item"><b>although (conj):</b> mặc dù (+ mệnh đề)</div>
+      <div class="glossary-item"><b>despite (prep):</b> mặc dù (+ danh từ/V-ing)</div>
+    `;
+
+    const CONTEXTUAL_PASSAGE_HTML = `
+      <h4>Contextual Passage Reference</h4>
+      <p class="tip-line">Hover over any highlighted word to see its Vietnamese meaning.</p>
+      <p>Over the past few decades, <span class="vocab-hover" data-meaning="công nghệ di động"><strong>mobile technology</strong></span> has become an <span class="vocab-hover" data-meaning="phần thiết yếu"><strong>essential part</strong></span> of modern life. In the past, people could not <span class="vocab-hover" data-meaning="giữ liên lạc"><strong>stay connected</strong></span> easily, so they waited days for letters. Today, <span class="vocab-hover" data-meaning="bởi vì (+ cụm danh từ)"><strong>because of</strong></span> <span class="vocab-hover" data-meaning="tiên tiến, hiện đại"><strong>advanced</strong></span> smartphones, we send messages <span class="vocab-hover" data-meaning="ngay lập tức"><strong>instantly</strong></span>. <span class="vocab-hover" data-meaning="kết quả là"><strong>As a result</strong></span>, distance is no longer a problem. Moreover, mobile apps make daily tasks very <span class="vocab-hover" data-meaning="tiện lợi"><strong>convenient</strong></span>. People use maps and online banking <span class="vocab-hover" data-meaning="để mà (+ V nguyên mẫu)"><strong>in order to</strong></span> <span class="vocab-hover" data-meaning="tiết kiệm thời gian"><strong>save time</strong></span>. Students also read <span class="vocab-hover" data-meaning="tài liệu học tập"><strong>study materials</strong></span> on their phones. <span class="vocab-hover" data-meaning="mặc dù (+ mệnh đề)"><strong>Although</strong></span> too much <span class="vocab-hover" data-meaning="thời gian dùng thiết bị"><strong>screen time</strong></span> can make users <span class="vocab-hover" data-meaning="thụ động"><strong>passive</strong></span>, <span class="vocab-hover" data-meaning="mặc dù (+ danh từ/V-ing)"><strong>despite</strong></span> the risk of <span class="vocab-hover" data-meaning="sự lạm dụng"><strong>overuse</strong></span>, smartphones help us protect our <span class="vocab-hover" data-meaning="thời gian quý báu"><strong>valuable time</strong></span>.</p>
+    `;
+
+    const MODEL_ESSAY_HTML = `
+      <h4>Model Essay (A2–B1 / Target IELTS 4.0)</h4>
+      <p><b>Introduction:</b> Over the last thirty years, smartphones and <span class="vocab-hover" data-meaning="công nghệ di động"><strong>mobile technology</strong></span> have become a necessary part of our daily lives. <span class="vocab-hover" data-meaning="mặc dù (+ mệnh đề)"><strong>Although</strong></span> some people worry about <span class="vocab-hover" data-meaning="thời gian dùng thiết bị"><strong>screen time</strong></span>, I believe this change is mostly positive because it improves communication and makes daily tasks much easier.</p>
+      <p><b>Body 1:</b> First, mobile technology helps people <span class="vocab-hover" data-meaning="giữ liên lạc"><strong>stay connected</strong></span> with others easily. In the past, people had to wait for letters or use expensive landlines to talk to relatives far away. Now, <span class="vocab-hover" data-meaning="bởi vì"><strong>because of</strong></span> <span class="vocab-hover" data-meaning="tiên tiến"><strong>advanced</strong></span> smartphones and fast internet, we can make video calls and send messages <span class="vocab-hover" data-meaning="ngay lập tức"><strong>instantly</strong></span>. <span class="vocab-hover" data-meaning="kết quả là"><strong>As a result</strong></span>, families and friends stay close even when they live in different countries.</p>
+      <p><b>Body 2:</b> Second, smartphones make everyday life and work very <span class="vocab-hover" data-meaning="tiện lợi"><strong>convenient</strong></span>. Today, people are using mobile apps to check maps, read the news, and pay bills <span class="vocab-hover" data-meaning="để mà"><strong>in order to</strong></span> <span class="vocab-hover" data-meaning="tiết kiệm thời gian"><strong>save time</strong></span>. For example, students can search for <span class="vocab-hover" data-meaning="tài liệu học tập"><strong>study materials</strong></span> online instead of carrying heavy books everywhere. Although spending too much time on phones can make people <span class="vocab-hover" data-meaning="thụ động"><strong>passive</strong></span> or tired, using these devices wisely brings huge benefits.</p>
+      <p><b>Conclusion:</b> In conclusion, <span class="vocab-hover" data-meaning="mặc dù (+ danh từ)"><strong>despite</strong></span> a few minor problems with <span class="vocab-hover" data-meaning="sự lạm dụng"><strong>overuse</strong></span>, I feel that the rise of mobile technology is a very positive development because it connects people and saves <span class="vocab-hover" data-meaning="thời gian quý báu"><strong>valuable time</strong></span>.</p>
+    `;
+
+    const QUIZZES = {
+      vocabGrammar: {
+        title: 'Part 1: Academic Vocabulary & Grammar',
+        tabs: [
+          { label: 'P1: Contextual Passage', html: CONTEXTUAL_PASSAGE_HTML },
+          { label: 'P2: Target Glossary', html: FULL_GLOSSARY_HTML },
+          {
+            label: 'P3: Grammar Clues',
+            html: `
+              <h4>Grammar &amp; Usage Rules</h4>
+              <div class="glossary-item"><b>in order to</b> + base verb (e.g., <i>in order to save</i>)</div>
+              <div class="glossary-item"><b>because of</b> + noun / noun phrase (e.g., <i>because of advanced technology</i>)</div>
+              <div class="glossary-item"><b>although</b> + full clause (subject + verb)</div>
+              <div class="glossary-item"><b>despite</b> + noun phrase / V-ing (no full clause)</div>
+              <div class="glossary-item"><b>As a result,</b> starts a sentence or follows a semicolon to show result.</div>
+            `
+          }
+        ],
+        items: [
+          // Set 1: Matching
+          {
+            type: 'match',
+            badge: 'Level 1 · Match (Set 1)',
+            step: 'Set 1: Basic Meaning',
+            question: 'Match each English word or phrase to its Vietnamese meaning.',
+            pairs: [
+              { left: 'essential part', right: 'phần thiết yếu' },
+              { left: 'stay connected', right: 'giữ liên lạc' },
+              { left: 'convenient', right: 'tiện lợi' },
+              { left: 'save time', right: 'tiết kiệm thời gian' },
+              { left: 'overuse', right: 'sự lạm dụng' }
+            ],
+            clue: '"Essential" = very necessary. "Convenient" = easy and quick to use. "Over-" = too much.'
+          },
+          // Set 2: MCQ (5 items)
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ (Set 2)',
+            step: 'Set 2: Word & Grammar Usage (1/5)',
+            question: 'Smartphones have become an [_____] part of daily life.',
+            options: ['essential', 'passive', 'nervous'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ (Set 2)',
+            step: 'Set 2: Word & Grammar Usage (2/5)',
+            question: 'We use mobile apps [_____] save time every day.',
+            options: ['in order to', 'because of', 'despite'],
+            answer: 0,
+            clue: 'Use "in order to" before a base verb (save).'
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ (Set 2)',
+            step: 'Set 2: Word & Grammar Usage (3/5)',
+            question: '[_____] advanced technology, people can talk face-to-face online.',
+            options: ['Because of', 'Although', 'As a result'],
+            answer: 0,
+            clue: 'Use "because of" before a noun phrase (advanced technology).'
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ (Set 2)',
+            step: 'Set 2: Word & Grammar Usage (4/5)',
+            question: '[_____] smartphones are useful, too much screen time is bad for your eyes.',
+            options: ['Although', 'Despite', 'In order to'],
+            answer: 0,
+            clue: 'Use "although" before a full clause (subject + verb).'
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ (Set 2)',
+            step: 'Set 2: Word & Grammar Usage (5/5)',
+            question: 'People send messages quickly. [_____], communication is much easier now.',
+            options: ['As a result', 'Because of', 'Although'],
+            answer: 0,
+            clue: 'Use "As a result" at the start of a new sentence to show a result.'
+          },
+          // Set 3: Fill-in the Gap (5 items)
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks (Set 3)',
+            step: 'Set 3: Word Bank — [advanced, instantly, passive, screen time, study materials]',
+            question: 'Complete the sentence: "Modern smartphones have [_____] features like touch screens and fast internet."',
+            answers: ['advanced']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks (Set 3)',
+            step: 'Set 3: Word Bank — [advanced, instantly, passive, screen time, study materials]',
+            question: 'Complete the sentence: "With a good internet connection, you can send emails [_____]."',
+            answers: ['instantly'],
+            clue: 'Use an adverb (-ly) to describe how fast you send emails.'
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks (Set 3)',
+            step: 'Set 3: Word Bank — [advanced, instantly, passive, screen time, study materials]',
+            question: 'Complete the sentence: "Students can download [_____] from the internet for free."',
+            answers: ['study materials'],
+            clue: 'Use a plural noun phrase for things students read and learn from.'
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks (Set 3)',
+            step: 'Set 3: Word Bank — [advanced, instantly, passive, screen time, study materials]',
+            question: 'Complete the sentence: "Parents should limit [_____] so children play outside more."',
+            answers: ['screen time']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks (Set 3)',
+            step: 'Set 3: Word Bank — [advanced, instantly, passive, screen time, study materials]',
+            question: 'Complete the sentence: "Watching videos all day makes students [_____] learners."',
+            answers: ['passive'],
+            clue: 'Use an adjective after "makes students" to describe inactive behavior.'
+          },
+          // Set 4: Sentence Rewrite (5 items, Open-ended with Sample)
+          {
+            type: 'open',
+            badge: 'Level 4 · Sentence Rewrite (Set 4)',
+            step: 'Set 4: Sentence Rewrite (1/5)',
+            question: 'Rewrite using (BECAUSE OF): "Smartphones are convenient, so people use them every day."',
+            sample: 'People use smartphones every day because of their convenience.',
+            clue: 'Change the adjective "convenient" to the noun "convenience" after "because of".'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Sentence Rewrite (Set 4)',
+            step: 'Set 4: Sentence Rewrite (2/5)',
+            question: 'Rewrite using (IN ORDER TO): "People use mobile maps because they want to find locations fast."',
+            sample: 'People use mobile maps in order to find locations fast.',
+            clue: 'Replace "because they want to" with "in order to".'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Sentence Rewrite (Set 4)',
+            step: 'Set 4: Sentence Rewrite (3/5)',
+            question: 'Rewrite using (ALTHOUGH): "Smartphones have many benefits, but overuse causes health problems."',
+            sample: 'Although smartphones have many benefits, overuse causes health problems.'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Sentence Rewrite (Set 4)',
+            step: 'Set 4: Sentence Rewrite (4/5)',
+            question: 'Rewrite using (DESPITE): "He had a busy schedule, yet he stayed connected with his family."',
+            sample: 'Despite his busy schedule, he stayed connected with his family.',
+            clue: 'Change "he had a busy schedule" into the noun phrase "his busy schedule" after "despite".'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Sentence Rewrite (Set 4)',
+            step: 'Set 4: Sentence Rewrite (5/5)',
+            question: 'Rewrite using (AS A RESULT): "The internet is very fast. Therefore, students find information easily."',
+            sample: 'The internet is very fast; as a result, students find information easily.'
+          }
+        ]
+      },
+
+      promptAnalysis: {
+        title: 'Section B: Prompt Analysis & Brainstorming',
+        tabs: [
+          { label: 'P1: Essay Prompt', html: PROMPT_HTML },
+          { label: 'P2: Target Glossary', html: FULL_GLOSSARY_HTML },
+          {
+            label: 'P3: Brainstorming Clues',
+            html: `
+              <h4>Prompt Analysis Clues</h4>
+              <div class="glossary-item">• Look at the first sentence of the prompt to find the two main nouns.</div>
+              <div class="glossary-item">• Look at the question mark to find your main task.</div>
+              <div class="glossary-item">• Write one reason per body paragraph to keep your essay clear and simple.</div>
+              <div class="glossary-item">• Use Past Simple for finished past actions and Present Perfect for actions starting in the past until now.</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 1: Count the main topic words in the prompt.',
+            question: 'Select the two main topic words from the prompt.',
+            options: ['smartphones and daily life', 'books and schools', 'cars and travel'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 2: Identify the exact question type.',
+            question: 'Choose what the prompt asks you to decide.',
+            options: [
+              'Whether the change is mostly positive or negative',
+              'How to build a new smartphone',
+              'Why smartphones are expensive'
+            ],
+            answer: 0
+          },
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Step 3: Fix your essay structure using numbers.',
+            question: 'Match each paragraph to its exact job.',
+            pairs: [
+              { left: 'Introduction', right: 'State your opinion clearly' },
+              { left: 'Body 1', right: 'Give Reason 1 (Communication)' },
+              { left: 'Body 2', right: 'Give Reason 2 (Convenience)' },
+              { left: 'Conclusion', right: 'Repeat your opinion in new words' }
+            ]
+          },
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Step 4: Choose the correct verb tenses for the essay.',
+            question: 'Match each time phrase to its correct verb tense.',
+            pairs: [
+              { left: 'Over the past few decades', right: 'Present Perfect (have become)' },
+              { left: 'In the past', right: 'Past Simple (had to wait)' },
+              { left: 'Today / Now', right: 'Present Simple / Present Continuous (can make / are using)' }
+            ]
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill in the Blanks',
+            step: 'Step 5: Check your plan before writing.',
+            question: 'Complete the essay plan with the missing numbers: "Write [_____] clear opinion in the introduction and give [_____] main reasons in the body paragraphs."',
+            blanks: [
+              { answers: ['1', 'one'], width: 90 },
+              { answers: ['2', 'two'], width: 90 }
+            ]
+          }
+        ]
+      },
+
+      sec1Intro: {
+        title: 'Section 1: Introduction Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Introduction Vocabulary</h4>
+              <div class="glossary-item"><b>essential part:</b> phần thiết yếu</div>
+              <div class="glossary-item"><b>necessary part:</b> phần cần thiết (paraphrase)</div>
+              <div class="glossary-item"><b>screen time:</b> thời gian sử dụng thiết bị</div>
+              <div class="glossary-item"><b>mostly positive:</b> phần lớn là tích cực</div>
+              <div class="glossary-item"><b>daily tasks:</b> công việc hàng ngày</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Introduction Template</h4>
+              <p>Over the last thirty years, <strong>[TOPIC]</strong> have become a <strong>[SYNONYM]</strong> of our daily lives. Although some people worry about <strong>[NEGATIVE POINT]</strong>, I believe this change is mostly positive because <strong>[REASON 1]</strong> and <strong>[REASON 2]</strong>.</p>
+              <p class="tip-line">Clues: Do not use "but" when the sentence already starts with "Although". Put the background sentence first and your opinion sentence second.</p>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 1: Paraphrase "essential part" from the prompt.',
+            question: 'Choose the best phrase to replace "essential part".',
+            options: ['necessary part', 'boring part', 'expensive part'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 2: Select the correct verb tense for "Over the last thirty years".',
+            question: 'Choose the correct verb form: "Over the last thirty years, smartphones [_____] very popular."',
+            options: ['have become', 'became', 'are becoming'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 3: Add a concession clause using "Although".',
+            question: 'Complete the sentence correctly: "Although some people worry about screen time, [_____]."',
+            options: [
+              'I believe this change is mostly positive.',
+              'but I believe this change is mostly positive.',
+              'so I believe this change is mostly positive.'
+            ],
+            answer: 0,
+            clue: 'Do not use "but" when the sentence already starts with "Although".'
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 · Reorder',
+            step: 'Step 4: Order the parts of the Introduction.',
+            question: 'Arrange the segments in the correct order.',
+            correctOrder: [
+              'Over the last thirty years, smartphones have become a necessary part of our daily lives.',
+              'Although some people worry about screen time,',
+              'I believe this change is mostly positive',
+              'because it improves communication and makes daily tasks easier.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Open-ended',
+            step: 'Step 5: Write your own Introduction.',
+            question: 'Write a 2-sentence Introduction using the P3 Template and your own words.',
+            sample: 'Over the last thirty years, smartphones and mobile technology have become a necessary part of our daily lives. Although some people worry about screen time, I believe this change is mostly positive because it improves communication and makes daily tasks much easier.'
+          }
+        ]
+      },
+
+      sec2Body1: {
+        title: 'Section 2: Body 1 (Communication)',
+        tabs: [
+          { label: 'P1: Prompt', html: PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 1 Vocabulary</h4>
+              <div class="glossary-item"><b>stay connected:</b> giữ liên lạc</div>
+              <div class="glossary-item"><b>advanced:</b> tiên tiến, hiện đại</div>
+              <div class="glossary-item"><b>instantly:</b> ngay lập tức</div>
+              <div class="glossary-item"><b>because of:</b> bởi vì (+ cụm danh từ)</div>
+              <div class="glossary-item"><b>as a result:</b> kết quả là</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Body 1 Template</h4>
+              <p>First, mobile technology helps people <strong>[MAIN IDEA 1]</strong>. In the past, people <strong>[PAST ACTION]</strong>. Now, because of <strong>[NOUN PHRASE]</strong>, we can <strong>[PRESENT ACTION]</strong>. As a result, <strong>[RESULT]</strong>.</p>
+              <p class="tip-line">Clues: Start Body 1 with "First,". Use Past Simple ("waited") after "In the past". Put a noun phrase after "because of".</p>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 1: Start Body 1 with a clear topic sentence.',
+            question: 'Choose the best opening sentence for Body 1.',
+            options: [
+              'First, mobile technology helps people stay connected with others easily.',
+              'In conclusion, smartphones are very good for communication.',
+              'For example, my friend uses a phone every day.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 2: Use Past Simple for past habits.',
+            question: 'Choose the correct verb for "In the past": "In the past, people [_____] for letters."',
+            options: ['waited', 'wait', 'have waited'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 3: Connect cause and noun phrase with "because of".',
+            question: 'Select the correct phrase after "because of": "Now, because of [_____], we can make video calls."',
+            options: ['advanced smartphones', 'smartphones are advanced', 'they advance'],
+            answer: 0
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 · Reorder',
+            step: 'Step 4: Show the final result using "As a result".',
+            question: 'Order the segments to form the result sentence.',
+            correctOrder: [
+              'As a result,',
+              'families and friends',
+              'stay close',
+              'even in different countries.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Open-ended',
+            step: 'Step 5: Write your own Body 1 paragraph.',
+            question: 'Write Body 1 (3–4 sentences) explaining how smartphones improve communication using the P3 Template.',
+            sample: 'First, mobile technology helps people stay connected with others easily. In the past, people had to wait for letters or use expensive landlines to talk to relatives far away. Now, because of advanced smartphones and fast internet, we can make video calls and send messages instantly. As a result, families and friends stay close even when they live in different countries.'
+          }
+        ]
+      },
+
+      sec3Body2: {
+        title: 'Section 3: Body 2 (Convenience)',
+        tabs: [
+          { label: 'P1: Prompt', html: PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 2 Vocabulary</h4>
+              <div class="glossary-item"><b>convenient:</b> tiện lợi</div>
+              <div class="glossary-item"><b>in order to:</b> để mà (+ V nguyên mẫu)</div>
+              <div class="glossary-item"><b>save time:</b> tiết kiệm thời gian</div>
+              <div class="glossary-item"><b>study materials:</b> tài liệu học tập</div>
+              <div class="glossary-item"><b>passive:</b> thụ động</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Body 2 Template</h4>
+              <p>Second, smartphones make everyday life very <strong>[ADJECTIVE]</strong>. Today, people are using mobile apps to <strong>[EXAMPLES]</strong> in order to <strong>[PURPOSE]</strong>. For example, students can <strong>[STUDENT EXAMPLE]</strong>. Although <strong>[NEGATIVE SIDE]</strong>, using these devices wisely brings huge benefits.</p>
+              <p class="tip-line">Clues: Use Present Continuous ("are using") after "Today". Always use a base verb ("save") after "in order to".</p>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 1: Introduce Reason 2 with a linking word.',
+            question: 'Choose the correct linker to start Body 2.',
+            options: ['Second,', 'First,', 'Finally,'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 2: Use Present Continuous for current trends.',
+            question: 'Complete the sentence: "Today, people [_____] mobile apps to check maps and pay bills."',
+            options: ['are using', 'used', 'use to'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 3: Express purpose with "in order to".',
+            question: 'Choose the correct verb form after "in order to": "People use online banking in order to [_____] time."',
+            options: ['save', 'saving', 'saved'],
+            answer: 0
+          },
+          {
+            type: 'match',
+            badge: 'Level 1 · Match',
+            step: 'Step 4: Add a balanced concession sentence.',
+            question: 'Match the two halves of each sentence correctly.',
+            pairs: [
+              {
+                left: 'Although spending too much time on phones can make people passive,',
+                right: 'using these devices wisely brings huge benefits.'
+              },
+              {
+                left: 'Students can read study materials online',
+                right: 'instead of carrying heavy books.'
+              }
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Open-ended',
+            step: 'Step 5: Write your own Body 2 paragraph.',
+            question: 'Write Body 2 (3–4 sentences) about daily convenience and give one example using the P3 Template.',
+            sample: 'Second, smartphones make everyday life and work very convenient. Today, people are using mobile apps to check maps, read the news, and pay bills in order to save time. For example, students can search for study materials online instead of carrying heavy books everywhere. Although spending too much time on phones can make people passive or tired, using these devices wisely brings huge benefits.'
+          }
+        ]
+      },
+
+      sec4Conclusion: {
+        title: 'Section 4: Conclusion Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Conclusion Vocabulary</h4>
+              <div class="glossary-item"><b>despite:</b> mặc dù (+ danh từ / V-ing)</div>
+              <div class="glossary-item"><b>overuse:</b> sự lạm dụng</div>
+              <div class="glossary-item"><b>positive development:</b> sự phát triển tích cực</div>
+              <div class="glossary-item"><b>valuable time:</b> thời gian quý báu</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Conclusion Template</h4>
+              <p>In conclusion, despite <strong>[NOUN PHRASE]</strong>, I feel that <strong>[TOPIC]</strong> is a very positive development because it <strong>[REASON 1]</strong> and <strong>[REASON 2]</strong>.</p>
+              <p class="tip-line">Clues: "Despite" must be followed by a noun phrase, not a full sentence. Do not add new reasons in the Conclusion.</p>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 1: Choose the correct concluding linker.',
+            question: 'Select the best phrase to start the final paragraph.',
+            options: ['In conclusion,', 'First of all,', 'For instance,'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 2: Use "despite" with a noun phrase.',
+            question: 'Choose the correct phrase to follow "despite": "In conclusion, despite [_____], mobile technology is very helpful."',
+            options: [
+              'a few minor problems with overuse',
+              'there are a few minor problems',
+              'it has minor problems'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 · MCQ',
+            step: 'Step 3: Restate your opinion clearly.',
+            question: 'Complete the sentence: "I feel that the rise of mobile technology is a [_____]."',
+            options: [
+              'very positive development',
+              'mostly negative problem',
+              'bad habit for everyone'
+            ],
+            answer: 0
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 · Reorder',
+            step: 'Step 4: Order the complete Conclusion sentence.',
+            question: 'Put the parts in the correct order.',
+            correctOrder: [
+              'In conclusion, despite a few minor problems with overuse,',
+              'I feel that the rise of mobile technology',
+              'is a very positive development',
+              'because it connects people and saves valuable time.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 · Open-ended',
+            step: 'Step 5: Write your own Conclusion.',
+            question: 'Write a 1-sentence Conclusion summarizing your opinion and two main reasons.',
+            sample: 'In conclusion, despite a few minor problems with overuse, I feel that the rise of mobile technology is a very positive development because it connects people and saves valuable time.'
+          }
+        ]
+      },
+
+      extraPractice: {
+        title: 'Part 3: Extra Vocabulary & Grammar Practice',
+        tabs: [
+          { label: 'P1: Model Essay', html: MODEL_ESSAY_HTML },
+          { label: 'P2: Target Glossary', html: FULL_GLOSSARY_HTML },
+          {
+            label: 'P3: Exercise Guide',
+            html: `
+              <h4>Part 3 Instructions</h4>
+              <div class="glossary-item"><b>Exercise 1 (1–5):</b> Complete each sentence using one word from: <i>[essential, although, become, positive, screen]</i>.</div>
+              <div class="glossary-item"><b>Exercise 2 (6–10):</b> Complete the second sentence using <b>2 to 5 words</b> including the capitalized keyword.</div>
+              <div class="glossary-item"><b>Exercise 3 (11–15):</b> Complete the second sentence using <b>2 to 5 words</b> including the capitalized keyword.</div>
+            `
+          }
+        ],
+        items: [
+          // Exercise 1: Introduction Practice (5)
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill (Ex 1)',
+            step: 'Exercise 1: Introduction — Box: [essential, although, become, positive, screen]',
+            question: 'Complete the sentence: "Over the past few decades, smartphones have [_____] very important in daily life."',
+            answers: ['become']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill (Ex 1)',
+            step: 'Exercise 1: Introduction — Box: [essential, although, become, positive, screen]',
+            question: 'Complete the sentence: "Mobile phones are now an [_____] tool for work and study."',
+            answers: ['essential']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill (Ex 1)',
+            step: 'Exercise 1: Introduction — Box: [essential, although, become, positive, screen]',
+            question: 'Complete the sentence: "[_____] some people dislike technology, it helps us in many ways."',
+            answers: ['although']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill (Ex 1)',
+            step: 'Exercise 1: Introduction — Box: [essential, although, become, positive, screen]',
+            question: 'Complete the sentence: "Parents often worry about their children\'s daily [_____] time."',
+            answers: ['screen']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Fill (Ex 1)',
+            step: 'Exercise 1: Introduction — Box: [essential, although, become, positive, screen]',
+            question: 'Complete the sentence: "Overall, I believe this technological change is mostly [_____]."',
+            answers: ['positive']
+          },
+          // Exercise 2: Body Paragraphs Practice (5)
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 2)',
+            step: 'Exercise 2: Body Paragraphs (2–5 words, use capitalized word)',
+            question: 'People can talk to distant friends immediately because smartphones are advanced. (BECAUSE OF) → "People can talk to distant friends immediately [_____] smartphones."',
+            answers: ['because of advanced']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 2)',
+            step: 'Exercise 2: Body Paragraphs (2–5 words, use capitalized word)',
+            question: 'Families stay close because video calls are free and fast. (AS A RESULT) → "Video calls are free and fast; [_____] stay close."',
+            answers: ['as a result, families', 'as a result families']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 2)',
+            step: 'Exercise 2: Body Paragraphs (2–5 words, use capitalized word)',
+            question: 'Students use online apps because they want to save time. (IN ORDER TO) → "Students use online apps [_____] time."',
+            answers: ['in order to save']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 2)',
+            step: 'Exercise 2: Body Paragraphs (2–5 words, use capitalized word)',
+            question: 'Smartphones are very helpful, even though they can make users passive. (ALTHOUGH) → "[_____] make users passive, they are very helpful."',
+            answers: ['although smartphones can']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 2)',
+            step: 'Exercise 2: Body Paragraphs (2–5 words, use capitalized word)',
+            question: 'People read e-books on phones so they do not carry heavy books. (INSTEAD OF) → "People read e-books on phones [_____] heavy books."',
+            answers: ['instead of carrying']
+          },
+          // Exercise 3: Conclusion Practice (5)
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 3)',
+            step: 'Exercise 3: Conclusion (2–5 words, use capitalized word)',
+            question: 'Although people sometimes overuse phones, technology brings great benefits. (DESPITE) → "[_____] of phones, technology brings great benefits."',
+            answers: ['despite the overuse']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 3)',
+            step: 'Exercise 3: Conclusion (2–5 words, use capitalized word)',
+            question: 'To sum up, mobile technology is a good change for society. (CONCLUSION) → "[_____] technology is a good change for society."',
+            answers: ['in conclusion, mobile', 'in conclusion mobile']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 3)',
+            step: 'Exercise 3: Conclusion (2–5 words, use capitalized word)',
+            question: 'Smartphones help us protect our important time every day. (VALUABLE) → "Smartphones help us save [_____] every day."',
+            answers: ['our valuable time']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 3)',
+            step: 'Exercise 3: Conclusion (2–5 words, use capitalized word)',
+            question: 'In my opinion, smartphones improve how people communicate. (FEEL) → "[_____] smartphones improve how people communicate."',
+            answers: ['i feel that']
+          },
+          {
+            type: 'fill',
+            badge: 'Level 3 · Transformation (Ex 3)',
+            step: 'Exercise 3: Conclusion (2–5 words, use capitalized word)',
+            question: 'Even though there are small problems, I support mobile technology. (DESPITE) → "[_____], I support mobile technology."',
+            answers: ['despite small problems']
+          }
+        ]
+      }
+    };
+
+    const quizStates = {};
+    let vocabHoverEnabled = true;
+    let activeChipEl = null;
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz[data-quiz-id]').forEach((slideEl) => {
+        const qid = slideEl.dataset.quizId;
+        const data = QUIZZES[qid];
+        if (!data) return;
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+        renderQuiz(slideEl, qid, data);
+      });
+    }
+
+    function renderQuiz(slideEl, qid, data) {
+      const state = quizStates[qid];
+      const total = data.items.length;
+      const item = data.items[state.qIndex];
+
+      if (!slideEl.dataset.shellBuilt) {
+        slideEl.dataset.shellBuilt = '1';
+        slideEl.innerHTML = `
+          <div class="quiz-content">
+            <div class="qz-topbar">
+              <div class="qz-topbar-left">
+                <span class="qz-badge" id="badge-${qid}"></span>
+                <span class="qz-type-badge" id="type-${qid}"></span>
+              </div>
+              <div class="qz-title-nav">
+                <button class="qz-nav-arrow" id="prev-${qid}" onclick="stepQuiz('${qid}', -1)">⬅️</button>
+                <div class="qz-title-pill">${data.title}</div>
+                <button class="qz-nav-arrow" id="next-${qid}" onclick="stepQuiz('${qid}', 1)">➡️</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <button class="hover-toggle-btn ${vocabHoverEnabled ? 'is-on' : ''}" data-role="hover-toggle" onclick="toggleVocabHover()">${vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF'}</button>
+                <div class="qz-score-pill" id="score-${qid}"></div>
+              </div>
+            </div>
+            <div class="qz-main">
+              <div class="qz-left-pane">
+                <div class="qz-tabs" id="tabs-${qid}"></div>
+                <div class="qz-pane-body" id="pane-body-${qid}"></div>
+              </div>
+              <div class="qz-right-pane">
+                <div class="qz-question-box">
+                  <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                  <div class="qz-q-step" id="qstep-${qid}"></div>
+                  <div class="qz-q-text" id="qtext-${qid}"></div>
+                </div>
+                <div class="qz-answer-area" id="ans-area-${qid}"></div>
+              </div>
+            </div>
+            <div class="qz-bottombar">
+              <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById(`badge-${qid}`).textContent = `${state.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`score-${qid}`).textContent = `Score: ${state.score}/${total}`;
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === state.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`)
+        .join('');
+      document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[state.tabIndex].html;
+      document.getElementById(`qcounter-${qid}`).textContent = `Question ${state.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).textContent = item.question;
+
+      const clueHtml = item.clue ? `<div class="clue-pill">💡 Clue: ${item.clue}</div>` : '';
+      document.getElementById(`ans-area-${qid}`).innerHTML = `${renderQuestionBody(qid, item)}${clueHtml}<div class="qz-feedback" id="fb-${qid}"></div>`;
+      document.getElementById(`prev-${qid}`).disabled = state.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = state.qIndex === total - 1;
+
+      bindQuestionEvents(qid, state.qIndex, item);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderQuestionBody(qid, item) {
+      if (item.type === 'mcq') {
+        return `<div class="qz-options-stack">${item.options.map((opt, i) => `<button class="qz-opt-btn tone-${i % 4}" data-opt="${i}"><span class="opt-num">${i + 1}</span><span>${opt}</span></button>`).join('')}</div>`;
+      }
+
+      if (item.type === 'fill') {
+        const quotedMatch = item.question.match(/"([^"]+)"/);
+        const sentence = quotedMatch ? quotedMatch[1] : item.question;
+        let blankIdx = 0;
+        const inlineHtml = sentence.replace(/\[\s*_{3,}\s*\]|_{3,}/g, () => {
+          const spec = item.blanks ? item.blanks[blankIdx] : { answers: item.answers };
+          const sampleAns = (spec && spec.answers && spec.answers[0]) || '';
+          const widthPx = (spec && spec.width) || Math.max(170, sampleAns.length * 16 + 44);
+          const id = `fill-${qid}-${blankIdx}`;
+          blankIdx += 1;
+          return `<input type="text" class="inline-blank-input" id="${id}" data-blank-idx="${blankIdx - 1}" style="width:${widthPx}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFill('${qid}')" />`;
+        });
+        return `<div class="inline-fill-box">${inlineHtml}</div><button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFill('${qid}')">Check Answer</button>`;
+      }
+
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map((p) => p.right)].sort(() => 0.5 - Math.random());
+        return `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:10px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${escapeAttr(txt)}" ondragstart="onMatchDragStart(event, '${qid}', ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch('${qid}')">Check Matches</button>
+        `;
+      }
+
+      if (item.type === 'reorder') {
+        const shuffled = [...item.correctOrder].sort(() => 0.5 - Math.random());
+        return `
+          <div class="reorder-target" id="order-target-${qid}" ondragover="onReorderDragOver(event, this)" ondragleave="onReorderDragLeave(this)" ondrop="onReorderDrop(event, '${qid}')">
+            <span class="reorder-placeholder">Drag or click segments below in the right order</span>
+          </div>
+          <div class="chip-bank" id="order-bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${escapeAttr(txt)}" ondragstart="onReorderDragStart(event, '${qid}', 'bank', ${i})" onclick="moveOrderChip('${qid}', ${i})"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkReorder('${qid}')">Check Order</button>
+        `;
+      }
+
+      if (item.type === 'open') {
+        return `
+          <textarea class="open-textarea" id="open-${qid}" maxlength="1000" placeholder="Type your response here..." oninput="updateOpenCounter('${qid}')"></textarea>
+          <div class="open-meta-row">
+            <button class="qz-btn-action" onclick="compareOpenSample('${qid}')">Compare with Sample</button>
+            <span class="char-counter" id="counter-${qid}">0 / 1000</span>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function bindQuestionEvents(qid, idx, item) {
+      activeChipEl = null;
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+      if (item.type === 'mcq') {
+        area.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(qid, idx, 'Correct!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Incorrect. Correct answer: ${item.options[item.answer]}`);
+            }
+          });
+        });
+      }
+    }
+
+    // Match Drag & Drop + Click Fallback
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+    function onMatchDragStart(e, qid, chipIdx) { e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'match', qid, chipIdx })); }
+    function onSlotDragOver(e, slotEl) { e.preventDefault(); slotEl.classList.add('drag-over'); }
+    function onSlotDragLeave(slotEl) { slotEl.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, slotEl) {
+      e.preventDefault(); slotEl.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (payload.kind !== 'match' || payload.qid !== qid) return;
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) { activeChipEl = chip; assignSlot(qid, slotIdx); }
+      } catch (_) {}
+    }
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip; delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val; slot.dataset.val = val; slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip'); activeChipEl.classList.add('used'); activeChipEl = null;
+    }
+
+    function checkMatch(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      let allOk = true;
+      item.pairs.forEach((p, i) => {
+        const slot = area.querySelector(`[data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) slot.classList.add('is-correct');
+        else { slot.classList.add('is-wrong'); allOk = false; }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All matches correct!');
+      else showFeedback(qid, false, 'Some matches are incorrect.');
+    }
+
+    // Reorder Drag & Drop + Click Fallback
+    function onReorderDragStart(e, qid, source, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'reorder', qid, source, chipIdx }));
+    }
+    function onReorderDragOver(e, targetEl) { e.preventDefault(); targetEl.classList.add('drag-over'); }
+    function onReorderDragLeave(targetEl) { targetEl.classList.remove('drag-over'); }
+    function onReorderDrop(e, qid) {
+      e.preventDefault();
+      const target = document.getElementById(`order-target-${qid}`);
+      target.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (payload.kind !== 'reorder' || payload.qid !== qid) return;
+        if (payload.source === 'bank') {
+          moveOrderChip(qid, payload.chipIdx);
+        } else if (payload.source === 'target') {
+          const moving = target.querySelector(`[data-chip-idx="${payload.chipIdx}"]`);
+          const afterEl = getDragAfterElement(target, e.clientX, e.clientY);
+          if (moving) {
+            if (afterEl) target.insertBefore(moving, afterEl);
+            else target.appendChild(moving);
+          }
+        }
+      } catch (_) {}
+    }
+
+    function getDragAfterElement(container, x, y) {
+      const els = [...container.querySelectorAll('.word-chip')];
+      return els.find((el) => {
+        const rect = el.getBoundingClientRect();
+        return y < rect.bottom && x < rect.left + rect.width / 2;
+      }) || null;
+    }
+
+    function moveOrderChip(qid, chipIdx) {
+      const bank = document.getElementById(`order-bank-${qid}`);
+      const target = document.getElementById(`order-target-${qid}`);
+      const bankChip = bank.querySelector(`[data-chip-idx="${chipIdx}"]`);
+      if (!bankChip || bankChip.classList.contains('used')) return;
+
+      const placeholder = target.querySelector('.reorder-placeholder');
+      if (placeholder) placeholder.remove();
+      target.classList.remove('is-correct', 'is-wrong');
+
+      bankChip.classList.add('used');
+      const clone = document.createElement('button');
+      clone.className = 'word-chip';
+      clone.draggable = true;
+      clone.dataset.chipIdx = String(chipIdx);
+      clone.dataset.val = bankChip.dataset.val;
+      clone.innerHTML = bankChip.innerHTML;
+      clone.ondragstart = (ev) => onReorderDragStart(ev, qid, 'target', chipIdx);
+      clone.onclick = () => returnOrderChip(qid, chipIdx, clone);
+      target.appendChild(clone);
+    }
+
+    function returnOrderChip(qid, chipIdx, cloneEl) {
+      const bank = document.getElementById(`order-bank-${qid}`);
+      const target = document.getElementById(`order-target-${qid}`);
+      cloneEl.remove();
+      target.classList.remove('is-correct', 'is-wrong');
+      const bankChip = bank.querySelector(`[data-chip-idx="${chipIdx}"]`);
+      if (bankChip) bankChip.classList.remove('used');
+      if (!target.querySelector('.word-chip')) {
+        target.innerHTML = '<span class="reorder-placeholder">Drag or click segments below in the right order</span>';
+      }
+    }
+
+    function checkReorder(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const target = document.getElementById(`order-target-${qid}`);
+      const placed = [...target.querySelectorAll('.word-chip')].map((c) => c.dataset.val);
+      target.classList.remove('is-correct', 'is-wrong');
+      if (placed.length !== item.correctOrder.length) {
+        target.classList.add('is-wrong');
+        showFeedback(qid, false, 'Place all segments into the box before checking.');
+        return;
+      }
+      const ok = placed.every((v, i) => v === item.correctOrder[i]);
+      if (ok) {
+        target.classList.add('is-correct');
+        markCorrect(qid, state.qIndex, 'Correct order!');
+      } else {
+        target.classList.add('is-wrong');
+        showFeedback(qid, false, 'Not quite right. Try rearranging the segments.');
+      }
+    }
+
+    // Inline Fill
+    function checkFill(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const inputs = [...document.querySelectorAll(`#ans-area-${qid} .inline-blank-input`)];
+      if (!inputs.length) return;
+      let allOk = true;
+      const expectedSummary = [];
+
+      inputs.forEach((input, i) => {
+        const spec = item.blanks ? item.blanks[i] : { answers: item.answers };
+        const validList = (spec.answers || []).map((a) => a.toLowerCase().trim());
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove('is-correct', 'is-wrong');
+        if (validList.includes(val)) {
+          input.classList.add('is-correct');
+        } else {
+          input.classList.add('is-wrong');
+          allOk = false;
+        }
+        expectedSummary.push(spec.answers[0]);
+      });
+
+      if (allOk) {
+        markCorrect(qid, state.qIndex, `Correct! "${inputs.map((inp) => inp.value.trim()).join(' / ')}"`);
+      } else {
+        showFeedback(qid, false, `Expected answer: "${expectedSummary.join(' ... ')}"`);
+      }
+    }
+
+    // Open-ended
+    function updateOpenCounter(qid) {
+      const ta = document.getElementById(`open-${qid}`);
+      const counter = document.getElementById(`counter-${qid}`);
+      if (!ta || !counter) return;
+      const len = ta.value.length;
+      counter.textContent = `${len} / 1000`;
+      counter.classList.toggle('warn', len >= 800);
+    }
+
+    function compareOpenSample(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const ta = document.getElementById(`open-${qid}`);
+      if (ta && ta.value.trim().length > 0) {
+        markCorrect(qid, state.qIndex, `Sample Answer: ${item.sample}`);
+      } else {
+        showFeedback(qid, true, `Sample Answer: ${item.sample}`);
+      }
+    }
+
+    function showQuizAnswer(qid) {
+      const item = QUIZZES[qid].items[quizStates[qid].qIndex];
+      if (item.type === 'mcq') {
+        showFeedback(qid, true, `Answer: ${item.options[item.answer]}`);
+      } else if (item.type === 'fill') {
+        if (item.blanks) showFeedback(qid, true, `Answers: ${item.blanks.map((b) => b.answers[0]).join(' | ')}`);
+        else showFeedback(qid, true, `Answer: ${item.answers.join(' / ')}`);
+      } else if (item.type === 'match') {
+        showFeedback(qid, true, item.pairs.map((p) => `${p.left} → ${p.right}`).join(' | '));
+      } else if (item.type === 'reorder') {
+        showFeedback(qid, true, `Order: ${item.correctOrder.join(' ')}`);
+      } else if (item.type === 'open') {
+        showFeedback(qid, true, `Sample: ${item.sample}`);
+      }
+    }
+
+    function markCorrect(qid, qIdx, msg) {
+      const state = quizStates[qid];
+      if (!state.checked[qIdx]) {
+        state.checked[qIdx] = true;
+        state.score += 1;
+        document.getElementById(`score-${qid}`).textContent = `Score: ${state.score}/${QUIZZES[qid].items.length}`;
+      }
+      showFeedback(qid, true, msg);
+    }
+
+    function showFeedback(qid, ok, msg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      if (!fb) return;
+      fb.className = `qz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.textContent = msg;
+    }
+
+    function switchQuizTab(qid, tabIdx) {
+      quizStates[qid].tabIndex = tabIdx;
+      renderQuiz(document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`), qid, QUIZZES[qid]);
+    }
+
+    function stepQuiz(qid, delta) {
+      const data = QUIZZES[qid];
+      const next = quizStates[qid].qIndex + delta;
+      if (next >= 0 && next < data.items.length) {
+        quizStates[qid].qIndex = next;
+        renderQuiz(document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`), qid, data);
+      }
+    }
+
+    // Slide Navigation
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('stage');
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${Math.max(0.25, scale)})`;
+    }
+
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+    initQuizzes();
+
+    // Fixed Floating Vocab Tooltip
+    const vocabTooltip = document.createElement('div');
+    vocabTooltip.className = 'vocab-tooltip';
+    document.body.appendChild(vocabTooltip);
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      let left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = `${left}px`;
+      vocabTooltip.style.top = `${top}px`;
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
