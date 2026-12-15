@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - Lynx | L&amp;S Unit 11: Reporting Incidents, Emergencies &amp; Descriptions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 84px;
+    }
+
+    .slide-quiz, .slide-skill { padding: 24px 44px 82px; user-select: text; }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Brand Bar & Theory Elements */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #e6dfd5;
+      border-radius: 16px;
+      padding: 8px 18px;
+    }
+
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+
+    .section-tag {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 14px 46px;
+      border-radius: 26px;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: #4a4a4a;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 28px 36px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 26px;
+      line-height: 1.5;
+      color: #3f3f3f;
+    }
+    .bullet-list li { margin-bottom: 14px; }
+    .bullet-list b { color: var(--ink-slate); }
+    .bullet-list .hl { color: #9a4718; background: #fef3c7; padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 20px;
+    }
+
+    .visual-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 680px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .visual-box img {
+      max-width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b5e52;
+      text-align: center;
+    }
+
+    .cover-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .cover-img-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 28px;
+      padding: 24px 48px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-img-card img { height: 400px; width: auto; object-fit: contain; display: block; }
+
+    .cover-prompt-bar {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 18px 42px;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .formula-box {
+      background: #faf6f0;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 14px;
+      font-size: 22px;
+      line-height: 1.45;
+      color: #2f2a24;
+    }
+    .formula-label {
+      display: inline-block;
+      background: #9a5228;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .example-box {
+      background: #eef7f4;
+      border: 2px solid #b7d7cc;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 22px;
+      line-height: 1.5;
+      color: #1f5c4f;
+    }
+
+    .transcript-turn {
+      margin-bottom: 12px;
+      font-size: 21px;
+      line-height: 1.55;
+      color: #2f2f2f;
+    }
+    .transcript-turn .spk {
+      font-weight: 800;
+      color: #9a5228;
+      margin-right: 6px;
+    }
+    .transcript-turn b {
+      color: #9a4718;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .qz-audio-dock {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #faf5ee;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+    }
+    .qz-audio-dock-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #7c3f14;
+      white-space: nowrap;
+    }
+    .qz-audio-dock audio {
+      flex: 1;
+      height: 40px;
+      outline: none;
+    }
+
+    /* Quiz & Skill Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 16px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 2px solid #e2b887; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid #cbbba8; color: #3c3c3c;
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 14px 18px; background: #faf5ee; border-bottom: 2px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #ddd3c7; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20.5px; line-height: 1.68; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 14px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .glossary-group-title {
+      font-size: 17px; font-weight: 800; color: #2f7d6d; text-transform: uppercase;
+      letter-spacing: 0.5px; margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 2.5px solid #d8cfc4;
+    }
+    .glossary-group-title:first-of-type { margin-top: 4px; }
+    .glossary-item { padding: 9px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18.5px; display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 16.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #9a4718; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 420px; line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px; padding: 18px 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: #6b5e52; margin-bottom: 4px; }
+    .qz-q-text { font-size: 24px; font-weight: 800; color: #2f2f2f; line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Grouped Question Sets */
+    .group-stack { display: flex; flex-direction: column; gap: 14px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px;
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .group-q-prompt { font-size: 19.5px; font-weight: 800; color: #2f2f2f; line-height: 1.45; }
+    .group-q-prompt mark.ul-term {
+      background: #fef3c7; color: #9a4718; padding: 1px 7px; border-radius: 6px;
+      font-weight: 800; border-bottom: 2.5px solid #c97b4b;
+    }
+    .group-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 12px 16px; border: 2px solid #d8cfc4; border-radius: 14px;
+      font-size: 18.5px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #faf6f0; border: 2px solid #e7dfd4; padding: 12px 18px; border-radius: 16px; font-size: 20px; }
+    .drop-slot {
+      min-width: 380px; max-width: 520px; min-height: 52px; border: 2.5px dashed #b9aa99; border-radius: 12px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; font-weight: 700;
+      font-size: 18px; color: #8a7968; cursor: pointer; text-align: center; line-height: 1.35;
+    }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #faf5ee; border: 2px solid #e7dfd4; border-radius: 16px; }
+    .word-chip {
+      background: #fff; color: #343434; border: 2px solid #c9b9a6; border-radius: 12px;
+      padding: 10px 16px; font-size: 18px; font-weight: 700; cursor: grab; text-align: left;
+      display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.07); line-height: 1.35;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    /* Inline Fill & Gap sentences */
+    .gap-sentence-row { background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px; padding: 14px 18px; font-size: 20.5px; line-height: 1.75; color: #2f2f2f; }
+    .inline-blank-input {
+      display: inline-block; min-width: 170px; max-width: 420px; padding: 3px 12px; margin: 0 5px;
+      border: none; border-bottom: 3px solid #9a5228; border-radius: 8px 8px 0 0;
+      background: #fff; color: #262626; font-size: 20px; font-weight: 800; text-align: center; outline: none;
+    }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 12px 16px; border-radius: 14px; font-size: 18.5px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 8px; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #fde68a; color: #78350f;
+      font-size: 18px; line-height: 1.5;
+    }
+    .explain-box b { color: #9a3412; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 12px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: rgba(255, 255, 255, 0.96);
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 14px;
+      padding: 10px 22px; font-size: 18.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 2px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Skill Practice Card */
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 22px 26px; flex: 1; overflow-y: auto; font-size: 20px; line-height: 1.75;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Global Bottom Navigation Bar */
+    .deck-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(45, 42, 38, 0.95); border: 2px solid rgba(255,255,255,0.22);
+      padding: 10px 22px; border-radius: 999px; display: flex; align-items: center; gap: 16px;
+      z-index: 100; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 10px 24px; font-size: 16.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select {
+      background: #fff; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 15.5px; font-weight: 800; cursor: pointer; max-width: 340px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 400;
+      display: none; align-items: center; justify-content: center; padding: 32px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 24px; max-width: 960px; width: 100%; max-height: 85vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      padding: 18px 26px; background: #faf5ee; border-bottom: 2px solid #ece3d7;
+      display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 800;
+    }
+    .modal-body { padding: 22px 28px; overflow-y: auto; font-size: 18.5px; line-height: 1.65; }
+    .modal-close { background: #3c3c3c; color: #fff; border: none; border-radius: 10px; padding: 6px 16px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover · Unit 11">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Aiden's English Hub - Lynx</span>
+            </div>
+            <span class="section-tag">Listening &amp; Speaking · Unit 11</span>
+          </div>
+          <div class="pill-title">Reporting Incidents, Emergencies &amp; Descriptions</div>
+          <div class="pill-subtitle">Theft Reporting · Appearance &amp; Object Specs · 999 Protocol · Cargo Security</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-police.png" alt="Reporting Incidents Illustration" />
+            </div>
+            <div class="cover-prompt-bar">Core Skills: Incident Reporting · Adjective Order · 4-Step Emergency Protocol</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WARM-UP -->
+      <section class="slide slide-paper" data-title="2. Warm-up (Speaking Part 1)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Warm-up</span>
+            </div>
+            <span class="section-tag">IELTS Speaking Part 1 Style</span>
+          </div>
+          <div class="pill-title">Warm-up: Incidents &amp; Emergencies</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li>Have you ever lost an important personal item or had something stolen while traveling or commuting?</li>
+                <li>Do you think you are good at remembering and describing people's faces and clothing?</li>
+                <li>What <span class="hl">emergency services</span> are available in your city, and how quickly do they usually respond?</li>
+                <li>Have you ever <span class="hl">witnessed</span> a traffic accident or an unexpected emergency in public?</li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-dialogue.png" alt="Warm-up Discussion" />
+              <div class="visual-caption">1-on-1 Interactive Speaking Reflex (5–7 mins)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: CORE VOCAB QUIZ -->
+      <section class="slide slide-paper slide-quiz" data-title="3. Core Vocabulary Quiz (10 Words)" data-quiz-id="coreQuiz"></section>
+
+      <!-- SLIDE 4: LISTEN & POINT -->
+      <section class="slide slide-paper" data-title="4. Listen &amp; Point (Sample Conversation)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Listen &amp; Point</span>
+            </div>
+            <span class="section-tag">Sample Conversation</span>
+          </div>
+          <div class="pill-title">Reporting a Theft &amp; Emergency Call Simulation</div>
+          <div class="two-col">
+            <div class="pill-card" style="overflow-y:auto; max-height:700px; padding:22px 30px;">
+              <div class="qz-audio-dock">
+                <span class="qz-audio-dock-label">🎧 Sample Audio:</span>
+                <audio controls preload="metadata">
+                  <source src="assets/audio/unit11-sample-conversation.mp3" type="audio/mpeg" />
+                </audio>
+              </div>
+              <p class="transcript-turn"><span class="spk">Guard:</span> Good afternoon. Is this where you want to <b>report</b> something stolen?</p>
+              <p class="transcript-turn"><span class="spk">Wen Ling:</span> Yes. Someone stole my bag outside the library about twenty minutes ago.</p>
+              <p class="transcript-turn"><span class="spk">Guard:</span> Did you <b>witness</b> the theft and get a good look at the suspect?</p>
+              <p class="transcript-turn"><span class="spk">Wen Ling:</span> Yes. He was medium height, quite <b>stocky</b>, and looked fairly <b>scruffy</b>. He had short dark hair, glasses, and a <b>moustache</b>.</p>
+              <p class="transcript-turn"><span class="spk">Guard:</span> Okay. Can you describe the bag so we can <b>investigate</b>?</p>
+              <p class="transcript-turn"><span class="spk">Wen Ling:</span> It's a small, black leather bag with a zip along the top and a <b>shoulder strap</b>. There is a small tear on the handle as a <b>distinguishing mark</b>.</p>
+              <p class="transcript-turn"><span class="spk">Guard:</span> Got it. By the way, why is there an ambulance siren outside?</p>
+              <p class="transcript-turn"><span class="spk">Wen Ling:</span> On my way here, there was a <b>collision</b> between a car and a cyclist near Green Park. The cyclist was lying <b>unconscious</b> on the ground, so I called 999 right away and gave them the exact location.</p>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-suspect.png" alt="Theft Report" />
+              <div class="visual-caption">Identify key target words &amp; description patterns</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: STRATEGY 4A -->
+      <section class="slide slide-paper" data-title="5. Strategy 4A · Describing Appearance">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Speaking Strategy 4A</span>
+            </div>
+            <span class="section-tag">Functional Structures</span>
+          </div>
+          <div class="pill-title">Describing Someone's Appearance</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">Height, Build &amp; Age</div>
+                <div><b>He / She is</b> [tall / medium height / stocky / slim] <b>and looks in his/her</b> [twenties / thirties / forty-ish].</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Hair, Face &amp; Features</div>
+                <div><b>He / She has</b> [short / shoulder-length] [straight / wavy / curly] hair, an [oval / square] face, <b>and</b> [glasses / a moustache].</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Clothing &amp; Style</div>
+                <div><b>He / She is wearing</b> [clothing items] <b>and looks quite</b> [smart / casual / scruffy].</div>
+              </div>
+              <div class="example-box">
+                <b>Example:</b> "He's short and <b>stocky</b> with long wavy dark hair, a square face, and a <b>moustache</b>. He looks quite <b>scruffy</b>."
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-suspect.png" alt="Suspect Sketch" />
+              <div class="visual-caption">Suspect Sketch: Build · Hair · Facial Features · Clothing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: STRATEGY 4B -->
+      <section class="slide slide-paper" data-title="6. Strategy 4B · Describing Things &amp; Adjective Order">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Speaking Strategy 4B</span>
+            </div>
+            <span class="section-tag">Functional Structures</span>
+          </div>
+          <div class="pill-title">Describing Things &amp; Adjective Order</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">Standard Adjective Order (OSASCOMP)</div>
+                <div><b>Opinion → Size → Age → Shape → Colour → Origin → Material + Noun</b></div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Adding Features &amp; Distinguishing Marks</div>
+                <div><b>It's a</b> [adjectives] [object], <b>with</b> [a zip / two handles / a shoulder strap].</div>
+              </div>
+              <div class="example-box">
+                <b>Example:</b> "It's a <b>small, black leather</b> bag, with <b>a zip along the top</b> and <b>a shoulder strap</b>."
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-bag.png" alt="Bag Description" />
+              <div class="visual-caption">Features: zip along the top · shoulder strap · tear on the handle</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: STRATEGY 4C -->
+      <section class="slide slide-paper" data-title="7. Strategy 4C · Reporting an Emergency">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Speaking Strategy 4C</span>
+            </div>
+            <span class="section-tag">4-Step Direct Reporting Protocol</span>
+          </div>
+          <div class="pill-title">Reporting an Emergency (Getting to the Point)</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list" style="list-style:decimal; font-size:24px;">
+                <li><b>Service Required:</b> <i>Ambulance / Fire service / Police, please.</i></li>
+                <li><b>Exact Location:</b> <i>I'm calling from [street / landmark / station].</i></li>
+                <li><b>Nature of Incident:</b> <i>There's been a traffic collision / A fire has broken out / Someone has fainted.</i></li>
+                <li><b>Casualties &amp; Injuries:</b> <i>Two people are injured / The cyclist is unconscious and isn't moving.</i></li>
+              </ul>
+              <div class="example-box" style="margin-top:16px;">
+                <b>Example:</b> "Ambulance, please. I'm at Green Park. A car has hit a cyclist, and he's lying <b>unconscious</b> on the ground."
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-ambulance.png" alt="Emergency Services" />
+              <div class="visual-caption">999 / 115 Dispatch: Service · Location · Incident · Casualties</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: PRACTICE DIALOGUE (SKILL) -->
+      <section class="slide slide-paper slide-skill" data-title="8. Guided Practice Dialogue (Gap-Fill)" data-skill-id="practiceDialogue"></section>
+
+      <!-- SLIDE 9: SUPPLEMENTARY QUIZ -->
+      <section class="slide slide-paper slide-quiz" data-title="9. Supplementary Quiz (Cosmetics Cargo Security)" data-quiz-id="suppQuiz"></section>
+
+      <!-- SLIDE 10: WRAP-UP -->
+      <section class="slide slide-paper" data-title="10. Wrap-up &amp; Answer Key">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 11 · Wrap-up</span>
+            </div>
+            <span class="section-tag">Consolidation</span>
+          </div>
+          <div class="pill-title">Unit 11 Key Takeaways</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li><b>Core Incident Verbs:</b> <span class="hl">report</span>, <span class="hl">witness</span>, <span class="hl">investigate</span>, <span class="hl">look into</span>.</li>
+                <li><b>Appearance &amp; Object Order:</b> Build (<span class="hl">stocky</span>, <span class="hl">scruffy</span>) + OSASCOMP adjective order + <span class="hl">distinguishing mark</span>.</li>
+                <li><b>Emergency Protocol:</b> Service → Exact Location → Nature of Incident → Casualties.</li>
+                <li><b>Cosmetics Supply Chain Security:</b> <span class="hl">tamper-evident seal</span>, <span class="hl">pilferage</span>, <span class="hl">cargo theft</span>, <span class="hl">shipping manifest</span>.</li>
+              </ul>
+              <button class="qz-btn-action" style="margin-top:16px;" onclick="openModal()">📋 View Practice Dialogue Answer Key</button>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-warehouse.png" alt="Cargo Security Wrap-up" />
+              <div class="visual-caption">Cosmetics OEM/ODM Cargo Security &amp; Incident Reporting</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <nav class="deck-nav">
+    <button id="prevSlideBtn" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 10</span>
+    <button id="nextSlideBtn" onclick="changeSlide(1)">Next ➡️</button>
+  </nav>
+
+  <!-- ANSWER KEY MODAL -->
+  <div class="modal-backdrop" id="ansModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Slide 8 · Guided Practice Dialogue Answer Key</span>
+        <button class="modal-close" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <p><b>1.</b> report (báo cáo)</p>
+        <p><b>2.</b> witness (chứng kiến)</p>
+        <p><b>3.</b> stocky (thấp đậm)</p>
+        <p><b>4.</b> moustache (ria mép)</p>
+        <p><b>5.</b> scruffy (luộm thuộm)</p>
+        <p><b>6.</b> investigate (điều tra)</p>
+        <p><b>7.</b> medium-sized black rectangular metal (trật tự tính từ: Size → Colour → Shape → Material)</p>
+        <p><b>8.</b> shoulder strap (quai đeo vai)</p>
+        <p><b>9.</b> distinguishing mark (đặc điểm nhận dạng)</p>
+        <p><b>10.</b> collision (vụ va chạm)</p>
+        <p><b>11.</b> unconscious (bất tỉnh)</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    /* QUIZ DATA */
+    const QUIZZES = {
+      coreQuiz: {
+        title: "Core Vocabulary Quiz (10 Terms)",
+        tabs: [
+          {
+            label: "P1: Contextual Passage",
+            html: `
+              <h4>Contextual Passage (CEFR B1–B2)</h4>
+              <p class="sub-heading">Reporting Incidents, Emergencies &amp; Descriptions</p>
+              <p>Yesterday afternoon, Wen Ling went to the local police station to <span class="vocab-hover" data-meaning="Báo cáo, trình báo (sự cố, vụ việc)"><strong>report</strong></span> a theft that happened outside the city library. Because she managed to <span class="vocab-hover" data-meaning="Chứng kiến / Nhân chứng"><strong>witness</strong></span> the entire incident, she gave the officer a detailed description so they could <span class="vocab-hover" data-meaning="Điều tra, xem xét kỹ"><strong>investigate</strong></span> the robbery immediately. She explained that the suspect was a <span class="vocab-hover" data-meaning="Thấp đậm, vạm vỡ"><strong>stocky</strong></span> man in his thirties who looked rather <span class="vocab-hover" data-meaning="Luộm thuộm, lôi thôi"><strong>scruffy</strong></span> in dirty jeans and had a thick <span class="vocab-hover" data-meaning="Ria mép"><strong>moustache</strong></span>. He grabbed her small black leather bag, which had a long <span class="vocab-hover" data-meaning="Quai đeo vai"><strong>shoulder strap</strong></span> and a small tear on the handle as a <span class="vocab-hover" data-meaning="Đặc điểm nhận dạng riêng biệt"><strong>distinguishing mark</strong></span>. Later that evening, while walking home past the park, Wen Ling also saw a serious traffic <span class="vocab-hover" data-meaning="Vụ va chạm (giao thông)"><strong>collision</strong></span> between a car and a bicycle. The cyclist was knocked <span class="vocab-hover" data-meaning="Bất tỉnh, ngất xỉu"><strong>unconscious</strong></span> on the road, so she immediately called for an ambulance.</p>
+            `
+          },
+          {
+            label: "P2: Glossary (10 Words)",
+            html: `
+              <h4>Target Vocabulary List (10 Core Terms)</h4>
+              <p class="sub-heading">Unit 11 · Reporting Incidents &amp; Descriptions</p>
+              <div>
+                <div class="glossary-item"><span><b>1. report</b> <span class="glossary-pos">(v)</span></span><span>Báo cáo, trình báo (sự cố, vụ việc)</span></div>
+                <div class="glossary-item"><span><b>2. witness</b> <span class="glossary-pos">(v/n)</span></span><span>Chứng kiến / Nhân chứng</span></div>
+                <div class="glossary-item"><span><b>3. investigate</b> <span class="glossary-pos">(v)</span></span><span>Điều tra, xem xét kỹ</span></div>
+                <div class="glossary-item"><span><b>4. stocky</b> <span class="glossary-pos">(adj)</span></span><span>Thấp đậm, vạm vỡ</span></div>
+                <div class="glossary-item"><span><b>5. scruffy</b> <span class="glossary-pos">(adj)</span></span><span>Luộm thuộm, lôi thôi</span></div>
+                <div class="glossary-item"><span><b>6. moustache</b> <span class="glossary-pos">(n)</span></span><span>Ria mép</span></div>
+                <div class="glossary-item"><span><b>7. shoulder strap</b> <span class="glossary-pos">(n phr)</span></span><span>Quai đeo vai</span></div>
+                <div class="glossary-item"><span><b>8. distinguishing mark</b> <span class="glossary-pos">(n phr)</span></span><span>Đặc điểm nhận dạng riêng biệt</span></div>
+                <div class="glossary-item"><span><b>9. collision</b> <span class="glossary-pos">(n)</span></span><span>Vụ va chạm (giao thông)</span></div>
+                <div class="glossary-item"><span><b>10. unconscious</b> <span class="glossary-pos">(adj)</span></span><span>Bất tỉnh, ngất xỉu</span></div>
+              </div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: "mcq-group",
+            badge: "Set 1 · MCQs (3 items)",
+            step: "Set 1: Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Choose the correct vocabulary item for each sentence:",
+            questions: [
+              {
+                prompt: "1. If someone steals your passport or laptop, you should immediately visit the nearest station to _______________ the crime.",
+                options: ["witness", "report", "investigate", "escape"],
+                answer: 1
+              },
+              {
+                prompt: "2. Police officers interviewed three bystanders who happened to _______________ the robbery outside the bank.",
+                options: ["arrest", "charge", "witness", "commit"],
+                answer: 2
+              },
+              {
+                prompt: "3. Detectives spent two weeks examining security camera footage to _______________ the disappearance of the valuable package.",
+                options: ["report", "witness", "faint", "investigate"],
+                answer: 3
+              }
+            ],
+            explanation: "<b>Giải thích Set 1:</b><br>• <b>report</b>: trình báo tội phạm tại đồn cảnh sát.<br>• <b>witness</b>: chứng kiến vụ cướp.<br>• <b>investigate</b>: điều tra vụ mất tích gói hàng."
+          },
+          {
+            type: "fill-multi",
+            badge: "Set 2 · Gap-Fill (2 items)",
+            step: "Set 2: Gap-Fill — Fill in each blank with the correct vocabulary item.",
+            questionHtml: "Type the exact vocabulary item into each inline blank:",
+            sentences: [
+              { text: "The security guard described the suspect as a short, ___ man with broad shoulders and muscular arms.", answers: ["stocky"] },
+              { text: "He wore wrinkled clothes and muddy boots, giving him a very ___ appearance.", answers: ["scruffy"] }
+            ],
+            explanation: "<b>Giải thích Set 2:</b><br>• <b>stocky</b>: thấp đậm, vai rộng, cơ bắp.<br>• <b>scruffy</b>: luộm thuộm, quần áo nhăn nhúm, ủng dính bùn."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 3 · Correct / Incorrect (3 items)",
+            step: "Set 3: Đọc các phát biểu dưới đây và chọn Đúng (Correct) hoặc Sai (Incorrect).",
+            questionHtml: "Xác định tính đúng/sai dựa trên ý nghĩa ngữ cảnh của từ gạch chân:",
+            questions: [
+              {
+                prompt: '1. Trong câu: <em>"The suspect had short dark hair, glasses, and a thick <mark class="ul-term">moustache</mark> above his upper lip"</em>, từ gạch chân chỉ bộ ria mép mọc ở môi trên.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 0
+              },
+              {
+                prompt: '2. Trong câu: <em>"She carried a medium-sized leather handbag with a detachable <mark class="ul-term">shoulder strap</mark>"</em>, cụm từ gạch chân chỉ khóa kéo nằm ở đáy túi.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 1
+              },
+              {
+                prompt: '3. Trong câu: <em>"A deep scratch on the front cover served as a <mark class="ul-term">distinguishing mark</mark> to identify the stolen briefcase"</em>, cụm từ gạch chân chỉ dấu hiệu nhận dạng riêng giúp phân biệt đồ vật.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 0
+              }
+            ],
+            explanation: "<b>Giải thích Set 3:</b><br>• <b>moustache</b>: ria mép (Đúng).<br>• <b>shoulder strap</b>: quai đeo vai, không phải khóa kéo đáy túi (Sai).<br>• <b>distinguishing mark</b>: đặc điểm nhận dạng riêng (Đúng)."
+          },
+          {
+            type: "match",
+            badge: "Set 4 · Matching (2 pairs)",
+            step: "Set 4: Nối từ vựng ở Cột A với định nghĩa tương ứng ở Cột B.",
+            questionHtml: "Matching Vocabulary Definitions — Set 4",
+            pairs: [
+              { left: "collision", right: "Tai nạn va chạm mạnh giữa hai phương tiện đang di chuyển trên đường." },
+              { left: "unconscious", right: "Trạng thái bất tỉnh, mất nhận thức tạm thời sau chấn thương hoặc ngất xỉu." }
+            ],
+            explanation: "<b>collision</b>: vụ va chạm giao thông.<br><b>unconscious</b>: bất tỉnh, mất nhận thức."
+          }
+        ]
+      },
+
+      suppQuiz: {
+        title: "Supplementary Quiz (Cosmetics Cargo Security)",
+        tabs: [
+          {
+            label: "P1: Passages A & B",
+            html: `
+              <h4>Passage A: Public Incidents &amp; Descriptions</h4>
+              <p class="sub-heading">General Incidents &amp; Descriptions</p>
+              <p>When an elderly shopper suddenly decided to <span class="vocab-hover" data-meaning="Ngất xỉu"><strong>faint</strong></span> inside the mall, store staff immediately contacted the <span class="vocab-hover" data-meaning="Các dịch vụ khẩn cấp (cảnh sát, cứu hỏa, cứu thương)"><strong>emergency services</strong></span> for medical aid. Meanwhile, security guards reviewed CCTV footage to <span class="vocab-hover" data-meaning="Điều tra, xem xét giải quyết"><strong>look into</strong></span> a reported handbag theft. The footage showed an <span class="vocab-hover" data-meaning="Thừa cân, mập mạp"><strong>overweight</strong></span> woman with <span class="vocab-hover" data-meaning="Dài ngang vai (tóc)"><strong>shoulder-length</strong></span> hair stealing a leather purse with a front <span class="vocab-hover" data-meaning="Nắp gập (của túi xách, bao bì)"><strong>flap</strong></span> and a broken <span class="vocab-hover" data-meaning="Khóa kéo"><strong>zip</strong></span>. Police arrived within minutes to <span class="vocab-hover" data-meaning="Bắt giữ nghi phạm"><strong>arrest a suspect</strong></span> near the exit.</p>
+              <hr style="margin:16px 0; border:none; border-top:2px dashed #d8cfc4;" />
+              <h4>Passage B: Cosmetics OEM/ODM Supply Chain Security &amp; Packaging Incident</h4>
+              <p class="sub-heading">Cosmetics Cargo Theft &amp; Packaging Descriptions</p>
+              <p>During transit from the OEM factory to the distribution hub, a pallet of luxury serum boxes suffered from <span class="vocab-hover" data-meaning="Vụ trộm cắp lô hàng vận tải"><strong>cargo theft</strong></span> and warehouse <span class="vocab-hover" data-meaning="Nạn trộm cắp vặt hàng hóa trong kho/vận chuyển"><strong>pilferage</strong></span>. Warehouse supervisors filed a formal <span class="vocab-hover" data-meaning="Biên bản báo cáo sự cố"><strong>incident report</strong></span> after noticing that several cartons had broken <span class="vocab-hover" data-meaning="Tem niêm phong chống giả / chống mở trộm"><strong>tamper-evident seal</strong></span> strips. To help authorities trace the stolen goods, the R&amp;D manager provided the exact <span class="vocab-hover" data-meaning="Mã số lô sản xuất"><strong>batch code</strong></span> and packaging specifications: small, cylindrical frosted-glass bottles that were still <span class="vocab-hover" data-meaning="Chưa dán nhãn, không có nhãn mác"><strong>unlabeled</strong></span>. Logistics coordinators cross-checked the <span class="vocab-hover" data-meaning="Bảng kê khai hàng hóa vận chuyển"><strong>shipping manifest</strong></span> to verify the exact quantity of missing units.</p>
+            `
+          },
+          {
+            label: "P2: Glossary (15 Words)",
+            html: `
+              <h4>Supplementary Target Vocabulary List (15 Terms)</h4>
+              <p class="sub-heading">Cosmetics OEM/ODM Cargo Theft &amp; Packaging Specs</p>
+              <div class="glossary-group-title">Group A: General Incidents &amp; Descriptions (8 từ)</div>
+              <div>
+                <div class="glossary-item"><span><b>1. emergency services</b> <span class="glossary-pos">(n phr)</span></span><span>Các dịch vụ khẩn cấp (cảnh sát, cứu hỏa, cứu thương)</span></div>
+                <div class="glossary-item"><span><b>2. arrest a suspect</b> <span class="glossary-pos">(v phr)</span></span><span>Bắt giữ nghi phạm</span></div>
+                <div class="glossary-item"><span><b>3. overweight</b> <span class="glossary-pos">(adj)</span></span><span>Thừa cân, mập mạp</span></div>
+                <div class="glossary-item"><span><b>4. shoulder-length</b> <span class="glossary-pos">(adj)</span></span><span>Dài ngang vai (tóc)</span></div>
+                <div class="glossary-item"><span><b>5. zip</b> <span class="glossary-pos">(n)</span></span><span>Khóa kéo</span></div>
+                <div class="glossary-item"><span><b>6. flap</b> <span class="glossary-pos">(n)</span></span><span>Nắp gập (của túi xách, bao bì)</span></div>
+                <div class="glossary-item"><span><b>7. faint</b> <span class="glossary-pos">(v)</span></span><span>Ngất xỉu</span></div>
+                <div class="glossary-item"><span><b>8. look into</b> <span class="glossary-pos">(phr v)</span></span><span>Điều tra, xem xét giải quyết</span></div>
+              </div>
+              <div class="glossary-group-title">Group B: Cosmetics OEM/ODM Cargo Security &amp; Packaging (7 từ)</div>
+              <div>
+                <div class="glossary-item"><span><b>9. tamper-evident seal</b> <span class="glossary-pos">(n phr)</span></span><span>Tem niêm phong chống giả / chống mở trộm</span></div>
+                <div class="glossary-item"><span><b>10. pilferage</b> <span class="glossary-pos">(n)</span></span><span>Nạn trộm cắp vặt hàng hóa trong kho/vận chuyển</span></div>
+                <div class="glossary-item"><span><b>11. cargo theft</b> <span class="glossary-pos">(n phr)</span></span><span>Vụ trộm cắp lô hàng vận tải</span></div>
+                <div class="glossary-item"><span><b>12. incident report</b> <span class="glossary-pos">(n phr)</span></span><span>Biên bản báo cáo sự cố</span></div>
+                <div class="glossary-item"><span><b>13. batch code</b> <span class="glossary-pos">(n phr)</span></span><span>Mã số lô sản xuất</span></div>
+                <div class="glossary-item"><span><b>14. unlabeled</b> <span class="glossary-pos">(adj)</span></span><span>Chưa dán nhãn, không có nhãn mác</span></div>
+                <div class="glossary-item"><span><b>15. shipping manifest</b> <span class="glossary-pos">(n phr)</span></span><span>Bảng kê khai hàng hóa vận chuyển</span></div>
+              </div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: "mcq-group",
+            badge: "Set 1 · MCQs (4 items)",
+            step: "Set 1: Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Choose the correct vocabulary item for each sentence:",
+            questions: [
+              {
+                prompt: "1. Every luxury skincare box is fitted with a holographic _______________ that breaks immediately if someone tries to open the package illegally.",
+                options: ["shoulder-length", "tamper-evident seal", "emergency services", "flap"],
+                answer: 1
+              },
+              {
+                prompt: "2. To prevent ongoing warehouse _______________ of high-value cosmetic testers, the facility installed biometric access controls.",
+                options: ["zip", "faint", "pilferage", "overweight"],
+                answer: 2
+              },
+              {
+                prompt: "3. The logistics insurer required an official police _______________ before processing our claim for the missing shipment.",
+                options: ["batch code", "shoulder-length", "flap", "incident report"],
+                answer: 3
+              },
+              {
+                prompt: "4. Quality control teams trace defective or stolen skincare products using the unique _______________ printed on the bottom of each jar.",
+                options: ["batch code", "cargo theft", "zip", "emergency services"],
+                answer: 0
+              }
+            ],
+            explanation: "<b>Giải thích Set 1:</b><br>• <b>tamper-evident seal</b>: tem niêm phong chống mở trộm.<br>• <b>pilferage</b>: nạn trộm cắp vặt trong kho.<br>• <b>incident report</b>: biên bản báo cáo sự cố.<br>• <b>batch code</b>: mã số lô sản xuất."
+          },
+          {
+            type: "fill-multi",
+            badge: "Set 2 · Gap-Fill (4 items)",
+            step: "Set 2: Gap-Fill — Fill in each blank with the correct vocabulary item.",
+            questionHtml: "Type the exact vocabulary item into each inline blank:",
+            sentences: [
+              { text: "High-end export shipments require armed escorts to reduce the risk of highway ___.", answers: ["cargo theft"] },
+              { text: "The stolen trial samples were completely ___ clear glass vials without brand logos or ingredient lists.", answers: ["unlabeled"] },
+              { text: "Customs officers compared the physical boxes against the ___ to confirm how many cartons were missing.", answers: ["shipping manifest"] },
+              { text: "The quality assurance director promised to ___ the packaging discrepancy immediately.", answers: ["look into"] }
+            ],
+            explanation: "<b>Giải thích Set 2:</b><br>• <b>cargo theft</b>: trộm cắp lô hàng vận tải.<br>• <b>unlabeled</b>: chưa dán nhãn.<br>• <b>shipping manifest</b>: bảng kê khai hàng hóa vận chuyển.<br>• <b>look into</b>: điều tra, xem xét."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 3 · Correct / Incorrect (3 items)",
+            step: "Set 3: Đọc các phát biểu dưới đây và chọn Đúng (Correct) hoặc Sai (Incorrect).",
+            questionHtml: "Xác định tính đúng/sai dựa trên ý nghĩa ngữ cảnh của từ gạch chân:",
+            questions: [
+              {
+                prompt: '1. Trong câu: <em>"When a chemical spill occurs in the laboratory, staff must contact <mark class="ul-term">emergency services</mark> immediately"</em>, cụm từ gạch chân chỉ các lực lượng cứu hộ, y tế và phòng cháy chữa cháy.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 0
+              },
+              {
+                prompt: '2. Trong câu: <em>"Police officers arrived at the warehouse and managed to <mark class="ul-term">arrest a suspect</mark> carrying the stolen cartons"</em>, cụm từ gạch chân có nghĩa là thả tự do cho nghi phạm.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 1
+              },
+              {
+                prompt: '3. Trong câu: <em>"The witness had straight, <mark class="ul-term">shoulder-length</mark> dark hair and wore a grey blazer"</em>, từ gạch chân mô tả mái tóc cạo trọc hoàn toàn.',
+                options: ["Đúng (Correct)", "Sai (Incorrect)"],
+                answer: 1
+              }
+            ],
+            explanation: "<b>Giải thích Set 3:</b><br>• <b>emergency services</b>: dịch vụ khẩn cấp (Đúng).<br>• <b>arrest a suspect</b>: bắt giữ nghi phạm, không phải thả tự do (Sai).<br>• <b>shoulder-length</b>: tóc dài ngang vai, không phải cạo trọc (Sai)."
+          },
+          {
+            type: "match",
+            badge: "Set 4 · Matching (4 pairs)",
+            step: "Set 4: Nối từ vựng/cụm từ ở Cột A với định nghĩa tương ứng ở Cột B.",
+            questionHtml: "Matching Vocabulary Definitions — Set 4",
+            pairs: [
+              { left: "overweight", right: "Tình trạng cơ thể thừa cân, béo hoặc to lớn hơn mức tiêu chuẩn." },
+              { left: "zip", right: "Dây khóa kéo bằng kim loại hoặc nhựa dùng để đóng mở túi xách, áo khoác." },
+              { left: "flap", right: "Phần nắp vải hoặc da gập phủ lên miệng túi xách hoặc hộp đựng." },
+              { left: "faint", right: "Ngất xỉu, mất ý thức đột ngột trong thời gian ngắn do mệt mỏi hoặc sốc." }
+            ],
+            explanation: "<b>overweight</b>: thừa cân · <b>zip</b>: khóa kéo · <b>flap</b>: nắp gập · <b>faint</b>: ngất xỉu."
+          }
+        ]
+      }
+    };
+
+    const quizStates = {};
+    let activeChipEl = null;
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        const data = QUIZZES[qid];
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-${qid}"></span>
+              <span class="qz-type-badge" id="type-${qid}"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-${qid}" onclick="stepQuiz('${qid}', -1)" title="Previous set">⬅️</button>
+              <div class="qz-title-pill">${data.title}</div>
+              <button class="qz-nav-arrow" id="next-${qid}" onclick="stepQuiz('${qid}', 1)" title="Next set">➡️</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-${qid}">Score: 0/${data.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-${qid}"></div></div>
+              <div class="qz-pane-body" id="pane-body-${qid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                <div class="qz-q-step" id="qstep-${qid}"></div>
+                <div class="qz-q-text" id="qtext-${qid}"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="renderQuizQuestion('${qid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[0].html;
+        renderQuizTabs(qid);
+        renderQuizQuestion(qid);
+      });
+    }
+
+    function renderQuizTabs(qid) {
+      const data = QUIZZES[qid];
+      const st = quizStates[qid];
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === st.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchQuizTab(qid, idx) {
+      quizStates[qid].tabIndex = idx;
+      document.getElementById(`pane-body-${qid}`).innerHTML = QUIZZES[qid].tabs[idx].html;
+      renderQuizTabs(qid);
+    }
+
+    function stepQuiz(qid, delta) {
+      const st = quizStates[qid];
+      const next = st.qIndex + delta;
+      if (next >= 0 && next < QUIZZES[qid].items.length) {
+        st.qIndex = next;
+        renderQuizQuestion(qid);
+      }
+    }
+
+    function renderQuizQuestion(qid) {
+      activeChipEl = null;
+      const st = quizStates[qid];
+      const data = QUIZZES[qid];
+      const item = data.items[st.qIndex];
+      const total = data.items.length;
+
+      document.getElementById(`badge-${qid}`).textContent = `${st.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`qcounter-${qid}`).textContent = `Set ${st.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).innerHTML = item.questionHtml;
+      document.getElementById(`prev-${qid}`).disabled = st.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = st.qIndex === total - 1;
+
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        area.innerHTML = `
+          <div class="group-stack">
+            ${item.questions.map((q, qIdx) => `
+              <div class="group-q-card" data-gq="${qIdx}">
+                <div class="group-q-prompt">${q.prompt}</div>
+                <div class="group-opts-grid">
+                  ${q.options.map((opt, oIdx) => `
+                    <button class="qz-opt-btn tone-${oIdx % 4}" data-gq="${qIdx}" data-opt="${oIdx}">
+                      <span class="opt-num">${oIdx + 1}</span><span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+        const groupCorrect = new Array(item.questions.length).fill(false);
+        area.querySelectorAll('.qz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gq = Number(btn.dataset.gq);
+            const chosen = Number(btn.dataset.opt);
+            const qObj = item.questions[gq];
+            const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+            card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === qObj.answer) {
+              btn.classList.add('is-correct');
+              groupCorrect[gq] = true;
+            } else {
+              btn.classList.add('is-wrong');
+              card.querySelector(`[data-opt="${qObj.answer}"]`).classList.add('is-correct');
+              groupCorrect[gq] = false;
+            }
+            const doneCount = groupCorrect.filter(Boolean).length;
+            if (doneCount === item.questions.length) {
+              markQuizCorrect(qid, st.qIndex);
+              showQuizFeedback(qid, true, `All ${item.questions.length} items correct!<div class="explain-box">${item.explanation}</div>`);
+            } else {
+              showQuizFeedback(qid, chosen === qObj.answer, `${doneCount}/${item.questions.length} items solved in this set.`);
+            }
+          });
+        });
+      } else if (item.type === 'fill-multi') {
+        let blankCounter = 0;
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            ${item.sentences.map((s, sIdx) => {
+              const html = s.text.replace(/___/g, () => {
+                const expectedList = s.answers;
+                const primary = expectedList[0];
+                const bIdx = blankCounter++;
+                const w = Math.max(190, Math.min(340, primary.length * 13 + 32));
+                return `<input type="text" class="inline-blank-input" data-blank="${bIdx}" data-expected="${expectedList.join('|').replace(/"/g, '&quot;')}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkQuizFill('${qid}')" />`;
+              });
+              return `<div class="gap-sentence-row"><b>${sIdx + 1}.</b> ${html}</div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizFill('${qid}')">✓ Check Answers</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      } else if (item.type === 'match') {
+        const shuffled = [...item.pairs.map(p => p.right)].sort(() => 0.5 - Math.random());
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:10px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onChipDragStart(event, ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizMatch('${qid}')">✓ Check Matches</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      }
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onChipDragStart(e, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ chipIdx }));
+    }
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, el) {
+      e.preventDefault(); el.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeChipEl = chip;
+          assignSlot(qid, slotIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip;
+          delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val;
+      slot.dataset.val = val;
+      slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip');
+      activeChipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function checkQuizMatch(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      let correct = 0;
+      item.pairs.forEach((p, i) => {
+        const slot = document.querySelector(`#ans-area-${qid} [data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) { slot.classList.add('is-correct'); correct++; }
+        else { slot.classList.add('is-wrong'); }
+      });
+      const ok = correct === item.pairs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${item.pairs.length} matches correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function checkQuizFill(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const inputs = [...document.querySelectorAll(`#ans-area-${qid} .inline-blank-input`)];
+      let correct = 0;
+      inputs.forEach((inp) => {
+        const val = inp.value.trim().toLowerCase();
+        const valid = inp.dataset.expected.split('|').map(a => a.trim().toLowerCase());
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (valid.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      const ok = correct === inputs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${inputs.length} blanks correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function showQuizAnswer(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        item.questions.forEach((q, gq) => {
+          const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+          card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+          card.querySelector(`[data-opt="${q.answer}"]`).classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'fill-multi') {
+        area.querySelectorAll('.inline-blank-input').forEach(inp => {
+          inp.value = inp.dataset.expected.split('|')[0];
+          inp.classList.remove('is-wrong');
+          inp.classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'match') {
+        item.pairs.forEach((p, i) => {
+          const slot = area.querySelector(`[data-slot="${i}"]`);
+          slot.textContent = p.right;
+          slot.dataset.val = p.right;
+          slot.classList.remove('is-wrong');
+          slot.classList.add('filled', 'is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      }
+    }
+
+    function markQuizCorrect(qid, idx) {
+      const st = quizStates[qid];
+      if (!st.checked[idx]) {
+        st.checked[idx] = true;
+        st.score += 1;
+        document.getElementById(`score-${qid}`).textContent = `Score: ${st.score}/${QUIZZES[qid].items.length}`;
+      }
+    }
+
+    function showQuizFeedback(qid, ok, htmlMsg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    /* SKILL PRACTICE SLIDE (SLIDE 8: GUIDED PRACTICE DIALOGUE) */
+    const SKILLS = {
+      practiceDialogue: {
+        title: "Guided Practice: Incident Reporting & Description",
+        tabs: [
+          {
+            label: "P1: Task Brief",
+            html: `
+              <h4>Guided Practice Dialogue</h4>
+              <p class="sub-heading">Witness (Student) &amp; Security Officer (Teacher)</p>
+              <p>Complete the conversation between the Witness (Student) and the Security Officer (Teacher) using target vocabulary and functional expressions from Unit 11.</p>
+              <p>Pay attention to the Vietnamese cues in parentheses and the <b>OSASCOMP</b> adjective order for blank 7.</p>
+            `
+          },
+          {
+            label: "P2: Glossary (10 Words)",
+            html: QUIZZES.coreQuiz.tabs[1].html
+          }
+        ],
+        blanks: [
+          { answers: ["report"], display: "report" },
+          { answers: ["witness"], display: "witness" },
+          { answers: ["stocky"], display: "stocky" },
+          { answers: ["moustache"], display: "moustache" },
+          { answers: ["scruffy"], display: "scruffy" },
+          { answers: ["investigate"], display: "investigate" },
+          { answers: ["medium-sized black rectangular metal", "medium-sized, black, rectangular, metal"], display: "medium-sized black rectangular metal" },
+          { answers: ["shoulder strap"], display: "shoulder strap" },
+          { answers: ["distinguishing mark"], display: "distinguishing mark" },
+          { answers: ["collision"], display: "collision" },
+          { answers: ["unconscious"], display: "unconscious" }
+        ]
+      }
+    };
+
+    const skillTabStates = {};
+
+    function initSkills() {
+      document.querySelectorAll('.slide-skill').forEach((section) => {
+        const sid = section.dataset.skillId;
+        const data = SKILLS[sid];
+        skillTabStates[sid] = 0;
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-type-badge">Guided Practice · Gap-Fill</span>
+            </div>
+            <div class="qz-title-pill">${data.title}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="skill-score-${sid}">Score: 0/${data.blanks.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="skill-tabs-${sid}"></div></div>
+              <div class="qz-pane-body" id="skill-pane-${sid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="skill-task-card" id="skill-form-${sid}">
+                <p class="transcript-turn"><span class="spk">Officer:</span> Security desk, how can I help you?</p>
+                <p class="transcript-turn"><span class="spk">Witness (Student):</span> Hello. I need to <input type="text" class="inline-blank-input" data-blank="0" placeholder="(1) báo cáo" /> a stolen sample case and a minor road accident outside the building.</p>
+                <p class="transcript-turn"><span class="spk">Officer:</span> Alright. Let's take the theft first. Did you <input type="text" class="inline-blank-input" data-blank="1" placeholder="(2) chứng kiến" /> who took it?</p>
+                <p class="transcript-turn"><span class="spk">Witness (Student):</span> Yes. He was a <input type="text" class="inline-blank-input" data-blank="2" placeholder="(3) thấp đậm" /> man in his forties with a thick <input type="text" class="inline-blank-input" data-blank="3" placeholder="(4) ria mép" /> and very <input type="text" class="inline-blank-input" data-blank="4" placeholder="(5) luộm thuộm" /> clothes.</p>
+                <p class="transcript-turn"><span class="spk">Officer:</span> Can you describe the stolen case in detail so we can <input type="text" class="inline-blank-input" data-blank="5" placeholder="(6) điều tra" />?</p>
+                <p class="transcript-turn"><span class="spk">Witness (Student):</span> It's a <input type="text" class="inline-blank-input" data-blank="6" style="width:390px" placeholder="(7) medium-sized / black / rectangular / metal" /> case with a broken <input type="text" class="inline-blank-input" data-blank="7" placeholder="(8) quai đeo vai" />. There is a red barcode sticker on the side as a <input type="text" class="inline-blank-input" data-blank="8" style="width:220px" placeholder="(9) đặc điểm nhận dạng" />.</p>
+                <p class="transcript-turn"><span class="spk">Officer:</span> Understood. Now, what happened outside?</p>
+                <p class="transcript-turn"><span class="spk">Witness (Student):</span> There was a <input type="text" class="inline-blank-input" data-blank="9" placeholder="(10) vụ va chạm" /> between a delivery van and a scooter. The rider is <input type="text" class="inline-blank-input" data-blank="10" placeholder="(11) bất tỉnh" /> on the pavement, so I already called for an ambulance.</p>
+                <div class="qz-feedback" id="skill-fb-${sid}" style="margin-top:14px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="checkSkillForm('${sid}')">✓ Check Answers</button>
+              <button class="qz-btn-action secondary" onclick="showSkillAnswers('${sid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="resetSkillForm('${sid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`skill-pane-${sid}`).innerHTML = data.tabs[0].html;
+        renderSkillTabs(sid);
+      });
+    }
+
+    function renderSkillTabs(sid) {
+      const data = SKILLS[sid];
+      document.getElementById(`skill-tabs-${sid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === skillTabStates[sid] ? 'active' : ''}" onclick="switchSkillTab('${sid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchSkillTab(sid, idx) {
+      skillTabStates[sid] = idx;
+      document.getElementById(`skill-pane-${sid}`).innerHTML = SKILLS[sid].tabs[idx].html;
+      renderSkillTabs(sid);
+    }
+
+    function checkSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      let correct = 0;
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        const val = inp.value.trim().toLowerCase();
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (b.answers.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${correct}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = `qz-feedback show ${correct === data.blanks.length ? 'ok' : 'err'}`;
+      fb.textContent = correct === data.blanks.length
+        ? `All ${data.blanks.length} blanks correct!`
+        : `${correct}/${data.blanks.length} correct. Check the highlighted blanks or click Show answers.`;
+    }
+
+    function showSkillAnswers(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        inp.value = b.display;
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${data.blanks.length}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'All model answers displayed.';
+    }
+
+    function resetSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      form.querySelectorAll('.inline-blank-input').forEach((inp) => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: 0/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    /* SLIDE DECK NAVIGATION & 1920x1080 SCALING */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min(vw / 1920, vh / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function openModal() { document.getElementById('ansModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ansModal').classList.remove('open'); }
+
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+
+    scaleStage();
+    initQuizzes();
+    initSkills();
+    goToSlide(0);
+  </script>
+</body>
+</html>
