@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub | Unit 5: Food (Buổi 11) — Section 3: Thảo luận</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 48px;
+    }
+
+    .slide-quiz { padding: 24px 44px 32px; user-select: text; }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Brand Bar & Theory Elements */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 8px 18px;
+    }
+
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+
+    .section-tag {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+      border: 2px solid #1a4d42;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 14px 46px;
+      border-radius: 26px;
+      font-size: 54px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 24px;
+      padding: 26px 34px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-card-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #d8cfc4;
+    }
+
+    .cue-card-box {
+      background: #fdf8ef;
+      border: 2.5px solid #c98849;
+      border-radius: 20px;
+      padding: 24px 30px;
+      font-size: 26px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .cue-card-box ul {
+      margin-top: 12px;
+      padding-left: 34px;
+    }
+    .cue-card-box li { margin-bottom: 8px; font-weight: 700; color: #8f471e; }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 24px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .bullet-list li { margin-bottom: 10px; }
+    .bullet-list b { color: var(--ink-slate); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.38fr 0.82fr;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 18px;
+    }
+
+    .visual-box {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 680px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .visual-box img { max-width: 100%; max-height: 450px; object-fit: contain; border-radius: 14px; display: block; }
+    .visual-caption { margin-top: 14px; font-size: 20px; font-weight: 700; color: var(--ink-muted); text-align: center; }
+
+    .cover-hero {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; margin-top: 12px;
+    }
+    .cover-img-card {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 28px; padding: 24px 48px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06); display: flex; align-items: center; justify-content: center;
+    }
+    .cover-img-card img { height: 390px; width: auto; object-fit: contain; display: block; }
+    .cover-prompt-bar {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 18px 42px;
+      text-align: center; font-size: 26px; font-weight: 700; color: var(--ink-slate);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Vocab Grid Slide 3 */
+    .vocab-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+    .vocab-cat-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .vocab-cat-card.tone-a { background: #fdf8ef; border-color: #c98849; }
+    .vocab-cat-card.tone-b { background: #f4f8f6; border-color: #52917f; }
+    .vocab-cat-card.tone-c { background: #fdf3f1; border-color: #c77d73; }
+    .vocab-cat-card.tone-d { background: #f7f5f2; border-color: #9c9285; }
+    .vocab-cat-header {
+      font-size: 21px; font-weight: 800; color: var(--ink-slate);
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid rgba(0,0,0,0.12);
+    }
+    .vocab-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 6px 0; border-bottom: 1px dashed rgba(0,0,0,0.12); font-size: 18.5px;
+    }
+    .vocab-row:last-child { border-bottom: none; }
+    .vocab-row b { color: #8f471e; }
+    .vocab-row span { color: var(--ink-muted); font-weight: 600; text-align: right; }
+
+    /* Quiz & Skill Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: #ffffff; border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; border: 2px solid #1a4d42; }
+    .qz-title-pill { background: #ffffff; border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf8ef; border: 2px solid #c98849; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #8f471e; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid var(--qz-border); color: var(--ink);
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #f4f8f6; border-color: #52917f; color: #1a282b; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: #ffffff;
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 12px 18px; background: #f7f5f2; border-bottom: 2px solid #d8cfc4; flex-wrap: wrap; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #9c9285; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20px; line-height: 1.65; color: var(--ink); flex: 1; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: var(--ink-slate); margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid #e7dfd4; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 12px; }
+    .qz-pane-body strong { color: #8f471e; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .glossary-group-title {
+      font-size: 16.5px; font-weight: 800; color: var(--qz-sage); text-transform: uppercase;
+      letter-spacing: 0.5px; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #d8cfc4;
+    }
+    .glossary-group-title:first-of-type { margin-top: 4px; }
+    .glossary-item { padding: 7px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .glossary-pos { color: var(--ink-muted); font-size: 16px; font-weight: 600; }
+
+    .tpl-card {
+      background: #faf8f5; border: 1.5px solid #d8cfc4; border-radius: 14px; padding: 12px 16px; margin-bottom: 10px;
+    }
+    .tpl-card-head { font-size: 17px; font-weight: 800; color: var(--qz-sage); margin-bottom: 4px; text-transform: uppercase; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c98849; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #8f471e; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #22252a; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 420px; line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); flex-shrink: 0; }
+    .qz-q-counter { display: inline-block; background: #fdf8ef; border: 1.5px solid #c98849; color: #8f471e; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .qz-q-text { font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Categorize Buckets */
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cat-bucket {
+      background: #f7f5f2; border: 2px dashed #8c8275; border-radius: 16px; padding: 12px 14px; min-height: 126px;
+      display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+    }
+    .cat-bucket.drag-over { border-color: #c98849; background: #fef3c7; }
+    .cat-bucket-title { font-size: 18px; font-weight: 800; color: var(--ink-slate); border-bottom: 1.5px solid #d8cfc4; padding-bottom: 4px; }
+    .cat-bucket-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .placed-chip {
+      background: #fdf8ef; border: 2px solid #8f471e; color: var(--ink); border-radius: 10px;
+      padding: 5px 12px; font-size: 16.5px; font-weight: 700; cursor: pointer;
+    }
+    .placed-chip.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .placed-chip.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: #fdf8ef; border: 2px solid #c98849; border-radius: 16px; }
+    .word-chip {
+      background: #fff; color: var(--ink); border: 2px solid #9c9285; border-radius: 12px;
+      padding: 7px 13px; font-size: 17px; font-weight: 700; cursor: grab;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c98849; background: #fef3c7; }
+    .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px;
+      background: rgba(34,37,42,0.12); color: var(--ink); font-size: 14.5px; font-weight: 800;
+    }
+
+    /* Template Builder (Step 2) */
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #d8cfc4; border-radius: 16px;
+      padding: 12px 16px; font-size: 19px; line-height: 1.7; color: var(--ink);
+    }
+    .group-q-label {
+      display: inline-block; font-size: 14.5px; font-weight: 800; color: #fff; background: var(--qz-sage);
+      padding: 2px 10px; border-radius: 8px; margin-bottom: 6px; text-transform: uppercase;
+    }
+    .inline-blank-input {
+      display: inline-block; min-width: 150px; max-width: 260px; padding: 2px 10px; margin: 0 4px;
+      border: none; border-bottom: 2.5px solid #8f471e; border-radius: 6px 6px 0 0;
+      background: #fff; color: var(--ink); font-size: 18px; font-weight: 800; text-align: center; outline: none;
+    }
+    .inline-blank-input:focus { background: #fef3c7; }
+
+    /* Open-ended + Timer (Step 3) */
+    .timer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f4f8f6; border: 2px solid #52917f; border-radius: 14px; padding: 10px 16px;
+    }
+    .timer-display { font-size: 24px; font-weight: 800; color: var(--ink-slate); font-variant-numeric: tabular-nums; }
+    .open-textarea {
+      width: 100%; min-height: 180px; border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 14px 18px; font-size: 19px; line-height: 1.55; color: var(--ink);
+      background: #ffffff; resize: vertical; outline: none;
+    }
+    .open-textarea:focus { border-color: #8f471e; }
+    .char-counter { font-size: 16px; font-weight: 700; color: var(--ink-muted); text-align: right; }
+    .char-counter.warn { color: #dc2626; }
+
+    .qz-feedback { padding: 12px 16px; border-radius: 14px; font-size: 18px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 8px; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #c98849; color: #78350f;
+      font-size: 18px; line-height: 1.55;
+    }
+    .explain-box b { color: #8f471e; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; flex-shrink: 0; }
+    .qz-bottombar-actions { display: flex; gap: 12px; align-items: center; }
+
+    .qz-btn-action {
+      background: var(--qz-sage); color: #fff; border: 2px solid #1a4d42; border-radius: 12px;
+      padding: 9px 20px; font-size: 17.5px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary {
+      background: #fff; color: var(--ink); border: 2px solid var(--qz-border); border-radius: 12px;
+      padding: 8px 18px; font-size: 17.5px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary:hover { background: #f7f5f2; }
+
+    /* Docked Global Navigation Bar */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #22252a; border: none; border-radius: 10px;
+      padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select {
+      background: #3d3832; color: #fff; border: 1.5px solid #6b6156; border-radius: 10px;
+      padding: 7px 14px; font-size: 15.5px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover — Section 3: Thảo luận">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 11</span>
+            </div>
+            <span class="section-tag">Section 3: Thảo luận</span>
+          </div>
+          <div class="pill-title">Speaking &amp; Discussion: A Meal You Enjoy</div>
+          <div class="pill-subtitle">Task 3a &amp; 3b — Cue Card, Template Structures &amp; Vocabulary Bank</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-speaking.png" alt="Speaking Discussion" />
+            </div>
+            <div class="cover-prompt-bar">
+              🗣️ Talk about a meal that you enjoy: who prepares it, when you eat it, and why you like it.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: TASK 3A CUE CARD -->
+      <section class="slide slide-paper" data-title="2. Task 3a — Cue Card &amp; Brainstorming">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 11</span>
+            </div>
+            <span class="section-tag">Task 3a: Brainstorming</span>
+          </div>
+          <div class="pill-title">Task 3a: Cue Card &amp; Ideas</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="pill-card-title">Nhìn vào đề bài &amp; lên ý tưởng trình bày</div>
+              <div class="cue-card-box">
+                <div><b>You are going to talk about a meal that you enjoy. In your talk, you should speak about the following:</b></div>
+                <ul>
+                  <li>who prepares it for you.</li>
+                  <li>when you eat it.</li>
+                  <li>why you like it.</li>
+                </ul>
+              </div>
+              <ul class="bullet-list">
+                <li><b>Introduction:</b> Nêu tên món ăn yêu thích &amp; mức độ phổ biến (ở địa phương / Việt Nam).</li>
+                <li><b>Who prepares it:</b> Ai nấu cho bạn (người thân, bạn bè) hoặc mua ở đâu (quầy hàng rong, nhà hàng).</li>
+                <li><b>When you eat it:</b> Bữa sáng/trưa/tối, tần suất ăn &amp; các dịp đặc biệt.</li>
+                <li><b>Why you like it:</b> Hương vị, lợi ích sức khỏe &amp; cảm xúc khi thưởng thức.</li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-food.png" alt="Meal Illustration" />
+              <div class="visual-caption">Describe your favourite meal clearly in 4 steps</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOCABULARY BANK -->
+      <section class="slide slide-paper" data-title="3. Vocabulary Bank (21 Suggested Phrases)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 11</span>
+            </div>
+            <span class="section-tag">Task 3b: Vocabulary Bank</span>
+          </div>
+          <div class="pill-title">Từ vựng gợi ý (Suggested Vocabulary)</div>
+          <div class="vocab-grid-5">
+            <div class="vocab-cat-card tone-a">
+              <div class="vocab-cat-header">🍽️ Dishes (Món ăn)</div>
+              <div class="vocab-row"><b>Broken rice (n. phr.)</b><span>Cơm tấm</span></div>
+              <div class="vocab-row"><b>Spring rolls (n. phr.)</b><span>Nem rán</span></div>
+              <div class="vocab-row"><b>Hot pot (n. phr.)</b><span>Lẩu</span></div>
+              <div class="vocab-cat-header" style="margin-top:16px;">👤 People &amp; Places</div>
+              <div class="vocab-row"><b>My grandmother/grandfather</b><span>Ông/Bà của tôi</span></div>
+              <div class="vocab-row"><b>My best friend (n. phr.)</b><span>Bạn thân của tôi</span></div>
+              <div class="vocab-row"><b>A street vendor (n. phr.)</b><span>Quầy hàng rong</span></div>
+              <div class="vocab-row"><b>A professional chef (n. phr.)</b><span>Đầu bếp chuyên nghiệp</span></div>
+            </div>
+
+            <div class="vocab-cat-card tone-b">
+              <div class="vocab-cat-header">😋 Taste &amp; Flavor (Hương vị)</div>
+              <div class="vocab-row"><b>Tasty (adj.)</b><span>Ngon miệng</span></div>
+              <div class="vocab-row"><b>Delicious (adj.)</b><span>Thơm ngon</span></div>
+              <div class="vocab-row"><b>Spicy (adj.)</b><span>Cay</span></div>
+              <div class="vocab-row"><b>Sweet (adj.)</b><span>Ngọt</span></div>
+              <div class="vocab-row"><b>Salty (adj.)</b><span>Mặn</span></div>
+              <div class="vocab-row"><b>Rich (adj.)</b><span>Đậm đà / Béo ngậy</span></div>
+            </div>
+
+            <div class="vocab-cat-card tone-c">
+              <div class="vocab-cat-header">💛 Feelings (Cảm xúc)</div>
+              <div class="vocab-row"><b>Relaxed (adj.)</b><span>Thư giãn</span></div>
+              <div class="vocab-row"><b>Energetic (adj.)</b><span>Tràn đầy năng lượng</span></div>
+              <div class="vocab-row"><b>Satisfied (adj.)</b><span>Hài lòng / Thỏa mãn</span></div>
+              <div class="vocab-row"><b>Nostalgic (adj.)</b><span>Hoài niệm</span></div>
+              <div class="vocab-cat-header" style="margin-top:16px;">🕒 Time &amp; Frequency</div>
+              <div class="vocab-row"><b>Once a week (adv. phr.)</b><span>Mỗi tuần một lần</span></div>
+              <div class="vocab-row"><b>On weekends (adv. phr.)</b><span>Vào cuối tuần</span></div>
+              <div class="vocab-row"><b>Every morning (adv. phr.)</b><span>Mỗi sáng</span></div>
+              <div class="vocab-row"><b>On my birthday (adv. phr.)</b><span>Vào ngày sinh nhật</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE SPEAKING BUILDER -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Interactive Speaking Builder (Task 3b)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="qz-progress-badge">Step 1 / 3</span>
+              <span class="qz-type-badge" id="qz-type-badge">Level 2 · Categorize</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="qz-prev-btn" onclick="stepQuiz(-1)" title="Previous Step">⬅️</button>
+              <div class="qz-title-pill" id="qz-task-title">1. Vocabulary Warm-up</div>
+              <button class="qz-nav-arrow" id="qz-next-btn" onclick="stepQuiz(1)" title="Next Step">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="qz-score-pill">Completed: 0 / 2</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <!-- LEFT PANE: P1 / P2 / P3 -->
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button class="qz-tab active" data-tab="p1" onclick="switchQuizTab('p1')">P1: Cue Card</button>
+                  <button class="qz-tab" data-tab="p2" onclick="switchQuizTab('p2')">P2: Glossary</button>
+                  <button class="qz-tab" data-tab="p3" onclick="switchQuizTab('p3')">P3: Template &amp; Sample</button>
+                </div>
+              </div>
+              <div class="qz-pane-body" id="qz-pane-body"></div>
+            </div>
+
+            <!-- RIGHT PANE -->
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qz-q-counter">Step 1</div>
+                <div class="qz-q-step" id="qz-q-step">Phân loại từ vựng trước khi nói</div>
+                <div class="qz-q-text" id="qz-q-text"></div>
+              </div>
+
+              <div class="qz-answer-area" id="qz-answer-area"></div>
+
+              <div class="qz-bottombar">
+                <div class="qz-bottombar-actions">
+                  <button class="qz-btn-secondary" onclick="showQuizAnswer()">👁 Show answers</button>
+                  <button class="qz-btn-secondary" onclick="resetCurrentTask()">↺ Reset</button>
+                </div>
+                <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch steps</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="vocab-tooltip" id="vocab-tooltip"></div>
+
+  <nav class="deck-nav">
+    <button id="nav-prev" onclick="goSlide(-1)">⬅️ Prev</button>
+    <select id="nav-select" onchange="jumpSlide(this.value)"></select>
+    <span id="nav-counter">1 / 4</span>
+    <button id="nav-next" onclick="goSlide(1)">Next ➡️</button>
+  </nav>
+
+  <script>
+    const SLIDES = Array.from(document.querySelectorAll('.slide'));
+    let currentSlideIdx = 0;
+
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('slide-stage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    function initDeckNav() {
+      const sel = document.getElementById('nav-select');
+      sel.innerHTML = SLIDES.map((s, i) => `<option value="${i}">${s.dataset.title || ('Slide ' + (i + 1))}</option>`).join('');
+      updateDeckNav();
+    }
+
+    function updateDeckNav() {
+      SLIDES.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+      document.getElementById('nav-select').value = String(currentSlideIdx);
+      document.getElementById('nav-counter').textContent = `${currentSlideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('nav-prev').disabled = currentSlideIdx === 0;
+      document.getElementById('nav-next').disabled = currentSlideIdx === SLIDES.length - 1;
+    }
+
+    function goSlide(delta) {
+      const next = currentSlideIdx + delta;
+      if (next >= 0 && next < SLIDES.length) {
+        currentSlideIdx = next;
+        updateDeckNav();
+      }
+    }
+
+    function jumpSlide(val) {
+      const idx = Number(val);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < SLIDES.length) {
+        currentSlideIdx = idx;
+        updateDeckNav();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft') goSlide(-1);
+      if (e.key === 'ArrowRight') goSlide(1);
+    });
+
+    /* ================= LEFT PANE TABS ================= */
+    const PANE_CONTENT = {
+      p1: `
+        <h4>Task 3a: Speaking Cue Card</h4>
+        <div class="sub-heading">Talk about a meal that you enjoy</div>
+        <div style="background:#fdf8ef; border:2px solid #c98849; border-radius:16px; padding:16px 20px; margin-bottom:16px;">
+          <p style="margin-bottom:8px;"><b>You are going to talk about a meal that you enjoy. In your talk, you should speak about the following:</b></p>
+          <ul style="padding-left:24px; line-height:1.7;">
+            <li>who prepares it for you.</li>
+            <li>when you eat it.</li>
+            <li>why you like it.</li>
+          </ul>
+        </div>
+        <p><strong>Task 3b:</strong> Thực hành nói về một bữa ăn bạn yêu thích dựa theo đề bài. Sử dụng các từ vựng và cấu trúc gợi ý ở tab <b>P2: Glossary</b> và <b>P3: Template &amp; Sample</b>.</p>
+      `,
+      p2: `
+        <h4>Glossary — 21 Suggested Phrases</h4>
+        <div class="sub-heading">Di chuột vào từ in đậm để xem nghĩa tiếng Việt.</div>
+        <div class="glossary-group-title">Dishes</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Cơm tấm"><strong>Broken rice</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Nem rán"><strong>Spring rolls</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Lẩu"><strong>Hot pot</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-group-title">Taste &amp; Feelings</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Ngon miệng"><strong>Tasty</strong></span> / <span class="vocab-hover" data-meaning="Thơm ngon"><strong>Delicious</strong></span></span><span class="glossary-pos">adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Cay"><strong>Spicy</strong></span> / <span class="vocab-hover" data-meaning="Ngọt"><strong>Sweet</strong></span> / <span class="vocab-hover" data-meaning="Mặn"><strong>Salty</strong></span> / <span class="vocab-hover" data-meaning="Đậm đà / Béo ngậy"><strong>Rich</strong></span></span><span class="glossary-pos">adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Thư giãn"><strong>Relaxed</strong></span> / <span class="vocab-hover" data-meaning="Tràn đầy năng lượng"><strong>Energetic</strong></span></span><span class="glossary-pos">adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Hài lòng / Thỏa mãn"><strong>Satisfied</strong></span> / <span class="vocab-hover" data-meaning="Hoài niệm"><strong>Nostalgic</strong></span></span><span class="glossary-pos">adj.</span></div>
+        <div class="glossary-group-title">Time &amp; Frequency</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Mỗi tuần một lần"><strong>Once a week</strong></span> / <span class="vocab-hover" data-meaning="Vào cuối tuần"><strong>On weekends</strong></span></span><span class="glossary-pos">adv. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Mỗi sáng"><strong>Every morning</strong></span> / <span class="vocab-hover" data-meaning="Vào ngày sinh nhật"><strong>On my birthday</strong></span></span><span class="glossary-pos">adv. phr.</span></div>
+        <div class="glossary-group-title">People &amp; Places</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Ông/Bà của tôi"><strong>My grandmother/grandfather</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Bạn thân của tôi"><strong>My best friend</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="Quầy hàng rong"><strong>A street vendor</strong></span> / <span class="vocab-hover" data-meaning="Đầu bếp chuyên nghiệp"><strong>A professional chef</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+      `,
+      p3: `
+        <h4>Template Structures &amp; Sample Talk</h4>
+        <div class="sub-heading">Cấu trúc 4 phần theo Task 3b</div>
+        <div class="tpl-card">
+          <div class="tpl-card-head">1. Introduction</div>
+          I am going to talk about a meal I really like, which is <b>(Tên món ăn)</b>. It is a very popular dish in <b>(Địa danh/Việt Nam)</b>.
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card-head">2. Who prepares it</div>
+          Usually, <b>(Người nấu)</b> prepares this meal for me. They are very good at cooking this dish. Sometimes, I buy it from <b>(Địa điểm)</b> because it is very convenient.
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card-head">3. When you eat it</div>
+          I often have this meal for <b>(Bữa sáng/trưa/tối)</b>. I usually eat it <b>(Tần suất)</b> or on special days like <b>(Dịp đặc biệt)</b>. It is a great time to <b>(Hoạt động)</b> with my family.
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-card-head">4. Why you like it</div>
+          I enjoy this meal because the taste is <b>(Tính từ)</b>. Also, it is very <b>(Tính từ)</b> for my health. Most importantly, it makes me feel <b>(Cảm xúc)</b> whenever I eat it.
+        </div>
+      `
+    };
+
+    let currentTab = 'p1';
+    function switchQuizTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.qz-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('qz-pane-body').innerHTML = PANE_CONTENT[tab] || '';
+    }
+
+    /* ================= HOVER VOCAB ================= */
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!hoverVocabOn) hideTooltip();
+    }
+
+    const tooltipEl = document.getElementById('vocab-tooltip');
+    function hideTooltip() { tooltipEl.classList.remove('visible'); }
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      const meaning = target.dataset.meaning;
+      if (!meaning) return;
+      tooltipEl.textContent = meaning;
+      tooltipEl.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = tooltipEl.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      let top = rect.top - ttRect.height - 10;
+      left = Math.max(12, Math.min(left, window.innerWidth - ttRect.width - 12));
+      if (top < 12) top = rect.bottom + 10;
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('.vocab-hover')) hideTooltip(); });
+
+    /* ================= STEPS DATA ================= */
+    const STEPS = [
+      {
+        id: 'step1',
+        counter: 'Step 1',
+        taskTitle: '1. Vocabulary Categorize',
+        badge: 'Level 2 · Categorize',
+        step: 'Kéo thả (hoặc bấm chọn) 8 cụm từ vào đúng nhóm nghĩa.',
+        prompt: 'Categorize the suggested phrases into the 4 groups below:',
+        type: 'categorize',
+        categories: ['Dishes', 'Taste & Feelings', 'Time & Frequency', 'People & Places'],
+        items: [
+          { text: 'Broken rice', cat: 'Dishes' },
+          { text: 'Hot pot', cat: 'Dishes' },
+          { text: 'Delicious & Rich', cat: 'Taste & Feelings' },
+          { text: 'Nostalgic & Satisfied', cat: 'Taste & Feelings' },
+          { text: 'Once a week', cat: 'Time & Frequency' },
+          { text: 'On my birthday', cat: 'Time & Frequency' },
+          { text: 'My grandmother', cat: 'People & Places' },
+          { text: 'A street vendor', cat: 'People & Places' }
+        ]
+      },
+      {
+        id: 'step2',
+        counter: 'Step 2',
+        taskTitle: '2. Template Builder',
+        badge: 'Level 3 · Fill Template',
+        step: 'Điền thông tin món ăn của bạn vào 4 khung cấu trúc bên dưới rồi bấm Generate Full Speech.',
+        prompt: 'Build your own talk using the Task 3b Template Structures:',
+        type: 'template'
+      },
+      {
+        id: 'step3',
+        counter: 'Step 3',
+        taskTitle: '3. Full Speech & Timer',
+        badge: 'Level 4 · Production',
+        step: 'Hoàn thiện bài nói (tối đa 1000 ký tự) và bấm đồng hồ luyện nói 2 phút.',
+        prompt: 'Write or refine your full talk about a meal you enjoy, then practice speaking:',
+        type: 'open',
+        sample: 'I am going to talk about a meal I really like, which is broken rice. It is a very popular dish in Vietnam.\n\nUsually, my grandmother prepares this meal for me. She is very good at cooking this dish. Sometimes, I buy it from a street vendor near my house because it is very convenient.\n\nI often have this meal for lunch. I usually eat it once a week or on special days like my birthday. It is a great time to talk and share stories with my family.\n\nI enjoy this meal because the taste is delicious and rich. Also, it is very nutritious for my health. Most importantly, it makes me feel satisfied and nostalgic whenever I eat it.'
+      }
+    ];
+
+    let currentStepIdx = 0;
+    const completedMap = { step1: false, step2: false };
+    let activeChipVal = null;
+    let activeChipEl = null;
+    let timerSeconds = 120;
+    let timerInterval = null;
+
+    function updateScorePill() {
+      const done = Object.values(completedMap).filter(Boolean).length;
+      document.getElementById('qz-score-pill').textContent = `Completed: ${done} / 2`;
+    }
+
+    function stepQuiz(delta) {
+      const next = currentStepIdx + delta;
+      if (next >= 0 && next < STEPS.length) {
+        currentStepIdx = next;
+        renderStep();
+      }
+    }
+
+    function renderStep() {
+      const t = STEPS[currentStepIdx];
+      document.getElementById('qz-progress-badge').textContent = `Step ${currentStepIdx + 1} / ${STEPS.length}`;
+      document.getElementById('qz-type-badge').textContent = t.badge;
+      document.getElementById('qz-task-title').textContent = t.taskTitle;
+      document.getElementById('qz-prev-btn').disabled = currentStepIdx === 0;
+      document.getElementById('qz-next-btn').disabled = currentStepIdx === STEPS.length - 1;
+      document.getElementById('qz-q-counter').textContent = t.counter;
+      document.getElementById('qz-q-step').textContent = t.step;
+      document.getElementById('qz-q-text').textContent = t.prompt;
+
+      const area = document.getElementById('qz-answer-area');
+      activeChipVal = null;
+      activeChipEl = null;
+
+      if (t.type === 'categorize') {
+        const shuffled = [...t.items].sort((a, b) => a.text.localeCompare(b.text));
+        area.innerHTML = `
+          <div class="cat-grid" id="cats-${t.id}">
+            ${t.categories.map(c => `
+              <div class="cat-bucket" data-cat="${c}"
+                ondragover="onBucketDragOver(event)" ondragleave="onBucketDragLeave(event)"
+                ondrop="onBucketDrop(event, '${t.id}')" onclick="onBucketClick('${t.id}', this)">
+                <div class="cat-bucket-title">${c}</div>
+                <div class="cat-bucket-items"></div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${t.id}">
+            ${shuffled.map((item, i) => `
+              <button class="word-chip" draggable="true" data-val="${item.text}" data-cat="${item.cat}"
+                ondragstart="onChipDragStart(event)" onclick="selectChip('${t.id}', this)">
+                <span class="chip-num">${i + 1}</span>
+                <span>${item.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div>
+            <button class="qz-btn-action" onclick="checkCategorize('${t.id}')">Check Answers</button>
+          </div>
+          <div class="qz-feedback" id="fb-${t.id}"></div>
+        `;
+      } else if (t.type === 'template') {
+        area.innerHTML = `
+          <div class="group-stack">
+            <div class="group-q-card">
+              <div class="group-q-label">1. Introduction</div><br/>
+              I am going to talk about a meal I really like, which is
+              <input class="inline-blank-input" id="tpl-dish" placeholder="broken rice" />.
+              It is a very popular dish in
+              <input class="inline-blank-input" id="tpl-place" placeholder="Vietnam" />.
+            </div>
+            <div class="group-q-card">
+              <div class="group-q-label">2. Who prepares it</div><br/>
+              Usually, <input class="inline-blank-input" id="tpl-who" placeholder="my grandmother" /> prepares this meal for me.
+              They are very good at cooking this dish. Sometimes, I buy it from
+              <input class="inline-blank-input" id="tpl-buy" placeholder="a street vendor" /> because it is very convenient.
+            </div>
+            <div class="group-q-card">
+              <div class="group-q-label">3. When you eat it</div><br/>
+              I often have this meal for <input class="inline-blank-input" id="tpl-meal" placeholder="lunch" />.
+              I usually eat it <input class="inline-blank-input" id="tpl-freq" placeholder="once a week" />
+              or on special days like <input class="inline-blank-input" id="tpl-day" placeholder="my birthday" />.
+              It is a great time to <input class="inline-blank-input" id="tpl-act" placeholder="talk and relax" /> with my family.
+            </div>
+            <div class="group-q-card">
+              <div class="group-q-label">4. Why you like it</div><br/>
+              I enjoy this meal because the taste is <input class="inline-blank-input" id="tpl-taste" placeholder="delicious" />.
+              Also, it is very <input class="inline-blank-input" id="tpl-health" placeholder="good" /> for my health.
+              Most importantly, it makes me feel <input class="inline-blank-input" id="tpl-feel" placeholder="satisfied" /> whenever I eat it.
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="qz-btn-action" onclick="generateSpeech()">✨ Generate Full Speech</button>
+          </div>
+          <div class="explain-box" id="tpl-preview" style="display:none;"></div>
+        `;
+      } else if (t.type === 'open') {
+        area.innerHTML = `
+          <div class="timer-bar">
+            <span style="font-size:18px; font-weight:800; color:var(--ink-slate);">⏱ Speaking Timer (2:00)</span>
+            <span class="timer-display" id="timer-display">${formatTimer(timerSeconds)}</span>
+            <div style="display:flex; gap:8px;">
+              <button class="qz-btn-action" onclick="toggleTimer()" id="timer-btn">▶ Start</button>
+              <button class="qz-btn-secondary" onclick="resetTimer()">↺ Reset</button>
+            </div>
+          </div>
+          <textarea class="open-textarea" id="open-input-${t.id}" maxlength="1000"
+            placeholder="Viết bài nói hoàn chỉnh của bạn tại đây (dựa trên 4 phần template)..."
+            oninput="updateCharCount('${t.id}')"></textarea>
+          <div class="char-counter" id="char-${t.id}">0 / 1000</div>
+          <div style="display:flex; gap:12px;">
+            <button class="qz-btn-action" onclick="toggleOpenSample('${t.id}')">Compare with Sample</button>
+          </div>
+          <div class="explain-box" id="sample-${t.id}" style="display:none; white-space:pre-line;">
+            <b>Sample Talk:</b><br/>${t.sample}
+          </div>
+        `;
+      }
+    }
+
+    /* Categorize Drag & Drop */
+    function onChipDragStart(e) {
+      const chip = e.target.closest('.word-chip');
+      if (!chip) return;
+      e.dataTransfer.setData('text/plain', chip.dataset.val);
+      activeChipVal = chip.dataset.val;
+      activeChipEl = chip;
+    }
+
+    function selectChip(qid, chipEl) {
+      if (chipEl.classList.contains('used')) return;
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('active-chip'));
+      if (activeChipEl === chipEl) {
+        activeChipVal = null;
+        activeChipEl = null;
+      } else {
+        chipEl.classList.add('active-chip');
+        activeChipVal = chipEl.dataset.val;
+        activeChipEl = chipEl;
+      }
+    }
+
+    function onBucketDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+    function onBucketDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+    function placeChipInBucket(qid, bucket, val) {
+      const bankChips = Array.from(document.querySelectorAll(`#bank-${qid} .word-chip`));
+      const chip = bankChips.find(c => c.dataset.val === val && !c.classList.contains('used'));
+      if (!chip) return;
+      chip.classList.add('used');
+      chip.classList.remove('active-chip');
+      const pill = document.createElement('button');
+      pill.className = 'placed-chip';
+      pill.textContent = val;
+      pill.dataset.val = val;
+      pill.dataset.expectCat = chip.dataset.cat;
+      pill.onclick = (ev) => {
+        ev.stopPropagation();
+        pill.remove();
+        chip.classList.remove('used');
+      };
+      bucket.querySelector('.cat-bucket-items').appendChild(pill);
+      activeChipVal = null;
+      activeChipEl = null;
+    }
+
+    function onBucketDrop(e, qid) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const val = e.dataTransfer.getData('text/plain') || activeChipVal;
+      if (val) placeChipInBucket(qid, e.currentTarget, val);
+    }
+
+    function onBucketClick(qid, bucket) {
+      if (activeChipVal) placeChipInBucket(qid, bucket, activeChipVal);
+    }
+
+    function checkCategorize(qid) {
+      const buckets = Array.from(document.querySelectorAll(`#cats-${qid} .cat-bucket`));
+      let totalPlaced = 0;
+      let correct = 0;
+      buckets.forEach(b => {
+        const cat = b.dataset.cat;
+        b.querySelectorAll('.placed-chip').forEach(p => {
+          totalPlaced++;
+          p.classList.remove('is-correct', 'is-wrong');
+          if (p.dataset.expectCat === cat) {
+            p.classList.add('is-correct');
+            correct++;
+          } else {
+            p.classList.add('is-wrong');
+          }
+        });
+      });
+      const fb = document.getElementById(`fb-${qid}`);
+      if (totalPlaced === 8 && correct === 8) {
+        completedMap.step1 = true;
+        fb.className = 'qz-feedback show ok';
+        fb.textContent = '✅ Chính xác 8 / 8! Bạn đã nắm vững các nhóm từ vựng.';
+      } else {
+        fb.className = 'qz-feedback show err';
+        fb.textContent = `⚠️ Đúng ${correct} / 8. Hãy kéo hết các từ vào đúng nhóm nhé!`;
+      }
+      updateScorePill();
+    }
+
+    /* Template Generator */
+    function v(id, fallback) {
+      const el = document.getElementById(id);
+      return (el && el.value.trim()) ? el.value.trim() : fallback;
+    }
+
+    function generateSpeech() {
+      const text = `I am going to talk about a meal I really like, which is <b>${v('tpl-dish', 'broken rice')}</b>. It is a very popular dish in <b>${v('tpl-place', 'Vietnam')}</b>.<br/><br/>`
+        + `Usually, <b>${v('tpl-who', 'my grandmother')}</b> prepares this meal for me. They are very good at cooking this dish. Sometimes, I buy it from <b>${v('tpl-buy', 'a street vendor')}</b> because it is very convenient.<br/><br/>`
+        + `I often have this meal for <b>${v('tpl-meal', 'lunch')}</b>. I usually eat it <b>${v('tpl-freq', 'once a week')}</b> or on special days like <b>${v('tpl-day', 'my birthday')}</b>. It is a great time to <b>${v('tpl-act', 'talk and relax')}</b> with my family.<br/><br/>`
+        + `I enjoy this meal because the taste is <b>${v('tpl-taste', 'delicious')}</b>. Also, it is very <b>${v('tpl-health', 'good')}</b> for my health. Most importantly, it makes me feel <b>${v('tpl-feel', 'satisfied')}</b> whenever I eat it.`;
+      const box = document.getElementById('tpl-preview');
+      box.innerHTML = `<b>Your Generated Talk:</b><br/>${text}`;
+      box.style.display = 'block';
+      completedMap.step2 = true;
+      updateScorePill();
+    }
+
+    /* Timer & Open-ended */
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = '▶ Resume';
+      } else {
+        if (btn) btn.textContent = '⏸ Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            const disp = document.getElementById('timer-display');
+            if (disp) disp.textContent = formatTimer(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            if (btn) btn.textContent = '✅ Time Up';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerSeconds = 120;
+      const disp = document.getElementById('timer-display');
+      const btn = document.getElementById('timer-btn');
+      if (disp) disp.textContent = formatTimer(timerSeconds);
+      if (btn) btn.textContent = '▶ Start';
+    }
+
+    function updateCharCount(qid) {
+      const ta = document.getElementById(`open-input-${qid}`);
+      const cc = document.getElementById(`char-${qid}`);
+      if (!ta || !cc) return;
+      const len = ta.value.length;
+      cc.textContent = `${len} / 1000`;
+      cc.classList.toggle('warn', len >= 800);
+    }
+
+    function toggleOpenSample(qid) {
+      const box = document.getElementById(`sample-${qid}`);
+      if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function showQuizAnswer() {
+      const t = STEPS[currentStepIdx];
+      if (t.type === 'categorize') {
+        const buckets = {};
+        document.querySelectorAll(`#cats-${t.id} .cat-bucket`).forEach(b => {
+          b.querySelector('.cat-bucket-items').innerHTML = '';
+          buckets[b.dataset.cat] = b;
+        });
+        document.querySelectorAll(`#bank-${t.id} .word-chip`).forEach(c => c.classList.remove('used', 'active-chip'));
+        t.items.forEach(item => placeChipInBucket(t.id, buckets[item.cat], item.text));
+        checkCategorize(t.id);
+      } else if (t.type === 'template') {
+        document.getElementById('tpl-dish').value = 'broken rice';
+        document.getElementById('tpl-place').value = 'Vietnam';
+        document.getElementById('tpl-who').value = 'my grandmother';
+        document.getElementById('tpl-buy').value = 'a street vendor';
+        document.getElementById('tpl-meal').value = 'lunch';
+        document.getElementById('tpl-freq').value = 'once a week';
+        document.getElementById('tpl-day').value = 'my birthday';
+        document.getElementById('tpl-act').value = 'talk and relax';
+        document.getElementById('tpl-taste').value = 'delicious';
+        document.getElementById('tpl-health').value = 'good';
+        document.getElementById('tpl-feel').value = 'satisfied';
+        generateSpeech();
+      } else if (t.type === 'open') {
+        const box = document.getElementById(`sample-${t.id}`);
+        if (box) box.style.display = 'block';
+      }
+    }
+
+    function resetCurrentTask() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      renderStep();
+    }
+
+    /* ================= INIT ================= */
+    scaleStage();
+    initDeckNav();
+    switchQuizTab('p1');
+    renderStep();
+    updateScorePill();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub | Unit 5: Food (Buổi 11) — Section 2: Nghe hiểu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 48px;
+    }
+
+    .slide-quiz, .slide-skill { padding: 24px 44px 32px; user-select: text; }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Brand Bar & Theory Elements */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 8px 18px;
+    }
+
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+
+    .section-tag {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+      border: 2px solid #1a4d42;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 14px 46px;
+      border-radius: 26px;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 24px;
+      padding: 28px 36px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-card-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #d8cfc4;
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 26px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .bullet-list li { margin-bottom: 14px; }
+    .bullet-list b { color: var(--ink-slate); }
+    .bullet-list .hl { color: #8f471e; background: #fef3c7; padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 20px;
+    }
+
+    .visual-box {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 680px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .visual-box img {
+      max-width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .cover-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .cover-img-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 28px;
+      padding: 24px 48px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-img-card img { height: 390px; width: auto; object-fit: contain; display: block; }
+
+    .cover-prompt-bar {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 18px 42px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .formula-box {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-top: 18px;
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .formula-label {
+      display: inline-block;
+      background: #8f471e;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Audio Dock */
+    .qz-audio-dock {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fdf8ef;
+      border-bottom: 2px solid #c98849;
+      padding: 12px 18px;
+      flex-shrink: 0;
+    }
+    .qz-audio-dock-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #8f471e;
+      white-space: nowrap;
+    }
+    .qz-audio-dock audio {
+      flex: 1;
+      height: 40px;
+      outline: none;
+    }
+
+    /* Quiz & Skill Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: #ffffff; border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; border: 2px solid #1a4d42; }
+    .qz-title-pill { background: #ffffff; border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf8ef; border: 2px solid #c98849; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #8f471e; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid var(--qz-border); color: var(--ink);
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #f4f8f6; border-color: #52917f; color: #1a282b; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: #ffffff;
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 12px 18px; background: #f7f5f2; border-bottom: 2px solid #d8cfc4; flex-wrap: wrap; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #9c9285; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20.5px; line-height: 1.65; color: var(--ink); flex: 1; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: var(--ink-slate); margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid #e7dfd4; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 12px; }
+    .qz-pane-body strong { color: #8f471e; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .transcript-turn {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      line-height: 1.62;
+      color: var(--ink);
+      background: #faf8f5;
+      border: 1.5px solid #e7dfd4;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .transcript-turn .spk {
+      font-weight: 800;
+      color: #8f471e;
+      margin-right: 6px;
+    }
+
+    .glossary-group-title {
+      font-size: 17px; font-weight: 800; color: var(--qz-sage); text-transform: uppercase;
+      letter-spacing: 0.5px; margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #d8cfc4;
+    }
+    .glossary-group-title:first-of-type { margin-top: 4px; }
+    .glossary-item { padding: 9px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18.5px; display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .glossary-item b { color: #8f471e; }
+    .glossary-pos { color: var(--ink-muted); font-size: 16.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c98849; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #8f471e; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #22252a; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 420px; line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 18px 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); flex-shrink: 0; }
+    .qz-q-counter { display: inline-block; background: #fdf8ef; border: 1.5px solid #c98849; color: #8f471e; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .qz-q-text { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .qz-opt-btn {
+      width: 100%; padding: 14px 20px; border: 2px solid var(--qz-border); border-radius: 14px;
+      font-size: 20px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #c98849; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #52917f; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #c77d73; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #9c9285; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px;
+      background: rgba(34,37,42,0.12); color: var(--ink); font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .match-grid { display: flex; flex-direction: column; gap: 10px; }
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #f7f5f2; border: 2px solid #9c9285; padding: 10px 16px; border-radius: 16px; font-size: 20px; font-weight: 800; }
+    .drop-slot {
+      min-width: 440px; max-width: 520px; min-height: 48px; border: 2.5px dashed #8c8275; border-radius: 12px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; font-weight: 700;
+      font-size: 18px; color: var(--ink-muted); cursor: pointer; text-align: center; line-height: 1.3;
+    }
+    .drop-slot.drag-over { border-color: #c98849; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #8f471e; background: #fdf8ef; color: var(--ink); }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; background: #fdf8ef; border: 2px solid #c98849; border-radius: 16px; }
+    .word-chip {
+      background: #fff; color: var(--ink); border: 2px solid #9c9285; border-radius: 12px;
+      padding: 8px 14px; font-size: 17.5px; font-weight: 700; cursor: grab; text-align: left;
+      display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 2px 0 rgba(0,0,0,0.07); line-height: 1.3;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c98849; background: #fef3c7; }
+
+    /* Open-ended */
+    .open-textarea {
+      width: 100%; min-height: 170px; border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 14px 18px; font-size: 19.5px; line-height: 1.55; color: var(--ink);
+      background: #ffffff; resize: vertical; outline: none;
+    }
+    .open-textarea:focus { border-color: #8f471e; }
+    .char-counter { font-size: 16px; font-weight: 700; color: var(--ink-muted); text-align: right; }
+    .char-counter.warn { color: #dc2626; }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 12px 16px; border-radius: 14px; font-size: 18.5px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 8px; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #c98849; color: #78350f;
+      font-size: 18px; line-height: 1.5;
+    }
+    .explain-box b { color: #8f471e; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; flex-shrink: 0; }
+    .qz-bottombar-actions { display: flex; gap: 12px; align-items: center; }
+
+    .qz-btn-action {
+      background: var(--qz-sage); color: #fff; border: 2px solid #1a4d42; border-radius: 12px;
+      padding: 10px 22px; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary {
+      background: #fff; color: var(--ink); border: 2px solid var(--qz-border); border-radius: 12px;
+      padding: 9px 20px; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary:hover { background: #f7f5f2; }
+
+    /* Docked Global Navigation Bar */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85; color: #22252a; border: none; border-radius: 10px;
+      padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select {
+      background: #3d3832; color: #fff; border: 1.5px solid #6b6156; border-radius: 10px;
+      padding: 7px 14px; font-size: 15.5px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover — Section 2: Nghe hiểu">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 11</span>
+            </div>
+            <span class="section-tag">Section 2: Nghe hiểu</span>
+          </div>
+          <div class="pill-title">Listening Comprehension: Food Festival</div>
+          <div class="pill-subtitle">Track 08 — Main Idea, Matching Reasons &amp; Listening Skill Tips</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-listening.png" alt="Listening Practice" />
+            </div>
+            <div class="cover-prompt-bar">
+              🎧 Track 08: Mark &amp; Jane discuss who can and can't attend the Chinese Food Festival.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OVERVIEW & STRATEGY -->
+      <section class="slide slide-paper" data-title="2. Listening Overview &amp; Strategy">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 11</span>
+            </div>
+            <span class="section-tag">Section 2: Overview</span>
+          </div>
+          <div class="pill-title">Listening Strategy: Track 08</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="pill-card-title">3 Tasks in Section 2 (Nghe hiểu)</div>
+              <ul class="bullet-list">
+                <li><b>Task 2a (Main Idea):</b> Nghe toàn bộ cuộc hội thoại giữa Mark và Jane để xác định <span class="hl">chủ đề chính</span> (A, B hay C).</li>
+                <li><b>Task 2b (Detail Matching):</b> Nghe lại và nối tên 6 người bạn (<b>1–6</b>) với lý do không thể tham gia (<b>A–H</b>).</li>
+                <li><b>Task 2c (Skill Tips):</b> Rút ra lưu ý thực hành kỹ năng Nghe hiểu (paraphrase &amp; bẫy thông tin nhiễu).</li>
+              </ul>
+              <div class="formula-box">
+                <div class="formula-label">Pro Tip</div>
+                <div>Trong bài Matching, đáp án thường được <b>diễn đạt lại (paraphrase)</b> và có <b>thông tin nhiễu (distractor)</b>. Hãy nghe kỹ lý do thực sự khiến nhân vật không thể đi!</div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-food.png" alt="Food Festival" />
+              <div class="visual-caption">Chinese Food Festival — Track 08</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: INTERACTIVE LISTENING PRACTICE -->
+      <section class="slide slide-paper slide-skill" data-title="3. Interactive Listening (Tasks 2a, 2b, 2c)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="qz-progress-badge">Task 1 / 3</span>
+              <span class="qz-type-badge" id="qz-type-badge">Level 1 · MCQ</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="qz-prev-btn" onclick="stepQuiz(-1)" title="Previous Task">⬅️</button>
+              <div class="qz-title-pill" id="qz-task-title">Task 2a: Main Idea</div>
+              <button class="qz-nav-arrow" id="qz-next-btn" onclick="stepQuiz(1)" title="Next Task">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="qz-score-pill">Score: 0 / 2</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <!-- LEFT PANE: AUDIO DOCK + P1/P2/P3 -->
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button class="qz-tab active" data-tab="p1" onclick="switchQuizTab('p1')">P1: Task Guide</button>
+                  <button class="qz-tab" data-tab="p2" onclick="switchQuizTab('p2')">P2: Glossary</button>
+                  <button class="qz-tab" data-tab="p3" onclick="switchQuizTab('p3')">P3: Transcript</button>
+                </div>
+              </div>
+              <div class="qz-audio-dock">
+                <span class="qz-audio-dock-label">🎧 Track 08:</span>
+                <audio controls preload="metadata" src="assets/audio/track-08.mp3"></audio>
+              </div>
+              <div class="qz-pane-body" id="qz-pane-body"></div>
+            </div>
+
+            <!-- RIGHT PANE: QUESTION & INTERACTION -->
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qz-q-counter">Task 2a</div>
+                <div class="qz-q-step" id="qz-q-step">Nghe Track 08 và chọn đáp án đúng nhất</div>
+                <div class="qz-q-text" id="qz-q-text"></div>
+              </div>
+
+              <div class="qz-answer-area" id="qz-answer-area"></div>
+
+              <div class="qz-bottombar">
+                <div class="qz-bottombar-actions">
+                  <button class="qz-btn-secondary" onclick="showQuizAnswer()">👁 Show answers</button>
+                  <button class="qz-btn-secondary" onclick="resetCurrentTask()">↺ Reset</button>
+                </div>
+                <div id="qz-bottom-hint" style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch tasks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="vocab-tooltip" id="vocab-tooltip"></div>
+
+  <nav class="deck-nav">
+    <button id="nav-prev" onclick="goSlide(-1)">⬅️ Prev</button>
+    <select id="nav-select" onchange="jumpSlide(this.value)"></select>
+    <span id="nav-counter">1 / 3</span>
+    <button id="nav-next" onclick="goSlide(1)">Next ➡️</button>
+  </nav>
+
+  <script>
+    const SLIDES = Array.from(document.querySelectorAll('.slide'));
+    let currentSlideIdx = 0;
+
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('slide-stage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    function initDeckNav() {
+      const sel = document.getElementById('nav-select');
+      sel.innerHTML = SLIDES.map((s, i) => `<option value="${i}">${s.dataset.title || ('Slide ' + (i + 1))}</option>`).join('');
+      updateDeckNav();
+    }
+
+    function updateDeckNav() {
+      SLIDES.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+      document.getElementById('nav-select').value = String(currentSlideIdx);
+      document.getElementById('nav-counter').textContent = `${currentSlideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('nav-prev').disabled = currentSlideIdx === 0;
+      document.getElementById('nav-next').disabled = currentSlideIdx === SLIDES.length - 1;
+    }
+
+    function goSlide(delta) {
+      const next = currentSlideIdx + delta;
+      if (next >= 0 && next < SLIDES.length) {
+        currentSlideIdx = next;
+        updateDeckNav();
+      }
+    }
+
+    function jumpSlide(val) {
+      const idx = Number(val);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < SLIDES.length) {
+        currentSlideIdx = idx;
+        updateDeckNav();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft') goSlide(-1);
+      if (e.key === 'ArrowRight') goSlide(1);
+    });
+
+    /* ================= LEFT PANE TABS (P1 / P2 / P3) ================= */
+    const PANE_CONTENT = {
+      p1: `
+        <h4>Section 2: Nghe hiểu — Track 08</h4>
+        <div class="sub-heading">Mark &amp; Jane are talking about a Chinese food festival.</div>
+        <p><strong>2a.</strong> Bạn sẽ nghe Mark và Jane thảo luận về lễ hội ẩm thực. Chủ đề chính của cuộc trò chuyện của họ là gì? Hãy nghe và chọn đáp án tốt nhất A, B hoặc C.</p>
+        <p><strong>2b.</strong> Nghe lại và nối những người từ <b>1–6</b> với các lý do từ <b>A–H</b>. (Lưu ý: có 7 lựa chọn A, B, D, E, F, G, H — 1 đáp án là thông tin nhiễu).</p>
+        <p><strong>2c.</strong> Sau khi hoàn thành bài nghe trên, bạn rút ra được lưu ý gì khi thực hành kỹ năng Nghe hiểu?</p>
+        <div style="margin-top:16px; padding:14px 18px; background:#f4f8f6; border:2px solid #52917f; border-radius:14px;">
+          <b>Checklist trước khi nghe:</b><br/>
+          • Đọc kỹ tên 6 nhân vật: <i>Marco, Mohammed, Pierre, Hang Yie, Lucy, Larissa</i>.<br/>
+          • Gạch chân từ khóa ở các lý do A–H (<i>sightseeing, afford, restaurant, helping, flatmate, different country, studying</i>).
+        </div>
+      `,
+      p2: `
+        <h4>Glossary — Track 08 Vocabulary</h4>
+        <div class="sub-heading">Di chuột vào từ in đậm để xem nghĩa tiếng Việt (hoặc tắt Hover Vocab ở góc trên).</div>
+        <div class="glossary-group-title">Key Phrases in Track 08</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="lễ hội ẩm thực"><strong>food festival</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="bạn cùng phòng / chung căn hộ"><strong>flatmate</strong></span></span><span class="glossary-pos">n.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="trang trí"><strong>decorate</strong></span></span><span class="glossary-pos">v.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tàu điện ngầm"><strong>the underground</strong></span></span><span class="glossary-pos">n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="cho mượn (tiền)"><strong>lend (someone) some money</strong></span></span><span class="glossary-pos">v. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="dẫn ai đi tham quan"><strong>show someone around</strong></span></span><span class="glossary-pos">v. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="đi tham quan ngắm cảnh"><strong>go sightseeing</strong></span></span><span class="glossary-pos">v. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="không đủ tiền chi trả"><strong>can't afford to go</strong></span></span><span class="glossary-pos">v. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="đang đi nghỉ mát"><strong>on holiday</strong></span></span><span class="glossary-pos">prep. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="chuẩn bị cho (kỳ thi)"><strong>prepare for (an exam)</strong></span></span><span class="glossary-pos">v. phr.</span></div>
+      `,
+      p3: `
+        <h4>Track 08: Food Festival Attendance</h4>
+        <div class="sub-heading">Full Audio Transcript</div>
+        <p class="transcript-turn"><span class="spk">Mark:</span> Hi, Jane.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Oh, hi Mark.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> I'm really looking forward to the <span class="vocab-hover" data-meaning="lễ hội ẩm thực"><strong>food festival</strong></span>. I love Chinese food and I hope our friends can come.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Well, I'm afraid most of them are busy.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> What even Marco? He always says he has nothing to do and that he's interested in trying new food.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Mohammed says Marco has no money. Mohammed can't go because he is helping his <span class="vocab-hover" data-meaning="bạn cùng phòng"><strong>flatmate</strong></span> <span class="vocab-hover" data-meaning="trang trí"><strong>decorate</strong></span> his room.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> But the festival is free!</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Yes, but we have to go there on <span class="vocab-hover" data-meaning="tàu điện ngầm"><strong>the underground</strong></span> and I'm sure he'll want to buy some food when he's there.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> Well, I don't have much money either, perhaps Pierre could <span class="vocab-hover" data-meaning="cho mượn"><strong>lend</strong></span> him some. He's got a job and he is Marco's best friend.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Oh, Pierre can't come either.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> Really? Is he at work? All he thinks about is work!</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> No, his parents are coming from France and he's going to <span class="vocab-hover" data-meaning="dẫn họ đi tham quan"><strong>show them around</strong></span> London ... you know, Big Ben, Tower Bridge ...</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> OK, what about Hang Yie, her mother owns a Chinese restaurant, she must be interested.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> She is, but she's going to help with the cooking for her family's party on the day we're going. I don't know about Lucy and Larissa though.</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> Well, I phoned Lucy, but her flatmate said she was <span class="vocab-hover" data-meaning="đang đi nghỉ mát"><strong>on holiday</strong></span> in Italy and won't be back until the week after the festival.</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> I didn't even know she was on holiday. And Larissa?</p>
+        <p class="transcript-turn"><span class="spk">Mark:</span> She's got a really important exam, so she needs to <span class="vocab-hover" data-meaning="chuẩn bị cho"><strong>prepare for it</strong></span>!</p>
+        <p class="transcript-turn"><span class="spk">Jane:</span> Well, it looks like it's just going to be you and me then. Not to worry. We'll take lots of photos to show everyone!</p>
+      `
+    };
+
+    let currentTab = 'p1';
+    function switchQuizTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.qz-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('qz-pane-body').innerHTML = PANE_CONTENT[tab] || '';
+    }
+
+    /* ================= HOVER VOCAB TOGGLE & TOOLTIP ================= */
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!hoverVocabOn) hideTooltip();
+    }
+
+    const tooltipEl = document.getElementById('vocab-tooltip');
+    function hideTooltip() { tooltipEl.classList.remove('visible'); }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      const meaning = target.dataset.meaning;
+      if (!meaning) return;
+      tooltipEl.textContent = meaning;
+      tooltipEl.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = tooltipEl.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      let top = rect.top - ttRect.height - 10;
+      left = Math.max(12, Math.min(left, window.innerWidth - ttRect.width - 12));
+      if (top < 12) top = rect.bottom + 10;
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) hideTooltip();
+    });
+
+    /* ================= QUIZ DATA & STATE ================= */
+    const TASKS = [
+      {
+        id: 'task2a',
+        counter: 'Task 2a',
+        taskTitle: 'Task 2a: Main Idea',
+        badge: 'Level 1 · MCQ',
+        step: 'Nghe Track 08 và chọn đáp án đúng nhất (A, B hoặc C).',
+        prompt: 'What is the main topic of Mark and Jane\'s conversation?',
+        type: 'mcq',
+        options: [
+          'A. The activities they want to see there.',
+          'B. The friends they will invite to the festival.',
+          'C. The reasons their other friends can\'t go.'
+        ],
+        answerIndex: 2,
+        explanation: '<b>Đáp án C:</b> Mark muốn rủ bạn bè đi lễ hội ẩm thực Trung Hoa, và Jane cùng Mark lần lượt giải thích lý do vì sao Marco, Mohammed, Pierre, Hang Yie, Lucy và Larissa đều không thể đi.'
+      },
+      {
+        id: 'task2b',
+        counter: 'Task 2b',
+        taskTitle: 'Task 2b: Match 1–6 with A–H',
+        badge: 'Level 1 · Match',
+        step: 'Kéo thả (hoặc bấm chọn) lý do A–H vào đúng nhân vật 1–6.',
+        prompt: 'Match each person (1–6) with the reason (A–H) they cannot go to the food festival.',
+        type: 'match',
+        pairs: [
+          { left: '1. Marco', right: 'B. can\'t afford to go' },
+          { left: '2. Mohammed', right: 'F. is doing something with their flatmate' },
+          { left: '3. Pierre', right: 'A. is going sightseeing' },
+          { left: '4. Hang Yie', right: 'E. is helping someone' },
+          { left: '5. Lucy', right: 'G. is in a different country' },
+          { left: '6. Larissa', right: 'H. is studying' }
+        ],
+        distractors: ['D. is going to a restaurant'],
+        explanation: '<b>Giải thích chi tiết:</b><br/>• <b>1. Marco → B:</b> has no money, needs money for underground &amp; food.<br/>• <b>2. Mohammed → F:</b> helping his flatmate decorate his room.<br/>• <b>3. Pierre → A:</b> showing his parents around London (Big Ben, Tower Bridge).<br/>• <b>4. Hang Yie → E:</b> helping with cooking for her family\'s party (bẫy D: mẹ có nhà hàng Trung Hoa nhưng lý do bận là nấu tiệc gia đình).<br/>• <b>5. Lucy → G:</b> on holiday in Italy.<br/>• <b>6. Larissa → H:</b> preparing for an important exam.'
+      },
+      {
+        id: 'task2c',
+        counter: 'Task 2c',
+        taskTitle: 'Task 2c: Skill Tips',
+        badge: 'Level 4 · Open-ended',
+        step: 'Rút ra lưu ý khi thực hành kỹ năng Nghe hiểu (tối đa 1000 ký tự).',
+        prompt: 'Sau khi hoàn thành bài nghe trên, bạn rút ra được lưu ý gì khi thực hành kỹ năng Nghe hiểu? (Skill tips)',
+        type: 'open',
+        sample: '1. Cảnh giác với thông tin nhiễu (Distractors): Ví dụ Mark nhắc tới việc mẹ Hang Yie có nhà hàng Trung Hoa (bẫy D), nhưng lý do thực sự khiến cô ấy không đi là giúp nấu ăn cho tiệc gia đình (E).\n2. Nhận diện cách diễn đạt lại (Paraphrasing): Audio nói "has no money" → đáp án là "can\'t afford to go"; "show them around London" → "going sightseeing"; "in Italy" → "in a different country"; "prepare for an exam" → "is studying".\n3. Đọc trước câu hỏi và gạch chân từ khóa trước khi nghe để định vị thông tin nhanh hơn.'
+      }
+    ];
+
+    let currentTaskIdx = 0;
+    const solvedMap = { task2a: false, task2b: false };
+    let activeChipVal = null;
+    let activeChipEl = null;
+
+    function updateScorePill() {
+      const score = Object.values(solvedMap).filter(Boolean).length;
+      document.getElementById('qz-score-pill').textContent = `Score: ${score} / 2`;
+    }
+
+    function stepQuiz(delta) {
+      const next = currentTaskIdx + delta;
+      if (next >= 0 && next < TASKS.length) {
+        currentTaskIdx = next;
+        renderTask();
+      }
+    }
+
+    function renderTask() {
+      const t = TASKS[currentTaskIdx];
+      document.getElementById('qz-progress-badge').textContent = `Task ${currentTaskIdx + 1} / ${TASKS.length}`;
+      document.getElementById('qz-type-badge').textContent = t.badge;
+      document.getElementById('qz-task-title').textContent = t.taskTitle;
+      document.getElementById('qz-prev-btn').disabled = currentTaskIdx === 0;
+      document.getElementById('qz-next-btn').disabled = currentTaskIdx === TASKS.length - 1;
+      document.getElementById('qz-q-counter').textContent = t.counter;
+      document.getElementById('qz-q-step').textContent = t.step;
+      document.getElementById('qz-q-text').textContent = t.prompt;
+
+      const area = document.getElementById('qz-answer-area');
+      activeChipVal = null;
+      activeChipEl = null;
+
+      if (t.type === 'mcq') {
+        area.innerHTML = `
+          ${t.options.map((opt, i) => `
+            <button class="qz-opt-btn tone-${i % 4}" data-idx="${i}" onclick="answerMcq(${i})">
+              <span class="opt-num">${i + 1}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+          <div class="qz-feedback" id="fb-${t.id}"></div>
+        `;
+      } else if (t.type === 'match') {
+        const allChips = [...t.pairs.map(p => p.right), ...(t.distractors || [])];
+        const shuffled = [...allChips].sort((a, b) => a.localeCompare(b));
+        area.innerHTML = `
+          <div class="match-grid" id="slots-${t.id}">
+            ${t.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span>${p.left}</span>
+                <div class="drop-slot" data-expect="${p.right.replace(/"/g, '&quot;')}" data-val=""
+                  ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)"
+                  ondrop="onSlotDrop(event, '${t.id}')" onclick="onSlotClick('${t.id}', this)">
+                  Drop reason A–H here
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${t.id}">
+            ${shuffled.map((txt, i) => `
+              <button class="word-chip" draggable="true" data-val="${txt.replace(/"/g, '&quot;')}"
+                ondragstart="onChipDragStart(event)" onclick="selectChip('${t.id}', this)">
+                <span class="chip-num">${i + 1}</span>
+                <span>${txt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="qz-btn-action" onclick="checkMatch('${t.id}')">Check Answers</button>
+          </div>
+          <div class="qz-feedback" id="fb-${t.id}"></div>
+        `;
+      } else if (t.type === 'open') {
+        area.innerHTML = `
+          <textarea class="open-textarea" id="open-input-${t.id}" maxlength="1000"
+            placeholder="Nhập các lưu ý kỹ năng nghe hiểu bạn rút ra được tại đây..."
+            oninput="updateCharCount('${t.id}')"></textarea>
+          <div class="char-counter" id="char-${t.id}">0 / 1000</div>
+          <div style="display:flex; gap:12px;">
+            <button class="qz-btn-action" onclick="toggleOpenSample('${t.id}')">Compare with Sample</button>
+          </div>
+          <div class="explain-box" id="sample-${t.id}" style="display:none; white-space:pre-line;">
+            <b>Sample Skill Tips:</b><br/>${t.sample}
+          </div>
+        `;
+      }
+    }
+
+    function answerMcq(idx) {
+      const t = TASKS[currentTaskIdx];
+      const btns = document.querySelectorAll('#qz-answer-area .qz-opt-btn');
+      btns.forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === t.answerIndex) b.classList.add('is-correct');
+        else if (i === idx) b.classList.add('is-wrong');
+      });
+      const fb = document.getElementById(`fb-${t.id}`);
+      if (idx === t.answerIndex) {
+        solvedMap[t.id] = true;
+        fb.className = 'qz-feedback show ok';
+        fb.innerHTML = `✅ Chính xác!<div class="explain-box">${t.explanation}</div>`;
+      } else {
+        fb.className = 'qz-feedback show err';
+        fb.innerHTML = `❌ Chưa đúng. Hãy nghe lại Track 08 hoặc xem giải thích:<div class="explain-box">${t.explanation}</div>`;
+      }
+      updateScorePill();
+    }
+
+    /* Match Drag & Drop + Click Fallback */
+    function onChipDragStart(e) {
+      const chip = e.target.closest('.word-chip');
+      if (!chip) return;
+      e.dataTransfer.setData('text/plain', chip.dataset.val);
+      activeChipVal = chip.dataset.val;
+      activeChipEl = chip;
+    }
+
+    function selectChip(qid, chipEl) {
+      if (chipEl.classList.contains('used')) return;
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('active-chip'));
+      if (activeChipEl === chipEl) {
+        activeChipVal = null;
+        activeChipEl = null;
+      } else {
+        chipEl.classList.add('active-chip');
+        activeChipVal = chipEl.dataset.val;
+        activeChipEl = chipEl;
+      }
+    }
+
+    function onSlotDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function onSlotDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function assignValToSlot(qid, slot, val) {
+      if (slot.dataset.val) {
+        returnValToBank(qid, slot.dataset.val);
+      }
+      slot.dataset.val = val;
+      slot.textContent = val;
+      slot.classList.add('filled');
+      slot.classList.remove('is-correct', 'is-wrong');
+      const bankChips = Array.from(document.querySelectorAll(`#bank-${qid} .word-chip`));
+      const matchChip = bankChips.find(c => c.dataset.val === val && !c.classList.contains('used'));
+      if (matchChip) {
+        matchChip.classList.add('used');
+        matchChip.classList.remove('active-chip');
+      }
+      activeChipVal = null;
+      activeChipEl = null;
+    }
+
+    function returnValToBank(qid, val) {
+      const bankChips = Array.from(document.querySelectorAll(`#bank-${qid} .word-chip`));
+      const usedChip = bankChips.find(c => c.dataset.val === val && c.classList.contains('used'));
+      if (usedChip) usedChip.classList.remove('used');
+    }
+
+    function onSlotDrop(e, qid) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const val = e.dataTransfer.getData('text/plain') || activeChipVal;
+      if (!val) return;
+      assignValToSlot(qid, e.currentTarget, val);
+    }
+
+    function onSlotClick(qid, slot) {
+      if (activeChipVal) {
+        assignValToSlot(qid, slot, activeChipVal);
+      } else if (slot.dataset.val) {
+        returnValToBank(qid, slot.dataset.val);
+        slot.dataset.val = '';
+        slot.textContent = 'Drop reason A–H here';
+        slot.classList.remove('filled', 'is-correct', 'is-wrong');
+      }
+    }
+
+    function checkMatch(qid) {
+      const t = TASKS.find(x => x.id === qid);
+      const slots = Array.from(document.querySelectorAll(`#slots-${qid} .drop-slot`));
+      let correctCount = 0;
+      slots.forEach(s => {
+        s.classList.remove('is-correct', 'is-wrong');
+        if (s.dataset.val === s.dataset.expect) {
+          s.classList.add('is-correct');
+          correctCount++;
+        } else {
+          s.classList.add('is-wrong');
+        }
+      });
+      const fb = document.getElementById(`fb-${qid}`);
+      if (correctCount === slots.length) {
+        solvedMap[qid] = true;
+        fb.className = 'qz-feedback show ok';
+        fb.innerHTML = `✅ Tuyệt vời! Bạn nối đúng ${correctCount} / ${slots.length}.<div class="explain-box">${t.explanation}</div>`;
+      } else {
+        fb.className = 'qz-feedback show err';
+        fb.innerHTML = `⚠️ Đúng ${correctCount} / ${slots.length}. Hãy kiểm tra lại các ô màu đỏ nhé!`;
+      }
+      updateScorePill();
+    }
+
+    function updateCharCount(qid) {
+      const ta = document.getElementById(`open-input-${qid}`);
+      const cc = document.getElementById(`char-${qid}`);
+      if (!ta || !cc) return;
+      const len = ta.value.length;
+      cc.textContent = `${len} / 1000`;
+      cc.classList.toggle('warn', len >= 800);
+    }
+
+    function toggleOpenSample(qid) {
+      const box = document.getElementById(`sample-${qid}`);
+      if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function showQuizAnswer() {
+      const t = TASKS[currentTaskIdx];
+      if (t.type === 'mcq') {
+        answerMcq(t.answerIndex);
+      } else if (t.type === 'match') {
+        const slots = Array.from(document.querySelectorAll(`#slots-${t.id} .drop-slot`));
+        document.querySelectorAll(`#bank-${t.id} .word-chip`).forEach(c => c.classList.remove('used', 'active-chip'));
+        slots.forEach(s => {
+          s.dataset.val = '';
+          assignValToSlot(t.id, s, s.dataset.expect);
+          s.classList.add('is-correct');
+        });
+        solvedMap[t.id] = true;
+        const fb = document.getElementById(`fb-${t.id}`);
+        fb.className = 'qz-feedback show ok';
+        fb.innerHTML = `👁 Đáp án chính xác:<div class="explain-box">${t.explanation}</div>`;
+        updateScorePill();
+      } else if (t.type === 'open') {
+        const box = document.getElementById(`sample-${t.id}`);
+        if (box) box.style.display = 'block';
+      }
+    }
+
+    function resetCurrentTask() {
+      renderTask();
+    }
+
+    /* ================= INIT ================= */
+    scaleStage();
+    initDeckNav();
+    switchQuizTab('p1');
+    renderTask();
+    updateScorePill();
+  </script>
+</body>
+</html>
