@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ms. Huế — IELTS Writing Task 2 Feedback (Advantages &amp; Disadvantages)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --border: #8c8275;
+
+      --tone-cream-bg: #fdf8ef;
+      --tone-cream-border: #c98849;
+
+      --tone-sage-bg: #f4f8f6;
+      --tone-sage-border: #52917f;
+
+      --tone-rose-bg: #fdf3f1;
+      --tone-rose-border: #c77d73;
+      --tone-rose-ink: #7f1d1d;
+
+      --tone-neutral-bg: #f7f5f2;
+      --tone-neutral-border: #9c9285;
+
+      --gold: #f0cf85;
+      --gold-border: #b87435;
+
+      /* Annotation Category Tokens */
+      --ann-grammar-bg: #fee2e2;
+      --ann-grammar-line: #dc2626;
+      --ann-grammar-ink: #7f1d1d;
+
+      --ann-vocab-bg: #fef3c7;
+      --ann-vocab-line: #d97706;
+      --ann-vocab-ink: #78350f;
+
+      --ann-mech-bg: #ede9fe;
+      --ann-mech-line: #7c3aed;
+      --ann-mech-ink: #4c1d95;
+
+      --ann-style-bg: #e0f2fe;
+      --ann-style-line: #0284c7;
+      --ann-style-ink: #0c4a6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background-color: #e9e4dc;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* Sticky Top Toolbar (Hidden in PDF Export) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #2d2a26;
+      color: #ffffff;
+      border-bottom: 2px solid #443f39;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-link {
+      color: #f7f5f2;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #59524a;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.15s ease;
+    }
+
+    .toolbar-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-export {
+      background: var(--gold);
+      color: #2f2a24;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-export:hover {
+      filter: brightness(0.97);
+    }
+
+    /* Main Paper Sheet */
+    .page-container {
+      max-width: 1060px;
+      margin: 28px auto 48px;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(36, 54, 58, 0.08);
+      padding: 40px 44px 52px;
+    }
+
+    /* Header Banner */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(36, 54, 58, 0.04);
+    }
+
+    .doc-header-main {
+      flex: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .doc-title {
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .doc-subtitle {
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .header-illus {
+      width: 128px;
+      height: auto;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      break-after: avoid;
+      page-break-after: avoid;
+      flex-wrap: wrap;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag {
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section-tag.sage { background: var(--sage); }
+    .section-tag.terra { background: var(--terra); }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-slate);
+    }
+
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin: 18px 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Prompt & Original Essay */
+    .prompt-box {
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+      border-left: 5px solid var(--terra);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .box-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terra);
+      margin-bottom: 6px;
+    }
+
+    .prompt-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      line-height: 1.5;
+    }
+
+    /* Annotation Legend & Filter Bar */
+    .ann-controls {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ann-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ann-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--tone-neutral-border);
+      background: var(--tone-neutral-bg);
+      color: var(--ink-slate);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .ann-filter-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .ann-filter-btn.active {
+      box-shadow: 0 0 0 2px var(--ink-slate);
+    }
+
+    .ann-filter-btn[data-cat="grammar"] {
+      background: var(--ann-grammar-bg);
+      border-color: var(--ann-grammar-line);
+      color: var(--ann-grammar-ink);
+    }
+    .ann-filter-btn[data-cat="vocab"] {
+      background: var(--ann-vocab-bg);
+      border-color: var(--ann-vocab-line);
+      color: var(--ann-vocab-ink);
+    }
+    .ann-filter-btn[data-cat="mechanics"] {
+      background: var(--ann-mech-bg);
+      border-color: var(--ann-mech-line);
+      color: var(--ann-mech-ink);
+    }
+    .ann-filter-btn[data-cat="style"] {
+      background: var(--ann-style-bg);
+      border-color: var(--ann-style-line);
+      color: var(--ann-style-ink);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ann-toggle-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--sage);
+      background: var(--tone-sage-bg);
+      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .ann-toggle-btn.off {
+      border-color: var(--tone-neutral-border);
+      background: var(--tone-neutral-bg);
+      color: var(--ink-muted);
+    }
+
+    .essay-box {
+      background: var(--tone-neutral-bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .essay-para {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .para-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+      align-self: start;
+      margin-top: 2px;
+    }
+
+    .para-text {
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ink);
+      text-align: justify;
+    }
+
+    /* Annotated Inline Spans */
+    .ann {
+      position: relative;
+      padding: 1px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: filter 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+    }
+
+    .ann:hover,
+    .ann:focus-visible {
+      filter: brightness(0.95);
+      box-shadow: 0 0 0 2px rgba(26, 40, 43, 0.35);
+      outline: none;
+    }
+
+    .ann[data-cat="grammar"] {
+      background: var(--ann-grammar-bg);
+      border-bottom: 2px solid var(--ann-grammar-line);
+      color: var(--ann-grammar-ink);
+    }
+
+    .ann[data-cat="vocab"] {
+      background: var(--ann-vocab-bg);
+      border-bottom: 2px solid var(--ann-vocab-line);
+      color: var(--ann-vocab-ink);
+    }
+
+    .ann[data-cat="mechanics"] {
+      background: var(--ann-mech-bg);
+      border-bottom: 2px solid var(--ann-mech-line);
+      color: var(--ann-mech-ink);
+    }
+
+    .ann[data-cat="style"] {
+      background: var(--ann-style-bg);
+      border-bottom: 2px solid var(--ann-style-line);
+      color: var(--ann-style-ink);
+    }
+
+    .ann-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 5px;
+      margin-left: 3px;
+      border-radius: 999px;
+      vertical-align: super;
+      background: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    .essay-box.ann-hidden .ann {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      padding: 0;
+      cursor: text;
+      box-shadow: none !important;
+    }
+
+    .essay-box.ann-hidden .ann-num {
+      display: none;
+    }
+
+    .ann.ann-dimmed {
+      background: transparent !important;
+      border-bottom: 1.5px dashed #cbd5e1 !important;
+      color: inherit !important;
+      opacity: 0.72;
+    }
+
+    /* Fixed Floating Hover Comment Tooltip */
+    .ann-tooltip {
+      position: fixed;
+      z-index: 9999;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 2px solid var(--ink-slate);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(26, 40, 43, 0.22);
+      padding: 12px 14px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .ann-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ann-tt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d6cdc2;
+    }
+
+    .ann-tt-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ann-tt-cat.grammar { background: var(--ann-grammar-bg); color: var(--ann-grammar-ink); border: 1px solid var(--ann-grammar-line); }
+    .ann-tt-cat.vocab { background: var(--ann-vocab-bg); color: var(--ann-vocab-ink); border: 1px solid var(--ann-vocab-line); }
+    .ann-tt-cat.mechanics { background: var(--ann-mech-bg); color: var(--ann-mech-ink); border: 1px solid var(--ann-mech-line); }
+    .ann-tt-cat.style { background: var(--ann-style-bg); color: var(--ann-style-ink); border: 1px solid var(--ann-style-line); }
+
+    .ann-tt-id {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .ann-tt-msg {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .ann-tt-fix {
+      background: var(--tone-sage-bg);
+      border: 1px solid var(--tone-sage-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-slate);
+    }
+
+    .ann-tt-fix strong { color: var(--sage); }
+
+    .ann-tt-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--terra);
+      text-align: right;
+    }
+
+    /* Section 1 Cards */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .flow-card {
+      background: #ffffff;
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .flow-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d6cdc2;
+    }
+
+    .flow-card p {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .upgrade-card {
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .upgrade-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--sage);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--tone-sage-border);
+    }
+
+    .upgrade-card p {
+      font-size: 14.2px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Section 2 Line-by-Line Correction */
+    .part-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #2f2a24;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 22px 0 14px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .correction-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .correction-card.pulse-target {
+      border-color: var(--terra);
+      box-shadow: 0 0 0 4px rgba(143, 71, 30, 0.22);
+    }
+
+    .corr-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .corr-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ref-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    .back-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--tone-sage-border);
+      background: var(--tone-sage-bg);
+    }
+
+    .back-link:hover { background: #e3efe9; }
+
+    .orig-block {
+      background: var(--tone-neutral-bg);
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .mini-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .mini-label.orig { color: var(--ink-muted); }
+    .mini-label.issue { color: var(--tone-rose-ink); }
+    .mini-label.opt1 { color: var(--sage); }
+    .mini-label.opt2 { color: var(--terra); }
+
+    .orig-quote {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-slate);
+      line-height: 1.62;
+    }
+
+    .hl-err {
+      background: var(--ann-grammar-bg);
+      border-bottom: 1.5px solid var(--ann-grammar-line);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .issue-block {
+      background: var(--tone-rose-bg);
+      border: 1.5px solid var(--tone-rose-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .issue-list {
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .issue-list li { margin-bottom: 5px; }
+    .issue-list li:last-child { margin-bottom: 0; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-box {
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 14.2px;
+      line-height: 1.58;
+      color: var(--ink-slate);
+    }
+
+    .opt-box.opt1 {
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+    }
+
+    .opt-box.opt2 {
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .page-container {
+        margin: 0;
+        border-radius: 0;
+        padding: 20px 16px 36px;
+      }
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-illus { display: none; }
+      .essay-para {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .upgrade-grid,
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Export Styles */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm;
+    }
+
+    @media print {
+      .no-print,
+      .ann-tooltip,
+      .back-link {
+        display: none !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        font-size: 13px;
+      }
+      .page-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: var(--bg-paper) !important;
+        background-image:
+          linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) !important;
+        background-size: 46px 46px !important;
+      }
+      .doc-title { font-size: 24px; }
+      .header-illus { width: 100px; }
+      .correction-card,
+      .flow-card,
+      .upgrade-card,
+      .prompt-box,
+      .essay-para,
+      .ann-controls {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .section-header,
+      .sub-heading,
+      .part-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Toolbar (Automatically hidden when exporting to PDF) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span>Aiden's English Hub</span>
+      <span style="opacity:0.45;">|</span>
+      <span style="color:#f0cf85;">Ms. Huế — Annotated Feedback</span>
+    </div>
+    <nav class="toolbar-nav">
+      <a class="toolbar-link" href="#original-essay">Annotated Essay</a>
+      <a class="toolbar-link" href="#section-1">Section 1: Flow &amp; Ideas</a>
+      <a class="toolbar-link" href="#section-2">Section 2: Line-by-Line</a>
+      <button class="btn-export" type="button" onclick="window.print()">🖨️ Export PDF</button>
+    </nav>
+  </div>
+
+  <!-- Floating Hover Tooltip -->
+  <div id="annTooltip" class="ann-tooltip" role="tooltip" aria-hidden="true">
+    <div class="ann-tt-head">
+      <span id="ttCat" class="ann-tt-cat">Grammar</span>
+      <span id="ttId" class="ann-tt-id">Comment #1</span>
+    </div>
+    <div id="ttMsg" class="ann-tt-msg"></div>
+    <div id="ttFix" class="ann-tt-fix"></div>
+    <div class="ann-tt-hint">Click highlight to jump to full breakdown ↓</div>
+  </div>
+
+  <main class="page-container">
+    <!-- Document Header -->
+    <header class="doc-header">
+      <div class="doc-header-main">
+        <div class="brand-row">
+          <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden. dạy IELTS" />
+          <span class="pill-badge">IELTS Writing Task 2 • Annotated Feedback</span>
+        </div>
+        <h1 class="doc-title">Ms. Huế — Task 2: Advantages Outweigh Disadvantages</h1>
+        <p class="doc-subtitle">Oil &amp; Gas Exploration in Remote Natural Areas — Hover or click highlights for error comments &amp; band upgrades</p>
+      </div>
+      <img class="header-illus" src="assets/school_love_teacher_man.png" alt="Teacher &amp; Student Feedback" />
+    </header>
+
+    <!-- Original Essay Section (Annotated) -->
+    <section id="original-essay" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag">Task &amp; Annotated Draft</span>
+          <h2 class="section-title">Original Essay (Interactive Annotations)</h2>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="box-label">Writing Prompt</div>
+        <p class="prompt-text">
+          The growing global demand for oil and gas has led to exploration in remote and previously untouched natural areas.<br />
+          Do the advantages of this development outweigh the disadvantages?
+        </p>
+      </div>
+
+      <!-- Legend & Filter Controls -->
+      <div class="ann-controls">
+        <div class="ann-legend" role="group" aria-label="Filter annotations by category">
+          <button type="button" class="ann-filter-btn active" data-cat="all">All (11)</button>
+          <button type="button" class="ann-filter-btn" data-cat="grammar"><span class="dot" style="background:#dc2626;"></span>Grammar (4)</button>
+          <button type="button" class="ann-filter-btn" data-cat="vocab"><span class="dot" style="background:#d97706;"></span>Vocab / Collocation (2)</button>
+          <button type="button" class="ann-filter-btn" data-cat="mechanics"><span class="dot" style="background:#7c3aed;"></span>Mechanics / Typo (1)</button>
+          <button type="button" class="ann-filter-btn" data-cat="style"><span class="dot" style="background:#0284c7;"></span>Style / Coherence (4)</button>
+        </div>
+        <button type="button" id="toggleAnnBtn" class="ann-toggle-btn no-print">Highlights: ON</button>
+      </div>
+
+      <div id="essayBox" class="essay-box">
+        <div class="essay-para">
+          <span class="para-label">Introduction</span>
+          <p class="para-text">
+            It is believed that the increasing global demand for <span class="ann" tabindex="0" data-cat="grammar" data-num="1" data-target="corr-intro-1" data-msg="'fossil fuel' thiếu số nhiều ('fossil fuels'); 'fuel' không đi với 'fuel somebody to do something'; 'natural lands' gượng ép (nên dùng 'natural habitats' / 'ecosystems')." data-fix="fossil fuels, such as oil and gas, has driven many countries to exploit these energy sources in remote and unspoiled natural habitats">fossil fuel such as oil and gas has fuelled many countries to exploit these energy sources in far-flung and unspoiled natural lands<sup class="ann-num">1</sup></span>. While acknowledging certain economic benefits associated with this approach, I firmly believe <span class="ann" tabindex="0" data-cat="style" data-num="2" data-target="corr-intro-2" data-msg="Thiếu cặp dấu phẩy ngăn cách cụm xen giữa 'especially regarding...'; lặp từ 'benefits' 2 lần; nêu 'ethical aspects' nhưng Thân bài không phân tích." data-fix="the drawbacks, especially regarding environmental sustainability, far exceed the benefits">the drawbacks especially regarding environmental and ethical aspects far exceed its benefits<sup class="ann-num">2</sup></span>.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Body 1</span>
+          <p class="para-text">
+            It is undeniable that exploring untouched natural areas could bring about immediate financial and economic advantages. Chief among them is that the constant supply of energy that powers the national economy can be maintained. Most countries across the world, especially developing ones, rely on energy from fossil fuels like oil and gas for operating industrial activities that play a crucial role in fostering the national economy. These activities include operating large-scale machinery and assembly lines in industries such as food processing, textile manufacturing and automobile production. Therefore, extracting oil and gas from remote areas could help diversify domestic energy supplies, reduce reliance on imported fuels and ensure the continuity of industrial production. Additionally, the exploitation of oil and gas in <span class="ann" tabindex="0" data-cat="vocab" data-num="3" data-target="corr-body1-1" data-msg="Trạng từ 'remotely' không thể bổ nghĩa cho 'pristine' (cần 2 tính từ song song 'remote, pristine'); 'local people of nearby communities' lặp nghĩa." data-fix="remote, pristine areas can create job opportunities for nearby communities">remotely pristine natural areas might help create job opportunities for local people of nearby communities<sup class="ann-num">3</sup></span>. The construction and operation of extraction facilities require a considerable workforce, including engineers, construction workers and technical staff. By providing jobs for local people who might otherwise <span class="ann" tabindex="0" data-cat="style" data-num="4" data-target="corr-body1-2" data-msg="'find a livelihood' và 'make ends meet' chồng chéo nghĩa; lặp cụm 'surrounding communities' từ câu trước." data-fix="struggle to make ends meet, these projects boost household incomes and stimulate local economic activity">struggle to find a livelihood to make ends meet, these projects can generate household income and stimulate economic activity in surrounding communities<sup class="ann-num">4</sup></span>. That said, it should be taken into account that these economic and employment gains might only be temporary as job opportunities could decline once reserves are depleted or extraction becomes commercially unviable. Local communities may then face economic instability while remaining vulnerable to the environmental damage caused by intensive extraction activities.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Body 2</span>
+          <p class="para-text">
+            However, I firmly believe that the downsides of this phenomenon are <span class="ann" tabindex="0" data-cat="style" data-num="5" data-target="corr-body2-1" data-msg="'way' là văn nói (spoken), không phù hợp IELTS Academic; 'more significant compared to' thừa 'compared' (chuẩn: 'more significant than')." data-fix="far more significant than its positives">way more significant compared to its positives<sup class="ann-num">5</sup></span>. First, the extraction of oil and gas in natural areas can exacerbate biodiversity loss. This is mainly because <span class="ann" tabindex="0" data-cat="vocab" data-num="6" data-target="corr-body2-2" data-msg="'erection' và 'settlements' sai ngữ cảnh khai thác dầu khí (dùng 'construction of extraction facilities'); đang dùng hiện tại đơn nhưng nhảy sang thì tương lai 'will require'." data-fix="the construction of extraction facilities requires">the erection of extraction settlements will require<sup class="ann-num">6</sup></span> clearing forests and constructing access roads and pipelines, which can fragment natural habitats and threaten a wide range of plant and animal species that play crucial roles in maintaining ecological balance. This can be best exemplified by <span class="ann" tabindex="0" data-cat="grammar" data-num="7" data-target="corr-body2-3" data-msg="Thiếu 'the' trước Amazon; sai bị động ('despite being located'); 'on the Earth planet' sai trật tự; Amazon ở South America và không phải ví dụ chuẩn cho khai thác dầu khí (nên đổi sang 'the Arctic')." data-fix="the Arctic region, where oil and gas exploration disrupts fragile tundra ecosystems...">Amazon forest, which is responsible for regulating the climate and filtering air essential for life on the Earth planet despite locating only in the American continent<sup class="ann-num">7</sup></span>. If <span class="ann" tabindex="0" data-cat="grammar" data-num="8" data-target="corr-body2-4" data-msg="Tuyệt đối không dùng 'will' trong mệnh đề If loại 1 ('will be destroyed' -> 'are destroyed'); 'natural zones' và 'insurmountable' chưa tự nhiên." data-fix="vital ecosystems like these are destroyed ... will exact an irreversible toll on human life">natural zones like the Amazon will be destroyed for the sake of economic development, the cost in terms of environmental degradation and natural disasters on human life will be insurmountable<sup class="ann-num">8</sup></span>. Another drawback is the increasing dependence on fossil fuels. Many studies have shown that <span class="ann" tabindex="0" data-cat="grammar" data-num="9" data-target="corr-body2-5" data-msg="Lỗi hòa hợp S-V: 'non-renewable sources' -> 'are' (không dùng 'is'); 'global emissions that lead' (không dùng 'leads'); thiếu dấu phẩy sau 'if not' và thiếu 's' ở 'contributors'." data-fix="non-renewable energy sources, such as oil and gas, are among the key, if not the largest, contributors to global emissions that lead to">non-renewable sources of energy such as oil and gas is among the key, if not, the largest contributor to the global emissions that leads to<sup class="ann-num">9</sup></span> global climate change and other ecological crises in many countries. The extraction and subsequent combustion of oil and gas contribute to greenhouse gas emissions, with the burning of these fuels releasing substantial amounts of carbon dioxide that intensify global warming. Furthermore, continued investment in fossil fuel infrastructure may delay the transition to renewable energy, making it more difficult for countries to meet their climate commitments and increasing long-term environmental risks for both humans and other species.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Conclusion</span>
+          <p class="para-text">
+            In conclusion, <span class="ann" tabindex="0" data-cat="style" data-num="10" data-target="corr-conc-1" data-msg="Hai câu đầu thiếu liên từ tương phản ('while/although' hoặc 'However'); 'faraway' mang văn phong kể chuyện (dùng 'remote'); 'dirty energy sources' thiếu học thuật." data-fix="while the exploration of remote and intact land for fossil fuels may support energy security and economic growth, its far-reaching consequences... polluting energy sources">the exploration of faraway and intact land for fossil fuels might ensure energy security and economic development for many countries. Its far-reaching consequences in terms of biodiversity loss and continued dependence on dirty energy sources<sup class="ann-num">10</sup></span> are far more serious and can be irreversible. It is suggested that <span class="ann" tabindex="0" data-cat="mechanics" data-num="11" data-target="corr-conc-2" data-msg="Lặp nghĩa 'ecological integrity and ecosystem wellbeing'; lặp từ 'development' 3 lần trong câu; thiếu dấu phẩy trước 'and' nối hai mệnh đề độc lập dài." data-fix="economic growth should not be achieved at the expense of ecological integrity, and future energy strategies...">economic development should not be achieved at the expense of ecological integrity and ecosystem wellbeing and future development strategies<sup class="ann-num">11</sup></span> should be guided by ethical principles and long-term sustainability rather than short-term economic gains.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Brainstorming & Logical Flow -->
+    <section id="section-1" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag sage">Section 1</span>
+          <h2 class="section-title">PHÂN TÍCH TƯ DUY &amp; LẬP LUẬN (Brainstorming &amp; Logical Flow)</h2>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">1. Đánh giá Luồng Logic (Flow)</h3>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="flow-card-title">Liên kết tổng thể</div>
+          <p>Bố cục 4 đoạn mạch lạc, trả lời trực tiếp câu hỏi "outweigh" bằng lập trường rõ ràng (bất lợi vượt trội hơn lợi ích) và duy trì nhất quán xuyên suốt bài.</p>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-card-title">Thân bài 1 (Lợi ích &amp; Phản biện nhượng bộ)</div>
+          <p>Triển khai 2 luận điểm: (1) Duy trì nguồn cung năng lượng ổn định phục vụ sản xuất công nghiệp; (2) Tạo việc làm cho cộng đồng địa phương. Điểm sáng tư duy là 2 câu cuối đoạn phản biện ngược lại tính ngắn hạn của lợi ích kinh tế ("That said..."), tạo cầu nối logic xuất sắc sang Thân bài 2. Tuy nhiên, ví dụ ở luận điểm 1 ("food processing, textile manufacturing and automobile production") chỉ dừng ở mức liệt kê ngành công nghiệp chung chung thay vì nêu tên một quốc gia hoặc dự án khai thác thực tế.</p>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-card-title">Thân bài 2 (Bất lợi)</div>
+          <p>Triển khai 2 luận điểm: (1) Suy giảm đa dạng sinh học do phá rừng làm hạ tầng; (2) Gia tăng sự phụ thuộc vào nhiên liệu hóa thạch, làm chậm quá trình chuyển dịch năng lượng tái tạo. Luận điểm 1 dùng ví dụ rừng Amazon để minh họa vai trò điều hòa khí hậu, nhưng mắc lỗi lập luận thiếu thực tế: Amazon không phải là khu vực khai thác dầu khí điển hình đại diện cho đề bài (Amazon chủ yếu bị tàn phá do nông nghiệp và khai thác gỗ; các vùng khai thác dầu khí hoang sơ điển hình là Bắc Cực/Alaska hoặc rừng mưa nhiệt đới Ecuador/Yasuní). Ngoài ra, ở Mở bài có nhắc đến khía cạnh đạo đức ("ethical aspects") nhưng trong Thân bài 2 hoàn toàn không triển khai ý nào về đạo đức.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">2. Gợi ý Mở rộng Ý (Brainstorming Upgrade)</h3>
+      <div class="upgrade-grid">
+        <div class="upgrade-card">
+          <div class="upgrade-card-title">Hướng 1: Bổ sung khía cạnh đạo đức và quyền của người bản địa — Khớp với Mở bài</div>
+          <p>Việc xâm lấn các vùng đất hoang sơ (như Bắc Cực hoặc rừng sâu Nam Mỹ) thường đi kèm với việc tước đoạt không gian sống, phá hủy văn hóa và nguồn sinh kế truyền thống của các bộ tộc bản địa (<em>indigenous communities</em>) vốn không hề hưởng lợi từ nguồn tài nguyên này.</p>
+        </div>
+
+        <div class="upgrade-card">
+          <div class="upgrade-card-title">Hướng 2: Rủi ro sự cố môi trường không thể khắc phục ở vùng hẻo lánh</div>
+          <p>Các khu vực xa xôi, địa hình khắc nghiệt (như vùng biển sâu hoặc vùng băng giá) khiến công tác ứng phó sự cố tràn dầu hoặc rò rỉ khí gas trở nên cực kỳ chậm trễ và tốn kém, dẫn đến thảm họa sinh thái kéo dài hàng thập kỷ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Line-by-Line Correction -->
+    <section id="section-2" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag terra">Section 2</span>
+          <h2 class="section-title">CHỮA LỖI CHI TIẾT (Line-by-Line Correction)</h2>
+        </div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="part-header">Introduction</div>
+
+      <article id="corr-intro-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#1</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"It is believed that the increasing global demand for <span class="hl-err">fossil fuel</span> such as oil and gas has <span class="hl-err">fuelled many countries to exploit</span> these energy sources in far-flung and unspoiled <span class="hl-err">natural lands</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi ngữ pháp (Danh từ đếm được):</strong> <em>fossil fuel</em> là danh từ đếm được, khi nói chung phải ở dạng số nhiều (<em>fossil fuels</em>).</li>
+            <li><strong>Lỗi cấu trúc động từ (Verb pattern):</strong> Động từ <em>fuel</em> (thúc đẩy) không đi với cấu trúc <em>fuel somebody to do something</em>; phải dùng <em>prompt/compel/drive countries to do something</em> hoặc <em>fuel the exploitation of...</em>.</li>
+            <li><strong>Dùng từ chưa tự nhiên:</strong> <em>natural lands</em> nghe gượng ép; trong văn phong học thuật dùng <em>natural habitats</em>, <em>wilderness areas</em> hoặc <em>ecosystems</em>.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "It is widely recognized that the increasing global demand for fossil fuels, such as oil and gas, has driven many countries to exploit these energy sources in remote and unspoiled natural habitats."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Escalating global demand for fossil fuels, particularly oil and natural gas, has compelled numerous nations to tap into reserves located within remote, pristine ecosystems."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-intro-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#2</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"While acknowledging certain economic <span class="hl-err">benefits</span> associated with this approach, I firmly believe the drawbacks <span class="hl-err">especially regarding environmental and ethical aspects</span> far exceed its <span class="hl-err">benefits</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi dấu câu (Punctuation):</strong> Thiếu cặp dấu phẩy ngăn cách cụm xen giữa <em>especially regarding environmental and ethical aspects</em>.</li>
+            <li><strong>Lỗi lặp từ &amp; Lỗi nội dung (Task Response):</strong> Lặp từ <em>benefits</em> hai lần trong một câu; nêu yếu tố <em>ethical aspects</em> ở Mở bài nhưng không hề phân tích trong Thân bài (nên sửa thành <em>ecological</em> hoặc <em>long-term</em> để khớp với nội dung bài viết).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "While acknowledging certain economic advantages associated with this practice, I firmly believe that the drawbacks, especially regarding environmental sustainability, far exceed the benefits."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Although extracting resources from untouched regions yields short-term economic gains, I contend that these advantages are far outweighed by the severe, long-term ecological consequences."
+          </div>
+        </div>
+      </article>
+
+      <!-- Body 1 -->
+      <div class="part-header">Body 1</div>
+
+      <article id="corr-body1-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#3</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"Additionally, the exploitation of oil and gas in <span class="hl-err">remotely pristine</span> natural areas might help create job opportunities for <span class="hl-err">local people of nearby communities</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi từ loại (Word form):</strong> Trạng từ <em>remotely</em> không thể bổ nghĩa cho tính từ <em>pristine</em> trong ngữ cảnh này (vì <em>remotely</em> mang nghĩa "một cách xa vời/hầu như không"); phải dùng hai tính từ song song <em>remote and pristine</em> hoặc <em>remote, pristine</em>.</li>
+            <li><strong>Diễn đạt rườm rà/trùng lặp (Redundancy):</strong> <em>local people of nearby communities</em> lặp nghĩa giữa <em>local</em> và <em>nearby</em>; chỉ cần dùng <em>local residents</em> hoặc <em>nearby communities</em>.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Additionally, the extraction of oil and gas in remote, pristine areas can create job opportunities for nearby communities."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Furthermore, establishing extraction operations in isolated, unspoiled regions can generate substantial employment for surrounding communities."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body1-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#4</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"By providing jobs for local people who might otherwise struggle to <span class="hl-err">find a livelihood to make ends meet</span>, these projects can generate household income and stimulate economic activity in <span class="hl-err">surrounding communities</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Diễn đạt rườm rà/trùng lặp:</strong> <em>find a livelihood</em> (tìm kế sinh nhai) và <em>make ends meet</em> (kiếm sống qua ngày) bị chồng chéo nghĩa; lặp cụm <em>surrounding communities</em> từ câu trước.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "By offering employment to residents who might otherwise struggle to make ends meet, these projects boost household incomes and stimulate local economic activity."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Providing stable livelihoods for residents in economically marginalized areas elevates household incomes and catalyzes broader regional commerce."
+          </div>
+        </div>
+      </article>
+
+      <!-- Body 2 -->
+      <div class="part-header">Body 2</div>
+
+      <article id="corr-body2-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#5</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"However, I firmly believe that the downsides of this phenomenon are <span class="hl-err">way more significant compared to</span> its positives."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Văn phong thiếu trang trọng (Informal register):</strong> Trạng từ <em>way</em> (<em>way more significant</em>) là văn nói (spoken English), không phù hợp với IELTS Academic Writing; cần thay bằng <em>far</em> hoặc <em>substantially</em>.</li>
+            <li><strong>Diễn đạt rườm rà:</strong> <em>more significant compared to</em> thừa từ <em>compared</em> (cấu trúc chuẩn: <em>more significant than</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "However, I firmly believe that the downsides of this practice are far more significant than its positives."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Nevertheless, the detrimental consequences of encroaching upon untouched landscapes are substantially more profound than the temporary economic rewards."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#6</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"This is mainly because <span class="hl-err">the erection of extraction settlements will require</span> clearing forests and constructing access roads and pipelines, which can fragment natural habitats and threaten a wide range of plant and animal species that play crucial roles in maintaining ecological balance."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Dùng từ chưa chính xác (Word choice):</strong> <em>erection</em> dùng cho công trình đơn lẻ như tượng đài, hàng rào (<em>the erection of a monument</em>), và <em>settlements</em> dùng cho khu dân cư định cư lâu dài; để chỉ cơ sở khai thác dầu khí phải dùng <em>the construction of extraction facilities</em> hoặc <em>drilling infrastructure</em>.</li>
+            <li><strong>Lỗi thì động từ (Tense consistency):</strong> Đang dùng thì hiện tại đơn nói về sự thật chung nhưng lại nhảy sang tương lai đơn <em>will require</em>.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "This is mainly because the construction of extraction facilities requires clearing forests and building access roads and pipelines, which fragments natural habitats and threatens diverse plant and animal species essential for maintaining ecological balance."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Establishing drilling infrastructure necessitates extensive deforestation alongside the construction of access roads and pipelines, thereby fragmenting fragile habitats and imperiling keystone species vital to ecological equilibrium."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-3" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#7</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"This can be best exemplified by <span class="hl-err">Amazon forest</span>, which is responsible for regulating the climate and filtering air essential for life <span class="hl-err">on the Earth planet</span> <span class="hl-err">despite locating</span> only in <span class="hl-err">the American continent</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi ngữ pháp (Mạo từ &amp; Bị động):</strong> Thiếu mạo từ <em>the</em> trước tên rừng (<em>the Amazon rainforest</em>); sai thể chủ động <em>despite locating</em> (phải dùng bị động <em>despite being located</em>).</li>
+            <li><strong>Dùng từ sai (Collocation):</strong> <em>on the Earth planet</em> sai trật tự từ (phải là <em>on planet Earth</em> hoặc <em>on Earth</em>); <em>the American continent</em> không chính xác về địa lý (Amazon nằm ở Nam Mỹ - <em>South America</em>).</li>
+            <li><strong>Lỗ hổng logic ví dụ:</strong> Amazon bị phá chủ yếu do nông nghiệp/chăn nuôi, không phải ví dụ chuẩn nhất cho khai thác dầu khí vùng hoang sơ (nên đổi sang vùng Bắc Cực - <em>the Arctic</em> hoặc rừng nhiệt đới Yasuní ở Ecuador).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "This can be exemplified by the Arctic region, where oil and gas exploration disrupts fragile tundra ecosystems and threatens wildlife such as polar bears that rely on intact habitats to survive."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "A prime example is the Arctic tundra, where oil and gas drilling operations disturb delicate permafrost ecosystems and jeopardize the survival of endemic fauna, such as polar bears and migratory caribou."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-4" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#8</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"If <span class="hl-err">natural zones</span> like the Amazon <span class="hl-err">will be destroyed</span> for the sake of economic development, the cost in terms of environmental degradation and natural disasters on human life will be <span class="hl-err">insurmountable</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi ngữ pháp nghiêm trọng (Câu điều kiện loại 1):</strong> Tuyệt đối không dùng <em>will</em> trong mệnh đề <em>If</em> (<em>If natural zones... will be destroyed</em> → sai; phải dùng hiện tại đơn <em>are destroyed</em>).</li>
+            <li><strong>Dùng từ chưa tự nhiên:</strong> <em>natural zones</em> không tự nhiên bằng <em>ecosystems</em> hoặc <em>wilderness areas</em>; <em>insurmountable</em> (không thể vượt qua - thường đi với <em>obstacles/challenges</em>) không hợp với <em>cost</em> (nên dùng <em>irreversible</em> hoặc <em>devastating</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "If vital ecosystems like these are destroyed for the sake of economic development, the resulting environmental degradation and natural disasters will exact an irreversible toll on human life."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Should such irreplaceable ecosystems be sacrificed for short-term economic gain, the resulting ecological degradation and extreme weather events will impose irreversible costs on humanity."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-5" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#9</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"Many studies have shown that non-renewable sources of energy such as oil and gas <span class="hl-err">is</span> among the key, <span class="hl-err">if not,</span> the largest <span class="hl-err">contributor</span> to the global emissions that <span class="hl-err">leads</span> to global climate change and other ecological crises in many countries."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi hòa hợp chủ ngữ - động từ (Subject-Verb Agreement):</strong> Chủ ngữ số nhiều <em>non-renewable sources</em> nhưng chia động từ số ít <em>is</em> (phải là <em>are</em>); đại từ quan hệ <em>that</em> thay thế cho danh từ số nhiều <em>global emissions</em> nhưng động từ chia số ít <em>leads</em> (phải là <em>lead</em>).</li>
+            <li><strong>Lỗi dấu câu (Punctuation):</strong> Cụm chêm xen <em>if not</em> phải nằm giữa hai dấu phẩy (<em>among the key, if not the largest, contributors</em>).</li>
+            <li><strong>Lỗi danh từ số nhiều:</strong> <em>among the key... contributor</em> thiếu <em>s</em> ở <em>contributors</em>.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Many studies have shown that non-renewable energy sources, such as oil and gas, are among the key, if not the largest, contributors to global emissions that lead to climate change and other ecological crises."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Extensive research indicates that fossil fuels such as oil and gas remain the primary drivers of global greenhouse gas emissions, accelerating climate change and triggering widespread ecological crises."
+          </div>
+        </div>
+      </article>
+
+      <!-- Conclusion -->
+      <div class="part-header">Conclusion</div>
+
+      <article id="corr-conc-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#10</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Cụm câu gốc</span>
+          <p class="orig-quote">"In conclusion, the exploration of <span class="hl-err">faraway</span> and intact land for fossil fuels might ensure energy security and economic development for many countries<span class="hl-err">. Its</span> far-reaching consequences in terms of biodiversity loss and continued dependence on <span class="hl-err">dirty energy sources</span> are far more serious and can be irreversible."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi liên kết câu (Cohesion):</strong> Hai câu đầu đoạn Kết bài mang nghĩa tương phản nhưng thiếu từ nối (<em>While/Although...</em> hoặc <em>However,...</em>), khiến mạch đọc bị đứt gãy.</li>
+            <li><strong>Dùng từ chưa tự nhiên:</strong> <em>faraway</em> mang sắc thái văn kể chuyện (nên dùng <em>remote</em>); <em>dirty energy sources</em> hơi thiếu tính học thuật (nên dùng <em>carbon-intensive fuels</em> hoặc <em>polluting fossil fuels</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "In conclusion, while the exploration of remote and intact land for fossil fuels may support energy security and economic growth, its far-reaching consequences—namely biodiversity loss and continued reliance on polluting energy sources—are far more serious and potentially irreversible."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "In conclusion, although extracting fossil fuels from remote, unspoiled territories may bolster short-term energy security and economic output, these gains are eclipsed by the severe, irreversible threats of biodiversity loss and prolonged fossil fuel dependency."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-conc-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#11</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"It is suggested that economic <span class="hl-err">development</span> should not be achieved at the expense of <span class="hl-err">ecological integrity and ecosystem wellbeing</span> and future <span class="hl-err">development</span> strategies should be guided by ethical principles and long-term sustainability rather than short-term economic gains."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Diễn đạt rườm rà/trùng lặp:</strong> <em>ecological integrity and ecosystem wellbeing</em> lặp nghĩa; lặp từ <em>development</em> 3 lần trong cùng một câu (<em>economic development... future development strategies</em>).</li>
+            <li><strong>Lỗi dấu câu:</strong> Thiếu dấu phẩy trước <em>and</em> khi nối hai mệnh đề độc lập dài (<em>wellbeing, and future...</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Therefore, economic growth should not be achieved at the expense of ecological integrity, and future energy strategies must be guided by long-term sustainability rather than short-term financial gains."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Consequently, nations must resist pursuing economic expansion at the cost of ecological integrity, ensuring that future energy policies prioritize long-term environmental sustainability over fleeting financial returns."
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Aiden's English Hub — IELTS Writing Task 2 Annotated Feedback</span>
+      <span>Ms. Huế • Task 2 Advantages Outweigh Disadvantages</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tooltip = document.getElementById('annTooltip');
+      const ttCat = document.getElementById('ttCat');
+      const ttId = document.getElementById('ttId');
+      const ttMsg = document.getElementById('ttMsg');
+      const ttFix = document.getElementById('ttFix');
+      const essayBox = document.getElementById('essayBox');
+      const toggleBtn = document.getElementById('toggleAnnBtn');
+      const filterBtns = document.querySelectorAll('.ann-filter-btn');
+      const anns = document.querySelectorAll('.ann');
+
+      const catNames = {
+        grammar: 'Grammar',
+        vocab: 'Vocab / Collocation',
+        mechanics: 'Mechanics / Typo',
+        style: 'Style / Coherence'
+      };
+
+      let highlightsEnabled = true;
+
+      function positionTooltip(target) {
+        const rect = target.getBoundingClientRect();
+        const ttRect = tooltip.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - ttRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + ttRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - ttRect.width - margin;
+        }
+
+        let top = rect.top - ttRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + ttRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - ttRect.height - margin);
+        }
+
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+      }
+
+      function showTooltip(el) {
+        if (!highlightsEnabled) return;
+        const cat = el.dataset.cat || 'grammar';
+        const num = el.dataset.num || '';
+        const msg = el.dataset.msg || '';
+        const fix = el.dataset.fix || '';
+
+        ttCat.textContent = catNames[cat] || cat;
+        ttCat.className = 'ann-tt-cat ' + cat;
+        ttId.textContent = 'Comment #' + num;
+        ttMsg.textContent = msg;
+        ttFix.innerHTML = '<strong>Fix:</strong> ' + fix;
+
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        positionTooltip(el);
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      }
+
+      anns.forEach(function (el) {
+        el.addEventListener('mouseenter', function () { showTooltip(el); });
+        el.addEventListener('focus', function () { showTooltip(el); });
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('blur', hideTooltip);
+
+        el.addEventListener('click', function () {
+          if (!highlightsEnabled) return;
+          const targetId = el.dataset.target;
+          const card = targetId ? document.getElementById(targetId) : null;
+          if (!card) return;
+          hideTooltip();
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.remove('pulse-target');
+          void card.offsetWidth;
+          card.classList.add('pulse-target');
+          setTimeout(function () {
+            card.classList.remove('pulse-target');
+          }, 1600);
+        });
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const cat = btn.dataset.cat;
+          anns.forEach(function (el) {
+            if (cat === 'all' || el.dataset.cat === cat) {
+              el.classList.remove('ann-dimmed');
+            } else {
+              el.classList.add('ann-dimmed');
+            }
+          });
+        });
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        highlightsEnabled = !highlightsEnabled;
+        if (highlightsEnabled) {
+          essayBox.classList.remove('ann-hidden');
+          toggleBtn.classList.remove('off');
+          toggleBtn.textContent = 'Highlights: ON';
+        } else {
+          essayBox.classList.add('ann-hidden');
+          toggleBtn.classList.add('off');
+          toggleBtn.textContent = 'Highlights: OFF';
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+    })();
+  </script>
+</body>
+</html>
