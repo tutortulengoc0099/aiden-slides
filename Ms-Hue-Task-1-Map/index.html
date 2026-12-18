@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ms. Huế — IELTS Writing Task 1 Feedback (Map: Beechwood Farm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --border: #8c8275;
+
+      --tone-cream-bg: #fdf8ef;
+      --tone-cream-border: #c98849;
+
+      --tone-sage-bg: #f4f8f6;
+      --tone-sage-border: #52917f;
+
+      --tone-rose-bg: #fdf3f1;
+      --tone-rose-border: #c77d73;
+      --tone-rose-ink: #7f1d1d;
+
+      --tone-neutral-bg: #f7f5f2;
+      --tone-neutral-border: #9c9285;
+
+      --gold: #f0cf85;
+      --gold-border: #b87435;
+
+      /* Annotation Category Tokens */
+      --ann-grammar-bg: #fee2e2;
+      --ann-grammar-line: #dc2626;
+      --ann-grammar-ink: #7f1d1d;
+
+      --ann-vocab-bg: #fef3c7;
+      --ann-vocab-line: #d97706;
+      --ann-vocab-ink: #78350f;
+
+      --ann-mech-bg: #ede9fe;
+      --ann-mech-line: #7c3aed;
+      --ann-mech-ink: #4c1d95;
+
+      --ann-style-bg: #e0f2fe;
+      --ann-style-line: #0284c7;
+      --ann-style-ink: #0c4a6e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background-color: #e9e4dc;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* Sticky Top Toolbar (Hidden in PDF Export) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #2d2a26;
+      color: #ffffff;
+      border-bottom: 2px solid #443f39;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-link {
+      color: #f7f5f2;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #59524a;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.15s ease;
+    }
+
+    .toolbar-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-export {
+      background: var(--gold);
+      color: #2f2a24;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-export:hover {
+      filter: brightness(0.97);
+    }
+
+    /* Main Paper Sheet */
+    .page-container {
+      max-width: 1060px;
+      margin: 28px auto 48px;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(36, 54, 58, 0.08);
+      padding: 40px 44px 52px;
+    }
+
+    /* Header Banner */
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(36, 54, 58, 0.04);
+    }
+
+    .doc-header-main {
+      flex: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .doc-title {
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .doc-subtitle {
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .header-illus {
+      width: 128px;
+      height: auto;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      break-after: avoid;
+      page-break-after: avoid;
+      flex-wrap: wrap;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag {
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section-tag.sage { background: var(--sage); }
+    .section-tag.terra { background: var(--terra); }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-slate);
+    }
+
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--terra);
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin: 18px 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Prompt & Map Image */
+    .prompt-box {
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+      border-left: 5px solid var(--terra);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .box-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terra);
+      margin-bottom: 6px;
+    }
+
+    .prompt-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .prompt-map-frame {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .prompt-map-img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      display: inline-block;
+      border-radius: 6px;
+    }
+
+    /* Annotation Legend & Filter Bar */
+    .ann-controls {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ann-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ann-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--tone-neutral-border);
+      background: var(--tone-neutral-bg);
+      color: var(--ink-slate);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+
+    .ann-filter-btn:hover { transform: translateY(-1px); }
+    .ann-filter-btn.active { box-shadow: 0 0 0 2px var(--ink-slate); }
+
+    .ann-filter-btn[data-cat="grammar"] {
+      background: var(--ann-grammar-bg);
+      border-color: var(--ann-grammar-line);
+      color: var(--ann-grammar-ink);
+    }
+    .ann-filter-btn[data-cat="vocab"] {
+      background: var(--ann-vocab-bg);
+      border-color: var(--ann-vocab-line);
+      color: var(--ann-vocab-ink);
+    }
+    .ann-filter-btn[data-cat="mechanics"] {
+      background: var(--ann-mech-bg);
+      border-color: var(--ann-mech-line);
+      color: var(--ann-mech-ink);
+    }
+    .ann-filter-btn[data-cat="style"] {
+      background: var(--ann-style-bg);
+      border-color: var(--ann-style-line);
+      color: var(--ann-style-ink);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ann-toggle-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--sage);
+      background: var(--tone-sage-bg);
+      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .ann-toggle-btn.off {
+      border-color: var(--tone-neutral-border);
+      background: var(--tone-neutral-bg);
+      color: var(--ink-muted);
+    }
+
+    .essay-box {
+      background: var(--tone-neutral-bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .essay-para {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .para-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+      align-self: start;
+      margin-top: 2px;
+    }
+
+    .para-text {
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ink);
+      text-align: justify;
+    }
+
+    /* Annotated Inline Spans */
+    .ann {
+      position: relative;
+      padding: 1px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: filter 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+    }
+
+    .ann:hover,
+    .ann:focus-visible {
+      filter: brightness(0.95);
+      box-shadow: 0 0 0 2px rgba(26, 40, 43, 0.35);
+      outline: none;
+    }
+
+    .ann[data-cat="grammar"] {
+      background: var(--ann-grammar-bg);
+      border-bottom: 2px solid var(--ann-grammar-line);
+      color: var(--ann-grammar-ink);
+    }
+
+    .ann[data-cat="vocab"] {
+      background: var(--ann-vocab-bg);
+      border-bottom: 2px solid var(--ann-vocab-line);
+      color: var(--ann-vocab-ink);
+    }
+
+    .ann[data-cat="mechanics"] {
+      background: var(--ann-mech-bg);
+      border-bottom: 2px solid var(--ann-mech-line);
+      color: var(--ann-mech-ink);
+    }
+
+    .ann[data-cat="style"] {
+      background: var(--ann-style-bg);
+      border-bottom: 2px solid var(--ann-style-line);
+      color: var(--ann-style-ink);
+    }
+
+    .ann-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 5px;
+      margin-left: 3px;
+      border-radius: 999px;
+      vertical-align: super;
+      background: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    .essay-box.ann-hidden .ann {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      padding: 0;
+      cursor: text;
+      box-shadow: none !important;
+    }
+
+    .essay-box.ann-hidden .ann-num { display: none; }
+
+    .ann.ann-dimmed {
+      background: transparent !important;
+      border-bottom: 1.5px dashed #cbd5e1 !important;
+      color: inherit !important;
+      opacity: 0.72;
+    }
+
+    /* Fixed Floating Hover Comment Tooltip */
+    .ann-tooltip {
+      position: fixed;
+      z-index: 9999;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 2px solid var(--ink-slate);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(26, 40, 43, 0.22);
+      padding: 12px 14px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .ann-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ann-tt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d6cdc2;
+    }
+
+    .ann-tt-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ann-tt-cat.grammar { background: var(--ann-grammar-bg); color: var(--ann-grammar-ink); border: 1px solid var(--ann-grammar-line); }
+    .ann-tt-cat.vocab { background: var(--ann-vocab-bg); color: var(--ann-vocab-ink); border: 1px solid var(--ann-vocab-line); }
+    .ann-tt-cat.mechanics { background: var(--ann-mech-bg); color: var(--ann-mech-ink); border: 1px solid var(--ann-mech-line); }
+    .ann-tt-cat.style { background: var(--ann-style-bg); color: var(--ann-style-ink); border: 1px solid var(--ann-style-line); }
+
+    .ann-tt-id {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .ann-tt-msg {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .ann-tt-fix {
+      background: var(--tone-sage-bg);
+      border: 1px solid var(--tone-sage-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-slate);
+    }
+
+    .ann-tt-fix strong { color: var(--sage); }
+
+    .ann-tt-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--terra);
+      text-align: right;
+    }
+
+    /* Section 1 Cards */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .flow-card {
+      background: #ffffff;
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .flow-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d6cdc2;
+    }
+
+    .flow-card ul {
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    .flow-card li { margin-bottom: 5px; }
+    .flow-card li:last-child { margin-bottom: 0; }
+
+    .flow-card p {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .upgrade-card {
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .upgrade-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--sage);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--tone-sage-border);
+    }
+
+    .upgrade-card p {
+      font-size: 14.2px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Section 2 Line-by-Line Correction */
+    .part-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #2f2a24;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 22px 0 14px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .correction-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .correction-card.pulse-target {
+      border-color: var(--terra);
+      box-shadow: 0 0 0 4px rgba(143, 71, 30, 0.22);
+    }
+
+    .corr-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .corr-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ref-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    .back-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--tone-sage-border);
+      background: var(--tone-sage-bg);
+    }
+
+    .back-link:hover { background: #e3efe9; }
+
+    .orig-block {
+      background: var(--tone-neutral-bg);
+      border: 1.5px solid var(--tone-neutral-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .mini-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .mini-label.orig { color: var(--ink-muted); }
+    .mini-label.issue { color: var(--tone-rose-ink); }
+    .mini-label.opt1 { color: var(--sage); }
+    .mini-label.opt2 { color: var(--terra); }
+
+    .orig-quote {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-slate);
+      line-height: 1.62;
+    }
+
+    .hl-err {
+      background: var(--ann-grammar-bg);
+      border-bottom: 1.5px solid var(--ann-grammar-line);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .issue-block {
+      background: var(--tone-rose-bg);
+      border: 1.5px solid var(--tone-rose-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+
+    .issue-list {
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .issue-list li { margin-bottom: 5px; }
+    .issue-list li:last-child { margin-bottom: 0; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-box {
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 14.2px;
+      line-height: 1.58;
+      color: var(--ink-slate);
+    }
+
+    .opt-box.opt1 {
+      background: var(--tone-sage-bg);
+      border: 1.5px solid var(--tone-sage-border);
+    }
+
+    .opt-box.opt2 {
+      background: var(--tone-cream-bg);
+      border: 1.5px solid var(--tone-cream-border);
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .page-container {
+        margin: 0;
+        border-radius: 0;
+        padding: 20px 16px 36px;
+      }
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-illus { display: none; }
+      .essay-para {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .upgrade-grid,
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Export Styles */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm;
+    }
+
+    @media print {
+      .no-print,
+      .ann-tooltip,
+      .back-link {
+        display: none !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        font-size: 13px;
+      }
+      .page-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: var(--bg-paper) !important;
+        background-image:
+          linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) !important;
+        background-size: 46px 46px !important;
+      }
+      .doc-title { font-size: 24px; }
+      .header-illus { width: 100px; }
+      .prompt-map-img { max-height: 280px; }
+      .correction-card,
+      .flow-card,
+      .upgrade-card,
+      .prompt-box,
+      .essay-para,
+      .ann-controls {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .section-header,
+      .sub-heading,
+      .part-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Toolbar (Automatically hidden when exporting to PDF) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span>Aiden's English Hub</span>
+      <span style="opacity:0.45;">|</span>
+      <span style="color:#f0cf85;">Ms. Huế — Task 1 Map Feedback</span>
+    </div>
+    <nav class="toolbar-nav">
+      <a class="toolbar-link" href="#original-essay">Annotated Essay</a>
+      <a class="toolbar-link" href="#section-1">Section 1: Spatial Analysis</a>
+      <a class="toolbar-link" href="#section-2">Section 2: Line-by-Line</a>
+      <button class="btn-export" type="button" onclick="window.print()">🖨️ Export PDF</button>
+    </nav>
+  </div>
+
+  <!-- Floating Hover Tooltip -->
+  <div id="annTooltip" class="ann-tooltip" role="tooltip" aria-hidden="true">
+    <div class="ann-tt-head">
+      <span id="ttCat" class="ann-tt-cat">Grammar</span>
+      <span id="ttId" class="ann-tt-id">Comment #1</span>
+    </div>
+    <div id="ttMsg" class="ann-tt-msg"></div>
+    <div id="ttFix" class="ann-tt-fix"></div>
+    <div class="ann-tt-hint">Click highlight to jump to full breakdown ↓</div>
+  </div>
+
+  <main class="page-container">
+    <!-- Document Header -->
+    <header class="doc-header">
+      <div class="doc-header-main">
+        <div class="brand-row">
+          <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden. dạy IELTS" />
+          <span class="pill-badge">IELTS Writing Task 1 • Annotated Feedback</span>
+        </div>
+        <h1 class="doc-title">Ms. Huế — Task 1: Map (Beechwood Farm)</h1>
+        <p class="doc-subtitle">Beechwood Farm (1950 vs. Present Day) — Hover or click highlights for error comments &amp; band upgrades</p>
+      </div>
+      <img class="header-illus" src="assets/school_love_teacher_man.png" alt="Teacher &amp; Student Feedback" />
+    </header>
+
+    <!-- Original Essay Section (Annotated) -->
+    <section id="original-essay" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag">Task &amp; Annotated Draft</span>
+          <h2 class="section-title">Original Essay (Interactive Annotations)</h2>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="box-label">Writing Prompt &amp; Maps</div>
+        <p class="prompt-text">
+          The plans below show the site of a farm in 1950 and the same site today.<br />
+          Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.
+        </p>
+        <div class="prompt-map-frame">
+          <img class="prompt-map-img" src="assets/map-beechwood-farm.png" alt="Plans of Beechwood Farm in 1950 and Today" />
+        </div>
+      </div>
+
+      <!-- Legend & Filter Controls -->
+      <div class="ann-controls">
+        <div class="ann-legend" role="group" aria-label="Filter annotations by category">
+          <button type="button" class="ann-filter-btn active" data-cat="all">All (8)</button>
+          <button type="button" class="ann-filter-btn" data-cat="grammar"><span class="dot" style="background:#dc2626;"></span>Grammar (2)</button>
+          <button type="button" class="ann-filter-btn" data-cat="vocab"><span class="dot" style="background:#d97706;"></span>Vocab / Collocation (3)</button>
+          <button type="button" class="ann-filter-btn" data-cat="mechanics"><span class="dot" style="background:#7c3aed;"></span>Mechanics / Typo (1)</button>
+          <button type="button" class="ann-filter-btn" data-cat="style"><span class="dot" style="background:#0284c7;"></span>Style / Coherence (2)</button>
+        </div>
+        <button type="button" id="toggleAnnBtn" class="ann-toggle-btn no-print">Highlights: ON</button>
+      </div>
+
+      <div id="essayBox" class="essay-box">
+        <div class="essay-para">
+          <span class="para-label">Introduction</span>
+          <p class="para-text">
+            The two plans <span class="ann" tabindex="0" data-cat="style" data-num="1" data-target="corr-intro-1" data-msg="'compare the changes' không tự nhiên vì hai bản đồ không so sánh các sự thay đổi với nhau mà minh họa sự thay đổi; 'between 1950 and the present day' chưa tự nhiên bằng 'from 1950 to the present day' / 'in 1950 and today'." data-fix="illustrate the changes that have taken place in the layout of Beechwood Farm from 1950 to the present day">compare the changes taking place in the layout of Beechwood Farm between 1950 and the present day<sup class="ann-num">1</sup></span>.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Overview</span>
+          <p class="para-text">
+            Overall, it is clear that the farm has undergone significant <span class="ann" tabindex="0" data-cat="mechanics" data-num="2" data-target="corr-overview-1" data-msg="Thiếu dấu phẩy trước mệnh đề phân từ 'evolving...'." data-fix="redevelopment, evolving from">redevelopment evolving from<sup class="ann-num">2</sup></span> a predominantly agricultural area into a more diversified site incorporating new facilities for commercial, recreational and power-generating purposes. Another notable change is the expansion and renovation of the road network.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Body 1</span>
+          <p class="para-text">
+            In 1950, <span class="ann" tabindex="0" data-cat="grammar" data-num="3" data-target="corr-body1-1" data-msg="'land' không đếm được, không đi với mạo từ 'a'; 'to the north' nghĩa là nằm ngoài ranh giới (cần 'in the north and northeast'); chính tả 'farmsite' -> 'farm site' / 'farm', 'hearding' -> 'herding'." data-fix="a large area of grazing land in the north and northeast of the farm was used for sheep herding">a large grazing land to the north and northeast of the farmsite was used for sheep hearding<sup class="ann-num">3</sup></span>. This vast land has now been repurposed and divided into two main areas. Specifically, <span class="ann" tabindex="0" data-cat="vocab" data-num="4" data-target="corr-body1-2" data-msg="'a park' nghĩa là công viên, sai so với dữ liệu gốc 'Parking' (dùng 'a car park'); 'the one to the west' dùng 'to' sai (dùng 'the western half/section')." data-fix="the western half has since been converted into a camping field in the central northern area and a car park">the one to the west has since been dedicated to a new camping field in the central northern area and a park<sup class="ann-num">4</sup></span> facing the main road. Meanwhile, the other one located in the northeast corner now features <span class="ann" tabindex="0" data-cat="vocab" data-num="5" data-target="corr-body1-3" data-msg="'another park' sai nghĩa (cần 'second car park'); 'the erection of another park' sai collocation ('erection' không dùng cho bãi đỗ xe trải phẳng); hạn chế suy diễn 'to generate renewable energy'." data-fix="solar panels in the northeast corner and a second car park">the installation of solar panels to generate renewable energy and the erection of another park<sup class="ann-num">5</sup></span> adjacent to the small road.
+          </p>
+        </div>
+
+        <div class="essay-para">
+          <span class="para-label">Body 2</span>
+          <p class="para-text">
+            <span class="ann" tabindex="0" data-cat="style" data-num="6" data-target="corr-body2-1" data-msg="Track chạy từ góc Tây Bắc xuyên trung tâm sang Đông (không chỉ ở 'southern part'); Barn cũ bị di dời (relocated), không phải 'newly built'; Road giữ cấu trúc tam giác chứ không mở rộng xuống Nam; 'the transportation' thừa 'the'." data-fix="In terms of the remaining areas, the original track running through the farm has been upgraded into a paved road to facilitate access, and the barn has been relocated to the south of its triangular junction">Turning to the southern part of the layout, the system of smaller tracks has been upgraded to facilitate the transportation to the farm and has been slightly expanded to the south, where it is directly connected to a newly built barn<sup class="ann-num">6</sup></span>. In contrast, the three agricultural plots used for growing fruit trees, soft fruits and vegetables have retained their original locations and <span class="ann" tabindex="0" data-cat="grammar" data-num="7" data-target="corr-body2-2" data-msg="Lỗi Sentence Fragment nghiêm trọng: đặt dấu chấm trước 'except for...' và không viết hoa; lặp 'new/newly'; 'Fruit trees' bị thu hẹp một góc cho 'Farm shop'." data-fix="functions, except for a farm shop newly added in the northeast corner of the orchard.">functions.<br />except for a new farm shop newly added within the orchard.<sup class="ann-num">7</sup></span> While the old barn <span class="ann" tabindex="0" data-cat="vocab" data-num="8" data-target="corr-body2-3" data-msg="'to the southeast corner' sai vị trí (cần 'in the eastern/southeastern section'); 'to accommodate more visitors' là suy diễn; 'slightly below' dễ nhầm góc nhìn 2D (dùng 'immediately to the south of them'); dữ liệu gốc là 'Chickens'." data-fix="has been demolished to make way for a row of holiday cottages, the farmhouse and the chicken area immediately to the south">to the southeast corner has been removed to make way for a row of holiday cottages to accommodate more visitors, the farmhouse and henhouse slightly below<sup class="ann-num">8</sup></span> those cottages have stayed the same until the present day. Similarly, the main road and the river bordering the farm have also been preserved.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Spatial Analysis & Changes -->
+    <section id="section-1" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag sage">Section 1</span>
+          <h2 class="section-title">PHÂN TÍCH TƯ DUY KHÔNG GIAN &amp; SỰ THAY ĐỔI (Spatial Analysis &amp; Changes)</h2>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">1–3. Đánh giá Định hướng, Phân loại Biến đổi &amp; Tổng quan</h3>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="flow-card-title">1. Đánh giá Tư duy Định hướng Không gian (Directional Orientation)</div>
+          <ul>
+            <li>Đã sử dụng đúng hệ tọa độ địa lý (<em>north</em>, <em>northeast</em>, <em>west</em>, <em>southern</em>, <em>southeast</em>) và các điểm mốc cố định (<em>facing the main road</em>, <em>adjacent to the small road</em>, <em>bordering the farm</em>), không mắc lỗi dùng nhầm <em>left/right/top/bottom</em>.</li>
+            <li><strong>Lỗi định vị nghiêm trọng:</strong> Gọi khu vực <code>Holiday cottages</code> và <code>Farmhouse/Chickens</code> là "to the southeast corner" chưa chuẩn xác hoàn toàn so với toàn bản đồ (chúng nằm ở phía Đông Nam của khu đất liền kề sông, nhưng vị trí <code>Barn</code> cũ nằm ngay phía trên <code>Farmhouse</code> và sát nhánh đường phía Đông, không phải sát góc Đông Nam).</li>
+          </ul>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-card-title">2. Đánh giá Phân loại Sự thay đổi (Category of Changes)</div>
+          <ul>
+            <li>Đã bao quát đủ 4 nhóm biến đổi: <strong>Xây mới</strong> (<em>camping field</em>, <em>solar panels</em>, <em>farm shop</em>, <em>holiday cottages</em>), <strong>Dỡ bỏ</strong> (<em>sheep</em>, <em>old barn</em>), <strong>Thay thế/Chuyển đổi</strong> (<em>Track</em> → <em>Road</em>, bãi cừu → khu cắm trại/đỗ xe/pin mặt trời, <em>Barn</em> cũ → nhà nghỉ dưỡng), <strong>Giữ nguyên</strong> (<em>fruit trees</em>, <em>soft fruits</em>, <em>vegetables</em>, <em>farmhouse</em>, <em>chickens</em>, đường chính, sông).</li>
+            <li>Cách chia Thân bài theo Khu vực địa lý (Bắc vs. Nam) hợp lý về mặt bố cục. Tuy nhiên, việc dồn toàn bộ khu trồng trọt phía Tây vào đoạn "Turning to the southern part" là sai lệch về mặt không gian (vì <code>Fruit trees</code> nằm ở góc Tây Bắc, <code>Soft fruits</code> ở phía Tây).</li>
+          </ul>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-card-title">3. Đánh giá Câu Tổng quan (Overview)</div>
+          <p>Tóm tắt đúng bản chất sự chuyển hóa từ nông trại thuần nông (<em>predominantly agricultural area</em>) sang địa điểm đa chức năng phục vụ thương mại, giải trí và năng lượng (<em>commercial, recreational and power-generating purposes</em>), đồng thời nêu được sự nâng cấp mạng lưới giao thông. Đạt yêu cầu về tính khái quát.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">4. Gợi ý Nâng cấp Tư duy (Analysis Upgrade)</h3>
+      <div class="upgrade-grid">
+        <div class="upgrade-card">
+          <div class="upgrade-card-title">Body 1: Khu vực phía Bắc &amp; Đông Bắc — Cải tạo triệt để</div>
+          <p>Nâng cấp <code>Track</code> thành <code>Road</code>, xóa bỏ bãi thả cừu để thay bằng bãi đỗ xe, khu cắm trại, pin mặt trời và bãi đỗ xe thứ hai.</p>
+        </div>
+
+        <div class="upgrade-card">
+          <div class="upgrade-card-title">Body 2: Khu vực phía Tây &amp; Đông Nam — Bảo tồn kết hợp điều chỉnh cục bộ</div>
+          <p>Giữ nguyên 3 khu trồng trọt phía Tây (chỉ thêm <code>Farm shop</code> ở góc vườn cây ăn quả); thay <code>Barn</code> cũ bằng <code>Holiday cottages</code>, di dời <code>Barn</code> mới xuống sát góc dưới nút giao tam giác; giữ nguyên <code>Farmhouse</code>, <code>Chickens</code>, sông và đường chính.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Line-by-Line Correction -->
+    <section id="section-2" class="section-block">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-tag terra">Section 2</span>
+          <h2 class="section-title">CHỮA LỖI CHI TIẾT (Line-by-Line Correction)</h2>
+        </div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="part-header">Introduction</div>
+
+      <article id="corr-intro-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#1</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"The two plans <span class="hl-err">compare the changes</span> taking place in the layout of Beechwood Farm <span class="hl-err">between 1950 and the present day</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li>Lỗi diễn đạt (<em>compare the changes</em> không tự nhiên, vì hai bản đồ không so sánh các sự thay đổi với nhau mà minh họa sự thay đổi); <em>between 1950 and the present day</em> không sai nhưng chưa tự nhiên bằng <em>in 1950 and today</em> khi đối chiếu hai mốc thời gian tĩnh.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "The two plans illustrate the changes that have taken place in the layout of Beechwood Farm from 1950 to the present day."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "The provided plans depict the spatial transformation of Beechwood Farm between 1950 and the present day."
+          </div>
+        </div>
+      </article>
+
+      <!-- Overview -->
+      <div class="part-header">Overview</div>
+
+      <article id="corr-overview-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#2</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"Overall, it is clear that the farm has undergone significant <span class="hl-err">redevelopment evolving</span> from a predominantly agricultural area into a more diversified site incorporating new facilities for commercial, recreational and power-generating purposes."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi dấu câu:</strong> Thiếu dấu phẩy trước mệnh đề phân từ <em>evolving...</em>.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Overall, it is clear that the farm has undergone significant redevelopment, evolving from a predominantly agricultural area into a more diversified site incorporating new facilities for commercial, recreational, and power-generating purposes."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Overall, the farm has experienced extensive modernization, transitioning from a purely agricultural property into a multi-functional site equipped with commercial, tourist, and renewable energy facilities."
+          </div>
+        </div>
+      </article>
+
+      <!-- Body 1 -->
+      <div class="part-header">Body 1</div>
+
+      <article id="corr-body1-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#3</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"In 1950, <span class="hl-err">a large grazing land</span> <span class="hl-err">to the north</span> and northeast of the <span class="hl-err">farmsite</span> was used for sheep <span class="hl-err">hearding</span>."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi ngữ pháp (Danh từ không đếm được):</strong> <em>land</em> không đi với mạo từ <em>a</em> (<em>a large grazing land</em> → <em>a large area of grazing land</em> hoặc <em>a large pasture</em>).</li>
+            <li><strong>Lỗi giới từ chỉ vị trí:</strong> <em>to the north</em> mang nghĩa nằm <strong>bên ngoài</strong> ranh giới trang trại; phải dùng <em>in the north and northeast</em> (nằm <strong>bên trong</strong> ranh giới).</li>
+            <li><strong>Lỗi chính tả (Spelling):</strong> <em>farmsite</em> viết dính (chuẩn là <em>farm site</em> hoặc <em>farm</em>); <em>hearding</em> viết sai (đúng là <em>herding</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "In 1950, a large area of grazing land in the north and northeast of the farm was used for sheep herding."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "In 1950, the northern and northeastern expanses of the estate were occupied by extensive pastureland dedicated to sheep farming."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body1-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#4</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"Specifically, <span class="hl-err">the one to the west</span> has since been dedicated to a new camping field in the central northern area and <span class="hl-err">a park</span> facing the main road."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi dùng từ sai nghĩa (Word choice):</strong> <em>a park</em> nghĩa là công viên; dữ liệu gốc là <code>Parking</code> (bãi đỗ xe) → phải dùng <em>a car park</em> hoặc <em>a parking area</em>.</li>
+            <li><strong>Lỗi giới từ chỉ vị trí:</strong> <em>the one to the west</em> dùng <em>to</em> sai (phải dùng <em>the western section</em> hoặc <em>to the west of this area</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Specifically, the western half has since been converted into a camping field in the central northern area and a car park facing the main road."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Specifically, the western section has been repurposed to accommodate a central camping field alongside a parking area situated opposite the main road."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body1-3" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#5</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"Meanwhile, the other one located in the northeast corner now features the installation of solar panels <span class="hl-err">to generate renewable energy</span> and <span class="hl-err">the erection of another park</span> adjacent to the small road."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi dùng từ sai nghĩa:</strong> <em>another park</em> (công viên) → phải dùng <em>another car park</em> / <em>parking lot</em>.</li>
+            <li><strong>Lỗi suy diễn/thừa thông tin:</strong> Bản đồ không chú thích mục đích chi tiết, dù <em>to generate renewable energy</em> chấp nhận được nhưng cần kiểm soát để tránh sa đà giải thích.</li>
+            <li><strong>Lỗi Collocation:</strong> <em>the erection of another park</em> sai hoàn toàn (<em>erection</em> chỉ dùng cho công trình xây dựng thẳng đứng như tòa nhà, tượng đài, không dùng cho bãi đỗ xe trải phẳng trên mặt đất).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "Meanwhile, the eastern section now features solar panels in the northeast corner and a second car park adjacent to the internal road."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Conversely, the northeastern corner now houses an array of solar panels, while a second parking facility has been established directly south of them, adjoining the internal road."
+          </div>
+        </div>
+      </article>
+
+      <!-- Body 2 -->
+      <div class="part-header">Body 2</div>
+
+      <article id="corr-body2-1" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#6</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"<span class="hl-err">Turning to the southern part</span> of the layout, the system of smaller tracks has been upgraded to facilitate <span class="hl-err">the transportation</span> to the farm and <span class="hl-err">has been slightly expanded to the south</span>, where it is directly connected to a <span class="hl-err">newly built</span> barn."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi định hướng không gian:</strong> <code>Track</code> chạy từ góc Tây Bắc xuyên qua trung tâm sang phía Đông, không chỉ nằm ở <em>southern part</em>.</li>
+            <li><strong>Lỗi nội dung (Data accuracy):</strong> Bản đồ 1950 có sẵn 1 cái <code>Barn</code> phía trên <code>Farmhouse</code>, sang hiện tại <code>Barn</code> bị di dời xuống phía dưới nút giao tam giác (<em>relocated</em>), không phải <em>newly built</em> (xây mới hoàn toàn). Ngoài ra đường <code>Road</code> không "mở rộng xuống phía Nam" mà cấu trúc tam giác được giữ nguyên, chỉ được nâng cấp thành đường nhựa/lớn hơn.</li>
+            <li><strong>Lỗi Collocation &amp; Ngữ pháp:</strong> <em>facilitate the transportation to the farm</em> thừa mạo từ <em>the</em> (<em>facilitate access/transportation</em>).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "In terms of the remaining areas, the original track running through the farm has been upgraded into a paved road to facilitate access, and the barn has been relocated to the south of its triangular junction."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Regarding internal infrastructure, the unpaved track network traversing the site has been modernized into a proper road, directly serving the barn following its relocation just south of the central junction."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-2" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#7</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Cụm câu gốc</span>
+          <p class="orig-quote">"In contrast, the three agricultural plots used for growing fruit trees, soft fruits and vegetables have retained their original locations and <span class="hl-err">functions.<br />except for</span> a <span class="hl-err">new</span> farm shop <span class="hl-err">newly</span> added within the orchard."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi dấu câu &amp; Ngữ pháp nghiêm trọng (Sentence Fragment):</strong> Dùng dấu chấm kết thúc câu trước <em>except for...</em> và không viết hoa chữ <em>except</em>, biến vế sau thành mảnh câu cụt không có chủ ngữ - động từ.</li>
+            <li><strong>Lặp từ:</strong> <em>a new farm shop newly added</em> (lặp <em>new</em> và <em>newly</em>).</li>
+            <li><strong>Lỗi dữ liệu nhỏ:</strong> <code>Fruit trees</code> bị thu hẹp một phần góc trên bên phải để nhường chỗ cho <code>Farm shop</code> chứ không giữ nguyên hoàn toàn 100% diện tích.</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "In contrast, the three agricultural plots used for growing fruit trees, soft fruits, and vegetables have largely retained their original locations and functions, except for a farm shop newly added in the northeast corner of the orchard."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "By contrast, the three cultivation zones on the western side—allocated to fruit trees, soft fruits, and vegetables—have remained largely intact, albeit with a slight encroachment on the orchard's upper corner to accommodate a new farm shop."
+          </div>
+        </div>
+      </article>
+
+      <article id="corr-body2-3" class="correction-card">
+        <div class="corr-top-row">
+          <div class="corr-badges"><span class="ref-pill">#8</span></div>
+          <a class="back-link" href="#original-essay">↑ Back to Essay</a>
+        </div>
+        <div class="orig-block">
+          <span class="mini-label orig">Câu gốc</span>
+          <p class="orig-quote">"While the old barn <span class="hl-err">to the southeast corner</span> has been removed to make way for a row of holiday cottages <span class="hl-err">to accommodate more visitors</span>, the farmhouse and <span class="hl-err">henhouse slightly below</span> those cottages have stayed the same until the present day."</p>
+        </div>
+        <div class="issue-block">
+          <span class="mini-label issue">Vấn đề mắc phải</span>
+          <ul class="issue-list">
+            <li><strong>Lỗi giới từ chỉ vị trí:</strong> <em>to the southeast corner</em> → <em>in the eastern/southeastern section</em>.</li>
+            <li><strong>Lỗi diễn đạt/Suy diễn:</strong> <em>to accommodate more visitors</em> (thêm mục đích suy diễn).</li>
+            <li><strong>Dùng từ chưa tự nhiên:</strong> <em>slightly below</em> (từ <em>below</em> dễ nhầm sang hướng nhìn 2D trên giấy thay vì hướng địa lý <em>south of</em>). <em>henhouse</em> không sai nhưng dữ liệu gốc dùng <code>Chickens</code> (khu nuôi gà).</li>
+          </ul>
+        </div>
+        <div class="options-grid">
+          <div class="opt-box opt1">
+            <span class="mini-label opt1">Option 1 (Tự nhiên &amp; Chuẩn mực)</span>
+            "While the old barn has been demolished to make way for a row of holiday cottages, the farmhouse and the chicken area immediately to the south of them have remained unchanged."
+          </div>
+          <div class="opt-box opt2">
+            <span class="mini-label opt2">Option 2 (Diễn đạt nâng cao)</span>
+            "Whereas the original barn has been replaced by a terrace of holiday cottages, the adjacent farmhouse and chicken enclosure directly to the south have been left unaltered."
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Aiden's English Hub — IELTS Writing Task 1 Annotated Feedback</span>
+      <span>Ms. Huế • Task 1 Map (Beechwood Farm)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tooltip = document.getElementById('annTooltip');
+      const ttCat = document.getElementById('ttCat');
+      const ttId = document.getElementById('ttId');
+      const ttMsg = document.getElementById('ttMsg');
+      const ttFix = document.getElementById('ttFix');
+      const essayBox = document.getElementById('essayBox');
+      const toggleBtn = document.getElementById('toggleAnnBtn');
+      const filterBtns = document.querySelectorAll('.ann-filter-btn');
+      const anns = document.querySelectorAll('.ann');
+
+      const catNames = {
+        grammar: 'Grammar',
+        vocab: 'Vocab / Collocation',
+        mechanics: 'Mechanics / Typo',
+        style: 'Style / Coherence'
+      };
+
+      let highlightsEnabled = true;
+
+      function positionTooltip(target) {
+        const rect = target.getBoundingClientRect();
+        const ttRect = tooltip.getBoundingClientRect();
+        const margin = 12;
+
+        let left = rect.left + rect.width / 2 - ttRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + ttRect.width > window.innerWidth - margin) {
+          left = window.innerWidth - ttRect.width - margin;
+        }
+
+        let top = rect.top - ttRect.height - 10;
+        if (top < margin) {
+          top = rect.bottom + 10;
+        }
+        if (top + ttRect.height > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - ttRect.height - margin);
+        }
+
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+      }
+
+      function showTooltip(el) {
+        if (!highlightsEnabled) return;
+        const cat = el.dataset.cat || 'grammar';
+        const num = el.dataset.num || '';
+        const msg = el.dataset.msg || '';
+        const fix = el.dataset.fix || '';
+
+        ttCat.textContent = catNames[cat] || cat;
+        ttCat.className = 'ann-tt-cat ' + cat;
+        ttId.textContent = 'Comment #' + num;
+        ttMsg.textContent = msg;
+        ttFix.innerHTML = '<strong>Fix:</strong> ' + fix;
+
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        positionTooltip(el);
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      }
+
+      anns.forEach(function (el) {
+        el.addEventListener('mouseenter', function () { showTooltip(el); });
+        el.addEventListener('focus', function () { showTooltip(el); });
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('blur', hideTooltip);
+
+        el.addEventListener('click', function () {
+          if (!highlightsEnabled) return;
+          const targetId = el.dataset.target;
+          const card = targetId ? document.getElementById(targetId) : null;
+          if (!card) return;
+          hideTooltip();
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.remove('pulse-target');
+          void card.offsetWidth;
+          card.classList.add('pulse-target');
+          setTimeout(function () {
+            card.classList.remove('pulse-target');
+          }, 1600);
+        });
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const cat = btn.dataset.cat;
+          anns.forEach(function (el) {
+            if (cat === 'all' || el.dataset.cat === cat) {
+              el.classList.remove('ann-dimmed');
+            } else {
+              el.classList.add('ann-dimmed');
+            }
+          });
+        });
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        highlightsEnabled = !highlightsEnabled;
+        if (highlightsEnabled) {
+          essayBox.classList.remove('ann-hidden');
+          toggleBtn.classList.remove('off');
+          toggleBtn.textContent = 'Highlights: ON';
+        } else {
+          essayBox.classList.add('ann-hidden');
+          toggleBtn.classList.add('off');
+          toggleBtn.textContent = 'Highlights: OFF';
+          hideTooltip();
+        }
+      });
+
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+    })();
+  </script>
+</body>
+</html>
