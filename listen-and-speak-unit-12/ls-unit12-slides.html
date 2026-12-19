@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - L&amp;S lessons | Unit 12: Telephoning, Messages &amp; Clear Communication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 84px;
+    }
+
+    .slide-quiz, .slide-skill { padding: 24px 44px 82px; user-select: text; }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Brand Bar & Theory Elements */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #e6dfd5;
+      border-radius: 16px;
+      padding: 8px 18px;
+    }
+
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+
+    .section-tag {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 14px 46px;
+      border-radius: 26px;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: #4a4a4a;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 28px 36px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 25px;
+      line-height: 1.5;
+      color: #3f3f3f;
+    }
+    .bullet-list li { margin-bottom: 14px; }
+    .bullet-list b { color: var(--ink-slate); }
+    .bullet-list .hl { color: #9a4718; background: #fef3c7; padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 20px;
+    }
+
+    .visual-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 680px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .visual-box img {
+      max-width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b5e52;
+      text-align: center;
+    }
+
+    .cover-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .cover-img-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 28px;
+      padding: 24px 48px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-img-card img { height: 400px; width: auto; object-fit: contain; display: block; border-radius: 14px; }
+
+    .cover-prompt-bar {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 18px 42px;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .formula-box {
+      background: #faf6f0;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      font-size: 21px;
+      line-height: 1.45;
+      color: #2f2a24;
+    }
+    .formula-label {
+      display: inline-block;
+      background: #9a5228;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .transcript-turn {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.52;
+      color: #2f2f2f;
+    }
+    .transcript-turn .spk {
+      font-weight: 800;
+      color: #9a5228;
+      margin-right: 6px;
+    }
+    .transcript-turn b {
+      color: #9a4718;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .qz-audio-dock {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #faf5ee;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 10px 18px;
+      margin-bottom: 14px;
+    }
+    .qz-audio-dock-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #7c3f14;
+      white-space: nowrap;
+    }
+    .qz-audio-dock audio {
+      flex: 1;
+      height: 40px;
+      outline: none;
+    }
+
+    /* Quiz & Skill Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 16px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 2px solid #e2b887; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid #cbbba8; color: #3c3c3c;
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 8px; padding: 14px 16px; background: #faf5ee; border-bottom: 2px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #ddd3c7; color: var(--ink-muted); padding: 7px 16px; border-radius: 24px; font-size: 16.5px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20.5px; line-height: 1.68; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 14px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .glossary-item { padding: 9px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18.5px; display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 16.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #9a4718; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 420px; line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: #6b5e52; margin-bottom: 4px; }
+    .qz-q-text { font-size: 24px; font-weight: 800; color: #2f2f2f; line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Grouped Question Sets */
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px;
+      padding: 13px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .group-q-prompt { font-size: 19px; font-weight: 800; color: #2f2f2f; line-height: 1.42; }
+    .group-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 11px 15px; border: 2px solid #d8cfc4; border-radius: 14px;
+      font-size: 18px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; padding: 0 7px; border-radius: 8px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 15.5px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #faf6f0; border: 2px solid #e7dfd4; padding: 9px 14px; border-radius: 14px; font-size: 18px; }
+    .drop-slot {
+      min-width: 360px; max-width: 500px; min-height: 44px; border: 2.5px dashed #b9aa99; border-radius: 12px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; font-weight: 700;
+      font-size: 16.5px; color: #8a7968; cursor: pointer; text-align: center; line-height: 1.3;
+    }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: #faf5ee; border: 2px solid #e7dfd4; border-radius: 16px; }
+    .word-chip {
+      background: #fff; color: #343434; border: 2px solid #c9b9a6; border-radius: 11px;
+      padding: 8px 13px; font-size: 16.5px; font-weight: 700; cursor: grab; text-align: left;
+      display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 2px 0 rgba(0,0,0,0.07); line-height: 1.3;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    /* Inline Fill & Gap sentences */
+    .gap-sentence-row { background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px; padding: 13px 18px; font-size: 20px; line-height: 1.7; color: #2f2f2f; }
+    .inline-blank-input {
+      display: inline-block; min-width: 170px; max-width: 360px; padding: 3px 12px; margin: 0 5px;
+      border: none; border-bottom: 3px solid #9a5228; border-radius: 8px 8px 0 0;
+      background: #fff; color: #262626; font-size: 19.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 12px 16px; border-radius: 14px; font-size: 18.5px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 8px; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #fde68a; color: #78350f;
+      font-size: 18px; line-height: 1.5;
+    }
+    .explain-box b { color: #9a3412; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 12px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: rgba(255, 255, 255, 0.96);
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 14px;
+      padding: 10px 22px; font-size: 18.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 2px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Skill Practice Card */
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 20px 24px; flex: 1; overflow-y: auto; font-size: 19.5px; line-height: 1.72;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Global Bottom Navigation Bar */
+    .deck-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(45, 42, 38, 0.95); border: 2px solid rgba(255,255,255,0.22);
+      padding: 10px 22px; border-radius: 999px; display: flex; align-items: center; gap: 16px;
+      z-index: 100; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 10px 24px; font-size: 16.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select {
+      background: #fff; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 15.5px; font-weight: 800; cursor: pointer; max-width: 340px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 400;
+      display: none; align-items: center; justify-content: center; padding: 32px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 24px; max-width: 960px; width: 100%; max-height: 85vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      padding: 18px 26px; background: #faf5ee; border-bottom: 2px solid #ece3d7;
+      display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 800;
+    }
+    .modal-body { padding: 22px 28px; overflow-y: auto; font-size: 18.5px; line-height: 1.65; }
+    .modal-close { background: #3c3c3c; color: #fff; border: none; border-radius: 10px; padding: 6px 16px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover · Unit 12">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Aiden's English Hub - L&amp;S lessons</span>
+            </div>
+            <span class="section-tag">Listening &amp; Speaking · Unit 12</span>
+          </div>
+          <div class="pill-title">Telephoning, Messages &amp; Clear Communication</div>
+          <div class="pill-subtitle">Aiden's English Hub - L&amp;S lessons · Business Calls, Clarification &amp; Voicemail</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-phone.png" alt="Telephoning Illustration" />
+            </div>
+            <div class="cover-prompt-bar">Core Skills: Taking &amp; Leaving Messages · Repeating Key Info · Clarification · Voicemail</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WARM-UP -->
+      <section class="slide slide-paper" data-title="2. Warm-up (Speaking Part 1)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Warm-up</span>
+            </div>
+            <span class="section-tag">IELTS Speaking Part 1 Style</span>
+          </div>
+          <div class="pill-title">Warm-up: Phone Calls &amp; Messages</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li>Do you prefer making phone calls or sending text messages when dealing with work or urgent matters?</li>
+                <li>How often do you have to <span class="hl">leave or take phone messages</span> during a typical week?</li>
+                <li>What makes a phone conversation frustrating when the signal is poor or the other person speaks too fast?</li>
+                <li>Have you ever had to rearrange an important appointment over the phone at the last minute?</li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-dialogue.png" alt="Warm-up Discussion" />
+              <div class="visual-caption">Interactive Speaking Reflex · Unit 12</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOCABULARY & CONSOLIDATION QUIZ -->
+      <section class="slide slide-paper slide-quiz" data-title="3. Vocabulary &amp; Consolidation Quiz (25 Items)" data-quiz-id="unit12Quiz"></section>
+
+      <!-- SLIDE 4: LISTEN & POINT -->
+      <section class="slide slide-paper" data-title="4. Listen &amp; Point (Sample Conversation)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Listen &amp; Point</span>
+            </div>
+            <span class="section-tag">Sample Conversation</span>
+          </div>
+          <div class="pill-title">Taking &amp; Leaving a Business Message</div>
+          <div class="two-col">
+            <div class="pill-card" style="overflow-y:auto; max-height:700px; padding:20px 28px;">
+              <div class="qz-audio-dock">
+                <span class="qz-audio-dock-label">🎧 Sample Audio:</span>
+                <audio controls preload="metadata">
+                  <source src="assets/audio/unit12-sample-conversation.mp3" type="audio/mpeg" />
+                </audio>
+              </div>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> Hello. This is Kieran Donnelly speaking. How may I help you?</p>
+              <p class="transcript-turn"><span class="spk">Kenji:</span> Oh, hello. Could you <b>put me through</b> to James Green, please? I kept <b>getting the engaged signal</b> earlier.</p>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> Let me check. Please don't <b>hang up</b>; I'll just <b>put you on hold</b> for a second. ... I'm afraid he's <b>out of the office</b> right now. I'm his personal assistant. Would you like to <b>leave a message</b>?</p>
+              <p class="transcript-turn"><span class="spk">Kenji:</span> Yes, please. I <b>was supposed to</b> meet him at two o'clock this afternoon, but <b>something has come up</b>. Could we rearrange it to 4 pm in Building 3?</p>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> <b>OK, so</b> meet in your office in Building 3, not the main building, at four o'clock, not two. <b>I'll just go over that to confirm.</b> Sorry, I didn't <b>get your name</b>.</p>
+              <p class="transcript-turn"><span class="spk">Kenji:</span> Kenji Fujita.</p>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> <b>Is that spelled</b> K-E-N-J-I, F-U-J-I-T-A?</p>
+              <p class="transcript-turn"><span class="spk">Kenji:</span> Yes, that's right. Also, tell him the accounts team needs <b>written authorization</b> and he must <b>pay in full</b> <b>by tomorrow at eleven at the latest</b>. <b>Does that make sense?</b></p>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> Got it. <b>Did you say</b> by eleven tomorrow?</p>
+              <p class="transcript-turn"><span class="spk">Kenji:</span> Correct. I'd <b>appreciate it</b> if he could <b>call me back</b> before 1:30. He can <b>reach me on</b> 0207 772994, <b>extension</b> 349.</p>
+              <p class="transcript-turn"><span class="spk">Kieran:</span> <b>Let me repeat that, just to make sure.</b> Direct number 0207 772994, extension 349. I'll make sure he gets that as soon as he's back.</p>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-business.png" alt="Business Call" />
+              <div class="visual-caption">Roleplay: Kieran (PA) &amp; Kenji · Sound Smart: Connected Speech</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: STRATEGY 4A -->
+      <section class="slide slide-paper" data-title="5. Strategy 4A · Repeating Key Information">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Speaking Strategy 4A</span>
+            </div>
+            <span class="section-tag">Functional Examples</span>
+          </div>
+          <div class="pill-title">Repeating Key Information</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">Confirming Time &amp; Place</div>
+                <div><b>OK, so ...</b> meet in your office in Building 3, not the main building, at four o'clock, not two. <b>Got it.</b></div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Paraphrasing Request</div>
+                <div><b>Right. I think I've got that.</b> You want to know if she has the blue file with this month's sales figures.</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Repeating Action &amp; Deadline</div>
+                <div><b>Let me repeat that, just to make sure.</b> She needs to complete her expense form and send it to you in Accounts by Friday lunchtime.</div>
+              </div>
+              <div class="formula-box" style="margin-bottom:0;">
+                <div class="formula-label">Reviewing Schedule</div>
+                <div><b>I'll just go over that to confirm.</b> Her flight leaves at 3.30 and a taxi will pick her up outside her apartment at midday.</div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-notepad.png" alt="Notepad Confirmation" />
+              <div class="visual-caption">Notepad Keywords: Building 3 · 4 pm · blue file</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: STRATEGY 4B -->
+      <section class="slide slide-paper" data-title="6. Strategy 4B · Asking for Clarification">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Speaking Strategy 4B</span>
+            </div>
+            <span class="section-tag">Functional Examples</span>
+          </div>
+          <div class="pill-title">Asking for Clarification</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">Repeating Missed Details</div>
+                <div><b>Sorry. What was that last part again, please?</b></div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Checking Spelling</div>
+                <div><b>Is that spelled</b> M-A-C-G-R-E-G-O-R?</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Confirming Location</div>
+                <div><b>Did you say</b> in the Baker Suite?</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-label">Confirming Extension</div>
+                <div><b>You said</b> Extension 349, <b>right?</b></div>
+              </div>
+              <div class="formula-box" style="margin-bottom:0;">
+                <div class="formula-label">Confirming Reference Code</div>
+                <div><b>You said</b> TX743, <b>right?</b></div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-operator.png" alt="Asking for Clarification" />
+              <div class="visual-caption">Double-checking codes &amp; spelling: TX743 · Ext. 349</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: STRATEGY 4C -->
+      <section class="slide slide-paper" data-title="7. Strategy 4C · Leaving Voicemail Messages">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Speaking Strategy 4C</span>
+            </div>
+            <span class="section-tag">5-Step Voicemail Protocol</span>
+          </div>
+          <div class="pill-title">Leaving Effective Voicemail Messages</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list" style="list-style:decimal; font-size:23px;">
+                <li><b>Give your name (and company):</b> <i>This is Sam Kershaw from Industrial Design.</i></li>
+                <li><b>Give the reason for your call:</b> <i>I'm phoning to let you know that your order is ready.</i></li>
+                <li><b>Say what action is necessary:</b> <i>You need to pay in full before we can send it to you. Please call Accounts to pay.</i></li>
+                <li><b>Give your contact details:</b> <i>You can ring me if necessary on my office number 0208-451-5690 or on my mobile 07967-431094.</i></li>
+                <li><b>Finish the call:</b> <i>Thanks a lot. Bye.</i></li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-smartphone.png" alt="Voicemail Message" />
+              <div class="visual-caption">Voicemail Checklist: Name · Reason · Action · Contact · Close</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: PRACTICE DIALOGUE (SKILL) -->
+      <section class="slide slide-paper slide-skill" data-title="8. Guided Practice Dialogue (Gap-Fill)" data-skill-id="practiceDialogue"></section>
+
+      <!-- SLIDE 9: WRAP-UP -->
+      <section class="slide slide-paper" data-title="9. Wrap-up &amp; Answer Key">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 12 · Wrap-up</span>
+            </div>
+            <span class="section-tag">Consolidation</span>
+          </div>
+          <div class="pill-title">Unit 12 Key Takeaways</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li><b>Call Handling:</b> <span class="hl">put someone through</span>, <span class="hl">put someone on hold</span>, <span class="hl">hang up</span>, <span class="hl">get the engaged signal</span>.</li>
+                <li><b>Taking &amp; Leaving Messages:</b> <span class="hl">take a message</span>, <span class="hl">leave a message</span>, <span class="hl">something has come up</span>, <span class="hl">call someone back</span>.</li>
+                <li><b>Confirming &amp; Clarifying:</b> <span class="hl">go over</span>, <span class="hl">repeat something back</span>, <span class="hl">just to make sure</span>, <span class="hl">Is that spelled...?</span></li>
+                <li><b>Business Terms:</b> <span class="hl">written authorization</span>, <span class="hl">pay in full</span>, <span class="hl">by ... at the latest</span>, <span class="hl">extension</span>.</li>
+              </ul>
+              <button class="qz-btn-action" style="margin-top:16px;" onclick="openModal()">📋 View Practice Dialogue Answer Key</button>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-business.png" alt="Unit 12 Wrap-up" />
+              <div class="visual-caption">Clear Business Telephoning &amp; Message Confirmation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <nav class="deck-nav">
+    <button id="prevSlideBtn" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 9</span>
+    <button id="nextSlideBtn" onclick="changeSlide(1)">Next ➡️</button>
+  </nav>
+
+  <!-- ANSWER KEY MODAL -->
+  <div class="modal-backdrop" id="ansModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Slide 8 · Guided Practice Dialogue Answer Key</span>
+        <button class="modal-close" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <p><b>1.</b> getting the engaged signal</p>
+        <p><b>2.</b> put me through</p>
+        <p><b>3.</b> hang up</p>
+        <p><b>4.</b> put you on hold</p>
+        <p><b>5.</b> out of the office</p>
+        <p><b>6.</b> leave a message</p>
+        <p><b>7.</b> appreciate it</p>
+        <p><b>8.</b> was supposed to</p>
+        <p><b>9.</b> something has come up</p>
+        <p><b>10.</b> take a message</p>
+        <p><b>11.</b> by ... at the latest (i.e., by 5 pm tomorrow at the latest)</p>
+        <p><b>12.</b> written authorization</p>
+        <p><b>13.</b> go over</p>
+        <p><b>14.</b> just to make sure</p>
+        <p><b>15.</b> call me back</p>
+        <p><b>16.</b> reach me on</p>
+        <p><b>17.</b> extension</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    /* QUIZ DATA */
+    const QUIZZES = {
+      unit12Quiz: {
+        title: "Vocabulary & Consolidation Quiz (25 Items)",
+        tabs: [
+          {
+            label: "P1: Contextual Passage",
+            html: `
+              <h4>Contextual Passage (CEFR B1–B2)</h4>
+              <p class="sub-heading">Unit 12 · Telephoning, Messages &amp; Clear Communication</p>
+              <p>On Monday morning, Kenji tried to <span class="vocab-hover" data-meaning="gọi điện cho ai"><strong>give his supplier a ring</strong></span> to <span class="vocab-hover" data-meaning="sắp xếp một cuộc họp"><strong>set up a meeting</strong></span>, as he had not <span class="vocab-hover" data-meaning="nhận được tin tức từ ai"><strong>heard from him</strong></span> all week. At first, Kenji kept <span class="vocab-hover" data-meaning="gặp tín hiệu máy bận"><strong>getting the engaged signal</strong></span>, so he waited a minute and tried again. When the receptionist answered, she asked him not to <span class="vocab-hover" data-meaning="cúp máy"><strong>hang up</strong></span> and said she would <span class="vocab-hover" data-meaning="giữ máy chờ"><strong>put him on hold</strong></span> before trying to <span class="vocab-hover" data-meaning="nối máy cho ai"><strong>put him through</strong></span>. Unfortunately, the manager happened to <span class="vocab-hover" data-meaning="không có mặt ở văn phòng"><strong>be out of the office</strong></span> that morning, so Kenji asked to <span class="vocab-hover" data-meaning="được chuyển máy tới"><strong>get put through to</strong></span> his assistant instead. The assistant offered to <span class="vocab-hover" data-meaning="nhận lời nhắn"><strong>take a message</strong></span>, and Kenji agreed to <span class="vocab-hover" data-meaning="để lại lời nhắn"><strong>leave a message</strong></span>. He explained that he <span class="vocab-hover" data-meaning="có lịch hẹn, dự kiến làm gì"><strong>was supposed to</strong></span> inspect the factory at two o'clock, but <span class="vocab-hover" data-meaning="có việc đột xuất xảy ra"><strong>something had come up</strong></span>, forcing him to reschedule. The assistant asked to <span class="vocab-hover" data-meaning="nghe rõ tên của ai"><strong>get his name</strong></span> clearly and started to <span class="vocab-hover" data-meaning="rà soát lại, kiểm tra lại"><strong>go over</strong></span> the details. She decided to <span class="vocab-hover" data-meaning="nhắc lại thông tin để xác nhận"><strong>repeat the message back</strong></span>, <span class="vocab-hover" data-meaning="để chắc chắn"><strong>just to make sure</strong></span> everything <span class="vocab-hover" data-meaning="dễ hiểu, hợp lý"><strong>made sense</strong></span>, including that the client must <span class="vocab-hover" data-meaning="thanh toán toàn bộ"><strong>pay in full</strong></span> and submit <span class="vocab-hover" data-meaning="giấy ủy quyền bằng văn bản"><strong>written authorization</strong></span> <span class="vocab-hover" data-meaning="chậm nhất là vào lúc"><strong>by Friday at the latest</strong></span>. Kenji told her he would <span class="vocab-hover" data-meaning="rất cảm kích điều đó"><strong>appreciate it</strong></span> if the manager could <span class="vocab-hover" data-meaning="gọi lại cho ai"><strong>call him back</strong></span> later, and confirmed the manager could <span class="vocab-hover" data-meaning="liên hệ với ai qua số máy"><strong>reach him on</strong></span> <span class="vocab-hover" data-meaning="số máy lẻ"><strong>extension</strong></span> 349.</p>
+            `
+          },
+          {
+            label: "P2: Must Know (10)",
+            html: `
+              <h4>Target Vocabulary (10 từ MUST KNOW)</h4>
+              <p class="sub-heading">Core Telephoning &amp; Messaging Expressions</p>
+              <div>
+                <div class="glossary-item"><span><b>1. take a message</b> <span class="glossary-pos">(v. phr.)</span></span><span>nhận lời nhắn</span></div>
+                <div class="glossary-item"><span><b>2. leave a message</b> <span class="glossary-pos">(v. phr.)</span></span><span>để lại lời nhắn</span></div>
+                <div class="glossary-item"><span><b>3. put someone through</b> <span class="glossary-pos">(phr. v.)</span></span><span>nối máy cho ai</span></div>
+                <div class="glossary-item"><span><b>4. call someone back</b> <span class="glossary-pos">(phr. v.)</span></span><span>gọi lại cho ai</span></div>
+                <div class="glossary-item"><span><b>5. put someone on hold</b> <span class="glossary-pos">(v. phr.)</span></span><span>giữ máy chờ</span></div>
+                <div class="glossary-item"><span><b>6. hang up</b> <span class="glossary-pos">(phr. v.)</span></span><span>cúp máy</span></div>
+                <div class="glossary-item"><span><b>7. get the engaged signal</b> <span class="glossary-pos">(v. phr.)</span></span><span>gặp tín hiệu máy bận</span></div>
+                <div class="glossary-item"><span><b>8. be out of the office</b> <span class="glossary-pos">(adj. phr.)</span></span><span>không có mặt ở văn phòng</span></div>
+                <div class="glossary-item"><span><b>9. something has come up</b> <span class="glossary-pos">(clause)</span></span><span>có việc đột xuất xảy ra</span></div>
+                <div class="glossary-item"><span><b>10. go over</b> <span class="glossary-pos">(phr. v.)</span></span><span>rà soát lại, kiểm tra lại</span></div>
+              </div>
+            `
+          },
+          {
+            label: "P3: Supplement (15)",
+            html: `
+              <h4>Supplement Target Language (15 từ bổ sung)</h4>
+              <p class="sub-heading">Business Calls, Confirmation &amp; Payment Terms</p>
+              <div>
+                <div class="glossary-item"><span><b>1. give someone a ring</b> <span class="glossary-pos">(v. phr.)</span></span><span>gọi điện cho ai</span></div>
+                <div class="glossary-item"><span><b>2. hear from someone</b> <span class="glossary-pos">(phr. v.)</span></span><span>nhận được tin tức từ ai</span></div>
+                <div class="glossary-item"><span><b>3. get put through to</b> <span class="glossary-pos">(phr. v.)</span></span><span>được chuyển máy tới</span></div>
+                <div class="glossary-item"><span><b>4. set up a meeting</b> <span class="glossary-pos">(v. phr.)</span></span><span>sắp xếp một cuộc họp</span></div>
+                <div class="glossary-item"><span><b>5. be supposed to</b> <span class="glossary-pos">(v. phr.)</span></span><span>có lịch hẹn, dự kiến làm gì</span></div>
+                <div class="glossary-item"><span><b>6. just to make sure</b> <span class="glossary-pos">(prep. phr.)</span></span><span>để chắc chắn</span></div>
+                <div class="glossary-item"><span><b>7. get someone's name</b> <span class="glossary-pos">(v. phr.)</span></span><span>nghe rõ tên của ai</span></div>
+                <div class="glossary-item"><span><b>8. repeat something back</b> <span class="glossary-pos">(phr. v.)</span></span><span>nhắc lại thông tin để xác nhận</span></div>
+                <div class="glossary-item"><span><b>9. make sense</b> <span class="glossary-pos">(v. phr.)</span></span><span>dễ hiểu, hợp lý</span></div>
+                <div class="glossary-item"><span><b>10. appreciate it</b> <span class="glossary-pos">(v. phr.)</span></span><span>rất cảm kích điều đó</span></div>
+                <div class="glossary-item"><span><b>11. reach someone on</b> <span class="glossary-pos">(phr. v.)</span></span><span>liên hệ với ai qua số máy</span></div>
+                <div class="glossary-item"><span><b>12. extension</b> <span class="glossary-pos">(n.)</span></span><span>số máy lẻ</span></div>
+                <div class="glossary-item"><span><b>13. by ... at the latest</b> <span class="glossary-pos">(prep. phr.)</span></span><span>chậm nhất là vào lúc</span></div>
+                <div class="glossary-item"><span><b>14. pay in full</b> <span class="glossary-pos">(v. phr.)</span></span><span>thanh toán toàn bộ</span></div>
+                <div class="glossary-item"><span><b>15. written authorization</b> <span class="glossary-pos">(n. phr.)</span></span><span>giấy ủy quyền bằng văn bản</span></div>
+              </div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: "match",
+            badge: "Set 1 · Matching (10 items)",
+            step: "Set 1: Nối từ/cụm từ ở Cột A với nghĩa tương ứng ở Cột B.",
+            questionHtml: "Matching Core Vocabulary (10 Must-Know Terms)",
+            pairs: [
+              { left: "take a message", right: "Ghi lại lời nhắn giúp người vắng mặt." },
+              { left: "leave a message", right: "Gửi lại lời nhắn khi người cần gặp không nghe máy." },
+              { left: "put someone through", right: "Chuyển đường dây điện thoại đến máy của người cần gặp." },
+              { left: "call someone back", right: "Gọi điện lại cho người đã gọi trước đó." },
+              { left: "put someone on hold", right: "Yêu cầu người gọi chờ trên đường dây." },
+              { left: "hang up", right: "Kết thúc cuộc gọi và đặt máy xuống." },
+              { left: "get the engaged signal", right: "Nghe tiếng báo máy bận khi gọi đi." },
+              { left: "be out of the office", right: "Vắng mặt, không có ở nơi làm việc." },
+              { left: "something has come up", right: "Phát sinh công việc đột xuất ngoài dự kiến." },
+              { left: "go over", right: "Kiểm tra, rà soát lại các chi tiết đã ghi." }
+            ],
+            explanation: "10 cụm từ MUST KNOW về nghe/gọi điện thoại, chuyển máy và nhận/để lại lời nhắn trong môi trường công sở."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 2 · MCQs (Q1–5)",
+            step: "Set 2 (Part A): Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Multiple Choice Questions — Items 1 to 5:",
+            questions: [
+              {
+                prompt: "1. I will _______________ tomorrow morning to confirm the delivery schedule.",
+                options: ["hang up", "give you a ring", "be out of the office", "pay in full"],
+                answer: 1
+              },
+              {
+                prompt: "2. We have not _______________ the overseas distributor since last month.",
+                options: ["gone over", "put on hold", "heard from", "set up"],
+                answer: 2
+              },
+              {
+                prompt: "3. After waiting for two minutes, I finally _______________ the accounts department.",
+                options: ["hung up", "got the engaged signal", "repeated back", "got put through to"],
+                answer: 3
+              },
+              {
+                prompt: "4. My assistant will email your office to _______________ for next Wednesday afternoon.",
+                options: ["set up a meeting", "leave a message", "call back", "get your name"],
+                answer: 0
+              },
+              {
+                prompt: "5. I _______________ meet the project manager at two o'clock, but the train was delayed.",
+                options: ["appreciate it", "was supposed to", "make sense", "get the engaged signal"],
+                answer: 1
+              }
+            ],
+            explanation: "<b>Giải thích Q1–5:</b><br>1. <b>give you a ring</b> (gọi điện) · 2. <b>heard from</b> (nhận tin từ) · 3. <b>got put through to</b> (được nối máy tới) · 4. <b>set up a meeting</b> (sắp xếp cuộc họp) · 5. <b>was supposed to</b> (có lịch hẹn)."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 2 · MCQs (Q6–10)",
+            step: "Set 2 (Part B): Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Multiple Choice Questions — Items 6 to 10:",
+            questions: [
+              {
+                prompt: "6. Let me read the address again, _______________ that there are no spelling errors.",
+                options: ["something has come up", "by Friday at the latest", "just to make sure", "extension"],
+                answer: 2
+              },
+              {
+                prompt: "7. Sorry, the line was noisy and I didn't _______________ when you introduced yourself.",
+                options: ["pay in full", "leave a message", "put you on hold", "get your name"],
+                answer: 3
+              },
+              {
+                prompt: "8. Could you _______________ the reference code so I can confirm it matches my file?",
+                options: ["repeat that back", "call back", "hang up", "hear from"],
+                answer: 0
+              },
+              {
+                prompt: "9. Your explanation about the payment procedure _______________; I understand clearly now.",
+                options: ["comes up", "makes sense", "gets the engaged signal", "takes a message"],
+                answer: 1
+              },
+              {
+                prompt: "10. Thank you for passing the message on so quickly. I really _______________.",
+                options: ["put you through", "go over", "appreciate it", "set up a meeting"],
+                answer: 2
+              }
+            ],
+            explanation: "<b>Giải thích Q6–10:</b><br>6. <b>just to make sure</b> (để chắc chắn) · 7. <b>get your name</b> (nghe rõ tên) · 8. <b>repeat that back</b> (nhắc lại) · 9. <b>makes sense</b> (hợp lý/dễ hiểu) · 10. <b>appreciate it</b> (rất cảm kích)."
+          },
+          {
+            type: "fill-multi",
+            badge: "Set 3 · Gap-Fill (5 items)",
+            step: "Set 3: Gap-Fill — Fill in each blank with the correct vocabulary item.",
+            questionHtml: "Type the exact vocabulary item into each inline blank:",
+            sentences: [
+              { text: "If you have any urgent questions, you can ___ my direct office line before noon.", answers: ["reach me on"] },
+              { text: "Please dial ___ 349 to speak directly with the finance coordinator.", answers: ["extension"] },
+              { text: "We need your confirmation ___, otherwise we will lose the order slot.", answers: ["by Friday at the latest"] },
+              { text: "All new clients must ___ before the warehouse dispatches the shipment.", answers: ["pay in full"] },
+              { text: "The customs office cannot release the order without ___ signed by the director.", answers: ["written authorization"] }
+            ],
+            explanation: "<b>Giải thích Set 3:</b><br>• <b>reach me on</b>: liên hệ qua số máy.<br>• <b>extension</b>: số máy lẻ.<br>• <b>by Friday at the latest</b>: chậm nhất là thứ Sáu.<br>• <b>pay in full</b>: thanh toán toàn bộ.<br>• <b>written authorization</b>: giấy ủy quyền bằng văn bản."
+          }
+        ]
+      }
+    };
+
+    const quizStates = {};
+    let activeChipEl = null;
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        const data = QUIZZES[qid];
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-${qid}"></span>
+              <span class="qz-type-badge" id="type-${qid}"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-${qid}" onclick="stepQuiz('${qid}', -1)" title="Previous set">⬅️</button>
+              <div class="qz-title-pill">${data.title}</div>
+              <button class="qz-nav-arrow" id="next-${qid}" onclick="stepQuiz('${qid}', 1)" title="Next set">➡️</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-${qid}">Score: 0/${data.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-${qid}"></div></div>
+              <div class="qz-pane-body" id="pane-body-${qid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                <div class="qz-q-step" id="qstep-${qid}"></div>
+                <div class="qz-q-text" id="qtext-${qid}"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="renderQuizQuestion('${qid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[0].html;
+        renderQuizTabs(qid);
+        renderQuizQuestion(qid);
+      });
+    }
+
+    function renderQuizTabs(qid) {
+      const data = QUIZZES[qid];
+      const st = quizStates[qid];
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === st.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchQuizTab(qid, idx) {
+      quizStates[qid].tabIndex = idx;
+      document.getElementById(`pane-body-${qid}`).innerHTML = QUIZZES[qid].tabs[idx].html;
+      renderQuizTabs(qid);
+    }
+
+    function stepQuiz(qid, delta) {
+      const st = quizStates[qid];
+      const next = st.qIndex + delta;
+      if (next >= 0 && next < QUIZZES[qid].items.length) {
+        st.qIndex = next;
+        renderQuizQuestion(qid);
+      }
+    }
+
+    function renderQuizQuestion(qid) {
+      activeChipEl = null;
+      const st = quizStates[qid];
+      const data = QUIZZES[qid];
+      const item = data.items[st.qIndex];
+      const total = data.items.length;
+
+      document.getElementById(`badge-${qid}`).textContent = `${st.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`qcounter-${qid}`).textContent = `Set ${st.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).innerHTML = item.questionHtml;
+      document.getElementById(`prev-${qid}`).disabled = st.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = st.qIndex === total - 1;
+
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        area.innerHTML = `
+          <div class="group-stack">
+            ${item.questions.map((q, qIdx) => `
+              <div class="group-q-card" data-gq="${qIdx}">
+                <div class="group-q-prompt">${q.prompt}</div>
+                <div class="group-opts-grid">
+                  ${q.options.map((opt, oIdx) => `
+                    <button class="qz-opt-btn tone-${oIdx % 4}" data-gq="${qIdx}" data-opt="${oIdx}">
+                      <span class="opt-num">${oIdx + 1}</span><span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+        const groupCorrect = new Array(item.questions.length).fill(false);
+        area.querySelectorAll('.qz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gq = Number(btn.dataset.gq);
+            const chosen = Number(btn.dataset.opt);
+            const qObj = item.questions[gq];
+            const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+            card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === qObj.answer) {
+              btn.classList.add('is-correct');
+              groupCorrect[gq] = true;
+            } else {
+              btn.classList.add('is-wrong');
+              card.querySelector(`[data-opt="${qObj.answer}"]`).classList.add('is-correct');
+              groupCorrect[gq] = false;
+            }
+            const doneCount = groupCorrect.filter(Boolean).length;
+            if (doneCount === item.questions.length) {
+              markQuizCorrect(qid, st.qIndex);
+              showQuizFeedback(qid, true, `All ${item.questions.length} items correct!<div class="explain-box">${item.explanation}</div>`);
+            } else {
+              showQuizFeedback(qid, chosen === qObj.answer, `${doneCount}/${item.questions.length} items solved in this set.`);
+            }
+          });
+        });
+      } else if (item.type === 'fill-multi') {
+        let blankCounter = 0;
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            ${item.sentences.map((s, sIdx) => {
+              const html = s.text.replace(/___/g, () => {
+                const expectedList = s.answers;
+                const primary = expectedList[0];
+                const bIdx = blankCounter++;
+                const w = Math.max(190, Math.min(340, primary.length * 13 + 32));
+                return `<input type="text" class="inline-blank-input" data-blank="${bIdx}" data-expected="${expectedList.join('|').replace(/"/g, '&quot;')}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkQuizFill('${qid}')" />`;
+              });
+              return `<div class="gap-sentence-row"><b>${sIdx + 1}.</b> ${html}</div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizFill('${qid}')">✓ Check Answers</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      } else if (item.type === 'match') {
+        const shuffled = [...item.pairs.map(p => p.right)].sort(() => 0.5 - Math.random());
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:9px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onChipDragStart(event, ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizMatch('${qid}')">✓ Check Matches</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      }
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onChipDragStart(e, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ chipIdx }));
+    }
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, el) {
+      e.preventDefault(); el.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeChipEl = chip;
+          assignSlot(qid, slotIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip;
+          delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val;
+      slot.dataset.val = val;
+      slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip');
+      activeChipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function checkQuizMatch(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      let correct = 0;
+      item.pairs.forEach((p, i) => {
+        const slot = document.querySelector(`#ans-area-${qid} [data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) { slot.classList.add('is-correct'); correct++; }
+        else { slot.classList.add('is-wrong'); }
+      });
+      const ok = correct === item.pairs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${item.pairs.length} matches correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function checkQuizFill(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const inputs = [...document.querySelectorAll(`#ans-area-${qid} .inline-blank-input`)];
+      let correct = 0;
+      inputs.forEach((inp) => {
+        const val = inp.value.trim().toLowerCase();
+        const valid = inp.dataset.expected.split('|').map(a => a.trim().toLowerCase());
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (valid.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      const ok = correct === inputs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${inputs.length} blanks correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function showQuizAnswer(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        item.questions.forEach((q, gq) => {
+          const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+          card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+          card.querySelector(`[data-opt="${q.answer}"]`).classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'fill-multi') {
+        area.querySelectorAll('.inline-blank-input').forEach(inp => {
+          inp.value = inp.dataset.expected.split('|')[0];
+          inp.classList.remove('is-wrong');
+          inp.classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'match') {
+        item.pairs.forEach((p, i) => {
+          const slot = area.querySelector(`[data-slot="${i}"]`);
+          slot.textContent = p.right;
+          slot.dataset.val = p.right;
+          slot.classList.remove('is-wrong');
+          slot.classList.add('filled', 'is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      }
+    }
+
+    function markQuizCorrect(qid, idx) {
+      const st = quizStates[qid];
+      if (!st.checked[idx]) {
+        st.checked[idx] = true;
+        st.score += 1;
+        document.getElementById(`score-${qid}`).textContent = `Score: ${st.score}/${QUIZZES[qid].items.length}`;
+      }
+    }
+
+    function showQuizFeedback(qid, ok, htmlMsg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    /* SKILL PRACTICE SLIDE (SLIDE 8: GUIDED PRACTICE DIALOGUE) */
+    const SKILLS = {
+      practiceDialogue: {
+        title: "Guided Practice: Phone Message & Confirmation",
+        tabs: [
+          {
+            label: "P1: Task Brief",
+            html: `
+              <h4>Guided Practice Dialogue</h4>
+              <p class="sub-heading">Caller (Student) &amp; Personal Assistant (Teacher)</p>
+              <p>Complete the conversation between the Caller (Student) and the Personal Assistant (Teacher) using the vocabulary and phrases learned in Unit 12.</p>
+              <p>Use the Vietnamese cues inside parentheses and check your spelling carefully.</p>
+            `
+          },
+          { label: "P2: Must Know (10)", html: QUIZZES.unit12Quiz.tabs[1].html },
+          { label: "P3: Supplement (15)", html: QUIZZES.unit12Quiz.tabs[2].html }
+        ],
+        blanks: [
+          { answers: ["getting the engaged signal", "get the engaged signal"], display: "getting the engaged signal" },
+          { answers: ["put me through", "put someone through"], display: "put me through" },
+          { answers: ["hang up"], display: "hang up" },
+          { answers: ["put you on hold", "put someone on hold"], display: "put you on hold" },
+          { answers: ["out of the office", "be out of the office"], display: "out of the office" },
+          { answers: ["leave a message"], display: "leave a message" },
+          { answers: ["appreciate it"], display: "appreciate it" },
+          { answers: ["was supposed to"], display: "was supposed to" },
+          { answers: ["something has come up"], display: "something has come up" },
+          { answers: ["take a message"], display: "take a message" },
+          { answers: ["by", "by ... at the latest", "by 5 pm tomorrow at the latest"], display: "by" },
+          { answers: ["written authorization"], display: "written authorization" },
+          { answers: ["go over"], display: "go over" },
+          { answers: ["just to make sure"], display: "just to make sure" },
+          { answers: ["call me back", "call back"], display: "call me back" },
+          { answers: ["reach me on"], display: "reach me on" },
+          { answers: ["extension"], display: "extension" }
+        ]
+      }
+    };
+
+    const skillTabStates = {};
+
+    function initSkills() {
+      document.querySelectorAll('.slide-skill').forEach((section) => {
+        const sid = section.dataset.skillId;
+        const data = SKILLS[sid];
+        skillTabStates[sid] = 0;
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-type-badge">Guided Practice · Gap-Fill</span>
+            </div>
+            <div class="qz-title-pill">${data.title}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="skill-score-${sid}">Score: 0/${data.blanks.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="skill-tabs-${sid}"></div></div>
+              <div class="qz-pane-body" id="skill-pane-${sid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="skill-task-card" id="skill-form-${sid}">
+                <p class="transcript-turn"><span class="spk">Assistant:</span> Good morning, Industrial Design. How can I help you?</p>
+                <p class="transcript-turn"><span class="spk">Caller (Student):</span> Hello. I tried calling earlier, but I kept <input type="text" class="inline-blank-input" data-blank="0" style="width:275px" placeholder="(1) gặp tín hiệu máy bận" />. Could you <input type="text" class="inline-blank-input" data-blank="1" placeholder="(2) nối máy" /> to Ms. Taylor, please?</p>
+                <p class="transcript-turn"><span class="spk">Assistant:</span> Let me check. Please don't <input type="text" class="inline-blank-input" data-blank="2" style="width:140px" placeholder="(3) cúp máy" />; I'll <input type="text" class="inline-blank-input" data-blank="3" placeholder="(4) giữ máy chờ" /> for a moment. ... I'm afraid she is <input type="text" class="inline-blank-input" data-blank="4" style="width:210px" placeholder="(5) không có mặt ở VP" /> today. Would you like to <input type="text" class="inline-blank-input" data-blank="5" placeholder="(6) để lại lời nhắn" />?</p>
+                <p class="transcript-turn"><span class="spk">Caller (Student):</span> Yes, I would really <input type="text" class="inline-blank-input" data-blank="6" placeholder="(7) rất cảm kích" />. I <input type="text" class="inline-blank-input" data-blank="7" placeholder="(8) có lịch hẹn" /> send her the sample file today, but <input type="text" class="inline-blank-input" data-blank="8" style="width:240px" placeholder="(9) có việc đột xuất" />.</p>
+                <p class="transcript-turn"><span class="spk">Assistant:</span> I'll gladly <input type="text" class="inline-blank-input" data-blank="9" placeholder="(10) nhận lời nhắn" /> for you. When will you send it?</p>
+                <p class="transcript-turn"><span class="spk">Caller (Student):</span> I will email it <input type="text" class="inline-blank-input" data-blank="10" style="width:190px" placeholder="(11) chậm nhất là lúc" /> 5 pm tomorrow. Also, tell her our supplier requires <input type="text" class="inline-blank-input" data-blank="11" style="width:230px" placeholder="(12) giấy ủy quyền" /> before releasing the goods.</p>
+                <p class="transcript-turn"><span class="spk">Assistant:</span> Let me <input type="text" class="inline-blank-input" data-blank="12" style="width:140px" placeholder="(13) rà soát lại" /> those details, <input type="text" class="inline-blank-input" data-blank="13" placeholder="(14) để chắc chắn" />. Could you please ask her to <input type="text" class="inline-blank-input" data-blank="14" placeholder="(15) gọi lại" />?</p>
+                <p class="transcript-turn"><span class="spk">Caller (Student):</span> Yes, she can <input type="text" class="inline-blank-input" data-blank="15" placeholder="(16) liên hệ qua số" /> 0208-451-5690, <input type="text" class="inline-blank-input" data-blank="16" style="width:150px" placeholder="(17) số máy lẻ" /> 204.</p>
+                <div class="qz-feedback" id="skill-fb-${sid}" style="margin-top:12px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="checkSkillForm('${sid}')">✓ Check Answers</button>
+              <button class="qz-btn-action secondary" onclick="showSkillAnswers('${sid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="resetSkillForm('${sid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`skill-pane-${sid}`).innerHTML = data.tabs[0].html;
+        renderSkillTabs(sid);
+      });
+    }
+
+    function renderSkillTabs(sid) {
+      const data = SKILLS[sid];
+      document.getElementById(`skill-tabs-${sid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === skillTabStates[sid] ? 'active' : ''}" onclick="switchSkillTab('${sid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchSkillTab(sid, idx) {
+      skillTabStates[sid] = idx;
+      document.getElementById(`skill-pane-${sid}`).innerHTML = SKILLS[sid].tabs[idx].html;
+      renderSkillTabs(sid);
+    }
+
+    function checkSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      let correct = 0;
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        const val = inp.value.trim().toLowerCase();
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (b.answers.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${correct}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = `qz-feedback show ${correct === data.blanks.length ? 'ok' : 'err'}`;
+      fb.textContent = correct === data.blanks.length
+        ? `All ${data.blanks.length} blanks correct!`
+        : `${correct}/${data.blanks.length} correct. Check the highlighted blanks or click Show answers.`;
+    }
+
+    function showSkillAnswers(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        inp.value = b.display;
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${data.blanks.length}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'All model answers displayed.';
+    }
+
+    function resetSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      form.querySelectorAll('.inline-blank-input').forEach((inp) => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: 0/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    /* SLIDE DECK NAVIGATION & 1920x1080 SCALING */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min(vw / 1920, vh / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function openModal() { document.getElementById('ansModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ansModal').classList.remove('open'); }
+
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+
+    scaleStage();
+    initQuizzes();
+    initSkills();
+    goToSlide(0);
+  </script>
+</body>
+</html>
