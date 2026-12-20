@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS | Writing Task 1 — Beechwood Farm (1950 vs Today)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --qz-border: #8c8275;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e4dc;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active { display: flex; flex-direction: column; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 46px 72px 54px;
+    }
+
+    .slide-quiz { padding: 26px 48px 28px; user-select: text; }
+
+    /* Theory Slide Layout & High-Contrast Bordered Containers */
+    .theory-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .theory-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 92px;
+      flex-shrink: 0;
+    }
+
+    .theory-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink-slate);
+      background: #fdf8ef;
+      border: 2.5px solid #c98849;
+      border-radius: 999px;
+      padding: 12px 44px;
+      box-shadow: 0 4px 0 rgba(201, 136, 73, 0.25);
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--terra);
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 999px;
+      padding: 6px 30px;
+    }
+
+    .brand-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 14px;
+      padding: 6px 12px;
+    }
+
+    .class-badge {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #246658;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2px solid #1a282b;
+      letter-spacing: 0.3px;
+    }
+
+    .theory-grid-2 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .theory-grid-2-equal {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .theory-grid-4 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .paper-card {
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(34, 37, 42, 0.05);
+    }
+
+    .paper-card.tone-cream { background: #fdf8ef; border-color: #c98849; }
+    .paper-card.tone-sage { background: #f4f8f6; border-color: #52917f; }
+    .paper-card.tone-rose { background: #fdf3f1; border-color: #c77d73; }
+    .paper-card.tone-neutral { background: #f7f5f2; border-color: #9c9285; }
+    .paper-card.tone-blue { background: #f0f7ff; border-color: #4f81bd; }
+
+    .card-head {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(140, 130, 117, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-tag {
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #8c8275;
+      color: var(--ink);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 28px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 30px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(140, 130, 117, 0.45);
+      border-radius: 12px;
+      padding: 12px 18px 12px 38px;
+    }
+
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      color: var(--terra);
+      font-weight: 800;
+    }
+
+    .illus-box {
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .illus-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .map-frame {
+      background: #ffffff;
+      border: 2.5px solid #8c8275;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .map-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* Cover Layout */
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .cover-prompt-box {
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cover-prompt-label {
+      display: inline-block;
+      align-self: flex-start;
+      background: #246658;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+
+    .cover-prompt-text {
+      font-size: 28px;
+      line-height: 1.5;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .cover-meta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background: #fdf8ef;
+      border: 1.5px solid #c98849;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-slate);
+    }
+
+    /* Vocab Grid */
+    .vocab-grid-3 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.85fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .vocab-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .vocab-item {
+      background: #ffffff;
+      border: 1.5px solid #9c9285;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 20px;
+      line-height: 1.35;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vocab-item strong { color: var(--ink-slate); }
+    .vocab-item span { color: var(--ink-muted); font-size: 18px; text-align: right; }
+
+    /* Quiz Split-Pane Layout */
+    .qz-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .qz-title-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .qz-nav-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qz-nav-arrow:hover:not(:disabled) {
+      background: #f0cf85;
+      border-color: #c98849;
+    }
+
+    .qz-nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qz-heading-pill {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 999px;
+      padding: 8px 26px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+
+    .qz-top-actions {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qz-step-pill {
+      background: #246658;
+      color: #ffffff;
+      border: 2px solid #1a282b;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .hover-toggle-btn {
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hover-toggle-btn.is-on {
+      background: #fef3c7;
+      border-color: #c98849;
+      color: #78350f;
+    }
+
+    .qz-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .qz-left-pane, .qz-right-pane {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .qz-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #f7f5f2;
+      border-bottom: 2px solid #d8cfc4;
+      flex-shrink: 0;
+    }
+
+    .qz-tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #9c9285;
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qz-tab-btn.active {
+      background: #246658;
+      color: #ffffff;
+      border-color: #1a282b;
+    }
+
+    .qz-pane-body {
+      flex: 1;
+      padding: 18px 22px;
+      overflow-y: auto;
+      font-size: 21px;
+      line-height: 1.65;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pane-section-box {
+      background: #f7f5f2;
+      border: 1.5px solid #9c9285;
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .pane-section-box.cream { background: #fdf8ef; border-color: #c98849; }
+    .pane-section-box.sage { background: #f4f8f6; border-color: #52917f; }
+
+    .pane-label {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .pane-map-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1.5px solid #d8cfc4;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .qz-right-header {
+      padding: 14px 22px;
+      background: #fdf8ef;
+      border-bottom: 2px solid #e7dfd4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .qz-level-badge {
+      background: #246658;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .qz-right-body {
+      flex: 1;
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qz-q-text {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink-slate);
+    }
+
+    .qz-instruction {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--terra);
+      background: #fdf8ef;
+      border: 1.5px solid #c98849;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .qz-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qz-opt-btn {
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 2px solid #c98849;
+      background: #fdf8ef;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.1s ease;
+    }
+
+    .qz-opt-btn:nth-child(2) { background: #f4f8f6; border-color: #52917f; }
+    .qz-opt-btn:nth-child(3) { background: #fdf3f1; border-color: #c77d73; }
+    .qz-opt-btn:nth-child(4) { background: #f7f5f2; border-color: #9c9285; }
+    .qz-opt-btn:hover { transform: translateY(-1px); }
+
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: #246658;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Inline Blank */
+    .fill-sentence-box {
+      background: #f7f5f2;
+      border: 2px solid #9c9285;
+      border-radius: 16px;
+      padding: 20px 22px;
+      font-size: 22px;
+      line-height: 1.7;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inline-blank-input {
+      display: inline-block;
+      min-width: 170px;
+      max-width: 340px;
+      padding: 4px 12px;
+      margin: 0 6px;
+      border: 2px solid #8c8275;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      text-align: center;
+      outline: none;
+    }
+
+    .inline-blank-input:focus { border-color: #c98849; }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .word-box-banner {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .word-box-pill {
+      background: #ffffff;
+      border: 1.5px solid #c98849;
+      border-radius: 8px;
+      padding: 4px 12px;
+      color: var(--terra);
+    }
+
+    /* Match & Reorder Drag/Click */
+    .match-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: #f7f5f2;
+      border: 1.5px solid #9c9285;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .match-prompt {
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drop-slot {
+      min-height: 46px;
+      border: 2px dashed #8c8275;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+
+    .drop-slot.filled {
+      border-style: solid;
+      border-color: #c98849;
+      background: #fdf8ef;
+      color: var(--ink-slate);
+    }
+
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); border-style: solid; }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); border-style: solid; }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: #f4f8f6;
+      border: 2px solid #52917f;
+      border-radius: 14px;
+      min-height: 68px;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: grab;
+    }
+
+    .word-chip.selected-chip {
+      border-color: #c98849;
+      background: #fef3c7;
+    }
+
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    .reorder-target {
+      min-height: 82px;
+      border: 2px dashed #246658;
+      border-radius: 14px;
+      background: #f4f8f6;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .reorder-target.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); border-style: solid; }
+    .reorder-target.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); border-style: solid; }
+
+    /* Open-ended */
+    .open-textarea {
+      width: 100%;
+      min-height: 150px;
+      border: 2px solid #8c8275;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .open-textarea:focus { border-color: #c98849; }
+
+    .char-counter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .char-counter.warn { color: #dc2626; }
+
+    .sample-box {
+      display: none;
+      background: #f4f8f6;
+      border: 2px solid #246658;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 20px;
+      line-height: 1.55;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .sample-box.show { display: block; }
+
+    /* Grouped Question Sets */
+    .group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-q-card {
+      background: #f7f5f2;
+      border: 2px solid #9c9285;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-q-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .group-opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .group-opt-btn {
+      flex: 1 1 180px;
+      padding: 9px 14px;
+      border: 2px solid #8c8275;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .group-textarea {
+      width: 100%;
+      min-height: 56px;
+      border: 2px solid #8c8275;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .group-sample-box {
+      display: none;
+      background: #f4f8f6;
+      border: 1.5px solid #246658;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .group-sample-box.show { display: block; }
+
+    /* Action Buttons & Feedback */
+    .qz-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #246658;
+      color: #ffffff;
+      border: 2px solid #1a282b;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #fdf8ef;
+      color: var(--ink-slate);
+      border: 2px solid #c98849;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qz-feedback {
+      font-size: 19px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .qz-feedback.ok { display: block; background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { display: block; background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-clue-box {
+      background: #fdf8ef;
+      border: 1.5px solid #c98849;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .qz-bottom-bar {
+      padding: 12px 22px;
+      background: #f7f5f2;
+      border-top: 2px solid #d8cfc4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Vocab Hover Tooltip */
+    .vocab-hover {
+      background: #fef3c7;
+      border-bottom: 2px solid #c98849;
+      padding: 0 4px;
+      border-radius: 4px;
+      cursor: help;
+    }
+
+    body.hover-off .vocab-hover {
+      background: transparent;
+      border-bottom: none;
+      padding: 0;
+      cursor: text;
+    }
+
+    #vocab-tooltip {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      max-width: 320px;
+      background: #1a282b;
+      color: #ffffff;
+      border: 2px solid #f0cf85;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 17px;
+      font-weight: 700;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Global Docked Navigation Footer */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .deck-nav button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .deck-nav select {
+      background: #3c3732;
+      color: #ffffff;
+      border: 1.5px solid #6b635a;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      max-width: 440px;
+    }
+
+    /* Structured P2 Glossary List */
+    .glossary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .glossary-list li {
+      background: #ffffff;
+      border: 1.5px solid #c98849;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .glossary-list li strong {
+      color: var(--ink-slate);
+    }
+
+    .glossary-list li em {
+      color: var(--terra);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* Image Magnify / Zoom Controls & Modal */
+    .zoomable-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .zoomable-img-wrap img {
+      cursor: zoom-in;
+    }
+
+    .zoom-trigger-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      background: #246658;
+      color: #ffffff;
+      border: 2px solid #1a282b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .zoom-trigger-btn:hover {
+      background: #1a282b;
+    }
+
+    .img-zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      background: rgba(24, 22, 20, 0.92);
+    }
+
+    .img-zoom-modal.open {
+      display: flex;
+    }
+
+    .img-zoom-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: #2d2a26;
+      border-bottom: 2px solid #443f39;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .img-zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .img-zoom-btn {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .img-zoom-btn.close-btn {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .img-zoom-level {
+      min-width: 64px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .img-zoom-stage {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      position: relative;
+    }
+
+    .img-zoom-stage:active {
+      cursor: grabbing;
+    }
+
+    .img-zoom-stage img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-viewport" id="deck-viewport">
+  <div class="slide-stage" id="slide-stage">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-paper active" data-title="1. Cover — Beechwood Farm (1950 & Today)">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="class-badge">Aiden dạy IELTS</div>
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">IELTS WRITING TASK 1</h1>
+            <div class="pill-subtitle">Map Comparison: Beechwood Farm (1950 &amp; Today)</div>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="cover-wrap">
+          <div class="cover-prompt-box">
+            <span class="cover-prompt-label">OFFICIAL TASK PROMPT</span>
+            <p class="cover-prompt-text">
+              The plans below show the site of a farm in 1950 and the same site today.<br /><br />
+              Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br /><br />
+              Write at least 150 words.
+            </p>
+          </div>
+          <div class="illus-box" style="height: 100%;">
+            <img src="assets/irasutoya/farm.png" alt="Beechwood Farm Illustration" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: OBJECTIVES -->
+    <section class="slide slide-paper" data-title="2. Today's Objectives">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="class-badge">Aiden dạy IELTS</div>
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">TODAY'S OBJECTIVES</h1>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div class="paper-card tone-cream">
+            <div class="card-head">What You Will Master</div>
+            <ul class="bullet-list">
+              <li><strong>Check Time &amp; Place:</strong> Distinguish 1950 (past simple) vs. today (present simple / present perfect) and anchor landmarks.</li>
+              <li><strong>Sort 4 Change Types:</strong> Group features into Same, Upgraded, Moved, and New/Replaced.</li>
+              <li><strong>Space-Based Outline:</strong> Organize Body 1 (Road &amp; North/Northeast) and Body 2 (West, South &amp; Buildings).</li>
+              <li><strong>Guided Production:</strong> Build every paragraph step-by-step from Vocabulary to full Task 1 sentences.</li>
+            </ul>
+          </div>
+          <div class="illus-box">
+            <img src="assets/irasutoya/map.png" alt="Map Analysis Illustration" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: THE TASK & MAPS -->
+    <section class="slide slide-paper" data-title="3. The Task &amp; Maps Overview">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">THE TASK &amp; MAPS</h1>
+            <div class="pill-subtitle">Selected Approach: Space-Based Division</div>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="paper-card tone-sage">
+              <div class="card-head">Selected Approach</div>
+              <ul class="bullet-list">
+                <li><strong>Body 1:</strong> Road upgrade + North &amp; Northeast (sheep replaced by camping, solar panels, parking).</li>
+                <li><strong>Body 2:</strong> West &amp; South + Buildings (crops, new farm shop, cottages, moved barn, farmhouse, chickens).</li>
+              </ul>
+            </div>
+            <div class="paper-card tone-neutral">
+              <div class="card-head">Why Space-Based?</div>
+              <ul class="bullet-list">
+                <li>Prevents random fact-listing and keeps spatial references clear for the reader.</li>
+                <li><em>Alternative:</em> Change-based (New/Replaced vs. Unchanged/Moved).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="map-frame">
+            <div class="zoomable-img-wrap">
+              <button type="button" class="zoom-trigger-btn" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today">🔍 Magnify</button>
+              <img src="assets/images/beechwood-farm-map.jpg" alt="Beechwood Farm 1950 and Today Map" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: VOCABULARY INTRO -->
+    <section class="slide slide-paper" data-title="4. Key Vocabulary &amp; Verbs">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">KEY VOCABULARY</h1>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="vocab-grid-3">
+          <div class="paper-card tone-cream">
+            <div class="card-head">Farm Features &amp; Layout</div>
+            <div class="vocab-chip-list">
+              <div class="vocab-item"><strong>farm layout</strong><span>sơ đồ bố trí trang trại</span></div>
+              <div class="vocab-item"><strong>dirt track</strong><span>đường đất</span></div>
+              <div class="vocab-item"><strong>paved road</strong><span>đường nhựa / lát cứng</span></div>
+              <div class="vocab-item"><strong>triangular junction</strong><span>nút giao hình tam giác</span></div>
+              <div class="vocab-item"><strong>crop area</strong><span>khu vực trồng trọt</span></div>
+              <div class="vocab-item"><strong>fruit trees / soft fruits</strong><span>cây ăn quả / trái cây mềm</span></div>
+              <div class="vocab-item"><strong>camping field</strong><span>khu cắm trại</span></div>
+              <div class="vocab-item"><strong>solar panels</strong><span>pin năng lượng mặt trời</span></div>
+              <div class="vocab-item"><strong>parking area / farm shop</strong><span>bãi đỗ xe / cửa hàng nông sản</span></div>
+              <div class="vocab-item"><strong>holiday cottages</strong><span>nhà nghỉ dưỡng</span></div>
+              <div class="vocab-item"><strong>barn / farmhouse</strong><span>nhà kho / nhà chủ trang trại</span></div>
+            </div>
+          </div>
+          <div class="paper-card tone-sage">
+            <div class="card-head">Change Verbs &amp; Location</div>
+            <div class="vocab-chip-list">
+              <div class="vocab-item"><strong>stay the same / remain</strong><span>giữ nguyên, không đổi</span></div>
+              <div class="vocab-item"><strong>replace</strong><span>thay thế</span></div>
+              <div class="vocab-item"><strong>remove</strong><span>dỡ bỏ, xóa bỏ</span></div>
+              <div class="vocab-item"><strong>move down / relocate</strong><span>di dời xuống / chuyển vị trí</span></div>
+              <div class="vocab-item"><strong>build / add</strong><span>xây dựng / thêm vào</span></div>
+              <div class="vocab-item"><strong>upgrade</strong><span>nâng cấp</span></div>
+              <div class="vocab-item"><strong>in the north / northeast</strong><span>ở phía bắc / đông bắc</span></div>
+              <div class="vocab-item"><strong>in the west / south</strong><span>ở phía tây / nam</span></div>
+              <div class="vocab-item"><strong>top left / top right corner</strong><span>góc trên trái / phải</span></div>
+              <div class="vocab-item"><strong>near / next to / below</strong><span>gần / cạnh / bên dưới</span></div>
+            </div>
+          </div>
+          <div class="illus-box">
+            <img src="assets/irasutoya/vocab.png" alt="Vocabulary Study" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PART 1 QUIZ (MOUNTED BY JS) -->
+    <section class="slide slide-paper slide-quiz" data-title="5. Part 1: Vocabulary &amp; Grammar Quiz" data-quiz="part1"></section>
+
+    <!-- SLIDE 6: STRATEGY 1 -->
+    <section class="slide slide-paper" data-title="6. Strategy 1: Read the Maps First">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">CHECK TIME AND PLACE</h1>
+            <div class="pill-subtitle">Step 1: Anchor Dates, Tenses &amp; Fixed Landmarks</div>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div class="paper-card tone-cream">
+            <div class="card-head">Read the Maps First</div>
+            <ul class="bullet-list">
+              <li>Look at both dates: <strong>1950</strong> and <strong>today</strong>.</li>
+              <li>Use <strong>past simple</strong> for 1950 facts and completed changes (<em>had, was replaced</em>).</li>
+              <li>Use <strong>present simple</strong> or <strong>present perfect</strong> for today facts (<em>is, has been upgraded</em>).</li>
+              <li>Mark the <strong>river</strong> and the <strong>main road with the bridge</strong> — they do not move.</li>
+            </ul>
+            <div style="display:flex; justify-content:center; padding-top:6px;">
+              <img src="assets/irasutoya/clock.png" alt="Time and Tense" style="height: 185px; object-fit: contain;" />
+            </div>
+          </div>
+          <div class="map-frame">
+            <div class="zoomable-img-wrap">
+              <button type="button" class="zoom-trigger-btn" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today">🔍 Magnify</button>
+              <img src="assets/images/beechwood-farm-map.jpg" alt="Beechwood Farm 1950 and Today" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: STRATEGY 2 -->
+    <section class="slide slide-paper" data-title="7. Strategy 2: Sort All Changes">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">GROUP INTO 4 TYPES</h1>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2" style="grid-template-columns: 1.35fr 0.65fr;">
+          <div class="theory-grid-4">
+            <div class="paper-card tone-sage">
+              <div class="card-head">1. Same</div>
+              <ul class="bullet-list" style="font-size:23px;">
+                <li>River, main road, bridge</li>
+                <li>Three crop areas (fruit trees, soft fruits, vegetables)</li>
+                <li>Farmhouse &amp; chickens</li>
+              </ul>
+            </div>
+            <div class="paper-card tone-blue">
+              <div class="card-head">2. Upgraded</div>
+              <ul class="bullet-list" style="font-size:23px;">
+                <li>Dirt track became a <strong>paved road</strong></li>
+                <li>Keeps the same triangular junction in the east</li>
+              </ul>
+            </div>
+            <div class="paper-card tone-cream">
+              <div class="card-head">3. Moved</div>
+              <ul class="bullet-list" style="font-size:23px;">
+                <li>Old <strong>barn</strong> moved down below the triangle road junction</li>
+              </ul>
+            </div>
+            <div class="paper-card tone-rose">
+              <div class="card-head">4. New / Replaced</div>
+              <ul class="bullet-list" style="font-size:23px;">
+                <li>Sheep gone; camping field, 4 solar panels, 2 parking areas added</li>
+                <li>New farm shop &amp; 3 holiday cottages</li>
+              </ul>
+            </div>
+          </div>
+          <div class="illus-box">
+            <img src="assets/irasutoya/sort.png" alt="Sort Changes" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: STRATEGY 3 -->
+    <section class="slide slide-paper" data-title="8. Strategy 3: Build Your Map Outline">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">BUILD YOUR MAP OUTLINE</h1>
+            <div class="pill-subtitle">Plan the 4 Paragraphs</div>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div class="paper-card tone-neutral">
+            <div class="card-head">4-Paragraph Blueprint</div>
+            <ul class="bullet-list" style="font-size:24px;">
+              <li><strong>Intro:</strong> Say what the two maps show and the two dates (1950 &amp; today).</li>
+              <li><strong>Overview:</strong> Name the big change (farming only &rarr; visitors &amp; energy) and what stayed the same.</li>
+              <li><strong>Body 1 (North/Northeast &amp; Road):</strong> Road upgrade + sheep &rarr; camping field, 4 solar panels, 2 parking areas.</li>
+              <li><strong>Body 2 (West, South &amp; Buildings):</strong> Crops, new farm shop, 3 cottages replacing barn, moved barn, farmhouse, chickens.</li>
+            </ul>
+            <div style="display:flex; justify-content:center;">
+              <img src="assets/irasutoya/writing.png" alt="Writing Outline" style="height: 150px; object-fit: contain;" />
+            </div>
+          </div>
+          <div class="map-frame">
+            <div class="zoomable-img-wrap">
+              <button type="button" class="zoom-trigger-btn" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today">🔍 Magnify</button>
+              <img src="assets/images/beechwood-farm-map.jpg" alt="Beechwood Farm Outline Reference" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: SECTION 1 INTRODUCTION QUIZ -->
+    <section class="slide slide-paper slide-quiz" data-title="9. Section 1: Introduction Quiz" data-quiz="sec1"></section>
+
+    <!-- SLIDE 10: SECTION 2 OVERVIEW QUIZ -->
+    <section class="slide slide-paper slide-quiz" data-title="10. Section 2: Overview Quiz" data-quiz="sec2"></section>
+
+    <!-- SLIDE 11: SECTION 3 BODY 1 QUIZ -->
+    <section class="slide slide-paper slide-quiz" data-title="11. Section 3: Body 1 Quiz" data-quiz="sec3"></section>
+
+    <!-- SLIDE 12: SECTION 4 BODY 2 QUIZ -->
+    <section class="slide slide-paper slide-quiz" data-title="12. Section 4: Body 2 Quiz" data-quiz="sec4"></section>
+
+    <!-- SLIDE 13: PART 3 EXTRA PRACTICE -->
+    <section class="slide slide-paper slide-quiz" data-title="13. Part 3: Extra Grammar &amp; Vocab Practice" data-quiz="part3"></section>
+
+    <!-- SLIDE 14: MODEL ESSAY -->
+    <section class="slide slide-paper" data-title="14. Model Essay">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">MODEL ESSAY</h1>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2" style="grid-template-columns: 1.35fr 0.65fr;">
+          <div style="display:flex; flex-direction:column; gap:12px; overflow-y:auto;">
+            <div class="paper-card tone-neutral" style="padding:14px 20px;">
+              <div class="card-head" style="font-size:20px; padding-bottom:6px;">Introduction</div>
+              <p style="font-size:20px; line-height:1.45;">The two maps show the changes to Beechwood Farm between 1950 and today.</p>
+            </div>
+            <div class="paper-card tone-cream" style="padding:14px 20px;">
+              <div class="card-head" style="font-size:20px; padding-bottom:6px;">Overview</div>
+              <p style="font-size:20px; line-height:1.45;">Overall, the farm changed from a place only for farming into a modern area for visitors and energy. The most important changes happened in the north and east, while the farming areas in the west stayed almost the same.</p>
+            </div>
+            <div class="paper-card tone-sage" style="padding:14px 20px;">
+              <div class="card-head" style="font-size:20px; padding-bottom:6px;">Body Paragraph 1 (Road &amp; North/Northeast)</div>
+              <p style="font-size:19px; line-height:1.45;">In 1950, the farm had a dirt track going from the main road and bridge in the top left corner through the middle of the land, making a triangle shape in the east. Today, this track is now a paved road. In the north and northeast, the big area for sheep is completely gone. It was replaced by a camping field with two tents and a tree in the middle, four solar panels in the northeast corner, and two new parking areas. One parking area is near the main road, and the other is next to the road in the east.</p>
+            </div>
+            <div class="paper-card tone-rose" style="padding:14px 20px;">
+              <div class="card-head" style="font-size:20px; padding-bottom:6px;">Body Paragraph 2 (West, South &amp; Buildings)</div>
+              <p style="font-size:19px; line-height:1.45;">In the west and south, the river and the three crop areas—fruit trees, soft fruits, and vegetables—remained in the same places. However, a new farm shop was built in the top right corner of the fruit trees area, near the main road. On the east side, the old barn above the farmhouse was removed to build three holiday cottages. The barn was moved down to the bottom, just below the triangle road junction. Finally, the farmhouse and the chicken area near the river did not change.</p>
+            </div>
+          </div>
+          <div class="map-frame">
+            <div class="zoomable-img-wrap">
+              <button type="button" class="zoom-trigger-btn" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today">🔍 Magnify</button>
+              <img src="assets/images/beechwood-farm-map.jpg" alt="Beechwood Farm Map" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: WRAP-UP -->
+    <section class="slide slide-paper" data-title="15. Lesson Wrap-Up">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">LESSON WRAP-UP</h1>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div class="paper-card tone-sage">
+            <div class="card-head">Key Takeaways</div>
+            <ul class="bullet-list">
+              <li><strong>Overview First:</strong> Summarize the big shift (farming only &rarr; visitors &amp; energy) without listing counts.</li>
+              <li><strong>Clear Grouping:</strong> Use space-based paragraphs (North/Northeast &amp; Road vs. West/South &amp; Buildings).</li>
+              <li><strong>Accurate Passive:</strong> Use <em>was replaced by / was built / was relocated</em> for map changes.</li>
+              <li><strong>Exact Anchors:</strong> Reference the main road, river, and triangular junction to locate every feature.</li>
+            </ul>
+          </div>
+          <div class="illus-box">
+            <img src="assets/irasutoya/wrapup.png" alt="Lesson Wrap-Up" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: HOMEWORK -->
+    <section class="slide slide-paper" data-title="16. Homework">
+      <div class="theory-content">
+        <header class="theory-header">
+          <div class="theory-title-wrap">
+            <h1 class="pill-title">HOMEWORK</h1>
+            <div class="pill-subtitle">Independent Writing &amp; Self-Check</div>
+          </div>
+          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
+        </header>
+        <div class="theory-grid-2">
+          <div class="paper-card tone-cream">
+            <div class="card-head">Action Checklist</div>
+            <ul class="bullet-list">
+              <li><strong>1. Review Glossary:</strong> Memorize the 6 core change verbs (<em>upgrade, replace, remove, relocate, build, remain</em>).</li>
+              <li><strong>2. Write Full Essay:</strong> Write a complete 4-paragraph response (at least 150 words) for Beechwood Farm in 20 minutes.</li>
+              <li><strong>3. Self-Check:</strong> Verify past simple for 1950, present simple/perfect for today, and all counts (4 solar panels, 2 tents, 2 parking areas, 3 cottages).</li>
+            </ul>
+          </div>
+          <div class="illus-box">
+            <img src="assets/irasutoya/homework.png" alt="Homework" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- GLOBAL DOCKED NAVIGATION BAR -->
+<nav class="deck-nav" aria-label="Slide Navigation">
+  <button id="btn-prev" type="button">⬅️ Prev</button>
+  <select id="slide-select" aria-label="Select slide"></select>
+  <span id="slide-counter">1 / 16</span>
+  <button id="btn-next" type="button">Next ➡️</button>
+</nav>
+
+<div id="vocab-tooltip"></div>
+
+<div class="img-zoom-modal" id="img-zoom-modal" role="dialog" aria-modal="true" aria-label="Magnified Image">
+  <div class="img-zoom-toolbar">
+    <strong id="img-zoom-title" style="font-size:18px;">Beechwood Farm — 1950 and Today</strong>
+    <div class="img-zoom-controls">
+      <button type="button" class="img-zoom-btn" id="zoom-out-btn">− Zoom Out</button>
+      <span class="img-zoom-level" id="zoom-level-label">100%</span>
+      <button type="button" class="img-zoom-btn" id="zoom-in-btn">+ Zoom In</button>
+      <button type="button" class="img-zoom-btn" id="zoom-reset-btn">Reset</button>
+      <button type="button" class="img-zoom-btn close-btn" id="zoom-close-btn">✕ Close</button>
+    </div>
+  </div>
+  <div class="img-zoom-stage" id="img-zoom-stage">
+    <img id="img-zoom-target" src="" alt="Magnified Map" />
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROMPT_HTML = `
+    <div class="pane-section-box">
+      <div class="pane-label">Task Prompt</div>
+      <p>The plans below show the site of a farm in 1950 and the same site today.</p>
+      <p style="margin-top:6px;">Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p>
+    </div>`;
+
+  const MAP_HTML = `
+    <div class="zoomable-img-wrap" style="height:auto;">
+      <button type="button" class="zoom-trigger-btn" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today">🔍 Magnify</button>
+      <img src="assets/images/beechwood-farm-map.jpg" alt="Beechwood Farm 1950 and Today" class="pane-map-img" data-zoom-src="assets/images/beechwood-farm-map.jpg" data-zoom-title="Beechwood Farm — 1950 and Today" />
+    </div>`;
+
+  const GLOSSARY_HTML = `
+    <div class="pane-section-box cream">
+      <div class="pane-label">Glossary</div>
+      <ul class="glossary-list">
+        <li><strong>farm layout</strong> (<em>n phr</em>): sơ đồ bố trí trang trại</li>
+        <li><strong>dirt track</strong> (<em>n phr</em>): đường đất</li>
+        <li><strong>paved road</strong> (<em>n phr</em>): đường nhựa / đường được lát cứng</li>
+        <li><strong>triangular junction</strong> (<em>n phr</em>): nút giao hình tam giác</li>
+        <li><strong>crop area</strong> (<em>n phr</em>): khu vực trồng trọt</li>
+        <li><strong>fruit trees</strong> (<em>n phr</em>): cây ăn quả</li>
+        <li><strong>soft fruits</strong> (<em>n phr</em>): trái cây mềm (như dâu, quả mọng)</li>
+        <li><strong>camping field</strong> (<em>n phr</em>): khu cắm trại</li>
+        <li><strong>solar panels</strong> (<em>n phr</em>): các tấm pin năng lượng mặt trời</li>
+        <li><strong>parking area</strong> (<em>n phr</em>): bãi đỗ xe</li>
+        <li><strong>farm shop</strong> (<em>n phr</em>): cửa hàng nông sản</li>
+        <li><strong>holiday cottages</strong> (<em>n phr</em>): nhà nghỉ dưỡng (dạng nhà tranh)</li>
+        <li><strong>barn</strong> (<em>n</em>): nhà kho nông trại</li>
+        <li><strong>farmhouse</strong> (<em>n</em>): nhà ở của chủ trang trại</li>
+        <li><strong>stay the same / remain</strong> (<em>v phr</em>): giữ nguyên, không thay đổi</li>
+        <li><strong>replace</strong> (<em>v</em>): thay thế</li>
+        <li><strong>remove</strong> (<em>v</em>): dỡ bỏ, xóa bỏ</li>
+        <li><strong>move down / relocate</strong> (<em>v phr</em>): di dời xuống / chuyển vị trí</li>
+        <li><strong>build / add</strong> (<em>v</em>): xây dựng / thêm vào</li>
+        <li><strong>upgrade</strong> (<em>v</em>): nâng cấp</li>
+        <li><strong>in the north / northeast / west / south</strong> (<em>prep phr</em>): ở phía bắc / đông bắc / tây / nam</li>
+        <li><strong>top left corner / top right corner</strong> (<em>n phr</em>): góc trên bên trái / góc trên bên phải</li>
+        <li><strong>near / next to / below</strong> (<em>prep</em>): gần / cạnh / bên dưới</li>
+      </ul>
+    </div>`;
+
+  const CONTEXT_PASSAGE_HTML = `
+    <div class="pane-section-box">
+      <div class="pane-label">Contextual Passage Reference</div>
+      <p>
+        The two maps show the <span class="vocab-hover" data-meaning="sơ đồ bố trí trang trại"><strong>farm layout</strong></span> of Beechwood Farm in 1950 and today. In 1950, a <span class="vocab-hover" data-meaning="đường đất"><strong>dirt track</strong></span> went from the main road across the farm and formed a <span class="vocab-hover" data-meaning="nút giao hình tam giác"><strong>triangular junction</strong></span> in the east. Today, this track has been <span class="vocab-hover" data-meaning="nâng cấp"><strong>upgraded</strong></span> to a <span class="vocab-hover" data-meaning="đường nhựa / đường được lát cứng"><strong>paved road</strong></span>. In the north, the large area for sheep was <span class="vocab-hover" data-meaning="dỡ bỏ, xóa bỏ"><strong>removed</strong></span> and <span class="vocab-hover" data-meaning="thay thế"><strong>replaced</strong></span> by a <span class="vocab-hover" data-meaning="khu cắm trại"><strong>camping field</strong></span>, four <span class="vocab-hover" data-meaning="các tấm pin năng lượng mặt trời"><strong>solar panels</strong></span>, and two <span class="vocab-hover" data-meaning="bãi đỗ xe"><strong>parking areas</strong></span>. On the west side, the three <span class="vocab-hover" data-meaning="khu vực trồng trọt"><strong>crop areas</strong></span>—<span class="vocab-hover" data-meaning="cây ăn quả"><strong>fruit trees</strong></span>, <span class="vocab-hover" data-meaning="trái cây mềm"><strong>soft fruits</strong></span>, and <strong>vegetables</strong>—<span class="vocab-hover" data-meaning="giữ nguyên"><strong>remained</strong></span> in the same place, though a new <span class="vocab-hover" data-meaning="cửa hàng nông sản"><strong>farm shop</strong></span> was <span class="vocab-hover" data-meaning="thêm vào"><strong>added</strong></span> in the <span class="vocab-hover" data-meaning="góc trên bên phải"><strong>top right corner</strong></span> of the fruit trees. In the east, the old <span class="vocab-hover" data-meaning="nhà kho nông trại"><strong>barn</strong></span> was removed to build <span class="vocab-hover" data-meaning="nhà nghỉ dưỡng"><strong>holiday cottages</strong></span>, and the barn was <span class="vocab-hover" data-meaning="chuyển vị trí"><strong>relocated</strong></span> below the road junction. Finally, the <span class="vocab-hover" data-meaning="nhà ở của chủ trang trại"><strong>farmhouse</strong></span> and the chicken area <span class="vocab-hover" data-meaning="giữ nguyên"><strong>stayed the same</strong></span>.
+      </p>
+    </div>`;
+
+  const MODEL_ESSAY_HTML = `
+    <div class="pane-section-box">
+      <div class="pane-label">Model Essay</div>
+      <p style="margin-bottom:10px;">The two maps show the changes to Beechwood Farm between 1950 and today.</p>
+      <p style="margin-bottom:10px;">Overall, the farm changed from a place only for farming into a modern area for visitors and energy. The most important changes happened in the north and east, while the farming areas in the west stayed almost the same.</p>
+      <p style="margin-bottom:10px;">In 1950, the farm had a dirt track going from the main road and bridge in the top left corner through the middle of the land, making a triangle shape in the east. Today, this track is now a paved road. In the north and northeast, the big area for sheep is completely gone. It was replaced by a camping field with two tents and a tree in the middle, four solar panels in the northeast corner, and two new parking areas. One parking area is near the main road, and the other is next to the road in the east.</p>
+      <p>In the west and south, the river and the three crop areas—fruit trees, soft fruits, and vegetables—remained in the same places. However, a new farm shop was built in the top right corner of the fruit trees area, near the main road. On the east side, the old barn above the farmhouse was removed to build three holiday cottages. The barn was moved down to the bottom, just below the triangle road junction. Finally, the farmhouse and the chicken area near the river did not change.</p>
+    </div>`;
+
+  const QUIZZES = {
+    part1: {
+      heading: "Part 1: Academic Vocabulary & Grammar Quiz",
+      tabs: [
+        { id: "p1", label: "P1: Passage & Map", html: MAP_HTML + CONTEXT_PASSAGE_HTML },
+        { id: "p2", label: "P2: Glossary", html: GLOSSARY_HTML },
+        {
+          id: "p3",
+          label: "P3: Clues for Part 1",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Helpful Clues for Part 1</div>
+              <p><strong>Set 1 Clue:</strong> Look at the Vietnamese words for road shape (<em>tam giác</em>), energy (<em>mặt trời</em>), and tourist rooms (<em>nhà nghỉ dưỡng</em>).</p>
+              <p><strong>Set 2 Clue:</strong> "Upgrade" means make better; "relocate" means move to a new spot; passive sentences use <em>was + V3/ed</em>.</p>
+              <p><strong>Set 3 Clue:</strong> Use past participle after "was"; use "camping" before "field" and "parking" before "areas".</p>
+              <p><strong>Set 4 Clue:</strong> Start each new sentence with the object (e.g., <em>A new farm shop / The dirt track / The old barn</em>). Use <em>was + V3/ed</em> for passive changes.</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "match",
+          level: "Level 1 · Match",
+          title: "Set 1: Matching — Match each English phrase to its Vietnamese meaning.",
+          pairs: [
+            { left: "dirt track", right: "đường đất" },
+            { left: "paved road", right: "đường nhựa / đường lát cứng" },
+            { left: "triangular junction", right: "nút giao hình tam giác" },
+            { left: "solar panels", right: "các tấm pin năng lượng mặt trời" },
+            { left: "holiday cottages", right: "nhà nghỉ dưỡng" }
+          ],
+          clue: "Look at the Vietnamese words for road shape (tam giác), energy (mặt trời), and tourist rooms (nhà nghỉ dưỡng)."
+        },
+        {
+          type: "mcq-group",
+          level: "Level 2 · Multiple Choice",
+          title: "Set 2: Multiple Choice — Choose the best answer for each item.",
+          items: [
+            {
+              prompt: "1. Which verb means to change a dirt track into a better road?",
+              options: ["remove", "upgrade", "stay"],
+              answer: 1
+            },
+            {
+              prompt: "2. Which word means to move a building to a new place?",
+              options: ["relocate", "replace", "add"],
+              answer: 0
+            },
+            {
+              prompt: "3. Where is the new farm shop?",
+              options: ["In the northeast corner of the sheep area", "In the top right corner of the fruit trees area", "Below the farmhouse"],
+              answer: 1
+            },
+            {
+              prompt: "4. Which features stayed the same from 1950 to today?",
+              options: ["Sheep and dirt track", "Barn and holiday cottages", "Farmhouse and river"],
+              answer: 2
+            },
+            {
+              prompt: "5. Choose the correct passive sentence for today's map:",
+              options: ["The old barn remove to build cottages.", "The old barn was removed to build cottages.", "The old barn was remove to build cottages."],
+              answer: 1
+            }
+          ],
+          clue: "\"Upgrade\" means make better; \"relocate\" means move to a new spot; passive sentences use \"was + V3/ed\"."
+        },
+        {
+          type: "fill-group",
+          level: "Level 2 · Fill in the Blanks",
+          title: "Set 3: Fill-in-the-Gap from Word Box — Fill each blank with one word from the box.",
+          wordBox: ["REPLACED", "REMAINED", "CAMPING", "PARKING", "ADDED"],
+          items: [
+            { before: "1. The sheep area was completely ", after: " by new facilities.", answers: ["replaced"] },
+            { before: "2. There is now a ", after: " field with two tents in the middle of the north area.", answers: ["camping"] },
+            { before: "3. Two new ", after: " areas were built for visitors.", answers: ["parking"] },
+            { before: "4. A new farm shop was ", after: " near the main road.", answers: ["added"] },
+            { before: "5. The three crop areas ", after: " in the same places on the west side.", answers: ["remained"] }
+          ],
+          clue: "Use past participle after \"was\"; use \"camping\" before \"field\" and \"parking\" before \"areas\"."
+        },
+        {
+          type: "open-group",
+          level: "Level 3 · Sentence Rewrite",
+          title: "Set 4: Rewrite the Sentence with Hints — Keep the same meaning.",
+          items: [
+            { prompt: "1. The farm put a new farm shop in the fruit trees area. (Hint: WAS BUILT)", sample: "A new farm shop was built in the fruit trees area." },
+            { prompt: "2. They changed the dirt track into a paved road. (Hint: UPGRADED)", sample: "The dirt track was upgraded to a paved road." },
+            { prompt: "3. The old barn is gone, and three holiday cottages are in its place. (Hint: REPLACED BY)", sample: "The old barn was replaced by three holiday cottages." },
+            { prompt: "4. The farmhouse did not move or change. (Hint: STAYED)", sample: "The farmhouse stayed the same." },
+            { prompt: "5. The workers moved the barn below the triangle road junction. (Hint: RELOCATED)", sample: "The barn was relocated below the triangle road junction." }
+          ],
+          clue: "Start each new sentence with the object (e.g., A new farm shop / The dirt track / The old barn). Use \"was + V3/ed\" for passive changes."
+        }
+      ]
+    },
+
+    sec1: {
+      heading: "Section 1: Introduction",
+      tabs: [
+        {
+          id: "p1",
+          label: "P1: Prompt & Map",
+          html: PROMPT_HTML + MAP_HTML
+        },
+        {
+          id: "p2",
+          label: "P2: Glossary",
+          html: `
+            <div class="pane-section-box cream">
+              <div class="pane-label">Section 1 Key Vocabulary</div>
+              <ul class="glossary-list">
+                <li><strong>maps</strong> (<em>n</em>): bản đồ</li>
+                <li><strong>show</strong> (<em>v</em>): cho thấy, minh họa</li>
+                <li><strong>changes</strong> (<em>n</em>): những thay đổi</li>
+                <li><strong>layout</strong> (<em>n</em>): sơ đồ bố trí</li>
+                <li><strong>between 1950 and today</strong> (<em>prep phr</em>): giữa năm 1950 và ngày nay</li>
+              </ul>
+            </div>` + GLOSSARY_HTML
+        },
+        {
+          id: "p3",
+          label: "P3: Template & Clues",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Introduction Template</div>
+              <p>The two maps show the changes to <strong>PLACE</strong> between <strong>YEAR 1</strong> and <strong>YEAR 2</strong>.</p>
+            </div>
+            <div class="pane-section-box cream">
+              <div class="pane-label">Clues for Section 1</div>
+              <p>Plural subject ("maps") takes "show" with no -s; pair "between" with "and"; keep new features for the Overview and Body paragraphs.</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 1: Choose the correct subject verb form for \"The two maps\".",
+          options: ["shows", "show", "showing"],
+          answer: 1,
+          clue: "Plural subject (\"maps\") takes \"show\" with no -s."
+        },
+        {
+          type: "fill",
+          level: "Level 3 · Structural Syntax",
+          title: "Step 2: Replace \"site\" with a clear Task 1 noun phrase.",
+          before: "The two maps show the ",
+          after: " to Beechwood Farm between 1950 and today.",
+          answers: ["changes"],
+          clue: "Use the plural noun CHANGES."
+        },
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 3: Choose the correct time phrase for 1950 and today.",
+          options: ["from 1950 and today", "between 1950 and today", "in 1950 to today"],
+          answer: 1,
+          clue: "Always pair \"between\" with \"and\"."
+        },
+        {
+          type: "reorder",
+          level: "Level 3 · Reorder",
+          title: "Step 4: Put the Introduction sentence in order.",
+          correctOrder: ["The two maps show", "the changes to", "Beechwood Farm", "between 1950 and today."],
+          clue: "Follow Subject + Verb + Object + Place + Time."
+        },
+        {
+          type: "tf",
+          level: "Level 1 · True or False",
+          title: "Step 5: True or False — Write about the solar panels and camping field in the Introduction.",
+          options: ["True", "False"],
+          answer: 1,
+          clue: "Keep new features for the Overview and Body paragraphs."
+        },
+        {
+          type: "open",
+          level: "Level 4 · Open-Ended Practice",
+          title: "Open-Ended Practice: Write your own 1-sentence Introduction for Beechwood Farm using the template.",
+          sample: "The two maps show the changes to Beechwood Farm between 1950 and today.",
+          clue: "Template: The two maps show the changes to PLACE between YEAR 1 and YEAR 2."
+        }
+      ]
+    },
+
+    sec2: {
+      heading: "Section 2: Overview",
+      tabs: [
+        { id: "p1", label: "P1: Prompt & Map", html: PROMPT_HTML + MAP_HTML },
+        {
+          id: "p2",
+          label: "P2: Glossary",
+          html: `
+            <div class="pane-section-box cream">
+              <div class="pane-label">Section 2 Key Vocabulary</div>
+              <ul class="glossary-list">
+                <li><strong>Overall</strong> (<em>adv</em>): nhìn chung</li>
+                <li><strong>farming</strong> (<em>n</em>): hoạt động canh tác / nông nghiệp</li>
+                <li><strong>visitors</strong> (<em>n</em>): khách tham quan</li>
+                <li><strong>energy</strong> (<em>n</em>): năng lượng</li>
+                <li><strong>important changes</strong> (<em>n phr</em>): những thay đổi quan trọng</li>
+                <li><strong>stayed the same</strong> (<em>v phr</em>): giữ nguyên, không đổi</li>
+              </ul>
+            </div>` + GLOSSARY_HTML
+        },
+        {
+          id: "p3",
+          label: "P3: Template & Clues",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Overview Template</div>
+              <p>Overall, <strong>PLACE</strong> changed from <strong>OLD USE</strong> into <strong>NEW USE</strong>. The biggest changes happened in <strong>AREA 1</strong>, while <strong>AREA 2</strong> stayed almost the same.</p>
+            </div>
+            <div class="pane-section-box cream">
+              <div class="pane-label">Clues for Section 2</div>
+              <p>Start with "Overall,"; use "while" to join changed and unchanged areas; keep specific counts for the Body paragraphs.</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 1: Pick the main transition word to start the Overview.",
+          options: ["Finally,", "Overall,", "Because,"],
+          answer: 1,
+          clue: "Start your Overview paragraph with \"Overall,\"."
+        },
+        {
+          type: "fill",
+          level: "Level 3 · Structural Syntax",
+          title: "Step 2: Describe the main transformation of Beechwood Farm.",
+          before: "Overall, the farm changed from a place only for farming into a modern area for ",
+          after: " and energy.",
+          answers: ["visitors", "tourists"],
+          clue: "Think about who uses the camping field, parking areas, and holiday cottages."
+        },
+        {
+          type: "mcq",
+          level: "Level 2 · Categorization",
+          title: "Step 3: Pick the linking word showing contrast between north/east and west.",
+          options: ["while", "so", "and"],
+          answer: 0,
+          clue: "Use \"while\" to join changed and unchanged areas."
+        },
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 4: Select the area with the biggest changes.",
+          options: ["The north and east", "The river and main road", "The vegetable area"],
+          answer: 0,
+          clue: "Sheep, barn, and dirt track all changed in the north and east."
+        },
+        {
+          type: "tf",
+          level: "Level 1 · True or False",
+          title: "Step 5: True or False — List exact numbers like \"4 solar panels\" and \"2 tents\" in the Overview.",
+          options: ["True", "False"],
+          answer: 1,
+          clue: "Keep specific counts for the Body paragraphs."
+        },
+        {
+          type: "open",
+          level: "Level 4 · Open-Ended Practice",
+          title: "Open-Ended Practice: Write your own 2-sentence Overview summarizing the main change and unchanged area.",
+          sample: "Overall, the farm changed from a place only for farming into a modern area for visitors and energy. The most important changes happened in the north and east, while the farming areas in the west stayed almost the same.",
+          clue: "Use \"Overall,\" + main shift + \"while\" contrast."
+        }
+      ]
+    },
+
+    sec3: {
+      heading: "Section 3: Body 1 (Road & North/Northeast)",
+      tabs: [
+        { id: "p1", label: "P1: Prompt & Map", html: PROMPT_HTML + MAP_HTML },
+        {
+          id: "p2",
+          label: "P2: Glossary",
+          html: `
+            <div class="pane-section-box cream">
+              <div class="pane-label">Section 3 Key Vocabulary</div>
+              <ul class="glossary-list">
+                <li><strong>dirt track</strong> (<em>n phr</em>): đường đất</li>
+                <li><strong>paved road</strong> (<em>n phr</em>): đường nhựa / đường lát cứng</li>
+                <li><strong>triangle shape</strong> (<em>n phr</em>): hình tam giác</li>
+                <li><strong>completely gone</strong> (<em>adj phr</em>): biến mất hoàn toàn</li>
+                <li><strong>replaced by</strong> (<em>v phr</em>): được thay thế bởi</li>
+                <li><strong>camping field</strong> (<em>n phr</em>): khu cắm trại</li>
+                <li><strong>solar panels</strong> (<em>n phr</em>): các tấm pin năng lượng mặt trời</li>
+                <li><strong>parking area</strong> (<em>n phr</em>): bãi đỗ xe</li>
+              </ul>
+            </div>` + GLOSSARY_HTML
+        },
+        {
+          id: "p3",
+          label: "P3: Template & Clues",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Body 1 Template</div>
+              <p>In 1950, there was <strong>OLD FEATURE</strong>. Today, it is <strong>NEW FEATURE</strong>. <strong>OLD AREA</strong> was replaced by <strong>NEW ITEM 1</strong>, <strong>NEW ITEM 2</strong>, and <strong>NEW ITEM 3</strong>.</p>
+            </div>
+            <div class="pane-section-box cream">
+              <div class="pane-label">Clues for Section 3</div>
+              <p>Use "had" for 1950; use "was replaced by" for passive replacement; check the map counts (4 solar panels, 2 tents, 2 parking areas).</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 1: Choose the correct tense for 1950.",
+          options: ["In 1950, the farm has a dirt track.", "In 1950, the farm had a dirt track.", "In 1950, the farm have a dirt track."],
+          answer: 1,
+          clue: "Use past simple \"had\" for 1950."
+        },
+        {
+          type: "fill",
+          level: "Level 3 · Structural Syntax",
+          title: "Step 2: Complete the passive phrase for replacing sheep.",
+          before: "It was ",
+          after: " by a camping field, solar panels, and two parking areas.",
+          answers: ["replaced"],
+          clue: "Use \"was replaced by\" for passive replacement."
+        },
+        {
+          type: "match",
+          level: "Level 1 · Match",
+          title: "Step 3: Match each new north/east feature to its exact location.",
+          pairs: [
+            { left: "solar panels", right: "northeast corner" },
+            { left: "camping field", right: "middle of the north area" },
+            { left: "first parking area", right: "near the main road" }
+          ],
+          clue: "Check the Today map for each feature's position."
+        },
+        {
+          type: "mcq",
+          level: "Level 2 · Categorization",
+          title: "Step 4: Select the accurate detail for the new items.",
+          options: ["four solar panels and two tents", "two solar panels and four tents", "three solar panels and one tent"],
+          answer: 0,
+          clue: "Count the panels and tents directly on the Today map."
+        },
+        {
+          type: "reorder",
+          level: "Level 3 · Reorder",
+          title: "Step 5: Connect the two parking areas clearly.",
+          correctOrder: ["One parking area is near the main road,", "and the other is", "next to the road in the east."],
+          clue: "Use \"One ... and the other ...\" to link two similar items."
+        },
+        {
+          type: "open",
+          level: "Level 4 · Open-Ended Practice",
+          title: "Open-Ended Practice: Write Body Paragraph 1 describing the road upgrade and the north/northeast changes.",
+          sample: "In 1950, the farm had a dirt track going from the main road and bridge in the top left corner through the middle of the land, making a triangle shape in the east. Today, this track is now a paved road. In the north and northeast, the big area for sheep is completely gone. It was replaced by a camping field with two tents and a tree in the middle, four solar panels in the northeast corner, and two new parking areas. One parking area is near the main road, and the other is next to the road in the east.",
+          clue: "Cover: dirt track -> paved road, sheep gone -> camping field (2 tents, 1 tree), 4 solar panels, 2 parking areas."
+        }
+      ]
+    },
+
+    sec4: {
+      heading: "Section 4: Body 2 (West, South & Buildings)",
+      tabs: [
+        { id: "p1", label: "P1: Prompt & Map", html: PROMPT_HTML + MAP_HTML },
+        {
+          id: "p2",
+          label: "P2: Glossary",
+          html: `
+            <div class="pane-section-box cream">
+              <div class="pane-label">Section 4 Key Vocabulary</div>
+              <ul class="glossary-list">
+                <li><strong>remained</strong> (<em>v</em>): vẫn giữ nguyên</li>
+                <li><strong>same places</strong> (<em>n phr</em>): cùng vị trí cũ</li>
+                <li><strong>farm shop</strong> (<em>n phr</em>): cửa hàng nông sản</li>
+                <li><strong>removed</strong> (<em>v</em>): được dỡ bỏ</li>
+                <li><strong>holiday cottages</strong> (<em>n phr</em>): nhà nghỉ dưỡng</li>
+                <li><strong>moved down</strong> (<em>v phr</em>): được di dời xuống</li>
+                <li><strong>below</strong> (<em>prep</em>): bên dưới</li>
+                <li><strong>did not change</strong> (<em>v phr</em>): không thay đổi</li>
+              </ul>
+            </div>` + GLOSSARY_HTML
+        },
+        {
+          id: "p3",
+          label: "P3: Template & Clues",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Body 2 Template</div>
+              <p>In the west and south, <strong>FEATURES</strong> remained in the same places. However, <strong>NEW FEATURE</strong> was built in <strong>LOCATION</strong>. On the east side, <strong>OLD BUILDING</strong> was removed to build <strong>NEW BUILDING</strong>, and <strong>MOVED BUILDING</strong> was moved to <strong>LOCATION</strong>.</p>
+            </div>
+            <div class="pane-section-box cream">
+              <div class="pane-label">Clues for Section 4</div>
+              <p>Use "However," before a change inside an unchanged area; use "to build" for purpose; check the new barn sits below the pointed triangle junction.</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "mcq",
+          level: "Level 2 · Categorization",
+          title: "Step 1: Choose the phrase that lists only unchanged features.",
+          options: ["river, fruit trees, soft fruits, and vegetables", "sheep, barn, and dirt track", "farm shop and holiday cottages"],
+          answer: 0,
+          clue: "Check the west and south side on both maps."
+        },
+        {
+          type: "mcq",
+          level: "Level 2 · Categorization",
+          title: "Step 2: Select the best contrast linker before the new farm shop.",
+          options: ["However,", "Therefore,", "In 1950,"],
+          answer: 0,
+          clue: "Use \"However,\" before a change inside an unchanged area."
+        },
+        {
+          type: "fill",
+          level: "Level 3 · Structural Syntax",
+          title: "Step 3: Show the purpose of removing the old barn.",
+          before: "On the east side, the old barn above the farmhouse was removed ",
+          after: " three holiday cottages.",
+          answers: ["to build"],
+          clue: "Use \"to build\" (to + V) for purpose."
+        },
+        {
+          type: "mcq",
+          level: "Level 1 · Recognition",
+          title: "Step 4: Locate the relocated barn accurately.",
+          options: ["above the main road", "below the triangle road junction", "in the northeast corner"],
+          answer: 1,
+          clue: "Check the bottom of the Today map."
+        },
+        {
+          type: "reorder",
+          level: "Level 3 · Reorder",
+          title: "Step 5: Finish the paragraph with the final unchanged buildings.",
+          correctOrder: ["Finally, the farmhouse", "and the chicken area", "near the river", "did not change."],
+          clue: "Start with \"Finally,\" then Subject + Place + Verb."
+        },
+        {
+          type: "open",
+          level: "Level 4 · Open-Ended Practice",
+          title: "Open-Ended Practice: Write Body Paragraph 2 describing the crops, farm shop, cottages, moved barn, farmhouse, and chickens.",
+          sample: "In the west and south, the river and the three crop areas—fruit trees, soft fruits, and vegetables—remained in the same places. However, a new farm shop was built in the top right corner of the fruit trees area, near the main road. On the east side, the old barn above the farmhouse was removed to build three holiday cottages. The barn was moved down to the bottom, just below the triangle road junction. Finally, the farmhouse and the chicken area near the river did not change.",
+          clue: "Cover: river & 3 crops unchanged, farm shop built, barn -> 3 holiday cottages, barn moved below triangle, farmhouse & chickens unchanged."
+        }
+      ]
+    },
+
+    part3: {
+      heading: "Part 3: Extra Vocabulary & Grammar Practice",
+      tabs: [
+        { id: "p1", label: "P1: Model Essay & Map", html: MAP_HTML + MODEL_ESSAY_HTML },
+        { id: "p2", label: "P2: Glossary", html: GLOSSARY_HTML },
+        {
+          id: "p3",
+          label: "P3: Grammar Hints",
+          html: `
+            <div class="pane-section-box sage">
+              <div class="pane-label">Part 3 Tips</div>
+              <p><strong>Exercise 1:</strong> Fill ONE word from the box in uppercase or lowercase.</p>
+              <p><strong>Exercises 2 &amp; 3:</strong> Complete the second sentence using <strong>2 to 5 words</strong>, including the CAPITAL hint word.</p>
+            </div>`
+        }
+      ],
+      steps: [
+        {
+          type: "fill-group",
+          level: "Level 2 · Exercise 1",
+          title: "Exercise 1: Introduction Practice — Complete each sentence with ONE word from the list.",
+          wordBox: ["BETWEEN", "LAYOUT", "CHANGES", "SHOW", "TODAY"],
+          items: [
+            { before: "1. The two maps ", after: " Beechwood Farm in 1950 and today.", answers: ["show"] },
+            { before: "2. The plans illustrate the ", after: " to the farm over time.", answers: ["changes"] },
+            { before: "3. The diagrams compare the farm ", after: " in two different years.", answers: ["layout"] },
+            { before: "4. The maps show the site ", after: " 1950 and today.", answers: ["between"] },
+            { before: "5. Many new visitor areas appear on the farm ", after: ".", answers: ["today"] }
+          ],
+          clue: "Check subject-verb agreement (maps show) and collocations (farm layout, between ... and ...)."
+        },
+        {
+          type: "fill-group",
+          level: "Level 3 · Exercise 2",
+          title: "Exercise 2: Overview Practice — Complete using 2 to 5 words with the CAPITAL hint.",
+          items: [
+            { before: "1. (CHANGED) Overall, the farm ", after: " into a modern area for visitors and energy.", answers: ["changed from farming only"] },
+            { before: "2. (HAPPENED) The most important changes ", after: " and east.", answers: ["happened in the north"] },
+            { before: "3. (STAYED) The farming areas in the west ", after: ".", answers: ["stayed almost the same"] },
+            { before: "4. (UPGRADED) The original dirt track ", after: " a paved road.", answers: ["was upgraded to"] },
+            { before: "5. (COMPLETELY) The large sheep area ", after: " on the new map.", answers: ["is completely gone"] }
+          ],
+          clue: "Match the exact 2–5 word phrases from the Model Essay."
+        },
+        {
+          type: "fill-group",
+          level: "Level 3 · Exercise 3",
+          title: "Exercise 3: Body Paragraphs Practice — Complete using 2 to 5 words with the CAPITAL hint.",
+          items: [
+            { before: "1. (BUILT) A new farm shop ", after: " the top right corner of the fruit trees area.", answers: ["was built in"] },
+            { before: "2. (REPLACED) The old barn ", after: " three holiday cottages.", answers: ["was replaced by"] },
+            { before: "3. (RELOCATED) The barn was ", after: " triangle road junction.", answers: ["relocated below the"] },
+            { before: "4. (REMAINED) The river, farmhouse, and chicken area ", after: " same places.", answers: ["remained in the"] },
+            { before: "5. (REPLACED) The sheep area ", after: " a camping field, solar panels, and two parking areas.", answers: ["was replaced by"] }
+          ],
+          clue: "Use passive voice (was built in, was replaced by, was relocated below the) and \"remained in the\"."
+        }
+      ]
+    }
+  };
+
+  /* State per quiz */
+  const quizState = {};
+  Object.keys(QUIZZES).forEach(k => {
+    quizState[k] = { stepIdx: 0, tabIdx: 0, solved: new Set(), selectedChip: null };
+  });
+
+  function norm(s) {
+    return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* Mount Quiz Slides */
+  function renderQuiz(quizId) {
+    const container = document.querySelector(`section[data-quiz="${quizId}"]`);
+    if (!container) return;
+    const qz = QUIZZES[quizId];
+    const st = quizState[quizId];
+    const step = qz.steps[st.stepIdx];
+    const totalSteps = qz.steps.length;
+
+    container.innerHTML = `
+      <div class="qz-topbar">
+        <div class="qz-title-nav">
+          <button type="button" class="qz-nav-arrow" data-action="prev-step" ${st.stepIdx === 0 ? "disabled" : ""} aria-label="Previous question">⬅️</button>
+          <div class="qz-heading-pill">${qz.heading}</div>
+          <button type="button" class="qz-nav-arrow" data-action="next-step" ${st.stepIdx === totalSteps - 1 ? "disabled" : ""} aria-label="Next question">➡️</button>
+        </div>
+        <div class="qz-top-actions">
+          <div class="qz-step-pill">Question ${st.stepIdx + 1} / ${totalSteps}</div>
+          <button type="button" class="hover-toggle-btn ${document.body.classList.contains("hover-off") ? "" : "is-on"}" data-role="hover-toggle">
+            💡 Hover Vocab: ${document.body.classList.contains("hover-off") ? "OFF" : "ON"}
+          </button>
+        </div>
+      </div>
+
+      <div class="qz-split">
+        <div class="qz-left-pane">
+          <div class="qz-tabs">
+            ${qz.tabs.map((t, idx) => `<button type="button" class="qz-tab-btn ${idx === st.tabIdx ? "active" : ""}" data-tab="${idx}">${t.label}</button>`).join("")}
+          </div>
+          <div class="qz-pane-body" id="pane-body-${quizId}">
+            ${qz.tabs[st.tabIdx].html}
+          </div>
+        </div>
+
+        <div class="qz-right-pane">
+          <div class="qz-right-header">
+            <span class="qz-level-badge">${step.level}</span>
+            <span style="font-size:17px; font-weight:800; color:var(--ink-muted);">Solved: ${st.solved.size} / ${totalSteps}</span>
+          </div>
+          <div class="qz-right-body" id="right-body-${quizId}"></div>
+          <div class="qz-bottom-bar">
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn-secondary" data-action="show-answers">👁 Show answers</button>
+              <button type="button" class="btn-secondary" data-action="reset-step">↻ Reset</button>
+            </div>
+            <div id="fb-${quizId}" class="qz-feedback"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    renderRightStep(quizId);
+    bindQuizChrome(container, quizId);
+  }
+
+  function renderRightStep(quizId) {
+    const qz = QUIZZES[quizId];
+    const st = quizState[quizId];
+    const step = qz.steps[st.stepIdx];
+    const body = document.getElementById(`right-body-${quizId}`);
+    const fb = document.getElementById(`fb-${quizId}`);
+    fb.className = "qz-feedback";
+    fb.textContent = "";
+
+    let html = `<div class="qz-q-text">${step.title}</div>`;
+
+    if (step.type === "mcq" || step.type === "tf") {
+      html += `<div class="qz-options-col">
+        ${step.options.map((opt, idx) => `
+          <button type="button" class="qz-opt-btn" data-opt="${idx}">
+            <span class="opt-num">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>`).join("")}
+      </div>`;
+    } else if (step.type === "fill") {
+      html += `
+        <div class="fill-sentence-box">
+          ${step.before}<input type="text" class="inline-blank-input" id="fill-input-${quizId}" placeholder="type here..." autocomplete="off" />${step.after}
+        </div>
+        <div class="qz-actions-row">
+          <button type="button" class="btn-primary" id="btn-check-fill-${quizId}">Check Answer</button>
+        </div>`;
+    } else if (step.type === "match") {
+      const rightItems = shuffleArr(step.pairs.map(p => p.right));
+      html += `
+        <div class="qz-instruction">Drag each Vietnamese meaning into the matching English slot (or click a chip, then click a slot).</div>
+        <div class="match-rows">
+          ${step.pairs.map((p, idx) => `
+            <div class="match-row">
+              <div class="match-prompt"><span class="opt-num">${idx + 1}</span><span>${p.left}</span></div>
+              <div class="drop-slot" data-expected="${p.right}" data-val="">Drop meaning here</div>
+            </div>`).join("")}
+        </div>
+        <div class="chip-bank" id="match-bank-${quizId}">
+          ${rightItems.map((r, idx) => `
+            <div class="word-chip" draggable="true" data-val="${r}">
+              <span class="chip-num">${idx + 1}</span><span>${r}</span>
+            </div>`).join("")}
+        </div>
+        <div class="qz-actions-row">
+          <button type="button" class="btn-primary" id="btn-check-match-${quizId}">Check Matches</button>
+        </div>`;
+    } else if (step.type === "reorder") {
+      const shuffled = shuffleArr(step.correctOrder);
+      html += `
+        <div class="qz-instruction">Drag or click chips into the box below in the correct order. Click a placed chip to return it.</div>
+        <div class="reorder-target" id="order-target-${quizId}"></div>
+        <div class="chip-bank" id="order-bank-${quizId}">
+          ${shuffled.map((c, idx) => `
+            <div class="word-chip" draggable="true" data-val="${c}">
+              <span class="chip-num">${idx + 1}</span><span>${c}</span>
+            </div>`).join("")}
+        </div>
+        <div class="qz-actions-row">
+          <button type="button" class="btn-primary" id="btn-check-order-${quizId}">Check Order</button>
+        </div>`;
+    } else if (step.type === "open") {
+      html += `
+        <textarea class="open-textarea" id="open-ta-${quizId}" maxlength="1000" placeholder="Write your answer here..."></textarea>
+        <div class="char-counter" id="open-cc-${quizId}">0 / 1000</div>
+        <div class="qz-actions-row">
+          <button type="button" class="btn-primary" id="btn-compare-${quizId}">Compare with Sample</button>
+        </div>
+        <div class="sample-box" id="open-sample-${quizId}"><strong>Sample Answer:</strong> ${step.sample}</div>`;
+    } else if (step.type === "mcq-group") {
+      html += `<div class="group-stack">
+        ${step.items.map((item, qIdx) => `
+          <div class="group-q-card" data-qidx="${qIdx}">
+            <div class="group-q-title">${item.prompt}</div>
+            <div class="group-opt-row">
+              ${item.options.map((opt, oIdx) => `
+                <button type="button" class="group-opt-btn" data-qidx="${qIdx}" data-opt="${oIdx}">
+                  <span class="opt-num">${oIdx + 1}</span><span>${opt}</span>
+                </button>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>`;
+    } else if (step.type === "fill-group") {
+      if (step.wordBox) {
+        html += `<div class="word-box-banner"><span>Word Box:</span>${step.wordBox.map(w => `<span class="word-box-pill">${w}</span>`).join("")}</div>`;
+      }
+      html += `<div class="group-stack">
+        ${step.items.map((item, qIdx) => `
+          <div class="group-q-card">
+            <div class="group-q-title">
+              ${item.before}<input type="text" class="inline-blank-input group-fill-input" data-qidx="${qIdx}" placeholder="type..." autocomplete="off" />${item.after}
+            </div>
+          </div>`).join("")}
+      </div>
+      <div class="qz-actions-row">
+        <button type="button" class="btn-primary" id="btn-check-fillgroup-${quizId}">Check All Answers</button>
+      </div>`;
+    } else if (step.type === "open-group") {
+      html += `<div class="group-stack">
+        ${step.items.map((item, qIdx) => `
+          <div class="group-q-card">
+            <div class="group-q-title">${item.prompt}</div>
+            <textarea class="group-textarea" maxlength="1000" placeholder="Rewrite sentence here..."></textarea>
+            <div class="group-sample-box" data-qidx="${qIdx}">Sample: ${item.sample}</div>
+          </div>`).join("")}
+      </div>
+      <div class="qz-actions-row">
+        <button type="button" class="btn-primary" id="btn-compare-group-${quizId}">Compare All with Samples</button>
+      </div>`;
+    }
+
+    if (step.clue) {
+      html += `<div class="qz-clue-box"><strong>💡 Clue:</strong> ${step.clue}</div>`;
+    }
+
+    body.innerHTML = html;
+    bindStepInteractions(quizId, step, body, fb);
+  }
+
+  function setFeedback(fb, ok, msg) {
+    fb.textContent = msg;
+    fb.className = "qz-feedback " + (ok ? "ok" : "err");
+  }
+
+  function markSolved(quizId) {
+    const st = quizState[quizId];
+    st.solved.add(st.stepIdx);
+  }
+
+  function bindStepInteractions(quizId, step, body, fb) {
+    if (step.type === "mcq" || step.type === "tf") {
+      const btns = body.querySelectorAll(".qz-opt-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = Number(btn.dataset.opt);
+          btns.forEach(b => b.classList.remove("is-correct", "is-wrong"));
+          if (chosen === step.answer) {
+            btn.classList.add("is-correct");
+            setFeedback(fb, true, "Correct!");
+            markSolved(quizId);
+          } else {
+            btn.classList.add("is-wrong");
+            btns[step.answer].classList.add("is-correct");
+            setFeedback(fb, false, "Not quite — check the highlighted answer.");
+          }
+        });
+      });
+    } else if (step.type === "fill") {
+      const inp = document.getElementById(`fill-input-${quizId}`);
+      const check = () => {
+        const val = norm(inp.value);
+        const ok = step.answers.some(a => norm(a) === val);
+        inp.classList.remove("is-correct", "is-wrong");
+        if (ok) {
+          inp.classList.add("is-correct");
+          setFeedback(fb, true, "Correct!");
+          markSolved(quizId);
+        } else {
+          inp.classList.add("is-wrong");
+          setFeedback(fb, false, "Try again.");
+        }
+      };
+      document.getElementById(`btn-check-fill-${quizId}`).addEventListener("click", check);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    } else if (step.type === "match") {
+      const bank = document.getElementById(`match-bank-${quizId}`);
+      const slots = body.querySelectorAll(".drop-slot");
+      let selectedVal = null;
+
+      const placeVal = (slot, val) => {
+        if (slot.dataset.val) {
+          const prevChip = Array.from(bank.querySelectorAll(".word-chip")).find(c => c.dataset.val === slot.dataset.val);
+          if (prevChip) prevChip.classList.remove("used");
+        }
+        slot.dataset.val = val;
+        slot.textContent = val;
+        slot.classList.add("filled");
+        slot.classList.remove("is-correct", "is-wrong");
+        const chip = Array.from(bank.querySelectorAll(".word-chip")).find(c => c.dataset.val === val);
+        if (chip) {
+          chip.classList.add("used");
+          chip.classList.remove("selected-chip");
+        }
+        selectedVal = null;
+      };
+
+      bank.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", chip.dataset.val));
+        chip.addEventListener("click", () => {
+          bank.querySelectorAll(".word-chip").forEach(c => c.classList.remove("selected-chip"));
+          selectedVal = chip.dataset.val;
+          chip.classList.add("selected-chip");
+        });
+      });
+
+      slots.forEach(slot => {
+        slot.addEventListener("dragover", e => e.preventDefault());
+        slot.addEventListener("drop", e => {
+          e.preventDefault();
+          const val = e.dataTransfer.getData("text/plain");
+          if (val) placeVal(slot, val);
+        });
+        slot.addEventListener("click", () => {
+          if (selectedVal) {
+            placeVal(slot, selectedVal);
+          } else if (slot.dataset.val) {
+            const prevChip = Array.from(bank.querySelectorAll(".word-chip")).find(c => c.dataset.val === slot.dataset.val);
+            if (prevChip) prevChip.classList.remove("used");
+            slot.dataset.val = "";
+            slot.textContent = "Drop meaning here";
+            slot.classList.remove("filled", "is-correct", "is-wrong");
+          }
+        });
+      });
+
+      document.getElementById(`btn-check-match-${quizId}`).addEventListener("click", () => {
+        let correctCount = 0;
+        slots.forEach(slot => {
+          slot.classList.remove("is-correct", "is-wrong");
+          if (slot.dataset.val === slot.dataset.expected) {
+            slot.classList.add("is-correct");
+            correctCount++;
+          } else {
+            slot.classList.add("is-wrong");
+          }
+        });
+        if (correctCount === slots.length) {
+          setFeedback(fb, true, "All matches correct!");
+          markSolved(quizId);
+        } else {
+          setFeedback(fb, false, `${correctCount} / ${slots.length} correct.`);
+        }
+      });
+    } else if (step.type === "reorder") {
+      const target = document.getElementById(`order-target-${quizId}`);
+      const bank = document.getElementById(`order-bank-${quizId}`);
+
+      const makeTargetChip = (val) => {
+        const c = document.createElement("div");
+        c.className = "word-chip";
+        c.draggable = true;
+        c.dataset.val = val;
+        c.textContent = val;
+        c.addEventListener("click", () => {
+          const orig = Array.from(bank.querySelectorAll(".word-chip")).find(x => x.dataset.val === val && x.classList.contains("used"));
+          if (orig) orig.classList.remove("used");
+          c.remove();
+          target.classList.remove("is-correct", "is-wrong");
+        });
+        c.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", "MOVE:" + val));
+        return c;
+      };
+
+      bank.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", chip.dataset.val));
+        chip.addEventListener("click", () => {
+          if (chip.classList.contains("used")) return;
+          chip.classList.add("used");
+          target.appendChild(makeTargetChip(chip.dataset.val));
+          target.classList.remove("is-correct", "is-wrong");
+        });
+      });
+
+      target.addEventListener("dragover", e => e.preventDefault());
+      target.addEventListener("drop", e => {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text/plain");
+        if (!data) return;
+        if (data.startsWith("MOVE:")) {
+          const val = data.slice(5);
+          const existing = Array.from(target.querySelectorAll(".word-chip")).find(x => x.dataset.val === val);
+          if (existing) target.appendChild(existing);
+        } else {
+          const bankChip = Array.from(bank.querySelectorAll(".word-chip")).find(x => x.dataset.val === data && !x.classList.contains("used"));
+          if (bankChip) {
+            bankChip.classList.add("used");
+            target.appendChild(makeTargetChip(data));
+          }
+        }
+      });
+
+      document.getElementById(`btn-check-order-${quizId}`).addEventListener("click", () => {
+        const placed = Array.from(target.querySelectorAll(".word-chip")).map(c => c.dataset.val);
+        const ok = placed.length === step.correctOrder.length && placed.every((v, i) => v === step.correctOrder[i]);
+        target.classList.remove("is-correct", "is-wrong");
+        if (ok) {
+          target.classList.add("is-correct");
+          setFeedback(fb, true, "Correct order!");
+          markSolved(quizId);
+        } else {
+          target.classList.add("is-wrong");
+          setFeedback(fb, false, "Order is not quite right.");
+        }
+      });
+    } else if (step.type === "open") {
+      const ta = document.getElementById(`open-ta-${quizId}`);
+      const cc = document.getElementById(`open-cc-${quizId}`);
+      const sample = document.getElementById(`open-sample-${quizId}`);
+      ta.addEventListener("input", () => {
+        const len = ta.value.length;
+        cc.textContent = `${len} / 1000`;
+        cc.classList.toggle("warn", len >= 800);
+      });
+      document.getElementById(`btn-compare-${quizId}`).addEventListener("click", () => {
+        sample.classList.toggle("show");
+        markSolved(quizId);
+        setFeedback(fb, true, "Compare your sentence with the sample.");
+      });
+    } else if (step.type === "mcq-group") {
+      const solvedSub = new Set();
+      body.querySelectorAll(".group-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qIdx = Number(btn.dataset.qidx);
+          const oIdx = Number(btn.dataset.opt);
+          const item = step.items[qIdx];
+          const card = body.querySelector(`.group-q-card[data-qidx="${qIdx}"]`);
+          const siblings = card.querySelectorAll(".group-opt-btn");
+          siblings.forEach(s => s.classList.remove("is-correct", "is-wrong"));
+          if (oIdx === item.answer) {
+            btn.classList.add("is-correct");
+            solvedSub.add(qIdx);
+            if (solvedSub.size === step.items.length) {
+              markSolved(quizId);
+              setFeedback(fb, true, "All items solved!");
+            }
+          } else {
+            btn.classList.add("is-wrong");
+            siblings[item.answer].classList.add("is-correct");
+          }
+        });
+      });
+    } else if (step.type === "fill-group") {
+      const inputs = body.querySelectorAll(".group-fill-input");
+      const checkAll = () => {
+        let okCount = 0;
+        inputs.forEach(inp => {
+          const qIdx = Number(inp.dataset.qidx);
+          const ok = step.items[qIdx].answers.some(a => norm(a) === norm(inp.value));
+          inp.classList.remove("is-correct", "is-wrong");
+          if (ok) {
+            inp.classList.add("is-correct");
+            okCount++;
+          } else {
+            inp.classList.add("is-wrong");
+          }
+        });
+        if (okCount === step.items.length) {
+          setFeedback(fb, true, "All blanks correct!");
+          markSolved(quizId);
+        } else {
+          setFeedback(fb, false, `${okCount} / ${step.items.length} correct.`);
+        }
+      };
+      document.getElementById(`btn-check-fillgroup-${quizId}`).addEventListener("click", checkAll);
+      inputs.forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "Enter") checkAll(); }));
+    } else if (step.type === "open-group") {
+      document.getElementById(`btn-compare-group-${quizId}`).addEventListener("click", () => {
+        body.querySelectorAll(".group-sample-box").forEach(b => b.classList.toggle("show"));
+        markSolved(quizId);
+        setFeedback(fb, true, "Compare your rewrites with the samples.");
+      });
+    }
+  }
+
+  function revealAnswers(quizId) {
+    const qz = QUIZZES[quizId];
+    const st = quizState[quizId];
+    const step = qz.steps[st.stepIdx];
+    const body = document.getElementById(`right-body-${quizId}`);
+    const fb = document.getElementById(`fb-${quizId}`);
+
+    if (step.type === "mcq" || step.type === "tf") {
+      const btns = body.querySelectorAll(".qz-opt-btn");
+      btns.forEach(b => b.classList.remove("is-correct", "is-wrong"));
+      if (btns[step.answer]) btns[step.answer].classList.add("is-correct");
+    } else if (step.type === "fill") {
+      const inp = document.getElementById(`fill-input-${quizId}`);
+      inp.value = step.answers[0];
+      inp.classList.remove("is-wrong");
+      inp.classList.add("is-correct");
+    } else if (step.type === "match") {
+      body.querySelectorAll(".drop-slot").forEach(slot => {
+        slot.dataset.val = slot.dataset.expected;
+        slot.textContent = slot.dataset.expected;
+        slot.classList.add("filled", "is-correct");
+        slot.classList.remove("is-wrong");
+      });
+      body.querySelectorAll(".word-chip").forEach(c => c.classList.add("used"));
+    } else if (step.type === "reorder") {
+      const target = document.getElementById(`order-target-${quizId}`);
+      target.innerHTML = step.correctOrder.map(w => `<div class="word-chip">${w}</div>`).join("");
+      target.classList.add("is-correct");
+      target.classList.remove("is-wrong");
+      body.querySelectorAll(`#order-bank-${quizId} .word-chip`).forEach(c => c.classList.add("used"));
+    } else if (step.type === "open") {
+      document.getElementById(`open-sample-${quizId}`).classList.add("show");
+    } else if (step.type === "mcq-group") {
+      step.items.forEach((item, qIdx) => {
+        const card = body.querySelector(`.group-q-card[data-qidx="${qIdx}"]`);
+        const btns = card.querySelectorAll(".group-opt-btn");
+        btns.forEach(b => b.classList.remove("is-correct", "is-wrong"));
+        if (btns[item.answer]) btns[item.answer].classList.add("is-correct");
+      });
+    } else if (step.type === "fill-group") {
+      body.querySelectorAll(".group-fill-input").forEach(inp => {
+        const qIdx = Number(inp.dataset.qidx);
+        inp.value = step.items[qIdx].answers[0];
+        inp.classList.remove("is-wrong");
+        inp.classList.add("is-correct");
+      });
+    } else if (step.type === "open-group") {
+      body.querySelectorAll(".group-sample-box").forEach(b => b.classList.add("show"));
+    }
+    setFeedback(fb, true, "Answers revealed.");
+  }
+
+  function bindQuizChrome(container, quizId) {
+    const qz = QUIZZES[quizId];
+    const st = quizState[quizId];
+
+    container.querySelector('[data-action="prev-step"]').addEventListener("click", () => {
+      if (st.stepIdx > 0) { st.stepIdx--; renderQuiz(quizId); }
+    });
+    container.querySelector('[data-action="next-step"]').addEventListener("click", () => {
+      if (st.stepIdx < qz.steps.length - 1) { st.stepIdx++; renderQuiz(quizId); }
+    });
+    container.querySelectorAll(".qz-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        st.tabIdx = Number(btn.dataset.tab);
+        container.querySelectorAll(".qz-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`pane-body-${quizId}`).innerHTML = qz.tabs[st.tabIdx].html;
+      });
+    });
+    container.querySelector('[data-action="show-answers"]').addEventListener("click", () => revealAnswers(quizId));
+    container.querySelector('[data-action="reset-step"]').addEventListener("click", () => renderRightStep(quizId));
+    container.querySelector('[data-role="hover-toggle"]').addEventListener("click", () => {
+      document.body.classList.toggle("hover-off");
+      const isOff = document.body.classList.contains("hover-off");
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle("is-on", !isOff);
+        btn.textContent = `💡 Hover Vocab: ${isOff ? "OFF" : "ON"}`;
+      });
+    });
+  }
+
+  Object.keys(QUIZZES).forEach(renderQuiz);
+
+  /* Global Floating Vocab Tooltip */
+  const tooltip = document.getElementById("vocab-tooltip");
+  document.addEventListener("mouseover", e => {
+    if (document.body.classList.contains("hover-off")) return;
+    const target = e.target.closest(".vocab-hover");
+    if (!target) return;
+    tooltip.textContent = target.dataset.meaning || "";
+    tooltip.style.display = "block";
+    const rect = target.getBoundingClientRect();
+    const tw = tooltip.offsetWidth;
+    const th = tooltip.offsetHeight;
+    let left = Math.min(Math.max(12, rect.left), window.innerWidth - tw - 12);
+    let top = rect.top - th - 10;
+    if (top < 12) top = rect.bottom + 10;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest(".vocab-hover")) tooltip.style.display = "none";
+  });
+
+  /* Deck Navigation & 1920x1080 Scaling */
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const selectEl = document.getElementById("slide-select");
+  const counterEl = document.getElementById("slide-counter");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  let currentSlide = 0;
+
+  slides.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+    selectEl.appendChild(opt);
+  });
+
+  function showSlide(idx) {
+    currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+    selectEl.value = currentSlide;
+    counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+    btnPrev.disabled = currentSlide === 0;
+    btnNext.disabled = currentSlide === slides.length - 1;
+  }
+
+  btnPrev.addEventListener("click", () => showSlide(currentSlide - 1));
+  btnNext.addEventListener("click", () => showSlide(currentSlide + 1));
+  selectEl.addEventListener("change", () => showSlide(Number(selectEl.value)));
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && zoomModal.classList.contains("open")) {
+      closeZoomModal();
+      return;
+    }
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowLeft") showSlide(currentSlide - 1);
+    if (e.key === "ArrowRight") showSlide(currentSlide + 1);
+  });
+
+  /* Image Magnify / Zoom Modal Controller */
+  const zoomModal = document.getElementById("img-zoom-modal");
+  const zoomStage = document.getElementById("img-zoom-stage");
+  const zoomTarget = document.getElementById("img-zoom-target");
+  const zoomTitle = document.getElementById("img-zoom-title");
+  const zoomLabel = document.getElementById("zoom-level-label");
+  let zoomScale = 1;
+  let panX = 0;
+  let panY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+
+  function applyZoomTransform() {
+    zoomTarget.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+    zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+  }
+
+  function openZoomModal(src, title) {
+    zoomTarget.src = src;
+    zoomTitle.textContent = title || "Magnified Image";
+    zoomScale = 1.4;
+    panX = 0;
+    panY = 0;
+    applyZoomTransform();
+    zoomModal.classList.add("open");
+  }
+
+  function closeZoomModal() {
+    zoomModal.classList.remove("open");
+  }
+
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-zoom-src]");
+    if (trigger) {
+      openZoomModal(trigger.dataset.zoomSrc, trigger.dataset.zoomTitle);
+    }
+  });
+
+  document.getElementById("zoom-in-btn").addEventListener("click", () => {
+    zoomScale = Math.min(3.5, zoomScale + 0.35);
+    applyZoomTransform();
+  });
+  document.getElementById("zoom-out-btn").addEventListener("click", () => {
+    zoomScale = Math.max(0.75, zoomScale - 0.35);
+    if (zoomScale <= 1) { panX = 0; panY = 0; }
+    applyZoomTransform();
+  });
+  document.getElementById("zoom-reset-btn").addEventListener("click", () => {
+    zoomScale = 1;
+    panX = 0;
+    panY = 0;
+    applyZoomTransform();
+  });
+  document.getElementById("zoom-close-btn").addEventListener("click", closeZoomModal);
+
+  zoomStage.addEventListener("wheel", e => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.2 : -0.2;
+    zoomScale = Math.min(3.5, Math.max(0.75, zoomScale + delta));
+    applyZoomTransform();
+  }, { passive: false });
+
+  zoomStage.addEventListener("mousedown", e => {
+    if (e.target === zoomStage) { closeZoomModal(); return; }
+    isDragging = true;
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+  });
+  window.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+    panX = e.clientX - dragStartX;
+    panY = e.clientY - dragStartY;
+    applyZoomTransform();
+  });
+  window.addEventListener("mouseup", () => { isDragging = false; });
+
+  function fitStage() {
+    const vp = document.getElementById("deck-viewport");
+    const stage = document.getElementById("slide-stage");
+    const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+
+  window.addEventListener("resize", fitStage);
+  fitStage();
+  showSlide(0);
+})();
+</script>
+</body>
+</html>
