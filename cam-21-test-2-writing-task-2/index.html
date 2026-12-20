@@ -140,9 +140,9 @@
       width: auto;
       object-fit: contain;
       background: #ffffff;
-      border: 1.5px solid var(--qz-border);
+      border: 2px solid var(--qz-border);
       border-radius: 14px;
-      padding: 6px 14px;
+      padding: 6px 12px;
     }
 
     .pill-card {
@@ -267,18 +267,24 @@
     }
 
     .qz-topbar {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 16px;
       background: #ffffff;
       border: 2px solid var(--qz-border);
       border-radius: 18px;
       padding: 10px 20px;
+      min-height: 68px;
       flex-shrink: 0;
     }
 
     .qz-topbar-left {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -344,7 +350,11 @@
       cursor: not-allowed;
     }
 
-    .qz-topbar-right {
+    .qz-topbar-right, .qz-top-actions {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -452,9 +462,17 @@
       margin-bottom: 14px;
     }
 
-    .glossary-item {
+    .glossary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .glossary-list li, .glossary-item {
       padding: 8px 12px;
-      margin-bottom: 8px;
       background: #f7f5f2;
       border: 1.5px solid #d8cfc4;
       border-radius: 10px;
@@ -1284,26 +1302,28 @@
     /* ==================== 1. SHARED LEFT-PANE CONTENT ==================== */
     const GLOSSARY_HTML = `
       <h4>Target Glossary (20 Items)</h4>
-      <div class="glossary-item"><b>digital age</b> (n phr): kỷ nguyên số</div>
-      <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
-      <div class="glossary-item"><b>become obsolete</b> (v phr): trở nên lỗi thời</div>
-      <div class="glossary-item"><b>entertainment habits</b> (n phr): thói quen giải trí</div>
-      <div class="glossary-item"><b>indispensable</b> (adj): không thể thiếu</div>
-      <div class="glossary-item"><b>outdated</b> (adj): lỗi thời</div>
-      <div class="glossary-item"><b>unmatched convenience</b> (n phr): sự tiện lợi khó sánh kịp</div>
-      <div class="glossary-item"><b>admission tickets</b> (n phr): vé vào cửa</div>
-      <div class="glossary-item"><b>pure entertainment</b> (n phr): giải trí thuần túy</div>
-      <div class="glossary-item"><b>tight budget</b> (n phr): ngân sách eo hẹp</div>
-      <div class="glossary-item"><b>virtual platforms</b> (n phr): các nền tảng ảo / trực tuyến</div>
-      <div class="glossary-item"><b>physical venue</b> (n phr): địa điểm thực tế</div>
-      <div class="glossary-item"><b>generate substantial revenue</b> (v phr): tạo ra doanh thu đáng kể</div>
-      <div class="glossary-item"><b>box-office hit</b> (n phr): bộ phim ăn khách phòng vé</div>
-      <div class="glossary-item"><b>surrounding businesses</b> (n phr): các doanh nghiệp xung quanh</div>
-      <div class="glossary-item"><b>creative professionals</b> (n phr): các chuyên gia trong ngành sáng tạo</div>
-      <div class="glossary-item"><b>big screen</b> (n phr): màn ảnh rộng</div>
-      <div class="glossary-item"><b>immersive experience</b> (n phr): trải nghiệm đắm chìm</div>
-      <div class="glossary-item"><b>social interaction</b> (n phr): sự tương tác xã hội</div>
-      <div class="glossary-item"><b>community spaces</b> (n phr): không gian cộng đồng</div>
+      <ul class="glossary-list">
+        <li><strong>digital age</strong> (<em>n phr</em>): kỷ nguyên số</li>
+        <li><strong>streaming platforms</strong> (<em>n phr</em>): các nền tảng phát trực tuyến</li>
+        <li><strong>become obsolete</strong> (<em>v phr</em>): trở nên lỗi thời</li>
+        <li><strong>entertainment habits</strong> (<em>n phr</em>): thói quen giải trí</li>
+        <li><strong>indispensable</strong> (<em>adj</em>): không thể thiếu</li>
+        <li><strong>outdated</strong> (<em>adj</em>): lỗi thời</li>
+        <li><strong>unmatched convenience</strong> (<em>n phr</em>): sự tiện lợi khó sánh kịp</li>
+        <li><strong>admission tickets</strong> (<em>n phr</em>): vé vào cửa</li>
+        <li><strong>pure entertainment</strong> (<em>n phr</em>): giải trí thuần túy</li>
+        <li><strong>tight budget</strong> (<em>n phr</em>): ngân sách eo hẹp</li>
+        <li><strong>virtual platforms</strong> (<em>n phr</em>): các nền tảng ảo / trực tuyến</li>
+        <li><strong>physical venue</strong> (<em>n phr</em>): địa điểm thực tế</li>
+        <li><strong>generate substantial revenue</strong> (<em>v phr</em>): tạo ra doanh thu đáng kể</li>
+        <li><strong>box-office hit</strong> (<em>n phr</em>): bộ phim ăn khách phòng vé</li>
+        <li><strong>surrounding businesses</strong> (<em>n phr</em>): các doanh nghiệp xung quanh</li>
+        <li><strong>creative professionals</strong> (<em>n phr</em>): các chuyên gia trong ngành sáng tạo</li>
+        <li><strong>big screen</strong> (<em>n phr</em>): màn ảnh rộng</li>
+        <li><strong>immersive experience</strong> (<em>n phr</em>): trải nghiệm đắm chìm</li>
+        <li><strong>social interaction</strong> (<em>n phr</em>): sự tương tác xã hội</li>
+        <li><strong>community spaces</strong> (<em>n phr</em>): không gian cộng đồng</li>
+      </ul>
     `;
 
     const CONTEXT_PASSAGE_HTML = `
@@ -1512,12 +1532,14 @@
             label: 'P2: Vocab',
             html: `
               <h4>Section 1 Target Vocabulary</h4>
-              <div class="glossary-item"><b>digital age</b> (n phr): kỷ nguyên số</div>
-              <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
-              <div class="glossary-item"><b>become obsolete</b> (v phr): trở nên lỗi thời</div>
-              <div class="glossary-item"><b>entertainment habits</b> (n phr): thói quen giải trí</div>
-              <div class="glossary-item"><b>physical venues</b> (n phr): địa điểm thực tế</div>
-              <div class="glossary-item"><b>indispensable</b> (adj): không thể thiếu</div>
+              <ul class="glossary-list">
+                <li><strong>digital age</strong> (<em>n phr</em>): kỷ nguyên số</li>
+                <li><strong>streaming platforms</strong> (<em>n phr</em>): các nền tảng phát trực tuyến</li>
+                <li><strong>become obsolete</strong> (<em>v phr</em>): trở nên lỗi thời</li>
+                <li><strong>entertainment habits</strong> (<em>n phr</em>): thói quen giải trí</li>
+                <li><strong>physical venues</strong> (<em>n phr</em>): địa điểm thực tế</li>
+                <li><strong>indispensable</strong> (<em>adj</em>): không thể thiếu</li>
+              </ul>
             `
           },
           {
@@ -1596,19 +1618,21 @@
         tabs: [
           {
             label: 'P1: Prompt',
-            html: `<h4>View 1 Focus</h4><p>Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online.</p>`
+            html: FULL_PROMPT_HTML
           },
           {
             label: 'P2: Vocab',
             html: `
               <h4>Body 1 Target Vocabulary</h4>
-              <div class="glossary-item"><b>outdated</b> (adj): lỗi thời</div>
-              <div class="glossary-item"><b>unmatched convenience</b> (n phr): sự tiện lợi khó sánh kịp</div>
-              <div class="glossary-item"><b>streaming platforms</b> (n phr): nền tảng phát trực tuyến</div>
-              <div class="glossary-item"><b>admission tickets</b> (n phr): vé vào cửa</div>
-              <div class="glossary-item"><b>pure entertainment</b> (n phr): giải trí thuần túy</div>
-              <div class="glossary-item"><b>tight budget</b> (n phr): ngân sách eo hẹp</div>
-              <div class="glossary-item"><b>virtual platforms</b> (n phr): nền tảng ảo / trực tuyến</div>
+              <ul class="glossary-list">
+                <li><strong>outdated</strong> (<em>adj</em>): lỗi thời</li>
+                <li><strong>unmatched convenience</strong> (<em>n phr</em>): sự tiện lợi khó sánh kịp</li>
+                <li><strong>streaming platforms</strong> (<em>n phr</em>): nền tảng phát trực tuyến</li>
+                <li><strong>admission tickets</strong> (<em>n phr</em>): vé vào cửa</li>
+                <li><strong>pure entertainment</strong> (<em>n phr</em>): giải trí thuần túy</li>
+                <li><strong>tight budget</strong> (<em>n phr</em>): ngân sách eo hẹp</li>
+                <li><strong>virtual platforms</strong> (<em>n phr</em>): nền tảng ảo / trực tuyến</li>
+              </ul>
             `
           },
           {
@@ -1681,20 +1705,22 @@
         tabs: [
           {
             label: 'P1: Prompt',
-            html: `<h4>View 2 &amp; Opinion Focus</h4><p>Others argue that theatres and cinemas are still important both <strong>economically</strong> and <strong>culturally</strong>. Give your own opinion.</p>`
+            html: FULL_PROMPT_HTML
           },
           {
             label: 'P2: Vocab',
             html: `
               <h4>Body 2 Target Vocabulary</h4>
-              <div class="glossary-item"><b>generate substantial revenue</b> (v phr): tạo ra doanh thu đáng kể</div>
-              <div class="glossary-item"><b>box-office hits</b> (n phr): phim ăn khách phòng vé</div>
-              <div class="glossary-item"><b>surrounding businesses</b> (n phr): doanh nghiệp xung quanh</div>
-              <div class="glossary-item"><b>creative professionals</b> (n phr): chuyên gia sáng tạo</div>
-              <div class="glossary-item"><b>big screen</b> (n phr): màn ảnh rộng</div>
-              <div class="glossary-item"><b>immersive experience</b> (n phr): trải nghiệm đắm chìm</div>
-              <div class="glossary-item"><b>social interaction</b> (n phr): tương tác xã hội</div>
-              <div class="glossary-item"><b>community spaces</b> (n phr): không gian cộng đồng</div>
+              <ul class="glossary-list">
+                <li><strong>generate substantial revenue</strong> (<em>v phr</em>): tạo ra doanh thu đáng kể</li>
+                <li><strong>box-office hits</strong> (<em>n phr</em>): phim ăn khách phòng vé</li>
+                <li><strong>surrounding businesses</strong> (<em>n phr</em>): doanh nghiệp xung quanh</li>
+                <li><strong>creative professionals</strong> (<em>n phr</em>): chuyên gia sáng tạo</li>
+                <li><strong>big screen</strong> (<em>n phr</em>): màn ảnh rộng</li>
+                <li><strong>immersive experience</strong> (<em>n phr</em>): trải nghiệm đắm chìm</li>
+                <li><strong>social interaction</strong> (<em>n phr</em>): tương tác xã hội</li>
+                <li><strong>community spaces</strong> (<em>n phr</em>): không gian cộng đồng</li>
+              </ul>
             `
           },
           {
@@ -1765,18 +1791,20 @@
         tabs: [
           {
             label: 'P1: Prompt',
-            html: `<h4>Prompt Reminder</h4><p>Discuss both these views and give your own opinion.</p>`
+            html: FULL_PROMPT_HTML
           },
           {
             label: 'P2: Vocab',
             html: `
               <h4>Conclusion Target Vocabulary</h4>
-              <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
-              <div class="glossary-item"><b>convenience</b> (n): sự tiện lợi</div>
-              <div class="glossary-item"><b>economic benefits</b> (n phr): lợi ích kinh tế</div>
-              <div class="glossary-item"><b>cultural value</b> (n phr): giá trị văn hóa</div>
-              <div class="glossary-item"><b>essential institutions</b> (n phr): các thiết chế thiết yếu</div>
-              <div class="glossary-item"><b>relics of the past</b> (n phr): di vật của quá khứ</div>
+              <ul class="glossary-list">
+                <li><strong>streaming platforms</strong> (<em>n phr</em>): các nền tảng phát trực tuyến</li>
+                <li><strong>convenience</strong> (<em>n</em>): sự tiện lợi</li>
+                <li><strong>economic benefits</strong> (<em>n phr</em>): lợi ích kinh tế</li>
+                <li><strong>cultural value</strong> (<em>n phr</em>): giá trị văn hóa</li>
+                <li><strong>essential institutions</strong> (<em>n phr</em>): các thiết chế thiết yếu</li>
+                <li><strong>relics of the past</strong> (<em>n phr</em>): di vật của quá khứ</li>
+              </ul>
             `
           },
           {
