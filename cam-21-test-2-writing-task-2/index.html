@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS | IELTS Writing Task 2 — Cam 21 Test 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --qz-border: #8c8275;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e4dc;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active { display: flex; flex-direction: column; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 46px 72px 54px;
+    }
+
+    .slide-quiz { padding: 26px 48px 28px; user-select: text; }
+
+    /* Theory Slide Containers (High-Contrast Bordered) */
+    .theory-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .theory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 12px 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--terra);
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 10px 26px;
+      align-self: flex-start;
+    }
+
+    .brand-logo {
+      height: 70px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 6px 14px;
+    }
+
+    .pill-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 24px 32px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .pill-card.cream { background: #fdf8ef; border-color: #c98849; }
+    .pill-card.sage { background: #f4f8f6; border-color: #52917f; }
+    .pill-card.rose { background: #fdf3f1; border-color: #c77d73; }
+    .pill-card.neutral { background: #f7f5f2; border-color: #9c9285; }
+
+    .section-label {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #d4dce0;
+    }
+
+    .bullet-list {
+      font-size: 27px;
+      line-height: 1.5;
+      color: var(--ink);
+      padding-left: 30px;
+    }
+
+    .bullet-list li { margin-bottom: 12px; }
+    .bullet-list li:last-child { margin-bottom: 0; }
+    .bullet-list ul { margin-top: 8px; padding-left: 28px; font-size: 0.9em; color: var(--ink-muted); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .two-col-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .cover-photo-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .cover-photo-wrap img, .pdf-visual {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .visual-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 16px;
+      height: 100%;
+      max-height: 430px;
+    }
+
+    .cover-prompt-bar {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 18px;
+      padding: 20px 30px;
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--ink-slate);
+    }
+
+    .prompt-hero-box {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 22px;
+      padding: 34px 40px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink-slate);
+    }
+
+    /* Quiz Layout */
+    .quiz-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .qz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      padding: 10px 20px;
+      flex-shrink: 0;
+    }
+
+    .qz-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qz-badge {
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .qz-type-badge {
+      background: #f4f8f6;
+      color: var(--sage);
+      border: 1.5px solid #52917f;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .qz-title-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qz-title-pill {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      padding: 6px 22px;
+      border-radius: 14px;
+    }
+
+    .qz-nav-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qz-nav-arrow:hover:not(:disabled) {
+      background: #f0cf85;
+      border-color: #c98849;
+    }
+
+    .qz-nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qz-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hover-toggle-btn {
+      background: #f7f5f2;
+      color: var(--ink);
+      border: 1.5px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hover-toggle-btn.is-on {
+      background: #fef3c7;
+      border-color: #c98849;
+      color: #78350f;
+    }
+
+    .qz-score-pill {
+      background: #f4f8f6;
+      border: 2px solid #52917f;
+      color: var(--sage);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .qz-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+    }
+
+    .qz-left-pane, .qz-right-pane {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .qz-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #f7f5f2;
+      border-bottom: 2px solid var(--qz-border);
+      flex-shrink: 0;
+    }
+
+    .qz-tab {
+      background: #ffffff;
+      border: 1.5px solid var(--qz-border);
+      color: var(--ink-muted);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .qz-tab.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+    }
+
+    .qz-pane-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      font-size: 21px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .qz-pane-body h4 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d4dce0;
+    }
+
+    .qz-pane-body p { margin-bottom: 14px; }
+
+    .tip-line {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--terra);
+      background: #fdf8ef;
+      border: 1.5px solid #c98849;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+    }
+
+    .glossary-item {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: #f7f5f2;
+      border: 1.5px solid #d8cfc4;
+      border-radius: 10px;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    .qz-right-pane {
+      padding: 20px 24px;
+      overflow-y: auto;
+      gap: 16px;
+    }
+
+    .qz-question-box {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 16px 20px;
+      flex-shrink: 0;
+    }
+
+    .qz-q-counter {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 4px;
+    }
+
+    .qz-q-step {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .qz-q-text {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink-slate);
+    }
+
+    .qz-answer-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .qz-options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qz-opt-btn {
+      padding: 14px 20px;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #c98849; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #52917f; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #c77d73; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #9c9285; }
+
+    .qz-opt-btn:hover { transform: translateY(-1px); filter: brightness(0.98); }
+    .qz-opt-btn.selected { outline: 3px solid var(--terra); }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Inline Fill & Word Box */
+    .word-box-banner {
+      background: #f4f8f6;
+      border: 2px solid #52917f;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    .inline-fill-box {
+      background: #f7f5f2;
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .inline-blank-input {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid #c98849;
+      border-radius: 10px;
+      padding: 4px 12px;
+      margin: 0 6px;
+      outline: none;
+      text-align: center;
+    }
+
+    .inline-blank-input:focus { border-color: var(--sage); }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Match & Categorize & Reorder */
+    .slot-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: #f7f5f2;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 19px;
+    }
+
+    .drop-slot {
+      min-height: 48px;
+      border: 2px dashed #9c9285;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .drop-slot.drag-over { background: #fdf8ef; border-color: #c98849; }
+    .drop-slot.filled { border-style: solid; border-color: var(--sage); color: var(--ink-slate); background: #f4f8f6; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .cat-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .cat-zone {
+      background: #f7f5f2;
+      border: 2px dashed #9c9285;
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .cat-zone.drag-over { background: #fdf8ef; border-color: #c98849; }
+    .cat-zone-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #d4dce0;
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      background: #f7f5f2;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+    }
+
+    .word-chip {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-chip.active-chip { outline: 3px solid var(--sage); }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    /* Grouped Question Sets */
+    .group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-q-card {
+      background: #f7f5f2;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-q-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      line-height: 1.45;
+    }
+
+    .group-opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .group-opt-btn {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .group-opt-btn:hover { border-color: #c98849; }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .group-textarea, .open-textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .open-textarea { min-height: 180px; font-size: 20px; }
+    .group-textarea:focus, .open-textarea:focus { border-color: var(--sage); }
+
+    .char-counter {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      align-self: flex-end;
+    }
+    .char-counter.warn { color: #b45309; background: #fef3c7; padding: 2px 10px; border-radius: 8px; }
+
+    .group-sample-box {
+      display: none;
+      background: #eef7f4;
+      border: 1.5px solid #2f7d6d;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+    .group-sample-box.show { display: block; }
+
+    /* Feedback & Action Buttons */
+    .qz-feedback {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 10px 20px;
+      flex-shrink: 0;
+    }
+
+    .qz-btn-action {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: 2px solid #c98849;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qz-btn-action.secondary {
+      background: #f7f5f2;
+      border-color: var(--qz-border);
+      color: var(--ink);
+    }
+
+    /* Vocab Hover */
+    .vocab-hover {
+      background: #fef3c7;
+      border-bottom: 2px dashed #c98849;
+      padding: 1px 4px;
+      border-radius: 4px;
+      cursor: help;
+    }
+
+    body.hover-off .vocab-hover {
+      background: transparent;
+      border-bottom: none;
+      padding: 0;
+      cursor: text;
+    }
+
+    .vocab-tooltip {
+      position: fixed;
+      z-index: 9999;
+      background: #1a282b;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      max-width: 340px;
+    }
+
+    .vocab-tooltip.visible { opacity: 1; }
+
+    /* Global Docked Navigation Bar */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .deck-nav select {
+      background: #3d3832;
+      color: #ffffff;
+      border: 1.5px solid #5c554c;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      max-width: 380px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      max-width: 1120px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .modal-card h2 { font-size: 28px; color: var(--ink-slate); }
+    .modal-card h3 { font-size: 22px; color: var(--sage); margin-top: 8px; border-bottom: 2px solid #d4dce0; padding-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="stage">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide slide-paper active" data-title="1. Cover">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Aiden dạy IELTS</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS" />
+          </div>
+          <div class="pill-subtitle">IELTS Writing Task 2 — Discussion &amp; Opinion (Cam 21 Test 2)</div>
+
+          <div class="cover-photo-wrap">
+            <img src="assets/irasutoya/cinema.png" alt="Cinema illustration" />
+          </div>
+
+          <div class="cover-prompt-bar">
+            Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online. Others argue that theatres and cinemas are still important both economically and culturally. Discuss both these views and give your own opinion.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: WELCOME ==================== -->
+      <section class="slide slide-paper" data-title="2. Welcome">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Welcome to Writing Session!</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS" />
+          </div>
+          <div class="pill-subtitle">Sau khi hoàn thành buổi học này, bạn có thể:</div>
+
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li><strong>Task Response:</strong> Phân tích đúng 2 quan điểm đối lập, giải quyết đủ 2 khía cạnh <em>economic</em> &amp; <em>cultural</em>, và nêu rõ lập trường cá nhân.</li>
+                <li><strong>Coherence &amp; Cohesion:</strong> Phân bổ bố cục 4 đoạn mạch lạc (Intro – Body 1 – Body 2 – Conclusion) với từ nối chuẩn xác.</li>
+                <li><strong>Lexical Resource:</strong> Làm chủ 20 cụm từ học thuật về giải trí trực tuyến, rạp chiếu phim và giá trị kinh tế – văn hóa.</li>
+                <li><strong>Grammatical Range &amp; Accuracy:</strong> Vận dụng mệnh đề phân từ, mệnh đề quan hệ, cấu trúc tương phản (<em>While, Although, Unlike, rather than</em>).</li>
+              </ul>
+            </div>
+            <div class="visual-frame">
+              <img class="pdf-visual" src="assets/irasutoya/study_notes.png" alt="Writing study illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: VOCAB INTRO ==================== -->
+      <section class="slide slide-paper" data-title="3. Vocab Intro">
+        <div class="theory-content">
+          <div class="pill-title">Introduction to Useful Topic Vocabulary</div>
+
+          <div class="two-col">
+            <div class="pill-card cream" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="section-label">20 Target Phrases — Theatres, Cinemas &amp; Streaming</div>
+              <ul class="bullet-list" style="font-size:24px;">
+                <li><strong>Online Streaming:</strong> <em>digital age, streaming platforms, virtual platforms, unmatched convenience, pure entertainment, tight budget</em></li>
+                <li><strong>Decline View:</strong> <em>become obsolete, outdated, entertainment habits, admission tickets</em></li>
+                <li><strong>Economic Value:</strong> <em>indispensable, generate substantial revenue, box-office hit, surrounding businesses, creative professionals</em></li>
+                <li><strong>Cultural Value:</strong> <em>physical venue, big screen, immersive experience, social interaction, community spaces</em></li>
+              </ul>
+            </div>
+            <div class="visual-frame">
+              <img class="pdf-visual" src="assets/irasutoya/vocab_book.png" alt="Vocabulary study illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: QUIZ 1 (VOCAB & GRAMMAR - 4 SETS) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Quiz: Vocab & Grammar (4 Sets)" data-quiz-id="vocab4"></section>
+
+      <!-- ==================== SLIDE 5: PROMPT ANALYSIS ==================== -->
+      <section class="slide slide-paper" data-title="5. Prompt Analysis">
+        <div class="theory-content">
+          <div class="pill-title">Prompt Analysis</div>
+          <div class="pill-subtitle">Đọc kỹ đề bài dưới đây và xác định tất cả yêu cầu bắt buộc.</div>
+
+          <div class="two-col">
+            <div class="prompt-hero-box">
+              Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online.<br /><br />
+              Others argue that theatres and cinemas are still important both <u>economically</u> and <u>culturally</u>.<br /><br />
+              <strong>Discuss both these views and give your own opinion.</strong>
+            </div>
+            <div class="visual-frame">
+              <img class="pdf-visual" src="assets/irasutoya/theatre.png" alt="Theatre audience illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: QUANTITATIVE PROMPT PROTOCOL ==================== -->
+      <section class="slide slide-paper" data-title="6. Quantitative Protocol">
+        <div class="theory-content">
+          <div class="pill-title">Quantitative Prompt Analysis Protocol</div>
+          <div class="pill-subtitle">Target Band &lt;= 6.5 — Đếm chính xác các thành tố để không lạc đề</div>
+
+          <div class="three-col">
+            <div class="pill-card cream">
+              <div class="section-label">1. Count Opposing Views</div>
+              <ul class="bullet-list" style="font-size:24px;">
+                <li><strong>Exactly 2 Views:</strong></li>
+                <li><strong>View 1:</strong> Theatres and cinemas are no longer important due to online access.</li>
+                <li><strong>View 2:</strong> They remain important economically and culturally.</li>
+              </ul>
+            </div>
+            <div class="pill-card sage">
+              <div class="section-label">2. Required Task Elements</div>
+              <ul class="bullet-list" style="font-size:24px;">
+                <li><strong>Exactly 3 Elements:</strong></li>
+                <li>Discuss <strong>View 1</strong> (Body 1).</li>
+                <li>Discuss <strong>View 2</strong> (Body 2).</li>
+                <li>Give <strong>your own opinion</strong> (Thesis + Body 2 + Conclusion).</li>
+              </ul>
+            </div>
+            <div class="pill-card rose">
+              <div class="section-label">3. The 2-Area Rule (Body 2)</div>
+              <ul class="bullet-list" style="font-size:24px;">
+                <li>Đề bài nêu rõ 2 khía cạnh ở View 2.</li>
+                <li>Body 2 <strong>bắt buộc</strong> phải giải quyết cả 2 góc độ: <strong>Economically</strong> + <strong>Culturally</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: COMPARISON MATRIX ==================== -->
+      <section class="slide slide-paper" data-title="7. Brainstorming Matrix">
+        <div class="theory-content">
+          <div class="pill-title">Comparison Matrix: Home Streaming vs. Physical Venues</div>
+          <div class="pill-subtitle">3 Fixed Criteria: Cost/Access • Job Impact • Experience</div>
+
+          <div class="two-col">
+            <div class="pill-card neutral">
+              <ul class="bullet-list" style="font-size:24px;">
+                <li><strong>Cost &amp; Access:</strong>
+                  <ul>
+                    <li><em>Home Streaming:</em> Cheap, instant, anytime/anywhere, no travel or snack fees.</li>
+                    <li><em>Physical Venues:</em> Expensive admission tickets, travel &amp; booking fees.</li>
+                  </ul>
+                </li>
+                <li><strong>Job &amp; Economic Impact:</strong>
+                  <ul>
+                    <li><em>Home Streaming:</em> Concentrates profit in tech companies.</li>
+                    <li><em>Physical Venues:</em> Revenue for venues + surrounding cafes/restaurants + jobs for actors, directors, sound engineers, staff.</li>
+                  </ul>
+                </li>
+                <li><strong>Experience:</strong>
+                  <ul>
+                    <li><em>Home Streaming:</em> Solo, passive screen-based viewing.</li>
+                    <li><em>Physical Venues:</em> Shared, immersive big-screen atmosphere, social interaction, community spaces.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="visual-frame">
+              <img class="pdf-visual" src="assets/irasutoya/streaming.png" alt="Online streaming illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: QUIZ 2 (PROMPT ANALYSIS - 5 STEPS) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="8. Quiz: Prompt Analysis (5)" data-quiz-id="prompt5"></section>
+
+      <!-- ==================== SLIDE 9: PRACTICE TRANSITION ==================== -->
+      <section class="slide slide-paper" data-title="9. Let's Practice">
+        <div class="theory-content" style="align-items:center; justify-content:center; gap:24px;">
+          <div class="pill-title">Sectional Essay Writing Practice</div>
+          <div class="pill-subtitle" style="align-self:center;">4 Sections: Introduction • Body 1 • Body 2 • Conclusion</div>
+          <div class="visual-frame" style="max-height:420px; width:560px;">
+            <img class="pdf-visual" src="assets/irasutoya/teacher_student.png" alt="Teacher and student" />
+          </div>
+          <div class="pill-card sage" style="font-size:28px; font-weight:800; padding:16px 36px;">
+            Now, let’s build each paragraph step by step!
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: HOW TO WRITE INTRODUCTION ==================== -->
+      <section class="slide slide-paper" data-title="10. How to write Intro">
+        <div class="theory-content">
+          <div class="pill-title">How to write Introduction</div>
+
+          <div class="pill-card cream">
+            <div class="section-label">Copiable Template (P3)</div>
+            <ul class="bullet-list" style="font-size:22px; font-style:italic;">
+              <li>In the <strong>ERA</strong>, <strong>ONLINE TOOL</strong> allow people to access <strong>CONTENT</strong> from home, leading some to argue that <strong>TRADITIONAL VENUES</strong> have become obsolete.</li>
+              <li>While <strong>BENEFIT</strong> has reshaped modern <strong>HABIT</strong>, I firmly believe that <strong>TRADITIONAL VENUES</strong> remain indispensable <strong>ASPECT 1</strong> and <strong>ASPECT 2</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="two-col" style="margin-top:4px;">
+            <div class="pill-card">
+              <div class="section-label">Model Introduction</div>
+              <p style="font-size:23px; line-height:1.6;">
+                In the digital age, online streaming platforms allow people to access virtually any film or performance from the comfort of their homes, leading some to argue that traditional theatres and cinemas have become obsolete. While digital convenience has undeniably reshaped modern entertainment habits, I firmly believe that physical venues remain indispensable both economically and culturally.
+              </p>
+            </div>
+            <div class="visual-frame" style="max-height:360px;">
+              <img class="pdf-visual" src="assets/irasutoya/cinema.png" alt="Cinema illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: QUIZ 3 (INTRODUCTION) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="11. Quiz: Introduction (6)" data-quiz-id="intro"></section>
+
+      <!-- ==================== SLIDE 12: HOW TO WRITE BODY 1 ==================== -->
+      <section class="slide slide-paper" data-title="12. How to write Body 1">
+        <div class="theory-content">
+          <div class="pill-title">How to write Body Paragraph 1 (View 1)</div>
+
+          <div class="pill-card cream">
+            <div class="section-label">Copiable Template (P3)</div>
+            <ul class="bullet-list" style="font-size:20.5px; font-style:italic;">
+              <li>On the one hand, critics who view <strong>VENUES</strong> as outdated point primarily to <strong>ADVANTAGE 1</strong> and <strong>ADVANTAGE 2</strong> of <strong>ALTERNATIVE</strong>.</li>
+              <li><strong>ALTERNATIVE</strong> enable <strong>GROUP</strong> to <strong>ACTION</strong> anytime and anywhere, removing the need to <strong>HASSLE 1</strong> or <strong>HASSLE 2</strong>.</li>
+              <li>Furthermore, <strong>SUBGROUP</strong> can enjoy <strong>CONTENT</strong> on <strong>DEVICE</strong> without paying extra for <strong>EXTRA COST</strong>.</li>
+              <li>For <strong>SPECIFIC GROUP</strong> seeking <strong>GOAL</strong> on a tight budget, <strong>ALTERNATIVE</strong> naturally appear more practical than <strong>VENUE OPTION</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="two-col" style="margin-top:4px;">
+            <div class="pill-card">
+              <div class="section-label">Model Body Paragraph 1</div>
+              <p style="font-size:21px; line-height:1.58;">
+                On the one hand, critics who view theatres and cinemas as outdated point primarily to the unmatched convenience and affordability of online entertainment. Streaming services enable viewers to watch movies, documentaries, and even recorded stage plays anytime and anywhere, removing the need to travel or buy expensive admission tickets. Furthermore, families can enjoy a wide variety of content together on home devices without paying extra for transport, snacks, or booking fees. For busy individuals seeking pure entertainment on a tight budget, virtual platforms naturally appear to be a more practical option than visiting a physical venue.
+              </p>
+            </div>
+            <div class="visual-frame" style="max-height:330px;">
+              <img class="pdf-visual" src="assets/irasutoya/streaming.png" alt="Home streaming illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: QUIZ 4 (BODY 1) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="13. Quiz: Body 1 (6)" data-quiz-id="body1"></section>
+
+      <!-- ==================== SLIDE 14: HOW TO WRITE BODY 2 ==================== -->
+      <section class="slide slide-paper" data-title="14. How to write Body 2">
+        <div class="theory-content">
+          <div class="pill-title">How to write Body Paragraph 2 (View 2 &amp; Opinion)</div>
+
+          <div class="pill-card cream">
+            <div class="section-label">Copiable Template (P3)</div>
+            <ul class="bullet-list" style="font-size:19.5px; font-style:italic;">
+              <li>On the other hand, I agree with those who contend that <strong>VENUES</strong> play a vital role that <strong>ALTERNATIVE</strong> cannot replace.</li>
+              <li>Economically, <strong>VENUES</strong> generate substantial revenue through <strong>SOURCE 1</strong> and by supporting <strong>RELATED GROUP</strong>. They also provide employment for <strong>WORKERS</strong>, ranging from <strong>ROLE 1</strong> to <strong>ROLE 2</strong>.</li>
+              <li>Culturally, <strong>EXPERIENCE</strong> offers a shared, immersive experience that fosters <strong>BENEFIT 1</strong> and <strong>BENEFIT 2</strong>. Unlike <strong>OPPOSITE HABIT</strong>, <strong>VENUES</strong> serve as <strong>COMMUNITY ROLE</strong> that showcase <strong>VALUE</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="two-col" style="grid-template-columns: 0.68fr 1.32fr; margin-top:4px;">
+            <div class="visual-frame" style="max-height:360px;">
+              <img class="pdf-visual" src="assets/irasutoya/stage.png" alt="Stage and theatre professionals" />
+            </div>
+            <div class="pill-card">
+              <div class="section-label">Model Body Paragraph 2</div>
+              <p style="font-size:20px; line-height:1.54;">
+                On the other hand, I agree with those who contend that theatres and cinemas play a vital role that digital platforms cannot fully replace. Economically, these venues generate substantial revenue not only through ticket sales and box-office hits, but also by supporting surrounding businesses such as restaurants, cafes, and public transport. They also provide employment for diverse creative and technical professionals, ranging from actors and directors to sound engineers and front-of-house staff. Culturally, attending a live performance or watching a film on the big screen offers a shared, immersive experience that fosters social interaction and emotional connection. Unlike passive solo viewing at home, cinemas and theatres serve as community spaces that showcase artistic talent and preserve local cultural traditions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: QUIZ 5 (BODY 2) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="15. Quiz: Body 2 (6)" data-quiz-id="body2"></section>
+
+      <!-- ==================== SLIDE 16: HOW TO WRITE CONCLUSION ==================== -->
+      <section class="slide slide-paper" data-title="16. How to write Conclusion">
+        <div class="theory-content">
+          <div class="pill-title">How to write Conclusion</div>
+
+          <div class="pill-card cream">
+            <div class="section-label">Copiable Template (P3)</div>
+            <ul class="bullet-list" style="font-size:22px; font-style:italic;">
+              <li>In conclusion, although <strong>ALTERNATIVE</strong> offers <strong>BENEFIT 1</strong> and <strong>BENEFIT 2</strong>, <strong>VENUES</strong> continue to deliver <strong>VALUE 1</strong> and <strong>VALUE 2</strong>.</li>
+              <li>Therefore, <strong>VENUES</strong> remain <strong>FINAL STANCE</strong> in modern society rather than <strong>CONTRASTING LABEL</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="two-col" style="margin-top:8px;">
+            <div class="pill-card">
+              <div class="section-label">Model Conclusion</div>
+              <p style="font-size:24px; line-height:1.62;">
+                In conclusion, although online streaming offers superior convenience and lower costs for everyday viewing, theatres and cinemas continue to deliver significant economic benefits and unique cultural value. Therefore, physical entertainment venues remain essential institutions in modern society rather than relics of the past.
+              </p>
+            </div>
+            <div class="visual-frame" style="max-height:360px;">
+              <img class="pdf-visual" src="assets/irasutoya/audience.png" alt="Audience illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: QUIZ 6 (CONCLUSION) ==================== -->
+      <section class="slide slide-paper slide-quiz" data-title="17. Quiz: Conclusion (6)" data-quiz-id="conclusion"></section>
+
+      <!-- ==================== SLIDE 18: WRAP-UP ==================== -->
+      <section class="slide slide-paper" data-title="18. Wrap-up">
+        <div class="theory-content" style="align-items:center; justify-content:center; gap:20px;">
+          <div class="pill-title">WRAP-UP</div>
+          <div class="pill-subtitle" style="align-self:center;">Full Model Essay &amp; 20-Item Topic Glossary</div>
+
+          <div class="visual-frame" style="max-height:380px; width:520px;">
+            <img class="pdf-visual" src="assets/irasutoya/magnifying.png" alt="Wrap up illustration" />
+          </div>
+
+          <button class="qz-btn-action" style="font-size:22px; padding:14px 32px;" onclick="openConsolidationModal()">
+            Open Full Model Essay &amp; 20-Item Glossary
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: HOMEWORK ==================== -->
+      <section class="slide slide-paper" data-title="19. Homework">
+        <div class="theory-content">
+          <div class="pill-title">HOMEWORK</div>
+          <div class="pill-subtitle">Consolidate Vocabulary &amp; Full Timed Essay</div>
+
+          <div class="two-col">
+            <div class="pill-card sage">
+              <div class="section-label">Action Checklist</div>
+              <ul class="bullet-list" style="font-size:26px;">
+                <li><strong>Vocabulary:</strong> Review all 20 target phrases (digital age, streaming platforms, indispensable, generate substantial revenue, immersive experience).</li>
+                <li><strong>Full Essay (40 mins):</strong> Write a complete 250+ word essay for Cam 21 Test 2 without looking at the Model Essay.</li>
+                <li><strong>Self-Check:</strong> Verify 3 task elements (View 1 + View 2 economically &amp; culturally + your opinion).</li>
+              </ul>
+            </div>
+            <div class="visual-frame">
+              <img class="pdf-visual" src="assets/irasutoya/night_study.png" alt="Homework study illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Global Full-Width Docked Footer Navigation -->
+  <div class="deck-nav">
+    <button id="prevSlideBtn" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 19</span>
+    <button id="nextSlideBtn" onclick="changeSlide(1)">Next ➡️</button>
+  </div>
+
+  <!-- Consolidation Modal -->
+  <div class="modal-backdrop" id="consolidationModal" onclick="if(event.target===this) closeConsolidationModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Cam 21 Test 2 — Full Model Essay &amp; Topic Glossary</h2>
+        <button class="qz-btn-action" onclick="closeConsolidationModal()">Close</button>
+      </div>
+      <h3>Model Essay</h3>
+      <p><strong>Introduction:</strong> In the digital age, online streaming platforms allow people to access virtually any film or performance from the comfort of their homes, leading some to argue that traditional theatres and cinemas have become obsolete. While digital convenience has undeniably reshaped modern entertainment habits, I firmly believe that physical venues remain indispensable both economically and culturally.</p>
+      <p><strong>Body Paragraph 1:</strong> On the one hand, critics who view theatres and cinemas as outdated point primarily to the unmatched convenience and affordability of online entertainment. Streaming services enable viewers to watch movies, documentaries, and even recorded stage plays anytime and anywhere, removing the need to travel or buy expensive admission tickets. Furthermore, families can enjoy a wide variety of content together on home devices without paying extra for transport, snacks, or booking fees. For busy individuals seeking pure entertainment on a tight budget, virtual platforms naturally appear to be a more practical option than visiting a physical venue.</p>
+      <p><strong>Body Paragraph 2:</strong> On the other hand, I agree with those who contend that theatres and cinemas play a vital role that digital platforms cannot fully replace. Economically, these venues generate substantial revenue not only through ticket sales and box-office hits, but also by supporting surrounding businesses such as restaurants, cafes, and public transport. They also provide employment for diverse creative and technical professionals, ranging from actors and directors to sound engineers and front-of-house staff. Culturally, attending a live performance or watching a film on the big screen offers a shared, immersive experience that fosters social interaction and emotional connection. Unlike passive solo viewing at home, cinemas and theatres serve as community spaces that showcase artistic talent and preserve local cultural traditions.</p>
+      <p><strong>Conclusion:</strong> In conclusion, although online streaming offers superior convenience and lower costs for everyday viewing, theatres and cinemas continue to deliver significant economic benefits and unique cultural value. Therefore, physical entertainment venues remain essential institutions in modern society rather than relics of the past.</p>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== 1. SHARED LEFT-PANE CONTENT ==================== */
+    const GLOSSARY_HTML = `
+      <h4>Target Glossary (20 Items)</h4>
+      <div class="glossary-item"><b>digital age</b> (n phr): kỷ nguyên số</div>
+      <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
+      <div class="glossary-item"><b>become obsolete</b> (v phr): trở nên lỗi thời</div>
+      <div class="glossary-item"><b>entertainment habits</b> (n phr): thói quen giải trí</div>
+      <div class="glossary-item"><b>indispensable</b> (adj): không thể thiếu</div>
+      <div class="glossary-item"><b>outdated</b> (adj): lỗi thời</div>
+      <div class="glossary-item"><b>unmatched convenience</b> (n phr): sự tiện lợi khó sánh kịp</div>
+      <div class="glossary-item"><b>admission tickets</b> (n phr): vé vào cửa</div>
+      <div class="glossary-item"><b>pure entertainment</b> (n phr): giải trí thuần túy</div>
+      <div class="glossary-item"><b>tight budget</b> (n phr): ngân sách eo hẹp</div>
+      <div class="glossary-item"><b>virtual platforms</b> (n phr): các nền tảng ảo / trực tuyến</div>
+      <div class="glossary-item"><b>physical venue</b> (n phr): địa điểm thực tế</div>
+      <div class="glossary-item"><b>generate substantial revenue</b> (v phr): tạo ra doanh thu đáng kể</div>
+      <div class="glossary-item"><b>box-office hit</b> (n phr): bộ phim ăn khách phòng vé</div>
+      <div class="glossary-item"><b>surrounding businesses</b> (n phr): các doanh nghiệp xung quanh</div>
+      <div class="glossary-item"><b>creative professionals</b> (n phr): các chuyên gia trong ngành sáng tạo</div>
+      <div class="glossary-item"><b>big screen</b> (n phr): màn ảnh rộng</div>
+      <div class="glossary-item"><b>immersive experience</b> (n phr): trải nghiệm đắm chìm</div>
+      <div class="glossary-item"><b>social interaction</b> (n phr): sự tương tác xã hội</div>
+      <div class="glossary-item"><b>community spaces</b> (n phr): không gian cộng đồng</div>
+    `;
+
+    const CONTEXT_PASSAGE_HTML = `
+      <h4>Contextual Passage Reference</h4>
+      <p class="tip-line">*Tip: Hover over highlighted terms for Vietnamese meanings, or switch to P2 Glossary.</p>
+      <p>In the <span class="vocab-hover" data-meaning="kỷ nguyên số"><strong>digital age</strong></span>, <span class="vocab-hover" data-meaning="các nền tảng phát trực tuyến"><strong>streaming platforms</strong></span> make many people believe that <span class="vocab-hover" data-meaning="địa điểm thực tế"><strong>physical venues</strong></span> like cinemas have <span class="vocab-hover" data-meaning="trở nên lỗi thời"><strong>become obsolete</strong></span> and <span class="vocab-hover" data-meaning="lỗi thời"><strong>outdated</strong></span>. Changing <span class="vocab-hover" data-meaning="thói quen giải trí"><strong>entertainment habits</strong></span> mean viewers on a <span class="vocab-hover" data-meaning="ngân sách eo hẹp"><strong>tight budget</strong></span> enjoy <span class="vocab-hover" data-meaning="sự tiện lợi khó sánh kịp"><strong>unmatched convenience</strong></span> and <span class="vocab-hover" data-meaning="giải trí thuần túy"><strong>pure entertainment</strong></span> on <span class="vocab-hover" data-meaning="các nền tảng ảo / trực tuyến"><strong>virtual platforms</strong></span> without buying <span class="vocab-hover" data-meaning="vé vào cửa"><strong>admission tickets</strong></span>.</p>
+      <p>However, theatres and cinemas remain <span class="vocab-hover" data-meaning="không thể thiếu"><strong>indispensable</strong></span>. A <span class="vocab-hover" data-meaning="bộ phim ăn khách phòng vé"><strong>box-office hit</strong></span> helps <span class="vocab-hover" data-meaning="tạo ra doanh thu đáng kể"><strong>generate substantial revenue</strong></span> for both the venue and <span class="vocab-hover" data-meaning="các doanh nghiệp xung quanh"><strong>surrounding businesses</strong></span>, while supporting many <span class="vocab-hover" data-meaning="các chuyên gia trong ngành sáng tạo"><strong>creative professionals</strong></span>. Watching a film on the <span class="vocab-hover" data-meaning="màn ảnh rộng"><strong>big screen</strong></span> also delivers an <span class="vocab-hover" data-meaning="trải nghiệm đắm chìm"><strong>immersive experience</strong></span> inside <span class="vocab-hover" data-meaning="không gian cộng đồng"><strong>community spaces</strong></span> that encourage <span class="vocab-hover" data-meaning="sự tương tác xã hội"><strong>social interaction</strong></span>.</p>
+    `;
+
+    const FULL_PROMPT_HTML = `
+      <h4>Essay Prompt — Cam 21 Test 2</h4>
+      <p class="tip-line">*Tip: Check P2 for target vocabulary and P3 for Model Essay / Templates.</p>
+      <p>Some people say that in the <span class="vocab-hover" data-meaning="kỷ nguyên số"><strong>digital age</strong></span>, theatres and cinemas are no longer important as people can watch all the entertainment they want online. Others argue that theatres and cinemas are still important both <strong>economically</strong> and <strong>culturally</strong>.</p>
+      <p><strong>Discuss both these views and give your own opinion.</strong></p>
+    `;
+
+    const MODEL_ESSAY_HTML = `
+      <h4>Model Essay</h4>
+      <p><strong>Intro:</strong> In the digital age, online streaming platforms allow people to access virtually any film or performance from the comfort of their homes, leading some to argue that traditional theatres and cinemas have become obsolete. While digital convenience has undeniably reshaped modern entertainment habits, I firmly believe that physical venues remain indispensable both economically and culturally.</p>
+      <p><strong>Body 1:</strong> On the one hand, critics who view theatres and cinemas as outdated point primarily to the unmatched convenience and affordability of online entertainment. Streaming services enable viewers to watch movies, documentaries, and even recorded stage plays anytime and anywhere, removing the need to travel or buy expensive admission tickets. Furthermore, families can enjoy a wide variety of content together on home devices without paying extra for transport, snacks, or booking fees. For busy individuals seeking pure entertainment on a tight budget, virtual platforms naturally appear to be a more practical option than visiting a physical venue.</p>
+      <p><strong>Body 2:</strong> On the other hand, I agree with those who contend that theatres and cinemas play a vital role that digital platforms cannot fully replace. Economically, these venues generate substantial revenue not only through ticket sales and box-office hits, but also by supporting surrounding businesses such as restaurants, cafes, and public transport. They also provide employment for diverse creative and technical professionals, ranging from actors and directors to sound engineers and front-of-house staff. Culturally, attending a live performance or watching a film on the big screen offers a shared, immersive experience that fosters social interaction and emotional connection. Unlike passive solo viewing at home, cinemas and theatres serve as community spaces that showcase artistic talent and preserve local cultural traditions.</p>
+      <p><strong>Conclusion:</strong> In conclusion, although online streaming offers superior convenience and lower costs for everyday viewing, theatres and cinemas continue to deliver significant economic benefits and unique cultural value. Therefore, physical entertainment venues remain essential institutions in modern society rather than relics of the past.</p>
+    `;
+
+    /* ==================== 2. QUIZ DATASETS ==================== */
+    const QUIZZES = {
+      vocab4: {
+        title: 'Academic Vocabulary & Grammar Quiz',
+        tabs: [
+          { label: 'P1: Context', html: CONTEXT_PASSAGE_HTML },
+          { label: 'P2: Glossary', html: GLOSSARY_HTML }
+        ],
+        items: [
+          {
+            type: 'match',
+            badge: 'Level 1 • Match',
+            step: 'Set 1: Match each English phrase to its Vietnamese meaning.',
+            question: 'Drag or click chips to match all 5 vocabulary items:',
+            pairs: [
+              { left: 'become obsolete', right: 'trở nên lỗi thời' },
+              { left: 'admission tickets', right: 'vé vào cửa' },
+              { left: 'generate substantial revenue', right: 'tạo ra doanh thu đáng kể' },
+              { left: 'immersive experience', right: 'trải nghiệm đắm chìm' },
+              { left: 'surrounding businesses', right: 'các doanh nghiệp xung quanh' }
+            ]
+          },
+          {
+            type: 'mcq-group',
+            badge: 'Level 2 • Multiple Choice',
+            step: 'Set 2: Choose the best phrase to complete each sentence.',
+            question: 'Select the accurate phrase for all 5 sentences:',
+            items: [
+              {
+                prompt: '1. Many students on a _______ prefer watching movies online instead of buying tickets.',
+                options: ['big screen', 'tight budget', 'box-office hit'],
+                answer: 1
+              },
+              {
+                prompt: '2. Online _______ allow viewers to watch thousands of films at home anytime.',
+                options: ['streaming platforms', 'community spaces', 'surrounding businesses'],
+                answer: 0
+              },
+              {
+                prompt: '3. A major _______ attracts huge crowds and brings profit to nearby restaurants.',
+                options: ['box-office hit', 'tight budget', 'entertainment habit'],
+                answer: 0
+              },
+              {
+                prompt: '4. Cinemas remain _______ to the local economy because they employ hundreds of staff.',
+                options: ['outdated', 'obsolete', 'indispensable'],
+                answer: 2
+              },
+              {
+                prompt: '5. Going to a live play promotes _______ because audiences share reactions together.',
+                options: ['pure entertainment', 'social interaction', 'virtual platforms'],
+                answer: 1
+              }
+            ]
+          },
+          {
+            type: 'fill-group',
+            badge: 'Level 3 • Fill in the Blanks',
+            step: 'Set 3: Fill in each blank with one phrase from the word box.',
+            question: 'Type the exact phrase for each blank:',
+            wordBox: 'BIG SCREEN | CREATIVE PROFESSIONALS | UNMATCHED CONVENIENCE | DIGITAL AGE | PURE ENTERTAINMENT',
+            items: [
+              { sentence: '1. In the _______, almost any song or movie is available online within seconds.', answer: 'digital age' },
+              { sentence: '2. Home viewing offers _______ because audiences do not need to travel.', answer: 'unmatched convenience' },
+              { sentence: '3. Theatres employ many _______, including actors, writers, and designers.', answer: 'creative professionals' },
+              { sentence: '4. Some viewers watch films on their phones simply for _______ after work.', answer: 'pure entertainment' },
+              { sentence: '5. Sound systems and the _______ make action films more exciting in cinemas.', answer: 'big screen' }
+            ]
+          },
+          {
+            type: 'open-group',
+            badge: 'Level 4 • Sentence Rewrite',
+            step: 'Set 4: Rewrite each sentence using the capitalized hint without changing the meaning.',
+            question: 'Write academic rewrites and compare with samples:',
+            items: [
+              {
+                prompt: '1. Because of online video sites, some people think cinemas are no longer useful. (Hint: BECOME OBSOLETE)',
+                sample: 'Because of streaming platforms, some people think cinemas have become obsolete.'
+              },
+              {
+                prompt: '2. Theatres help nearby cafes and restaurants earn a lot of money. (Hint: GENERATE SUBSTANTIAL REVENUE / SURROUNDING BUSINESSES)',
+                sample: 'Theatres help surrounding businesses generate substantial revenue.'
+              },
+              {
+                prompt: '3. Watching films in a cinema gives people a deep, realistic feeling. (Hint: BIG SCREEN / IMMERSIVE EXPERIENCE)',
+                sample: 'Watching films on the big screen provides an immersive experience.'
+              },
+              {
+                prompt: '4. Cinemas are public places where people meet and enjoy art together. (Hint: COMMUNITY SPACES / SOCIAL INTERACTION)',
+                sample: 'Cinemas serve as community spaces that foster social interaction.'
+              },
+              {
+                prompt: '5. Traditional venues are still very necessary despite digital technology. (Hint: PHYSICAL VENUES / INDISPENSABLE)',
+                sample: 'Physical venues remain indispensable despite the rise of the digital age.'
+              }
+            ]
+          }
+        ]
+      },
+
+      prompt5: {
+        title: 'Prompt Analysis & Brainstorming Quiz',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          { label: 'P2: Glossary', html: GLOSSARY_HTML },
+          { label: 'P3: Model Essay', html: MODEL_ESSAY_HTML }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Recognition',
+            step: 'Step 1: Count the exact task requirements in the prompt.',
+            question: 'Select how many distinct elements your essay must answer.',
+            options: [
+              'Two elements: list online movies and compare ticket prices',
+              'Three elements: View 1, View 2 (economic and cultural), and your own opinion',
+              'One element: agree only with online entertainment'
+            ],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Recognition',
+            step: 'Step 2: Lock the two mandatory dimensions of View 2.',
+            question: 'Choose the two specific angles you must include when discussing why theatres and cinemas remain important.',
+            options: [
+              'Political and environmental',
+              'Economic and cultural',
+              'Educational and medical'
+            ],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Understanding',
+            step: 'Step 3: Select the balanced paragraph plan for Band 6.5.',
+            question: 'Choose the valid structure for Body 1 and Body 2.',
+            options: [
+              'Body 1: Why some prefer online entertainment; Body 2: Why theatres and cinemas remain economically and culturally important (matching your opinion)',
+              'Body 1: History of cinema; Body 2: Favorite actors',
+              'Body 1: Only cultural benefits; Body 2: Only online gaming'
+            ],
+            answer: 0
+          },
+          {
+            type: 'categorize',
+            badge: 'Level 2 • Categorize',
+            step: 'Step 4: Categorize brainstorming ideas into the correct paragraph.',
+            question: 'Drag or click each idea into Body 1 (View 1) or Body 2 (View 2):',
+            categories: [
+              'Body 1 (View 1: Online convenience)',
+              'Body 2 (View 2: Economic & cultural value)'
+            ],
+            chips: [
+              { text: 'Lower cost & no ticket fees', cat: 0 },
+              { text: 'Home comfort & anytime streaming', cat: 0 },
+              { text: 'Ticket revenue & jobs for staff', cat: 1 },
+              { text: 'Shared live atmosphere & community', cat: 1 }
+            ]
+          },
+          {
+            type: 'fill-group',
+            badge: 'Level 3 • Thesis Focus',
+            step: 'Step 5: Lock your thesis statement focus.',
+            question: 'Fill in the two missing adverbs from the prompt:',
+            items: [
+              { sentence: '1. While online streaming offers convenience, theatres and cinemas remain _______ (aspect 1) important.', answer: 'economically' },
+              { sentence: '2. They also remain _______ (aspect 2) important in modern society.', answer: 'culturally' }
+            ]
+          }
+        ]
+      },
+
+      intro: {
+        title: 'Section 1: Introduction Practice',
+        tabs: [
+          {
+            label: 'P1: Prompt',
+            html: FULL_PROMPT_HTML
+          },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Section 1 Target Vocabulary</h4>
+              <div class="glossary-item"><b>digital age</b> (n phr): kỷ nguyên số</div>
+              <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
+              <div class="glossary-item"><b>become obsolete</b> (v phr): trở nên lỗi thời</div>
+              <div class="glossary-item"><b>entertainment habits</b> (n phr): thói quen giải trí</div>
+              <div class="glossary-item"><b>physical venues</b> (n phr): địa điểm thực tế</div>
+              <div class="glossary-item"><b>indispensable</b> (adj): không thể thiếu</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>In the <strong>ERA</strong>, <strong>ONLINE TOOL</strong> allow people to access <strong>CONTENT</strong> from home, leading some to argue that <strong>TRADITIONAL VENUES</strong> have become obsolete.</p>
+              <p>While <strong>BENEFIT</strong> has reshaped modern <strong>HABIT</strong>, I firmly believe that <strong>TRADITIONAL VENUES</strong> remain indispensable <strong>ASPECT 1</strong> and <strong>ASPECT 2</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Era &amp; Tool:</b> The digital age / online streaming platforms</div>
+              <div class="glossary-item"><b>Content &amp; Venues:</b> Films and performances / traditional theatres and cinemas</div>
+              <div class="glossary-item"><b>Benefit &amp; Habit:</b> Digital convenience / modern entertainment habits</div>
+              <div class="glossary-item"><b>Stance (Aspects 1 &amp; 2):</b> Physical venues remain indispensable both economically and culturally</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Grammar',
+            step: 'Step 1: Introduce the topic change using a participle result clause.',
+            question: 'Select the correct participle form: "...access entertainment from home, _______ some to argue that cinemas are obsolete."',
+            options: ['lead', 'leading', 'led'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 2: Contrast the opposing view with your own stance.',
+            question: 'Choose the subordinating conjunction that introduces the concession in Sentence 2.',
+            options: ['Because', 'While', 'Therefore'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Task Response',
+            step: 'Step 3: Confirm both dimensions of your opinion are stated.',
+            question: 'Select the phrase that directly answers the second view in the prompt.',
+            options: ['both locally and globally', 'both economically and culturally', 'both cheaply and quickly'],
+            answer: 1
+          },
+          {
+            type: 'match',
+            badge: 'Level 2 • Categorize',
+            step: 'Step 4: Identify the roles of the two Introduction sentences.',
+            question: 'Match each sentence to its function:',
+            pairs: [
+              { left: 'Online streaming makes some believe cinemas are obsolete', right: 'Paraphrased Background' },
+              { left: 'I believe physical venues remain indispensable economically and culturally', right: 'Thesis Statement' }
+            ]
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 • Reorder',
+            step: 'Step 5: Assemble the complete Introduction.',
+            question: 'Arrange the sentence parts into the correct order:',
+            correctOrder: [
+              'In the digital age, streaming platforms allow people to watch films at home,',
+              'leading some to argue that cinemas have become obsolete.',
+              'While digital convenience has reshaped modern entertainment habits,',
+              'I believe physical venues remain indispensable both economically and culturally.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Practice',
+            question: 'Write your own 2-sentence Introduction using P2 vocabulary, P3 template, and suggested ideas without copying the prompt word-for-word.',
+            sampleAnswer: 'In the digital age, online streaming platforms allow people to access virtually any film or performance from the comfort of their homes, leading some to argue that traditional theatres and cinemas have become obsolete. While digital convenience has undeniably reshaped modern entertainment habits, I firmly believe that physical venues remain indispensable both economically and culturally.'
+          }
+        ]
+      },
+
+      body1: {
+        title: 'Section 2: Body Paragraph 1 Practice',
+        tabs: [
+          {
+            label: 'P1: Prompt',
+            html: `<h4>View 1 Focus</h4><p>Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online.</p>`
+          },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 1 Target Vocabulary</h4>
+              <div class="glossary-item"><b>outdated</b> (adj): lỗi thời</div>
+              <div class="glossary-item"><b>unmatched convenience</b> (n phr): sự tiện lợi khó sánh kịp</div>
+              <div class="glossary-item"><b>streaming platforms</b> (n phr): nền tảng phát trực tuyến</div>
+              <div class="glossary-item"><b>admission tickets</b> (n phr): vé vào cửa</div>
+              <div class="glossary-item"><b>pure entertainment</b> (n phr): giải trí thuần túy</div>
+              <div class="glossary-item"><b>tight budget</b> (n phr): ngân sách eo hẹp</div>
+              <div class="glossary-item"><b>virtual platforms</b> (n phr): nền tảng ảo / trực tuyến</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>On the one hand, critics who view <strong>VENUES</strong> as outdated point primarily to <strong>ADVANTAGE 1</strong> and <strong>ADVANTAGE 2</strong> of <strong>ALTERNATIVE</strong>.</p>
+              <p><strong>ALTERNATIVE</strong> enable <strong>GROUP</strong> to <strong>ACTION</strong> anytime and anywhere, removing the need to <strong>HASSLE 1</strong> or <strong>HASSLE 2</strong>.</p>
+              <p>Furthermore, <strong>SUBGROUP</strong> can enjoy <strong>CONTENT</strong> on <strong>DEVICE</strong> without paying extra for <strong>EXTRA COST</strong>.</p>
+              <p>For <strong>SPECIFIC GROUP</strong> seeking <strong>GOAL</strong> on a tight budget, <strong>ALTERNATIVE</strong> naturally appear more practical than <strong>VENUE OPTION</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Topic Claim:</b> Critics see venues as outdated because online entertainment is more convenient and affordable.</div>
+              <div class="glossary-item"><b>Idea 1 (Flexibility):</b> Streaming services allow watching movies and recorded plays anytime, removing travel and expensive admission tickets.</div>
+              <div class="glossary-item"><b>Idea 2 (Cost Saving):</b> Families watch together on home devices without paying extra for transport, snacks, or booking fees.</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 1: Signal the first viewpoint objectively.',
+            question: 'Select the correct discourse marker to introduce View 1.',
+            options: ['On the one hand', 'In conclusion', 'Consequently'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Grammar',
+            step: 'Step 2: Expand Idea 1 using a relative clause describing critics.',
+            question: 'Choose the correct relative pronoun: "Critics _______ view cinemas as outdated point to convenience."',
+            options: ['which', 'who', 'where'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 3: Check gerund grammar after prepositions.',
+            question: 'Select the correct verb form: "...without _______ extra for transport, snacks, or booking fees."',
+            options: ['pay', 'paying', 'paid'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Cohesion',
+            step: 'Step 4: Add Idea 2 with an appropriate additive linker.',
+            question: 'Select the linker that introduces a second supporting benefit of streaming.',
+            options: ['However', 'Furthermore', 'Instead'],
+            answer: 1
+          },
+          {
+            type: 'open',
+            badge: 'Level 3 • Rewrite',
+            step: 'Step 5: Rewrite a simple idea into an academic sentence.',
+            question: 'Rewrite using the hint: "People can watch movies online, so they do not need to buy tickets." (Hint: STREAMING SERVICES / ADMISSION TICKETS)',
+            sampleAnswer: 'Streaming services allow viewers to watch movies anytime, removing the need to buy admission tickets.'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Practice',
+            question: 'Write your own Body Paragraph 1 (4 sentences) using P3 template and suggested ideas to explain why some consider theatres and cinemas unnecessary.',
+            sampleAnswer: 'On the one hand, critics who view theatres and cinemas as outdated point primarily to the unmatched convenience and affordability of online entertainment. Streaming services enable viewers to watch movies, documentaries, and even recorded stage plays anytime and anywhere, removing the need to travel or buy expensive admission tickets. Furthermore, families can enjoy a wide variety of content together on home devices without paying extra for transport, snacks, or booking fees. For busy individuals seeking pure entertainment on a tight budget, virtual platforms naturally appear to be a more practical option than visiting a physical venue.'
+          }
+        ]
+      },
+
+      body2: {
+        title: 'Section 3: Body Paragraph 2 Practice',
+        tabs: [
+          {
+            label: 'P1: Prompt',
+            html: `<h4>View 2 &amp; Opinion Focus</h4><p>Others argue that theatres and cinemas are still important both <strong>economically</strong> and <strong>culturally</strong>. Give your own opinion.</p>`
+          },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 2 Target Vocabulary</h4>
+              <div class="glossary-item"><b>generate substantial revenue</b> (v phr): tạo ra doanh thu đáng kể</div>
+              <div class="glossary-item"><b>box-office hits</b> (n phr): phim ăn khách phòng vé</div>
+              <div class="glossary-item"><b>surrounding businesses</b> (n phr): doanh nghiệp xung quanh</div>
+              <div class="glossary-item"><b>creative professionals</b> (n phr): chuyên gia sáng tạo</div>
+              <div class="glossary-item"><b>big screen</b> (n phr): màn ảnh rộng</div>
+              <div class="glossary-item"><b>immersive experience</b> (n phr): trải nghiệm đắm chìm</div>
+              <div class="glossary-item"><b>social interaction</b> (n phr): tương tác xã hội</div>
+              <div class="glossary-item"><b>community spaces</b> (n phr): không gian cộng đồng</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>On the other hand, I agree with those who contend that <strong>VENUES</strong> play a vital role that <strong>ALTERNATIVE</strong> cannot replace.</p>
+              <p>Economically, <strong>VENUES</strong> generate substantial revenue through <strong>SOURCE 1</strong> and by supporting <strong>RELATED GROUP</strong>. They also provide employment for <strong>WORKERS</strong>, ranging from <strong>ROLE 1</strong> to <strong>ROLE 2</strong>.</p>
+              <p>Culturally, <strong>EXPERIENCE</strong> offers a shared, immersive experience that fosters <strong>BENEFIT 1</strong> and <strong>BENEFIT 2</strong>. Unlike <strong>OPPOSITE HABIT</strong>, <strong>VENUES</strong> serve as <strong>COMMUNITY ROLE</strong> that showcase <strong>VALUE</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Economic Angle:</b> Ticket sales &amp; box-office hits generate revenue; supports nearby restaurants, cafes, transport; creates jobs for actors, directors, sound engineers.</div>
+              <div class="glossary-item"><b>Cultural Angle:</b> Live shows &amp; big-screen films offer shared, immersive experiences; build social interaction; serve as community spaces preserving local arts.</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 1: Transition to View 2 and state agreement clearly.',
+            question: 'Which linker introduces the contrasting viewpoint?',
+            options: ['On the other hand', 'In addition', 'For instance'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Task Response',
+            step: 'Step 2: Separate economic and cultural arguments clearly.',
+            question: 'Select the adverb pair that clearly organizes the two prompt dimensions in Body 2.',
+            options: ['Firstly / Finally', 'Economically / Culturally', 'Yesterday / Today'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 3: Check parallel structure with "not only... but also".',
+            question: 'Select the correct phrase: "...not only through ticket sales, _______ by supporting surrounding businesses."',
+            options: ['and also', 'but also', 'or also'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 3 • Grammar',
+            step: 'Step 4: Contrast home viewing with cinema attendance.',
+            question: 'Select the correct preposition showing contrast before a noun phrase: "_______ passive solo viewing at home, cinemas serve as community spaces."',
+            options: ['Although', 'Unlike', 'Whereas'],
+            answer: 1
+          },
+          {
+            type: 'open',
+            badge: 'Level 3 • Rewrite',
+            step: 'Step 5: Rewrite a simple sentence with academic vocabulary.',
+            question: 'Rewrite using the hint: "Cinemas make a lot of money and help nearby restaurants." (Hint: GENERATE SUBSTANTIAL REVENUE / SURROUNDING BUSINESSES)',
+            sampleAnswer: 'Cinemas generate substantial revenue and support surrounding businesses such as restaurants and cafes.'
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Practice',
+            question: 'Write your own Body Paragraph 2 (4–5 sentences) using P3 template and suggested ideas to explain both economic and cultural importance.',
+            sampleAnswer: 'On the other hand, I agree with those who contend that theatres and cinemas play a vital role that digital platforms cannot fully replace. Economically, these venues generate substantial revenue not only through ticket sales and box-office hits, but also by supporting surrounding businesses such as restaurants, cafes, and public transport. They also provide employment for diverse creative and technical professionals, ranging from actors and directors to sound engineers and front-of-house staff. Culturally, attending a live performance or watching a film on the big screen offers a shared, immersive experience that fosters social interaction and emotional connection. Unlike passive solo viewing at home, cinemas and theatres serve as community spaces that showcase artistic talent and preserve local cultural traditions.'
+          }
+        ]
+      },
+
+      conclusion: {
+        title: 'Section 4: Conclusion Practice',
+        tabs: [
+          {
+            label: 'P1: Prompt',
+            html: `<h4>Prompt Reminder</h4><p>Discuss both these views and give your own opinion.</p>`
+          },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Conclusion Target Vocabulary</h4>
+              <div class="glossary-item"><b>streaming platforms</b> (n phr): các nền tảng phát trực tuyến</div>
+              <div class="glossary-item"><b>convenience</b> (n): sự tiện lợi</div>
+              <div class="glossary-item"><b>economic benefits</b> (n phr): lợi ích kinh tế</div>
+              <div class="glossary-item"><b>cultural value</b> (n phr): giá trị văn hóa</div>
+              <div class="glossary-item"><b>essential institutions</b> (n phr): các thiết chế thiết yếu</div>
+              <div class="glossary-item"><b>relics of the past</b> (n phr): di vật của quá khứ</div>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>In conclusion, although <strong>ALTERNATIVE</strong> offers <strong>BENEFIT 1</strong> and <strong>BENEFIT 2</strong>, <strong>VENUES</strong> continue to deliver <strong>VALUE 1</strong> and <strong>VALUE 2</strong>.</p>
+              <p>Therefore, <strong>VENUES</strong> remain <strong>FINAL STANCE</strong> in modern society rather than <strong>CONTRASTING LABEL</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Summary of Body 1:</b> Online streaming offers superior convenience and lower costs for everyday viewing.</div>
+              <div class="glossary-item"><b>Summary of Body 2:</b> Theatres and cinemas deliver significant economic benefits and unique cultural value.</div>
+              <div class="glossary-item"><b>Final Stance:</b> Physical entertainment venues remain essential institutions rather than relics of the past.</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 1: Open the Conclusion with a formal transition phrase.',
+            question: 'Select the appropriate linker to open the final paragraph.',
+            options: ['In conclusion', 'At last', 'To finish off'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 2: Summarize both views in one complex sentence.',
+            question: 'Choose the subordinator showing contrast between online benefits and venue value.',
+            options: ['although', 'because', 'so'],
+            answer: 0
+          },
+          {
+            type: 'tf',
+            badge: 'Level 1 • True / False',
+            step: 'Step 3: Confirm no new arguments are introduced.',
+            question: 'True or False: You should add a new point about cinema air-conditioning quality in the Conclusion.',
+            options: ['True', 'False'],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 4: Choose the correct contrast structure for the final sentence.',
+            question: 'Select the accurate phrase: "...essential institutions _______ relics of the past."',
+            options: ['instead', 'rather than', 'despite of'],
+            answer: 1
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 • Reorder',
+            step: 'Step 5: Assemble the complete Conclusion.',
+            question: 'Arrange the segments into the correct Conclusion order:',
+            correctOrder: [
+              'In conclusion, although online streaming offers convenience and lower costs,',
+              'theatres and cinemas deliver significant economic benefits and cultural value.',
+              'Therefore, physical venues remain essential institutions',
+              'in modern society rather than relics of the past.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Practice',
+            question: 'Write your own 2-sentence Conclusion using P3 template and suggested ideas to summarize both views and lock your opinion.',
+            sampleAnswer: 'In conclusion, although online streaming offers superior convenience and lower costs for everyday viewing, theatres and cinemas continue to deliver significant economic benefits and unique cultural value. Therefore, physical entertainment venues remain essential institutions in modern society rather than relics of the past.'
+          }
+        ]
+      }
+    };
+
+    /* ==================== 3. QUIZ ENGINE ==================== */
+    const quizStates = {};
+    let hoverVocabEnabled = true;
+
+    function toggleVocabHover() {
+      hoverVocabEnabled = !hoverVocabEnabled;
+      document.body.classList.toggle('hover-off', !hoverVocabEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', hoverVocabEnabled);
+        btn.textContent = hoverVocabEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        const data = QUIZZES[qid];
+        if (!data) return;
+        quizStates[qid] = {
+          qIndex: 0,
+          tabIndex: 0,
+          score: 0,
+          checked: new Array(data.items.length).fill(false)
+        };
+        renderQuiz(section, qid, data);
+      });
+    }
+
+    function renderQuiz(section, qid, data) {
+      const state = quizStates[qid];
+      const item = data.items[state.qIndex];
+      const total = data.items.length;
+
+      let contentWrap = section.querySelector('.quiz-content');
+      if (!contentWrap) {
+        contentWrap = document.createElement('div');
+        contentWrap.className = 'quiz-content';
+        section.appendChild(contentWrap);
+      }
+
+      contentWrap.innerHTML = `
+        <div class="qz-topbar">
+          <div class="qz-topbar-left">
+            <span class="qz-badge">${state.qIndex + 1}/${total}</span>
+            <span class="qz-type-badge">${item.badge}</span>
+          </div>
+
+          <div class="qz-title-nav">
+            <button class="qz-nav-arrow" onclick="stepQuiz('${qid}', -1)" ${state.qIndex === 0 ? 'disabled' : ''} title="Previous question">⬅️</button>
+            <div class="qz-title-pill">${data.title}</div>
+            <button class="qz-nav-arrow" onclick="stepQuiz('${qid}', 1)" ${state.qIndex === total - 1 ? 'disabled' : ''} title="Next question">➡️</button>
+          </div>
+
+          <div class="qz-topbar-right">
+            <button class="hover-toggle-btn ${hoverVocabEnabled ? 'is-on' : ''}" data-role="hover-toggle" onclick="toggleVocabHover()">${hoverVocabEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF'}</button>
+            <div class="qz-score-pill">Score: ${state.score}/${total}</div>
+          </div>
+        </div>
+
+        <div class="qz-main">
+          <div class="qz-left-pane">
+            <div class="qz-tabs">
+              ${data.tabs.map((t, idx) => `
+                <button class="qz-tab ${idx === state.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>
+              `).join('')}
+            </div>
+            <div class="qz-pane-body" id="pane-body-${qid}">
+              ${data.tabs[state.tabIndex].html}
+            </div>
+          </div>
+
+          <div class="qz-right-pane">
+            <div class="qz-question-box">
+              <div class="qz-q-counter">Step ${state.qIndex + 1} of ${total}</div>
+              <div class="qz-q-step">${item.step}</div>
+              <div class="qz-q-text">${item.question}</div>
+            </div>
+
+            <div class="qz-answer-area" id="ans-area-${qid}">
+              ${renderQuestionBody(qid, state.qIndex, item)}
+              <div class="qz-feedback" id="fb-${qid}"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qz-bottombar">
+          <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+          <button class="qz-btn-action secondary" onclick="resetCurrentQuestion('${qid}')">↺ Reset Step</button>
+        </div>
+      `;
+
+      bindQuestionEvents(qid, state.qIndex, item);
+    }
+
+    function renderQuestionBody(qid, idx, item) {
+      if (item.type === 'mcq' || item.type === 'tf') {
+        return `
+          <div class="qz-options-stack">
+            ${item.options.map((opt, i) => `
+              <button class="qz-opt-btn tone-${i % 4}" data-opt="${i}"><span class="opt-num">${i + 1}</span><span>${opt}</span></button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map((p) => p.right)].sort(() => 0.5 - Math.random());
+        return `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:8px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `
+              <button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onMatchDragStart(event, '${qid}', ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch('${qid}')">Check Matches</button>
+        `;
+      }
+
+      if (item.type === 'categorize') {
+        const shuffled = item.chips.map((c, i) => ({ ...c, origIdx: i })).sort(() => 0.5 - Math.random());
+        return `
+          <div class="cat-zones">
+            ${item.categories.map((cat, cIdx) => `
+              <div class="cat-zone" data-cat-zone="${cIdx}" onclick="assignCatZone('${qid}', ${cIdx})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onCatDrop(event, '${qid}', ${cIdx}, this)">
+                <div class="cat-zone-title">${cat}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="cat-bank-${qid}">
+            ${shuffled.map((c, i) => `
+              <button class="word-chip" draggable="true" data-cat-chip="${c.origIdx}" data-val="${c.text.replace(/"/g, '&quot;')}" ondragstart="onCatDragStart(event, '${qid}', ${c.origIdx})" onclick="selectCatChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${c.text}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkCategorize('${qid}')">Check Categories</button>
+        `;
+      }
+
+      if (item.type === 'reorder') {
+        const shuffled = [...item.correctOrder].sort(() => 0.5 - Math.random());
+        return `
+          <div class="chip-bank" id="order-target-${qid}" style="min-height:76px; border:2px dashed #9c9285; background:#ffffff;" ondragover="onOrderDragOver(event, this)" ondragleave="onOrderDragLeave(this)" ondrop="onOrderDrop(event, '${qid}', this)">
+            <span style="color:#6b655e; font-size:17px;">Drag or click sentence segments below in order:</span>
+          </div>
+          <div class="chip-bank" id="order-bank-${qid}">
+            ${shuffled.map((txt, i) => `
+              <button class="word-chip" draggable="true" data-bank-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onOrderBankDragStart(event, '${qid}', ${i})" onclick="pickOrderChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkReorder('${qid}')">Check Order</button>
+        `;
+      }
+
+      if (item.type === 'open') {
+        return `
+          <textarea class="open-textarea" id="open-${qid}" maxlength="1000" placeholder="Write your response here (max 1000 characters)..." oninput="updateCharCounter('${qid}')"></textarea>
+          <div class="char-counter" id="cc-${qid}">0 / 1000</div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="showQuizAnswer('${qid}')">Compare with Sample</button>
+        `;
+      }
+
+      if (item.type === 'mcq-group') {
+        return `
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => `
+              <div class="group-q-card" data-group-sub="${sIdx}">
+                <div class="group-q-title">${sub.prompt}</div>
+                <div class="group-opt-row">
+                  ${sub.options.map((opt, oIdx) => `
+                    <button class="group-opt-btn" data-g-sub="${sIdx}" data-g-opt="${oIdx}"><span class="opt-num">${oIdx + 1}</span><span>${opt}</span></button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (item.type === 'fill-group') {
+        return `
+          ${item.wordBox ? `<div class="word-box-banner">Word Box: ${item.wordBox}</div>` : ''}
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => {
+              const w = Math.max(170, sub.answer.length * 14 + 34);
+              const sentHtml = sub.sentence.replace(/_{3,}/, `<input type="text" class="inline-blank-input" id="gfill-${qid}-${sIdx}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFillGroup('${qid}')" />`);
+              return `<div class="group-q-card"><div class="group-q-title">${sentHtml}</div></div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFillGroup('${qid}')">Check All Answers</button>
+        `;
+      }
+
+      if (item.type === 'open-group') {
+        return `
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => `
+              <div class="group-q-card">
+                <div class="group-q-title">${sub.prompt}</div>
+                <textarea class="group-textarea" maxlength="1000" placeholder="Write your academic rewrite..."></textarea>
+                <div class="group-sample-box" id="gsample-${qid}-${sIdx}">Sample: ${sub.sample}</div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="revealOpenGroup('${qid}')">Compare All with Samples</button>
+        `;
+      }
+
+      return '';
+    }
+
+    let activeChipEl = null;
+    let activeCatChipEl = null;
+    let draggingOrderChip = null;
+
+    function bindQuestionEvents(qid, idx, item) {
+      activeChipEl = null;
+      activeCatChipEl = null;
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+
+      if (item.type === 'mcq' || item.type === 'tf') {
+        area.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(qid, idx, 'Correct!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Incorrect. Correct answer: ${item.options[item.answer]}`);
+            }
+          });
+        });
+      }
+
+      if (item.type === 'mcq-group') {
+        const solved = new Array(item.items.length).fill(false);
+        area.querySelectorAll('.group-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sIdx = Number(btn.dataset.gSub);
+            const oIdx = Number(btn.dataset.gOpt);
+            const sub = item.items[sIdx];
+            area.querySelectorAll(`[data-g-sub="${sIdx}"]`).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (oIdx === sub.answer) {
+              btn.classList.add('is-correct');
+              solved[sIdx] = true;
+              if (solved.every(Boolean)) markCorrect(qid, idx, 'All 5 multiple-choice items solved!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-g-sub="${sIdx}"][data-g-opt="${sub.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Item ${sIdx + 1}: Expected "${sub.options[sub.answer]}"`);
+            }
+          });
+        });
+      }
+    }
+
+    function updateCharCounter(qid) {
+      const ta = document.getElementById(`open-${qid}`);
+      const cc = document.getElementById(`cc-${qid}`);
+      if (!ta || !cc) return;
+      const len = ta.value.length;
+      cc.textContent = `${len} / 1000`;
+      cc.classList.toggle('warn', len >= 800);
+    }
+
+    function revealOpenGroup(qid) {
+      const item = QUIZZES[qid].items[quizStates[qid].qIndex];
+      item.items.forEach((_, sIdx) => {
+        const box = document.getElementById(`gsample-${qid}-${sIdx}`);
+        if (box) box.classList.add('show');
+      });
+      markCorrect(qid, quizStates[qid].qIndex, 'Sample rewrites revealed. Compare your grammar and target collocations.');
+    }
+
+    function checkFillGroup(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      let allOk = true;
+      item.items.forEach((sub, sIdx) => {
+        const inp = document.getElementById(`gfill-${qid}-${sIdx}`);
+        if (!inp) return;
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (inp.value.trim().toLowerCase() === sub.answer.toLowerCase()) {
+          inp.classList.add('is-correct');
+        } else {
+          inp.classList.add('is-wrong');
+          allOk = false;
+        }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All blanks are correct!');
+      else showFeedback(qid, false, 'Some blanks need correction. Check spelling or click Show answers.');
+    }
+
+    /* Match drag & click */
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onMatchDragStart(e, qid, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'match', qid, chipIdx }));
+    }
+
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+
+    function onSlotDrop(e, qid, slotIdx, slotEl) {
+      e.preventDefault();
+      slotEl.classList.remove('drag-over');
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind !== 'match' || p.qid !== qid) return;
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${p.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeChipEl = chip;
+          assignSlot(qid, slotIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip;
+          delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      slot.textContent = activeChipEl.dataset.val;
+      slot.dataset.val = activeChipEl.dataset.val;
+      slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip');
+      activeChipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function checkMatch(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      let allOk = true;
+      item.pairs.forEach((p, i) => {
+        const slot = area.querySelector(`[data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) slot.classList.add('is-correct');
+        else { slot.classList.add('is-wrong'); allOk = false; }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All matches correct!');
+      else showFeedback(qid, false, 'Some matches are incorrect.');
+    }
+
+    /* Categorize drag & click */
+    function selectCatChip(qid, el) {
+      document.querySelectorAll(`#cat-bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeCatChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onCatDragStart(e, qid, origIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'cat', qid, origIdx }));
+    }
+
+    function onCatDrop(e, qid, catIdx, zoneEl) {
+      e.preventDefault();
+      zoneEl.classList.remove('drag-over');
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind !== 'cat' || p.qid !== qid) return;
+        const chip = document.querySelector(`#cat-bank-${qid} [data-cat-chip="${p.origIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeCatChipEl = chip;
+          assignCatZone(qid, catIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignCatZone(qid, catIdx) {
+      if (!activeCatChipEl) return;
+      const zone = document.querySelector(`#ans-area-${qid} [data-cat-zone="${catIdx}"]`);
+      const origChip = activeCatChipEl;
+      origChip.classList.remove('active-chip');
+      origChip.classList.add('used');
+      const placed = document.createElement('button');
+      placed.className = 'word-chip';
+      placed.dataset.origIdx = origChip.dataset.catChip;
+      placed.textContent = origChip.dataset.val;
+      placed.onclick = (ev) => {
+        ev.stopPropagation();
+        placed.remove();
+        origChip.classList.remove('used');
+      };
+      zone.appendChild(placed);
+      activeCatChipEl = null;
+    }
+
+    function checkCategorize(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      let placedCount = 0;
+      let allOk = true;
+      item.categories.forEach((_, cIdx) => {
+        const zone = area.querySelector(`[data-cat-zone="${cIdx}"]`);
+        zone.querySelectorAll('.word-chip').forEach((chip) => {
+          placedCount++;
+          const origIdx = Number(chip.dataset.origIdx);
+          if (item.chips[origIdx].cat === cIdx) {
+            chip.style.background = 'var(--qz-correct-bg)';
+            chip.style.borderColor = 'var(--qz-correct-border)';
+          } else {
+            chip.style.background = 'var(--qz-wrong-bg)';
+            chip.style.borderColor = 'var(--qz-wrong-border)';
+            allOk = false;
+          }
+        });
+      });
+      if (placedCount === item.chips.length && allOk) markCorrect(qid, state.qIndex, 'All ideas categorized accurately!');
+      else showFeedback(qid, false, 'Place all 4 ideas in the correct paragraph category.');
+    }
+
+    /* Reorder */
+    function onOrderBankDragStart(e, qid, bankIdx) {
+      draggingOrderChip = null;
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'order-bank', qid, bankIdx }));
+    }
+
+    function onOrderDragOver(e, targetEl) { e.preventDefault(); targetEl.classList.add('drag-over'); }
+    function onOrderDragLeave(targetEl) { targetEl.classList.remove('drag-over'); }
+
+    function onOrderDrop(e, qid, targetEl) {
+      e.preventDefault();
+      targetEl.classList.remove('drag-over');
+      if (draggingOrderChip && draggingOrderChip.parentElement === targetEl) {
+        const els = [...targetEl.querySelectorAll('.word-chip')].filter((el) => el !== draggingOrderChip);
+        let afterEl = null;
+        for (const el of els) {
+          const box = el.getBoundingClientRect();
+          if (e.clientY < box.bottom && e.clientX < box.left + box.width / 2) { afterEl = el; break; }
+        }
+        if (afterEl == null) targetEl.appendChild(draggingOrderChip);
+        else targetEl.insertBefore(draggingOrderChip, afterEl);
+        draggingOrderChip = null;
+        return;
+      }
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind === 'order-bank' && p.qid === qid) {
+          const bankChip = document.querySelector(`#order-bank-${qid} [data-bank-idx="${p.bankIdx}"]`);
+          if (bankChip && !bankChip.classList.contains('used')) pickOrderChip(qid, bankChip);
+        }
+      } catch (_) {}
+    }
+
+    function pickOrderChip(qid, el) {
+      const target = document.getElementById(`order-target-${qid}`);
+      if (target.querySelector('span')) target.innerHTML = '';
+      el.classList.add('used');
+      const clone = document.createElement('button');
+      clone.className = 'word-chip';
+      clone.draggable = true;
+      clone.dataset.val = el.dataset.val;
+      clone.textContent = el.dataset.val;
+      clone.ondragstart = (ev) => {
+        draggingOrderChip = clone;
+        ev.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'order-sort', qid }));
+      };
+      clone.onclick = () => {
+        clone.remove();
+        el.classList.remove('used');
+      };
+      target.appendChild(clone);
+    }
+
+    function checkReorder(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const target = document.getElementById(`order-target-${qid}`);
+      const chosen = [...target.querySelectorAll('.word-chip')].map((c) => (c.dataset.val || c.textContent).trim());
+      if (JSON.stringify(chosen) === JSON.stringify(item.correctOrder)) {
+        markCorrect(qid, state.qIndex, 'Correct paragraph order!');
+      } else {
+        showFeedback(qid, false, `Expected order: ${item.correctOrder.join(' ')}`);
+      }
+    }
+
+    function showQuizAnswer(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      if (item.type === 'mcq' || item.type === 'tf') showFeedback(qid, true, `Answer: ${item.options[item.answer]}`);
+      else if (item.type === 'match') showFeedback(qid, true, item.pairs.map((p) => `${p.left} → ${p.right}`).join(' | '));
+      else if (item.type === 'categorize') showFeedback(qid, true, item.chips.map((c) => `${c.text} → ${item.categories[c.cat]}`).join(' | '));
+      else if (item.type === 'reorder') showFeedback(qid, true, item.correctOrder.join(' '));
+      else if (item.type === 'open') showFeedback(qid, true, `Sample: ${item.sampleAnswer}`);
+      else if (item.type === 'mcq-group') showFeedback(qid, true, item.items.map((s, i) => `${i + 1}) ${s.options[s.answer]}`).join(' | '));
+      else if (item.type === 'fill-group') showFeedback(qid, true, item.items.map((s, i) => `${i + 1}) ${s.answer}`).join(' | '));
+      else if (item.type === 'open-group') revealOpenGroup(qid);
+    }
+
+    function markCorrect(qid, qIdx, msg) {
+      const state = quizStates[qid];
+      if (!state.checked[qIdx]) {
+        state.checked[qIdx] = true;
+        state.score += 1;
+        const scoreEl = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"] .qz-score-pill`);
+        if (scoreEl) scoreEl.textContent = `Score: ${state.score}/${QUIZZES[qid].items.length}`;
+      }
+      showFeedback(qid, true, msg);
+    }
+
+    function showFeedback(qid, ok, msg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      if (!fb) return;
+      fb.className = `qz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.textContent = msg;
+    }
+
+    function switchQuizTab(qid, tabIdx) {
+      quizStates[qid].tabIndex = tabIdx;
+      const section = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`);
+      renderQuiz(section, qid, QUIZZES[qid]);
+    }
+
+    function stepQuiz(qid, delta) {
+      const data = QUIZZES[qid];
+      const next = quizStates[qid].qIndex + delta;
+      if (next >= 0 && next < data.items.length) {
+        quizStates[qid].qIndex = next;
+        const section = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`);
+        renderQuiz(section, qid, data);
+      }
+    }
+
+    function resetCurrentQuestion(qid) {
+      const section = document.querySelector(`.slide-quiz[data-quiz-id="${qid}"]`);
+      renderQuiz(section, qid, QUIZZES[qid]);
+    }
+
+    /* ==================== 4. SLIDE NAVIGATION & SCALING ==================== */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport') || document.body;
+      const stage = document.getElementById('stage');
+      if (!stage) return;
+      const w = vp.clientWidth || window.innerWidth;
+      const h = vp.clientHeight || window.innerHeight;
+      const scale = Math.min(w / 1920, h / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${Math.max(0.25, scale)})`;
+    }
+
+    function openConsolidationModal() {
+      document.getElementById('consolidationModal').classList.add('open');
+    }
+
+    function closeConsolidationModal() {
+      document.getElementById('consolidationModal').classList.remove('open');
+    }
+
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+    initQuizzes();
+
+    /* ==================== 5. HOVER VOCAB TOOLTIP ==================== */
+    const vocabTooltip = document.createElement('div');
+    vocabTooltip.className = 'vocab-tooltip';
+    document.body.appendChild(vocabTooltip);
+
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      const meaning = target.dataset.meaning;
+      if (!meaning) return;
+      vocabTooltip.textContent = meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      let left = rect.left + (rect.width - ttRect.width) / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = `${left}px`;
+      vocabTooltip.style.top = `${top}px`;
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) {
+        vocabTooltip.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
