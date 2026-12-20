@@ -95,14 +95,17 @@
     }
 
     .theory-header {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 20px;
     }
 
     .pill-title {
       display: inline-block;
+      align-self: center;
+      text-align: center;
       font-size: 58px;
       font-weight: 800;
       line-height: 1.15;
@@ -116,6 +119,8 @@
 
     .pill-subtitle {
       display: inline-block;
+      align-self: center;
+      text-align: center;
       font-size: 30px;
       font-weight: 600;
       font-style: italic;
@@ -124,10 +129,13 @@
       border: 2px solid #c98849;
       border-radius: 16px;
       padding: 10px 26px;
-      align-self: flex-start;
     }
 
     .brand-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
       height: 70px;
       width: auto;
       object-fit: contain;
