@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS | Quiz 7: Extra Consolidation Practice — Lynx Writing Wk 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --qz-border: #8c8275;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e4dc;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active { display: flex; flex-direction: column; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 46px 72px 54px;
+    }
+
+    .slide-quiz { padding: 26px 48px 28px; user-select: text; }
+
+    .theory-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .theory-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 12px 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--terra);
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 14px;
+      padding: 8px 24px;
+    }
+
+    .brand-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 6px 12px;
+    }
+
+    .pill-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      padding: 22px 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .pill-card.cream { background: #fdf8ef; border-color: #c98849; }
+    .pill-card.sage { background: #f4f8f6; border-color: #52917f; }
+    .pill-card.rose { background: #fdf3f1; border-color: #c77d73; }
+    .pill-card.neutral { background: #f7f5f2; border-color: #9c9285; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terra);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #d4dce0;
+      width: 100%;
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 30px;
+      font-size: 27px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .bullet-list li { margin-bottom: 10px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .visual-frame {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 540px;
+    }
+
+    .pdf-visual {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .course-tag {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--sage);
+      border: 2px solid #1a282b;
+      border-radius: 999px;
+      padding: 8px 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      padding: 24px 32px;
+    }
+
+    .cover-meta {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 16px 24px;
+      line-height: 1.45;
+    }
+
+    /* Quiz Layout */
+    .quiz-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .qz-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      gap: 16px;
+    }
+
+    .qz-topbar-left {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qz-badge {
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .qz-type-badge {
+      background: #f4f8f6;
+      color: var(--sage);
+      border: 1.5px solid #52917f;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .qz-title-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .qz-title-pill {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 6px 24px;
+    }
+
+    .qz-nav-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qz-nav-arrow:hover:not(:disabled) {
+      background: #f0cf85;
+      border-color: #c98849;
+    }
+
+    .qz-nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qz-topbar-right {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hover-toggle-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .hover-toggle-btn.is-on {
+      background: #fef3c7;
+      border-color: #c98849;
+      color: var(--terra);
+    }
+
+    .qz-score-pill {
+      background: var(--sage);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .qz-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .qz-left-pane, .qz-right-pane {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .qz-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #f7f5f2;
+      border-bottom: 2px solid var(--qz-border);
+      flex-shrink: 0;
+    }
+
+    .qz-tab {
+      background: #ffffff;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .qz-tab.active {
+      background: var(--ink-slate);
+      border-color: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    .qz-pane-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      font-size: 20px;
+      line-height: 1.62;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .qz-pane-body h4 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--terra);
+      margin: 10px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #d4dce0;
+    }
+
+    .qz-pane-body p { margin-bottom: 14px; }
+
+    .tip-line {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--terra);
+      background: #fdf8ef;
+      border: 1.5px solid #c98849;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+    }
+
+    .glossary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .glossary-list li, .glossary-item {
+      padding: 8px 12px;
+      background: #f7f5f2;
+      border: 1.5px solid #d8cfc4;
+      border-radius: 10px;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    .qz-right-pane {
+      padding: 20px 24px;
+      overflow-y: auto;
+      gap: 16px;
+    }
+
+    .qz-question-box {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 16px 20px;
+      flex-shrink: 0;
+    }
+
+    .qz-q-counter {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 4px;
+    }
+
+    .qz-q-step {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .qz-q-text {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink-slate);
+    }
+
+    .qz-answer-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .qz-options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qz-opt-btn {
+      padding: 14px 20px;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #c98849; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #52917f; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #c77d73; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #9c9285; }
+
+    .qz-opt-btn:hover { transform: translateY(-1px); filter: brightness(0.98); }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .word-box-banner {
+      background: #f4f8f6;
+      border: 2px solid #52917f;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    .inline-blank-input {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid #c98849;
+      border-radius: 10px;
+      padding: 4px 12px;
+      margin: 0 6px;
+      outline: none;
+      text-align: center;
+    }
+
+    .inline-blank-input:focus { border-color: var(--sage); }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: #f7f5f2;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 19px;
+    }
+
+    .drop-slot {
+      min-height: 48px;
+      border: 2px dashed #9c9285;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .drop-slot.drag-over { background: #fdf8ef; border-color: #c98849; }
+    .drop-slot.filled { border-style: solid; border-color: var(--sage); color: var(--ink-slate); background: #f4f8f6; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .cat-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .cat-zone {
+      background: #f7f5f2;
+      border: 2px dashed #9c9285;
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .cat-zone.drag-over { background: #fdf8ef; border-color: #c98849; }
+    .cat-zone-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #d4dce0;
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      background: #f7f5f2;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+    }
+
+    .word-chip {
+      background: #fdf8ef;
+      border: 2px solid #c98849;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-chip.active-chip { outline: 3px solid var(--sage); }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    .group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-q-card {
+      background: #f7f5f2;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-q-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      line-height: 1.45;
+    }
+
+    .group-opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .group-opt-btn {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .group-opt-btn:hover { border-color: #c98849; }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .group-textarea, .open-textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .open-textarea { min-height: 180px; font-size: 20px; }
+    .group-textarea:focus, .open-textarea:focus { border-color: var(--sage); }
+
+    .char-counter {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      align-self: flex-end;
+    }
+    .char-counter.warn { color: #b45309; background: #fef3c7; padding: 2px 10px; border-radius: 8px; }
+
+    .group-sample-box {
+      display: none;
+      background: #eef7f4;
+      border: 1.5px solid #2f7d6d;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 17.5px;
+      font-weight: 700;
+    }
+    .group-sample-box.show { display: block; }
+
+    .qz-feedback {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .qz-bottombar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .qz-btn-action {
+      background: var(--ink-slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qz-btn-action.secondary {
+      background: #f7f5f2;
+      color: var(--ink);
+      border: 2px solid var(--qz-border);
+    }
+
+    /* Vocab Hover Tooltip */
+    .vocab-hover {
+      background: #fef3c7;
+      border-bottom: 2px dashed #c98849;
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: help;
+    }
+    body.hover-off .vocab-hover {
+      background: transparent;
+      border-bottom: none;
+      padding: 0;
+      cursor: inherit;
+    }
+    #vocabTooltip {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      background: #1a282b;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    /* Full-width Docked Footer Navigation */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .deck-nav select {
+      background: #3d3832;
+      color: #ffffff;
+      border: 1.5px solid #6b6359;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 32px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      max-width: 1120px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      user-select: text;
+    }
+    .modal-card h2 { font-size: 28px; color: var(--ink-slate); }
+    .modal-card h3 { font-size: 22px; color: var(--terra); margin-top: 8px; }
+    .modal-card p { font-size: 19px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div id="vocabTooltip"></div>
+  <div class="deck-viewport" id="deckViewport">
+    <div class="slide-stage" id="slideStage">
+      <section class="slide slide-paper slide-quiz active" data-title="Quiz 7: Extra Consolidation Practice — Lynx Writing Wk 4" data-quiz-id="consolidation"></section>
+    </div>
+  </div>
+  <div class="deck-nav">
+    <span>Aiden dạy IELTS • Quiz 7: Extra Consolidation Practice — Lynx Writing Wk 4</span>
+    <button onclick="window.location.href='index.html'">Back to Full Deck</button>
+  </div>
+  <script>
+    /* ==================== 1. SHARED LEFT-PANE CONTENT ==================== */
+    const GLOSSARY_HTML = `
+      <h4>Target Glossary (15 Items)</h4>
+      <ul class="glossary-list">
+        <li><strong>modern forms of communication</strong> (<em>n phr</em>): các hình thức giao tiếp hiện đại</li>
+        <li><strong>electronic messaging</strong> (<em>n phr</em>): việc nhắn tin điện tử</li>
+        <li><strong>instant messaging</strong> (<em>n phr</em>): nhắn tin tức thời</li>
+        <li><strong>social websites</strong> (<em>n phr</em>): các trang mạng xã hội</li>
+        <li><strong>constant contact</strong> (<em>n phr</em>): sự liên lạc liên tục / thường xuyên</li>
+        <li><strong>stay in contact</strong> (<em>v phr</em>): giữ liên lạc</li>
+        <li><strong>lead busy lives</strong> (<em>v phr</em>): có cuộc sống bận rộn</li>
+        <li><strong>suffer</strong> (<em>v</em>): bị ảnh hưởng xấu / sa sút</li>
+        <li><strong>as a result</strong> (<em>phrase</em>): kết quả là</li>
+        <li><strong>as a consequence</strong> (<em>phrase</em>): do đó / hậu quả là</li>
+        <li><strong>in person</strong> (<em>adv phr</em>): trực tiếp (gặp mặt)</li>
+        <li><strong>organise parties</strong> (<em>v phr</em>): tổ chức tiệc</li>
+        <li><strong>increase one's social circle</strong> (<em>v phr</em>): mở rộng vòng tròn quan hệ xã hội</li>
+        <li><strong>disagree entirely</strong> (<em>v phr</em>): hoàn toàn không đồng ý</li>
+        <li><strong>firmly believe</strong> (<em>v phr</em>): tin tưởng chắc chắn</li>
+      </ul>
+    `;
+
+    const CONTEXT_PASSAGE_HTML = `
+      <h4>Contextual Passage Reference</h4>
+      <p class="tip-line">*Tip: Hover over highlighted terms for Vietnamese meanings, or switch to P2 Glossary.</p>
+      <p>Today, <span class="vocab-hover" data-meaning="các hình thức giao tiếp hiện đại"><strong>modern forms of communication</strong></span> such as email and <span class="vocab-hover" data-meaning="việc nhắn tin điện tử"><strong>electronic messaging</strong></span> have changed how we talk to friends. Through <span class="vocab-hover" data-meaning="các trang mạng xã hội"><strong>social websites</strong></span> and <span class="vocab-hover" data-meaning="nhắn tin tức thời"><strong>instant messaging</strong></span>, people can <span class="vocab-hover" data-meaning="giữ liên lạc"><strong>stay in contact</strong></span> and keep <span class="vocab-hover" data-meaning="sự liên lạc liên tục / thường xuyên"><strong>constant contact</strong></span> every day.</p>
+      <p>In the past, people <span class="vocab-hover" data-meaning="có cuộc sống bận rộn"><strong>led busy lives</strong></span>, so their friendships often <span class="vocab-hover" data-meaning="bị ảnh hưởng xấu / sa sút"><strong>suffered</strong></span>. <span class="vocab-hover" data-meaning="do đó / hậu quả là"><strong>As a consequence</strong></span>, they only met a few times a year. Now, friends talk online and share daily news. <span class="vocab-hover" data-meaning="kết quả là"><strong>As a result</strong></span>, relationships feel closer. In fact, many people meet <span class="vocab-hover" data-meaning="trực tiếp (gặp mặt)"><strong>in person</strong></span> more often because messaging makes it easy to <span class="vocab-hover" data-meaning="tổ chức tiệc"><strong>organise parties</strong></span> and <span class="vocab-hover" data-meaning="mở rộng vòng tròn quan hệ xã hội"><strong>increase their social circle</strong></span>. For these reasons, I <span class="vocab-hover" data-meaning="hoàn toàn không đồng ý"><strong>disagree entirely</strong></span> with the negative view and <span class="vocab-hover" data-meaning="tin tưởng chắc chắn"><strong>firmly believe</strong></span> that technology helps friendships.</p>
+    `;
+
+    const FULL_PROMPT_HTML = `
+      <h4>Essay Prompt — Lynx Writing Week 4</h4>
+      <p class="tip-line">*Tip: Check P2 for target vocabulary and P3 for Templates &amp; Suggested Ideas.</p>
+      <p><span class="vocab-hover" data-meaning="các hình thức giao tiếp hiện đại"><strong>Modern forms of communication</strong></span> such as email and messaging have reduced the amount of time people spend seeing their friends. This has had a negative effect on their social lives.</p>
+      <p><strong>To what extent do you agree or disagree?</strong> Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p>
+    `;
+
+    const MODEL_ESSAY_HTML = `
+      <h4>Model Essay</h4>
+      <p><strong>Intro:</strong> Electronic messaging and email have changed our social lives and the way we communicate with our friends. However, I completely disagree with the idea that these modern forms of communication reduce the time people spend together or damage their friendships. In many ways, they actually make our social lives better.</p>
+      <p><strong>Body 1:</strong> First, modern communication tools help people stay in constant contact with all their friends without even leaving their rooms. In the past, people communicated by letter or by phone, and they used to see each other only when they had free time. Because people led busy lives, they often had no communication with some friends for months, so their relationships suffered. Nowadays, using social websites and instant messaging, I can spend time chatting to friends from all over the world every day. As a result, our social relationships are much closer because we know how they are, what they are thinking, and what they are doing.</p>
+      <p><strong>Body 2:</strong> Second, it is difficult to argue that modern forms of communication have reduced the amount of time people spend seeing each other in person. In my experience, the amount people go out and meet each other has actually increased. This is because electronic messaging and email make it much easier to organise parties and group meetings quickly. Furthermore, young people especially are able to introduce their friends to each other online, and in this way, they can increase their social circle and build new friendships.</p>
+      <p><strong>Conclusion:</strong> In conclusion, I disagree entirely with the statement in the question. While some people worry about online contact, I firmly believe that modern communications have greatly improved people's social lives by helping them stay close and meet more easily.</p>
+    `;
+
+    /* ==================== 2. QUIZZES DATA ==================== */
+    const QUIZZES = {
+      vocab4: {
+        title: 'Vocab & Grammar Practice (4 Sets)',
+        tabs: [
+          { label: 'P1: Context Passage', html: CONTEXT_PASSAGE_HTML },
+          { label: 'P2: Glossary', html: GLOSSARY_HTML },
+          { label: 'P3: Essay Prompt', html: FULL_PROMPT_HTML }
+        ],
+        items: [
+          {
+            type: 'match',
+            badge: 'Level 1 • Remember',
+            step: 'Set 1: Match each phrase to its Vietnamese meaning.',
+            question: 'Drag or click to match the 5 key phrases:',
+            pairs: [
+              { left: 'electronic messaging', right: 'việc nhắn tin điện tử' },
+              { left: 'constant contact', right: 'sự liên lạc liên tục / thường xuyên' },
+              { left: 'lead busy lives', right: 'có cuộc sống bận rộn' },
+              { left: 'in person', right: 'trực tiếp (gặp mặt)' },
+              { left: "increase one's social circle", right: 'mở rộng vòng tròn quan hệ xã hội' }
+            ]
+          },
+          {
+            type: 'mcq-group',
+            badge: 'Level 2 • Understand',
+            step: 'Set 2: Multiple Choice — Choose the best phrase for each definition or context.',
+            question: 'Select the correct answer for all 5 items:',
+            items: [
+              {
+                prompt: '1. Which phrase means chatting online in real time without waiting?',
+                options: ['instant messaging', 'lead busy lives', 'in person'],
+                answer: 0
+              },
+              {
+                prompt: '2. Choose the phrase that describes a friendship becoming worse.',
+                options: ['relationships suffered', 'organise parties', 'stay in contact'],
+                answer: 0
+              },
+              {
+                prompt: '3. Which linker introduces the effect of talking every day?',
+                options: ['As a result', 'Disagree entirely', 'Electronic messaging'],
+                answer: 0
+              },
+              {
+                prompt: '4. Select the phrase that means meeting face to face.',
+                options: ['in person', 'on social websites', 'by letter'],
+                answer: 0
+              },
+              {
+                prompt: '5. Which verb phrase expresses a very strong opinion?',
+                options: ['firmly believe', 'lead busy lives', 'organise parties'],
+                answer: 0
+              }
+            ]
+          },
+          {
+            type: 'fill-group',
+            badge: 'Level 2–3 • Apply',
+            step: 'Set 3: Fill-in-the-Blank using the Word Bank.',
+            question: 'Type ONE exact word from the Word Bank into each blank:',
+            wordBox: 'MODERN | CONSEQUENCE | WEBSITES | PARTIES | ENTIRELY',
+            items: [
+              { sentence: '1. Today, people use _______ forms of communication such as email and texting.', answer: 'MODERN' },
+              { sentence: '2. Young people stay connected on social _______ every evening.', answer: 'WEBSITES' },
+              { sentence: '3. Group chats make it simple to plan weekend _______ with classmates.', answer: 'PARTIES' },
+              { sentence: '4. Because they had no time, they lost touch; as a _______, their friendships weakened.', answer: 'CONSEQUENCE' },
+              { sentence: '5. I disagree _______ with the claim that technology harms social lives.', answer: 'ENTIRELY' }
+            ]
+          },
+          {
+            type: 'open-group',
+            badge: 'Level 3 • Apply',
+            step: 'Set 4: Rewrite the Sentence Using Hints.',
+            question: 'Rewrite each sentence using the UPPERCASE hint word, then compare with samples:',
+            items: [
+              {
+                prompt: '1. Rewrite using CONSTANT: "We talk to our friends all the time using phones."',
+                sample: 'We are in constant contact with our friends using phones.'
+              },
+              {
+                prompt: '2. Rewrite using SUFFERED: "Because people were busy, their friendships got worse."',
+                sample: 'Because people led busy lives, their relationships suffered.'
+              },
+              {
+                prompt: '3. Rewrite using RESULT: "We chat daily, so we are closer now."',
+                sample: 'We chat daily; as a result, our relationships are much closer.'
+              },
+              {
+                prompt: '4. Rewrite using CIRCLE: "Young people meet more new friends online."',
+                sample: 'Young people are able to increase their social circle online.'
+              },
+              {
+                prompt: '5. Rewrite using FIRMLY: "I am completely sure that messaging helps friendships."',
+                sample: 'I firmly believe that messaging helps friendships.'
+              }
+            ]
+          }
+        ]
+      },
+
+      prompt5: {
+        title: 'Prompt Analysis & Brainstorming (5 Steps)',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          { label: 'P2: Glossary', html: GLOSSARY_HTML },
+          { label: 'P3: Model Essay', html: MODEL_ESSAY_HTML }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Claims',
+            step: 'Step 1: Count the main claims in the prompt.',
+            question: 'How many separate claims in the prompt must your essay address?',
+            options: [
+              'One claim only',
+              'Two claims: reduced meeting time AND negative effect on social lives',
+              'Three claims about email, phone calls, and letters'
+            ],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Structure',
+            step: 'Step 2: Match the question type to the right essay plan.',
+            question: 'Which paragraph plan directly answers a "To what extent do you agree or disagree?" prompt with a clear stance?',
+            options: [
+              'Describe the history of email in three body paragraphs',
+              '4 paragraphs: Introduction with stance, Body 1 (Reason 1), Body 2 (Reason 2), Conclusion',
+              'List all types of modern technology without giving an opinion'
+            ],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Thesis',
+            step: 'Step 3: Select the matching thesis stance.',
+            question: 'Which stance answers both claims directly and matches the model essay?',
+            options: [
+              'I agree that emails are expensive for young students.',
+              'I disagree entirely and believe modern communication has improved social lives.',
+              'Modern phones have both batteries and screens.'
+            ],
+            answer: 1
+          },
+          {
+            type: 'categorize',
+            badge: 'Level 2 • Categorize',
+            step: 'Step 4: Sort the brainstorming notes into the correct body paragraph.',
+            question: 'Drag or click each note into its matching Body Paragraph:',
+            categories: [
+              'Body Paragraph 1 (Constant Contact)',
+              'Body Paragraph 2 (Meeting Up)'
+            ],
+            chips: [
+              { text: 'Constant contact via instant messaging makes relationships closer', cat: 0 },
+              { text: 'Easier to organise parties and increase one\'s social circle', cat: 1 }
+            ]
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Brainstorming',
+            step: 'Step 5: Pick the best alternative way to brainstorm.',
+            question: 'What should you do after listing ideas in a T-chart (Agree vs. Disagree)?',
+            options: [
+              'Copy every single idea into your introduction',
+              'Cross out the weaker side and select the 2 strongest points from one side',
+              'Write fewer than 150 words'
+            ],
+            answer: 1
+          }
+        ]
+      },
+
+      intro: {
+        title: 'Section 1: Introduction Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Introduction Target Vocabulary</h4>
+              <ul class="glossary-list">
+                <li><strong>electronic messaging</strong> (<em>n phr</em>): việc nhắn tin điện tử</li>
+                <li><strong>modern forms of communication</strong> (<em>n phr</em>): các hình thức giao tiếp hiện đại</li>
+                <li><strong>disagree entirely</strong> (<em>v phr</em>): hoàn toàn không đồng ý</li>
+                <li><strong>social lives</strong> (<em>n phr</em>): đời sống xã hội</li>
+              </ul>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p><strong>TOPIC</strong> have changed <strong>AREA</strong> and the way we <strong>ACTION</strong>.</p>
+              <p>However, I <strong>OPINION</strong> that <strong>NEGATIVE CLAIM</strong>.</p>
+              <p>In many ways, <strong>POSITIVE CLAIM</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Topic &amp; Area:</b> Electronic messaging and email / our social lives</div>
+              <div class="glossary-item"><b>Action:</b> Communicate with friends</div>
+              <div class="glossary-item"><b>Opinion &amp; Claim:</b> Disagree entirely / improve social lives</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Structure',
+            step: 'Step 1: Identify the two things an Introduction must contain.',
+            question: 'Which combination belongs in the Introduction?',
+            options: [
+              'A long personal story and a conclusion',
+              'A paraphrase of the topic and a clear statement of your opinion',
+              'A list of email providers and prices'
+            ],
+            answer: 1
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 2: Pick the best contrast linker to introduce your opinion.',
+            question: 'Choose the word that connects the topic sentence to your disagreement: "Electronic messaging has changed our social lives. _______, I disagree that it makes them worse."',
+            options: ['However', 'For example', 'Because'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 3: Check the correct tense in the opening sentence.',
+            question: 'Select the grammatically accurate sentence:',
+            options: [
+              'Electronic messaging and email have changed our social lives.',
+              'Electronic messaging and email has change our social lives.',
+              'Electronic messaging and email changing our social lives.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Lexical Resource',
+            step: 'Step 4: Choose a strong opinion phrase.',
+            question: 'Select the academic phrase showing 100% disagreement:',
+            options: [
+              'I completely disagree with the idea that',
+              'I am not sure if',
+              'Maybe I think that'
+            ],
+            answer: 0
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 • Reorder',
+            step: 'Step 5: Order the sentences to build a complete Introduction.',
+            question: 'Arrange the sentences in the correct order:',
+            correctOrder: [
+              'Electronic messaging and email have changed our social lives and the way we communicate with our friends.',
+              'However, I completely disagree with the idea that these modern forms of communication damage friendships.',
+              'In many ways, they actually make our social lives better.'
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Writing Practice',
+            question: 'Write your own 2–3 sentence Introduction using P2 vocabulary and the P3 template.',
+            sampleAnswer: 'Electronic messaging and email have changed our social lives and the way we communicate with our friends. However, I completely disagree with the idea that these modern forms of communication reduce the time people spend together or damage their friendships. In many ways, they actually make our social lives better.'
+          }
+        ]
+      },
+
+      body1: {
+        title: 'Section 2: Body Paragraph 1 Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 1 Target Vocabulary</h4>
+              <ul class="glossary-list">
+                <li><strong>constant contact</strong> (<em>n phr</em>): sự liên lạc liên tục / thường xuyên</li>
+                <li><strong>instant messaging</strong> (<em>n phr</em>): nhắn tin tức thời</li>
+                <li><strong>lead busy lives</strong> (<em>v phr</em>): có cuộc sống bận rộn</li>
+                <li><strong>suffer</strong> (<em>v</em>): bị ảnh hưởng xấu / sa sút</li>
+                <li><strong>as a result</strong> (<em>phrase</em>): kết quả là</li>
+              </ul>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>First, <strong>TOOLS</strong> help people stay in <strong>CONTACT</strong> with their friends.</p>
+              <p>In the past, people <strong>PAST ACTION</strong>, so <strong>NEGATIVE RESULT</strong>.</p>
+              <p>Nowadays, using <strong>MODERN TOOLS</strong>, people <strong>PRESENT ACTION</strong>.</p>
+              <p>As a result, <strong>EFFECT</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Modern Tools:</b> Instant messaging / social websites</div>
+              <div class="glossary-item"><b>Past vs. Now:</b> Letters or phone, led busy lives, relationships suffered → chat every day, closer relationships</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Topic Sentence',
+            step: 'Step 1: Select the right topic sentence for Body Paragraph 1.',
+            question: 'Which sentence clearly states the main reason?',
+            options: [
+              'First, modern communication tools help people stay in constant contact with all their friends.',
+              'In conclusion, I do not like writing letters.',
+              'Phones have many colourful apps.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 2: Check past simple accuracy when comparing with the past.',
+            question: 'Select the correct past simple verb pair: "Because people _______ busy lives, their relationships _______."',
+            options: ['led / suffered', 'lead / suffer', 'leading / suffering'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Cohesion',
+            step: 'Step 3: Select the linker showing a result.',
+            question: 'Complete the sentence: "We chat online every day. _______, our social relationships are much closer."',
+            options: ['As a result', 'Although', 'On the other hand'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Example',
+            step: 'Step 4: Choose the right example to support your idea.',
+            question: 'Which sentence gives a relevant personal example?',
+            options: [
+              'For example, I spend an hour chatting to friends from all over the world every day on my computer.',
+              'For example, computers cost a lot of money in shops.',
+              'For example, I bought a new desk yesterday.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 3 • Syntax',
+            step: 'Step 5: Complete the sentence using a noun clause.',
+            question: 'Select the grammatically correct ending: "I know _______."',
+            options: [
+              'how they are, what they are thinking, and what they are doing',
+              'how are they and what are they thinking',
+              'that how they are thinking'
+            ],
+            answer: 0
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Writing Practice',
+            question: 'Write a 4–5 sentence Body Paragraph 1 comparing past communication with modern instant messaging using P2 vocabulary and the P3 template.',
+            sampleAnswer: 'First, modern communication tools help people stay in constant contact with all their friends without even leaving their rooms. In the past, people communicated by letter or by phone, and they used to see each other only when they had free time. Because people led busy lives, they often had no communication with some friends for months, so their relationships suffered. Nowadays, using social websites and instant messaging, I can spend time chatting to friends from all over the world every day. As a result, our social relationships are much closer because we know how they are, what they are thinking, and what they are doing.'
+          }
+        ]
+      },
+
+      body2: {
+        title: 'Section 3: Body Paragraph 2 Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Body 2 Target Vocabulary</h4>
+              <ul class="glossary-list">
+                <li><strong>in person</strong> (<em>adv phr</em>): trực tiếp (gặp mặt)</li>
+                <li><strong>organise parties</strong> (<em>v phr</em>): tổ chức tiệc</li>
+                <li><strong>increase one's social circle</strong> (<em>v phr</em>): mở rộng vòng tròn quan hệ xã hội</li>
+                <li><strong>furthermore</strong> (<em>adv</em>): hơn nữa / thêm vào đó</li>
+                <li><strong>electronic messaging</strong> (<em>n phr</em>): việc nhắn tin điện tử</li>
+              </ul>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>Second, it is difficult to argue that <strong>CLAIM 1</strong>.</p>
+              <p>In my experience, <strong>COUNTER-FACT</strong>.</p>
+              <p>This is because <strong>REASON</strong>.</p>
+              <p>Furthermore, <strong>EXTRA BENEFIT</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Claim 1 &amp; Counter-Fact:</b> Reduced time seeing friends → go out more</div>
+              <div class="glossary-item"><b>Reason &amp; Extra Benefit:</b> Easier to organise parties / introduce friends online → increase social circle</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Topic Sentence',
+            step: 'Step 1: Identify the sentence that directly rejects Claim 1.',
+            question: 'Which sentence opens Body Paragraph 2?',
+            options: [
+              'Second, it is difficult to argue that modern forms of communication have reduced the amount of time people spend seeing each other in person.',
+              'First, I used to write letters to my cousins.',
+              'Emails are sent using electricity.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 2: Check the present perfect tense for a trend continuing to now.',
+            question: 'Select the correct verb form: "In my experience, the amount people go out and meet each other _______."',
+            options: ['has actually increased', 'have actually increase', 'are actually increasing'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Cohesion',
+            step: 'Step 3: Pick the best reason connector.',
+            question: 'Complete the sentence: "_______ electronic messaging makes it easier to organise parties."',
+            options: ['This is because', 'In contrast', 'To sum up'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Cohesion',
+            step: 'Step 4: Choose an additive linker to introduce the second benefit.',
+            question: 'Complete the sentence: "_______, young people can introduce their friends to each other online."',
+            options: ['Furthermore', 'However', 'Although'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 3 • Collocation',
+            step: 'Step 5: Pick the grammatically accurate collocation.',
+            question: 'Select the correct phrase: "In this way, they can _______."',
+            options: ['increase their social circle', 'grow their social square', 'make big their friend line'],
+            answer: 0
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Writing Practice',
+            question: 'Write a 4–5 sentence Body Paragraph 2 explaining why messaging helps friends meet in person and expand their social circle.',
+            sampleAnswer: 'Second, it is difficult to argue that modern forms of communication have reduced the amount of time people spend seeing each other in person. In my experience, the amount people go out and meet each other has actually increased. This is because electronic messaging and email make it much easier to organise parties and group meetings quickly. Furthermore, young people especially are able to introduce their friends to each other online, and in this way, they can increase their social circle and build new friendships.'
+          }
+        ]
+      },
+
+      conclusion: {
+        title: 'Section 4: Conclusion Practice',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          {
+            label: 'P2: Vocab',
+            html: `
+              <h4>Conclusion Target Vocabulary</h4>
+              <ul class="glossary-list">
+                <li><strong>in conclusion</strong> (<em>phrase</em>): kết luận lại</li>
+                <li><strong>disagree entirely</strong> (<em>v phr</em>): hoàn toàn không đồng ý</li>
+                <li><strong>firmly believe</strong> (<em>v phr</em>): tin tưởng chắc chắn</li>
+                <li><strong>improved</strong> (<em>v</em>): cải thiện</li>
+                <li><strong>social lives</strong> (<em>n phr</em>): đời sống xã hội</li>
+              </ul>
+            `
+          },
+          {
+            label: 'P3: Template & Ideas',
+            html: `
+              <h4>Copiable Template</h4>
+              <p>In conclusion, I <strong>OPINION</strong> with the statement in the question.</p>
+              <p>While <strong>OPPOSING VIEW</strong>, I <strong>STRONG OPINION</strong> that <strong>SUMMARY</strong>.</p>
+              <h4>Suggested Ideas</h4>
+              <div class="glossary-item"><b>Opinion:</b> Disagree entirely</div>
+              <div class="glossary-item"><b>Concession &amp; Summary:</b> Some worry about online contact → firmly believe modern communications improved social lives</div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Rules',
+            step: 'Step 1: Select the rule for a strong Conclusion.',
+            question: 'What should you avoid in the Conclusion?',
+            options: [
+              'Adding completely new arguments or examples',
+              'Restating your main opinion',
+              'Using a closing signal like "In conclusion,"'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 1 • Cohesion',
+            step: 'Step 2: Pick the formal closing phrase.',
+            question: 'Choose the best opening phrase for the Conclusion:',
+            options: ['In conclusion,', 'To put it in a nutshell,', 'Bye for now,'],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Grammar',
+            step: 'Step 3: Check the concession clause using "While".',
+            question: 'Select the grammatically correct sentence:',
+            options: [
+              'While some people worry about online contact, I firmly believe that modern communications have improved social lives.',
+              'While some people worry about online contact, but I firmly believe it is good.',
+              'While some people worrying, I believe it is good.'
+            ],
+            answer: 0
+          },
+          {
+            type: 'mcq',
+            badge: 'Level 2 • Collocation',
+            step: 'Step 4: Match the adverb with the opinion verb.',
+            question: 'Choose the correct collocation: "I _______ with the statement in the question."',
+            options: ['disagree entirely', 'disagree happy', 'disagree fast'],
+            answer: 0
+          },
+          {
+            type: 'reorder',
+            badge: 'Level 3 • Reorder',
+            step: 'Step 5: Assemble the complete Conclusion.',
+            question: 'Put the sentences in the right order:',
+            correctOrder: [
+              'In conclusion, I disagree entirely with the statement in the question.',
+              "While some people worry about online contact, I firmly believe that modern communications have greatly improved people's social lives."
+            ]
+          },
+          {
+            type: 'open',
+            badge: 'Level 4 • Production',
+            step: 'Step 6: Open-Ended Writing Practice',
+            question: 'Write a 2-sentence Conclusion using P2 vocabulary and the P3 template.',
+            sampleAnswer: "In conclusion, I disagree entirely with the statement in the question. While some people worry about online contact, I firmly believe that modern communications have greatly improved people's social lives by helping them stay close and meet more easily."
+          }
+        ]
+      },
+      consolidation: {
+        title: 'Extra Consolidation Practice (3 Sets)',
+        tabs: [
+          { label: 'P1: Prompt', html: FULL_PROMPT_HTML },
+          { label: 'P2: Glossary', html: GLOSSARY_HTML },
+          { label: 'P3: Model Essay', html: MODEL_ESSAY_HTML }
+        ],
+        items: [
+          {
+            type: 'fill-group',
+            badge: 'Level 2–3 • Introduction Set',
+            step: 'Set 1: Complete each sentence using ONE word from the box.',
+            question: 'Type ONE exact word from the Word Box into each blank:',
+            wordBox: 'MESSAGING | DISAGREE | CHANGED | SOCIAL | BETTER',
+            items: [
+              { sentence: '1. Electronic _______ and email are common modern tools.', answer: 'MESSAGING' },
+              { sentence: '2. These tools have _______ the way we talk to friends.', answer: 'CHANGED' },
+              { sentence: '3. I completely _______ with the negative statement in the prompt.', answer: 'DISAGREE' },
+              { sentence: '4. Modern communication has improved our _______ lives.', answer: 'SOCIAL' },
+              { sentence: '5. In many ways, friendships today are _______ than before.', answer: 'BETTER' }
+            ]
+          },
+          {
+            type: 'fill-group',
+            badge: 'Level 3 • Body Paragraphs Set',
+            step: 'Set 2: Complete the second sentence using 2–5 words with the UPPERCASE HINT word.',
+            question: 'Fill in each gap using 2–5 words including the hint word:',
+            items: [
+              { sentence: '1. We talk to our friends all the time using apps. (CONSTANT) → We are _______ our friends using apps.', answer: 'IN CONSTANT CONTACT WITH' },
+              { sentence: '2. Because people did not have free time, their friendships got worse. (LIVES) → Because people _______, their friendships suffered.', answer: 'LED BUSY LIVES' },
+              { sentence: '3. We chat online every day, so we are closer now. (RESULT) → We chat online every day; _______ relationships are closer.', answer: 'AS A RESULT, OUR' },
+              { sentence: '4. It is simpler to plan group events using email. (ORGANISE) → Email makes it _______ parties.', answer: 'EASIER TO ORGANISE' },
+              { sentence: '5. Young people can meet more new friends online. (CIRCLE) → Young people can _______ online.', answer: 'INCREASE THEIR SOCIAL CIRCLE' }
+            ]
+          },
+          {
+            type: 'fill-group',
+            badge: 'Level 3 • Conclusion Set',
+            step: 'Set 3: Complete the second sentence using 2–5 words with the UPPERCASE HINT word.',
+            question: 'Fill in each gap using 2–5 words including the hint word:',
+            items: [
+              { sentence: '1. To finish, I do not agree at all with the prompt. (ENTIRELY) → In conclusion, _______ with the statement.', answer: 'I DISAGREE ENTIRELY' },
+              { sentence: '2. I am completely sure that technology helps friendships. (BELIEVE) → I _______ modern communication helps friendships.', answer: 'FIRMLY BELIEVE THAT' },
+              { sentence: '3. Even though some people worry, I still think messaging is good. (WHILE) → _______, I think messaging is good.', answer: 'WHILE SOME PEOPLE WORRY' },
+              { sentence: "4. Modern tools have made our friendships much stronger. (IMPROVED) → Modern communications _______ people's social lives.", answer: 'HAVE GREATLY IMPROVED' },
+              { sentence: '5. Friends can stay close and see each other easily. (PERSON) → Friends can stay close and meet _______ easily.', answer: 'IN PERSON MORE' }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* ==================== 3. QUIZ ENGINE ==================== */
+    const quizStates = {};
+    let hoverVocabEnabled = true;
+
+    function toggleVocabHover() {
+      hoverVocabEnabled = !hoverVocabEnabled;
+      document.body.classList.toggle('hover-off', !hoverVocabEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', hoverVocabEnabled);
+        btn.textContent = hoverVocabEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        const data = QUIZZES[qid];
+        if (!data) return;
+        quizStates[qid] = {
+          qIndex: 0,
+          tabIndex: 0,
+          score: 0,
+          checked: new Array(data.items.length).fill(false)
+        };
+        renderQuiz(section, qid, data);
+      });
+    }
+
+    function renderQuiz(section, qid, data) {
+      const state = quizStates[qid];
+      const item = data.items[state.qIndex];
+      const total = data.items.length;
+
+      let contentWrap = section.querySelector('.quiz-content');
+      if (!contentWrap) {
+        contentWrap = document.createElement('div');
+        contentWrap.className = 'quiz-content';
+        section.appendChild(contentWrap);
+      }
+
+      contentWrap.innerHTML = `
+        <div class="qz-topbar">
+          <div class="qz-topbar-left">
+            <span class="qz-badge">${state.qIndex + 1}/${total}</span>
+            <span class="qz-type-badge">${item.badge}</span>
+          </div>
+
+          <div class="qz-title-nav">
+            <button class="qz-nav-arrow" onclick="stepQuiz('${qid}', -1)" ${state.qIndex === 0 ? 'disabled' : ''} title="Previous question">⬅️</button>
+            <div class="qz-title-pill">${data.title}</div>
+            <button class="qz-nav-arrow" onclick="stepQuiz('${qid}', 1)" ${state.qIndex === total - 1 ? 'disabled' : ''} title="Next question">➡️</button>
+          </div>
+
+          <div class="qz-topbar-right">
+            <button class="hover-toggle-btn ${hoverVocabEnabled ? 'is-on' : ''}" data-role="hover-toggle" onclick="toggleVocabHover()">${hoverVocabEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF'}</button>
+            <div class="qz-score-pill">Score: ${state.score}/${total}</div>
+          </div>
+        </div>
+
+        <div class="qz-main">
+          <div class="qz-left-pane">
+            <div class="qz-tabs">
+              ${data.tabs.map((t, idx) => `
+                <button class="qz-tab ${idx === state.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>
+              `).join('')}
+            </div>
+            <div class="qz-pane-body" id="pane-body-${qid}">
+              ${data.tabs[state.tabIndex].html}
+            </div>
+          </div>
+
+          <div class="qz-right-pane">
+            <div class="qz-question-box">
+              <div class="qz-q-counter">Step ${state.qIndex + 1} of ${total}</div>
+              <div class="qz-q-step">${item.step}</div>
+              <div class="qz-q-text">${item.question}</div>
+            </div>
+
+            <div class="qz-answer-area" id="ans-area-${qid}">
+              ${renderQuestionBody(qid, state.qIndex, item)}
+              <div class="qz-feedback" id="fb-${qid}"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qz-bottombar">
+          <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+          <button class="qz-btn-action secondary" onclick="resetCurrentQuestion('${qid}')">↺ Reset Step</button>
+        </div>
+      `;
+
+      bindQuestionEvents(qid, state.qIndex, item);
+    }
+
+    function renderQuestionBody(qid, idx, item) {
+      if (item.type === 'mcq' || item.type === 'tf') {
+        return `
+          <div class="qz-options-stack">
+            ${item.options.map((opt, i) => `
+              <button class="qz-opt-btn tone-${i % 4}" data-opt="${i}"><span class="opt-num">${i + 1}</span><span>${opt}</span></button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (item.type === 'match') {
+        const shuffled = [...item.pairs.map((p) => p.right)].sort(() => 0.5 - Math.random());
+        return `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:8px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `
+              <button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onMatchDragStart(event, '${qid}', ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkMatch('${qid}')">Check Matches</button>
+        `;
+      }
+
+      if (item.type === 'categorize') {
+        const shuffled = item.chips.map((c, i) => ({ ...c, origIdx: i })).sort(() => 0.5 - Math.random());
+        return `
+          <div class="cat-zones">
+            ${item.categories.map((cat, cIdx) => `
+              <div class="cat-zone" data-cat-zone="${cIdx}" onclick="assignCatZone('${qid}', ${cIdx})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onCatDrop(event, '${qid}', ${cIdx}, this)">
+                <div class="cat-zone-title">${cat}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="cat-bank-${qid}">
+            ${shuffled.map((c, i) => `
+              <button class="word-chip" draggable="true" data-cat-chip="${c.origIdx}" data-val="${c.text.replace(/"/g, '&quot;')}" ondragstart="onCatDragStart(event, '${qid}', ${c.origIdx})" onclick="selectCatChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${c.text}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkCategorize('${qid}')">Check Categories</button>
+        `;
+      }
+
+      if (item.type === 'reorder') {
+        const shuffled = [...item.correctOrder].sort(() => 0.5 - Math.random());
+        return `
+          <div class="chip-bank" id="order-target-${qid}" style="min-height:76px; border:2px dashed #9c9285; background:#ffffff;" ondragover="onOrderDragOver(event, this)" ondragleave="onOrderDragLeave(this)" ondrop="onOrderDrop(event, '${qid}', this)">
+            <span style="color:#6b655e; font-size:17px;">Drag or click sentence segments below in order:</span>
+          </div>
+          <div class="chip-bank" id="order-bank-${qid}">
+            ${shuffled.map((txt, i) => `
+              <button class="word-chip" draggable="true" data-bank-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onOrderBankDragStart(event, '${qid}', ${i})" onclick="pickOrderChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkReorder('${qid}')">Check Order</button>
+        `;
+      }
+
+      if (item.type === 'open') {
+        return `
+          <textarea class="open-textarea" id="open-${qid}" maxlength="1000" placeholder="Write your response here (max 1000 characters)..." oninput="updateCharCounter('${qid}')"></textarea>
+          <div class="char-counter" id="cc-${qid}">0 / 1000</div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="showQuizAnswer('${qid}')">Compare with Sample</button>
+        `;
+      }
+
+      if (item.type === 'mcq-group') {
+        return `
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => `
+              <div class="group-q-card" data-group-sub="${sIdx}">
+                <div class="group-q-title">${sub.prompt}</div>
+                <div class="group-opt-row">
+                  ${sub.options.map((opt, oIdx) => `
+                    <button class="group-opt-btn" data-g-sub="${sIdx}" data-g-opt="${oIdx}"><span class="opt-num">${oIdx + 1}</span><span>${opt}</span></button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (item.type === 'fill-group') {
+        return `
+          ${item.wordBox ? `<div class="word-box-banner">Word Box: ${item.wordBox}</div>` : ''}
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => {
+              const w = Math.max(170, sub.answer.length * 14 + 34);
+              const sentHtml = sub.sentence.replace(/_{3,}/, `<input type="text" class="inline-blank-input" id="gfill-${qid}-${sIdx}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkFillGroup('${qid}')" />`);
+              return `<div class="group-q-card"><div class="group-q-title">${sentHtml}</div></div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkFillGroup('${qid}')">Check All Answers</button>
+        `;
+      }
+
+      if (item.type === 'open-group') {
+        return `
+          <div class="group-stack">
+            ${item.items.map((sub, sIdx) => `
+              <div class="group-q-card">
+                <div class="group-q-title">${sub.prompt}</div>
+                <textarea class="group-textarea" maxlength="1000" placeholder="Write your academic rewrite..."></textarea>
+                <div class="group-sample-box" id="gsample-${qid}-${sIdx}">Sample: ${sub.sample}</div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="revealOpenGroup('${qid}')">Compare All with Samples</button>
+        `;
+      }
+
+      return '';
+    }
+
+    let activeChipEl = null;
+    let activeCatChipEl = null;
+    let draggingOrderChip = null;
+
+    function bindQuestionEvents(qid, idx, item) {
+      activeChipEl = null;
+      activeCatChipEl = null;
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+
+      if (item.type === 'mcq' || item.type === 'tf') {
+        area.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.opt);
+            area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === item.answer) {
+              btn.classList.add('is-correct');
+              markCorrect(qid, idx, 'Correct!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Incorrect. Correct answer: ${item.options[item.answer]}`);
+            }
+          });
+        });
+      }
+
+      if (item.type === 'mcq-group') {
+        const solved = new Array(item.items.length).fill(false);
+        area.querySelectorAll('.group-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sIdx = Number(btn.dataset.gSub);
+            const oIdx = Number(btn.dataset.gOpt);
+            const sub = item.items[sIdx];
+            area.querySelectorAll(`[data-g-sub="${sIdx}"]`).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (oIdx === sub.answer) {
+              btn.classList.add('is-correct');
+              solved[sIdx] = true;
+              if (solved.every(Boolean)) markCorrect(qid, idx, 'All 5 multiple-choice items solved!');
+            } else {
+              btn.classList.add('is-wrong');
+              area.querySelector(`[data-g-sub="${sIdx}"][data-g-opt="${sub.answer}"]`).classList.add('is-correct');
+              showFeedback(qid, false, `Item ${sIdx + 1}: Expected "${sub.options[sub.answer]}"`);
+            }
+          });
+        });
+      }
+    }
+
+    function updateCharCounter(qid) {
+      const ta = document.getElementById(`open-${qid}`);
+      const cc = document.getElementById(`cc-${qid}`);
+      if (!ta || !cc) return;
+      const len = ta.value.length;
+      cc.textContent = `${len} / 1000`;
+      cc.classList.toggle('warn', len >= 800);
+    }
+
+    function revealOpenGroup(qid) {
+      const item = QUIZZES[qid].items[quizStates[qid].qIndex];
+      item.items.forEach((_, sIdx) => {
+        const box = document.getElementById(`gsample-${qid}-${sIdx}`);
+        if (box) box.classList.add('show');
+      });
+      markCorrect(qid, quizStates[qid].qIndex, 'Sample rewrites revealed. Compare your grammar and target collocations.');
+    }
+
+    function checkFillGroup(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      let allOk = true;
+      item.items.forEach((sub, sIdx) => {
+        const inp = document.getElementById(`gfill-${qid}-${sIdx}`);
+        if (!inp) return;
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (inp.value.trim().toLowerCase() === sub.answer.toLowerCase()) {
+          inp.classList.add('is-correct');
+        } else {
+          inp.classList.add('is-wrong');
+          allOk = false;
+        }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All blanks are correct!');
+      else showFeedback(qid, false, 'Some blanks need correction. Check spelling or click Show answers.');
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onMatchDragStart(e, qid, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'match', qid, chipIdx }));
+    }
+
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+
+    function onSlotDrop(e, qid, slotIdx, slotEl) {
+      e.preventDefault();
+      slotEl.classList.remove('drag-over');
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind !== 'match' || p.qid !== qid) return;
+        const chipEl = document.querySelector(`#bank-${qid} .word-chip[data-chip-idx="${p.chipIdx}"]`);
+        if (!chipEl) return;
+        placeMatchChip(qid, slotEl, chipEl);
+      } catch (_) {}
+    }
+
+    function placeMatchChip(qid, slotEl, chipEl) {
+      if (slotEl.dataset.chipIdx !== undefined) {
+        const prev = document.querySelector(`#bank-${qid} .word-chip[data-chip-idx="${slotEl.dataset.chipIdx}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      slotEl.textContent = chipEl.dataset.val;
+      slotEl.dataset.val = chipEl.dataset.val;
+      slotEl.dataset.chipIdx = chipEl.dataset.chipIdx;
+      slotEl.classList.add('filled');
+      slotEl.classList.remove('is-correct', 'is-wrong');
+      chipEl.classList.remove('active-chip');
+      chipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function assignSlot(qid, slotIdx) {
+      const slotEl = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!slotEl) return;
+      if (!activeChipEl && slotEl.classList.contains('filled')) {
+        const prev = document.querySelector(`#bank-${qid} .word-chip[data-chip-idx="${slotEl.dataset.chipIdx}"]`);
+        if (prev) prev.classList.remove('used');
+        slotEl.textContent = 'Drag or click chip';
+        delete slotEl.dataset.val;
+        delete slotEl.dataset.chipIdx;
+        slotEl.classList.remove('filled', 'is-correct', 'is-wrong');
+        return;
+      }
+      if (activeChipEl) placeMatchChip(qid, slotEl, activeChipEl);
+    }
+
+    function checkMatch(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const slots = document.querySelectorAll(`#ans-area-${qid} [data-slot]`);
+      let allOk = true;
+      slots.forEach((slot, i) => {
+        slot.classList.remove('is-correct', 'is-wrong');
+        if (slot.dataset.val === item.pairs[i].right) slot.classList.add('is-correct');
+        else { slot.classList.add('is-wrong'); allOk = false; }
+      });
+      if (allOk) markCorrect(qid, state.qIndex, 'All matches are correct!');
+      else showFeedback(qid, false, 'Some matches are incorrect. Click a filled slot to return it.');
+    }
+
+    function selectCatChip(qid, el) {
+      document.querySelectorAll(`#cat-bank-${qid} .word-chip`).forEach((c) => c.classList.remove('active-chip'));
+      activeCatChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onCatDragStart(e, qid, origIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'cat', qid, origIdx }));
+    }
+
+    function onCatDrop(e, qid, zoneIdx, zoneEl) {
+      e.preventDefault();
+      zoneEl.classList.remove('drag-over');
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind !== 'cat' || p.qid !== qid) return;
+        const chipEl = document.querySelector(`#cat-bank-${qid} .word-chip[data-cat-chip="${p.origIdx}"]`);
+        if (chipEl) placeCatChip(qid, zoneEl, chipEl);
+      } catch (_) {}
+    }
+
+    function assignCatZone(qid, zoneIdx) {
+      if (!activeCatChipEl) return;
+      const zoneEl = document.querySelector(`#ans-area-${qid} [data-cat-zone="${zoneIdx}"]`);
+      if (zoneEl) placeCatChip(qid, zoneEl, activeCatChipEl);
+    }
+
+    function placeCatChip(qid, zoneEl, chipEl) {
+      const clone = chipEl.cloneNode(true);
+      clone.classList.remove('active-chip');
+      clone.onclick = () => {
+        chipEl.classList.remove('used');
+        clone.remove();
+      };
+      zoneEl.appendChild(clone);
+      chipEl.classList.remove('active-chip');
+      chipEl.classList.add('used');
+      activeCatChipEl = null;
+    }
+
+    function checkCategorize(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const zones = document.querySelectorAll(`#ans-area-${qid} [data-cat-zone]`);
+      let placed = 0;
+      let allOk = true;
+      zones.forEach((zone, zIdx) => {
+        zone.querySelectorAll('.word-chip').forEach((chip) => {
+          placed++;
+          const origIdx = Number(chip.dataset.catChip);
+          if (item.chips[origIdx].cat === zIdx) {
+            chip.style.background = '#dcfce7';
+            chip.style.borderColor = '#16a34a';
+          } else {
+            chip.style.background = '#fee2e2';
+            chip.style.borderColor = '#dc2626';
+            allOk = false;
+          }
+        });
+      });
+      if (placed === item.chips.length && allOk) markCorrect(qid, state.qIndex, 'All brainstorming notes sorted accurately!');
+      else showFeedback(qid, false, 'Place every note into the matching Body Paragraph bucket.');
+    }
+
+    function onOrderBankDragStart(e, qid, bankIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'order-bank', qid, bankIdx }));
+    }
+
+    function onOrderDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onOrderDragLeave(el) { el.classList.remove('drag-over'); }
+
+    function onOrderDrop(e, qid, targetEl) {
+      e.preventDefault();
+      targetEl.classList.remove('drag-over');
+      if (draggingOrderChip && draggingOrderChip.parentNode === targetEl) {
+        targetEl.appendChild(draggingOrderChip);
+        draggingOrderChip = null;
+        return;
+      }
+      try {
+        const p = JSON.parse(e.dataTransfer.getData('text/plain'));
+        if (p.kind !== 'order-bank' || p.qid !== qid) return;
+        const chipEl = document.querySelector(`#order-bank-${qid} .word-chip[data-bank-idx="${p.bankIdx}"]`);
+        if (chipEl) pickOrderChip(qid, chipEl);
+      } catch (_) {}
+    }
+
+    function pickOrderChip(qid, chipEl) {
+      const target = document.getElementById(`order-target-${qid}`);
+      if (!target) return;
+      if (target.querySelector('span')) target.innerHTML = '';
+      const clone = chipEl.cloneNode(true);
+      clone.draggable = true;
+      clone.ondragstart = () => { draggingOrderChip = clone; };
+      clone.onclick = () => {
+        chipEl.classList.remove('used');
+        clone.remove();
+        if (!target.querySelector('.word-chip')) {
+          target.innerHTML = '<span style="color:#6b655e; font-size:17px;">Drag or click sentence segments below in order:</span>';
+        }
+      };
+      target.appendChild(clone);
+      chipEl.classList.add('used');
+    }
+
+    function checkReorder(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const chosen = Array.from(document.querySelectorAll(`#order-target-${qid} .word-chip`)).map((c) => c.dataset.val);
+      if (chosen.length !== item.correctOrder.length) {
+        showFeedback(qid, false, 'Place all segments into the target box before checking.');
+        return;
+      }
+      const ok = chosen.every((val, i) => val === item.correctOrder[i]);
+      if (ok) markCorrect(qid, state.qIndex, 'Correct sequence!');
+      else showFeedback(qid, false, 'Order is not quite right. Click segments to return or drag to reorder.');
+    }
+
+    function markCorrect(qid, idx, msg) {
+      const state = quizStates[qid];
+      if (!state.checked[idx]) {
+        state.checked[idx] = true;
+        state.score++;
+        const pill = document.querySelector(`[data-quiz-id="${qid}"] .qz-score-pill`);
+        if (pill) pill.textContent = `Score: ${state.score}/${QUIZZES[qid].items.length}`;
+      }
+      showFeedback(qid, true, msg);
+    }
+
+    function showFeedback(qid, ok, msg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      if (!fb) return;
+      fb.className = `qz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.textContent = msg;
+    }
+
+    function stepQuiz(qid, delta) {
+      const state = quizStates[qid];
+      const data = QUIZZES[qid];
+      const next = state.qIndex + delta;
+      if (next < 0 || next >= data.items.length) return;
+      state.qIndex = next;
+      const section = document.querySelector(`[data-quiz-id="${qid}"]`);
+      renderQuiz(section, qid, data);
+    }
+
+    function switchQuizTab(qid, tabIdx) {
+      const state = quizStates[qid];
+      const data = QUIZZES[qid];
+      state.tabIndex = tabIdx;
+      const body = document.getElementById(`pane-body-${qid}`);
+      if (body) body.innerHTML = data.tabs[tabIdx].html;
+      const section = document.querySelector(`[data-quiz-id="${qid}"]`);
+      section.querySelectorAll('.qz-tab').forEach((btn, i) => btn.classList.toggle('active', i === tabIdx));
+    }
+
+    function showQuizAnswer(qid) {
+      const state = quizStates[qid];
+      const item = QUIZZES[qid].items[state.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (!area) return;
+
+      if (item.type === 'mcq' || item.type === 'tf') {
+        area.querySelectorAll('[data-opt]').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+        area.querySelector(`[data-opt="${item.answer}"]`).classList.add('is-correct');
+        showFeedback(qid, true, `Answer: ${item.options[item.answer]}`);
+      } else if (item.type === 'mcq-group') {
+        item.items.forEach((sub, sIdx) => {
+          area.querySelectorAll(`[data-g-sub="${sIdx}"]`).forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+          area.querySelector(`[data-g-sub="${sIdx}"][data-g-opt="${sub.answer}"]`).classList.add('is-correct');
+        });
+        showFeedback(qid, true, 'All correct answers highlighted.');
+      } else if (item.type === 'fill-group') {
+        item.items.forEach((sub, sIdx) => {
+          const inp = document.getElementById(`gfill-${qid}-${sIdx}`);
+          if (inp) {
+            inp.value = sub.answer;
+            inp.classList.remove('is-wrong');
+            inp.classList.add('is-correct');
+          }
+        });
+        showFeedback(qid, true, 'All answers filled in.');
+      } else if (item.type === 'open-group') {
+        revealOpenGroup(qid);
+      } else if (item.type === 'match') {
+        const slots = area.querySelectorAll('[data-slot]');
+        slots.forEach((s, i) => {
+          s.textContent = item.pairs[i].right;
+          s.dataset.val = item.pairs[i].right;
+          s.classList.add('filled', 'is-correct');
+          s.classList.remove('is-wrong');
+        });
+        showFeedback(qid, true, 'Correct matches shown.');
+      } else if (item.type === 'categorize') {
+        showFeedback(qid, true, item.chips.map((c) => `${c.text} → ${item.categories[c.cat]}`).join(' | '));
+      } else if (item.type === 'reorder') {
+        showFeedback(qid, true, item.correctOrder.join(' '));
+      } else if (item.type === 'open') {
+        showFeedback(qid, true, `Sample Response: ${item.sampleAnswer}`);
+      }
+    }
+
+    function resetCurrentQuestion(qid) {
+      const state = quizStates[qid];
+      const data = QUIZZES[qid];
+      const section = document.querySelector(`[data-quiz-id="${qid}"]`);
+      renderQuiz(section, qid, data);
+    }
+
+    /* ==================== 4. DECK NAVIGATION & SCALING ==================== */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function fitStage() {
+      const vp = document.getElementById('deckViewport');
+      const stage = document.getElementById('slideStage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function buildSelector() {
+      const sel = document.getElementById('slideSelector');
+      if (!sel) return;
+      sel.innerHTML = slides.map((s, i) => `<option value="${i}">${s.dataset.title}</option>`).join('');
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      const sel = document.getElementById('slideSelector'); if (sel) sel.value = String(currentSlide);
+      const cnt = document.getElementById('slideCounter'); if (cnt) cnt.textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    function openConsolidationModal() {
+      document.getElementById('consolidationModal').classList.add('show');
+    }
+
+    function closeConsolidationModal() {
+      document.getElementById('consolidationModal').classList.remove('show');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'Escape') closeConsolidationModal();
+    });
+
+    /* Hover Tooltip Positioning */
+    const tooltipEl = document.getElementById('vocabTooltip');
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      tooltipEl.textContent = target.dataset.meaning || '';
+      tooltipEl.style.display = 'block';
+      const rect = target.getBoundingClientRect();
+      const left = Math.min(window.innerWidth - 360, Math.max(12, rect.left));
+      const top = rect.top > 56 ? rect.top - 44 : rect.bottom + 8;
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) tooltipEl.style.display = 'none';
+    });
+
+    window.addEventListener('resize', fitStage);
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSelector();
+      initQuizzes();
+      fitStage();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>

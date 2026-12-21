@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS | Sample Interactive Slides 6 &amp; 7 — Lynx Writing Week 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --sage: #246658;
+      --qz-border: #8c8275;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #221f1c;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e4dc;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active { display: flex; flex-direction: column; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 42px 68px 48px;
+    }
+
+    .theory-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .theory-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 10px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .brand-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 78px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 6px 12px;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .pill-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .pill-card.cream { background: #fdf8ef; border-color: #c98849; }
+    .pill-card.sage { background: #f4f8f6; border-color: #52917f; }
+    .pill-card.neutral { background: #f7f5f2; border-color: #9c9285; }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terra);
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d4dce0;
+    }
+
+    /* Slide 6 Interactive Styles */
+    .prompt-tag-box {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 22px;
+      line-height: 1.65;
+    }
+
+    .tag-seg {
+      display: inline;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1.5px dashed #9c9285;
+      background: #f7f5f2;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tag-seg:hover { border-color: #c98849; background: #fdf8ef; }
+    .tag-seg.found-claim { background: #fef3c7; border: 2px solid #c98849; font-weight: 700; }
+    .tag-seg.found-type { background: #dcfce7; border: 2px solid #16a34a; font-weight: 700; }
+    .tag-seg.found-target { background: #dbeafe; border: 2px solid #2563eb; font-weight: 700; }
+
+    .counter-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .counter-pill {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+    .counter-pill.done {
+      background: var(--qz-correct-bg);
+      border-color: var(--qz-correct-border);
+      color: var(--qz-correct-ink);
+    }
+
+    .reveal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reveal-item {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .reveal-item:hover { border-color: #52917f; }
+    .reveal-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+    .reveal-item-body {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px solid #d4dce0;
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .reveal-item.open .reveal-item-body { display: block; }
+    .reveal-item.open { background: #ffffff; border-color: var(--sage); }
+
+    .stance-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stance-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .stance-btn.active {
+      background: var(--ink-slate);
+      border-color: var(--ink-slate);
+      color: #ffffff;
+    }
+
+    /* Slide 7 Interactive Styles */
+    .check-step {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .check-step.checked {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+    .check-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+    .check-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--qz-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .check-step.checked .check-box {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .check-step-detail {
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--ink);
+      padding-left: 40px;
+    }
+
+    .tchart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .tchart-col {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tchart-col.crossed {
+      opacity: 0.55;
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+    .tchart-col.crossed .tchart-point {
+      text-decoration: line-through;
+    }
+
+    .tchart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d4dce0;
+    }
+
+    .tchart-point {
+      background: #f7f5f2;
+      border: 1.5px solid #9c9285;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tchart-point.starred {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 800;
+    }
+
+    .mini-btn {
+      background: var(--ink-slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-btn.secondary {
+      background: #f7f5f2;
+      color: var(--ink);
+      border: 1.5px solid var(--qz-border);
+    }
+
+    .add-idea-row {
+      display: flex;
+      gap: 10px;
+    }
+    .add-idea-input {
+      flex: 1;
+      border: 2px solid var(--qz-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 18px;
+      outline: none;
+    }
+    .add-idea-input:focus { border-color: var(--sage); }
+
+    /* Footer */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport" id="deckViewport">
+    <div class="slide-stage" id="slideStage">
+
+      <!-- ==================== SAMPLE SLIDE 6: INTERACTIVE QUANTITATIVE PROTOCOL ==================== -->
+      <section class="slide slide-paper active" data-title="Sample 6. Interactive Quantitative Protocol">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Count &amp; Plan Structure (Interactive)</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS" />
+          </div>
+
+          <div class="two-col-equal">
+            <!-- Left: Interactive Prompt Counter -->
+            <div class="pill-card cream">
+              <div class="section-label">
+                <span>Slide 1: Click to Count Prompt Parts</span>
+                <button class="mini-btn secondary" onclick="resetSlide6Left()">Reset</button>
+              </div>
+              <p style="font-size:18px; color:var(--ink-muted); font-weight:700;">
+                Click the 4 underlined segments in the prompt to lock your quantitative count:
+              </p>
+
+              <div class="prompt-tag-box">
+                Modern forms of communication such as email and messaging
+                <span class="tag-seg" data-kind="claim" onclick="togglePromptTag(this)">have reduced the amount of time people spend seeing their friends</span>.
+                <span class="tag-seg" data-kind="claim" onclick="togglePromptTag(this)">This has had a negative effect on their social lives</span>.
+                <span class="tag-seg" data-kind="type" onclick="togglePromptTag(this)">To what extent do you agree or disagree?</span>
+                Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+                <span class="tag-seg" data-kind="target" onclick="togglePromptTag(this)">Write at least 250 words.</span>
+              </div>
+
+              <div class="counter-strip">
+                <div class="counter-pill" id="cntClaims">Claims: 0 / 2</div>
+                <div class="counter-pill" id="cntType">Question Type: 0 / 1</div>
+                <div class="counter-pill" id="cntTarget">Word Target: 0 / 1</div>
+              </div>
+
+              <div class="pill-card" style="padding:14px 18px; font-size:18.5px; line-height:1.5;">
+                <strong>Claim 1:</strong> Less face-to-face time with friends.<br />
+                <strong>Claim 2:</strong> Negative effect on social lives.
+              </div>
+            </div>
+
+            <!-- Right: Interactive 4-Paragraph Plan Builder -->
+            <div class="pill-card sage">
+              <div class="section-label">
+                <span>Slide 2: Match Stance to 4 Paragraphs</span>
+                <button class="mini-btn" onclick="revealAllPlan()">Reveal All 4</button>
+              </div>
+
+              <div class="stance-row">
+                <button class="stance-btn active" onclick="selectStance(this, 'disagree')">Disagree Completely (Model)</button>
+                <button class="stance-btn" onclick="selectStance(this, 'agree')">Agree Completely</button>
+                <button class="stance-btn" onclick="selectStance(this, 'partly')">Partly Agree</button>
+              </div>
+
+              <div class="reveal-list" id="planList">
+                <div class="reveal-item open" onclick="this.classList.toggle('open')">
+                  <div class="reveal-item-head">
+                    <span>1. Introduction</span>
+                    <span style="font-size:15px; color:var(--sage);">Click to toggle</span>
+                  </div>
+                  <div class="reveal-item-body" id="planIntro">
+                    Paraphrase topic + state <strong>1 clear stance</strong>: I completely disagree that modern communication damages friendships.
+                  </div>
+                </div>
+
+                <div class="reveal-item" onclick="this.classList.toggle('open')">
+                  <div class="reveal-item-head">
+                    <span>2. Body Paragraph 1</span>
+                    <span style="font-size:15px; color:var(--sage);">Click to toggle</span>
+                  </div>
+                  <div class="reveal-item-body" id="planBody1">
+                    <strong>Reason 1 (Counter Claim 2):</strong> Constant contact via instant messaging makes relationships closer than in the past.
+                  </div>
+                </div>
+
+                <div class="reveal-item" onclick="this.classList.toggle('open')">
+                  <div class="reveal-item-head">
+                    <span>3. Body Paragraph 2</span>
+                    <span style="font-size:15px; color:var(--sage);">Click to toggle</span>
+                  </div>
+                  <div class="reveal-item-body" id="planBody2">
+                    <strong>Reason 2 (Counter Claim 1):</strong> Easier to organise parties and introduce friends online, increasing social circles.
+                  </div>
+                </div>
+
+                <div class="reveal-item" onclick="this.classList.toggle('open')">
+                  <div class="reveal-item-head">
+                    <span>4. Conclusion</span>
+                    <span style="font-size:15px; color:var(--sage);">Click to toggle</span>
+                  </div>
+                  <div class="reveal-item-body" id="planConc">
+                    Repeat your opinion clearly (disagree entirely + firmly believe social lives improved) with no new arguments.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SAMPLE SLIDE 7: INTERACTIVE BRAINSTORMING METHODS ==================== -->
+      <section class="slide slide-paper" data-title="Sample 7. Interactive Brainstorming Methods">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Two Brainstorming Methods (Interactive)</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS" />
+          </div>
+
+          <div class="two-col-equal">
+            <!-- Left: Method 1 Interactive Checklist -->
+            <div class="pill-card sage">
+              <div class="section-label">
+                <span>Method 1: 2-Claim Checklist (Primary)</span>
+                <span id="checklistProgress" style="font-size:16px; color:var(--sage);">0 / 3 Done</span>
+              </div>
+
+              <div class="check-step" onclick="toggleCheckStep(this)">
+                <div class="check-step-head">
+                  <span class="check-box"></span>
+                  <span>1. Claim 2 (Negative effect?) → Write 1 Comparison</span>
+                </div>
+                <div class="check-step-detail">
+                  <strong>Past:</strong> Letters/phone → months without contact, relationships suffered.<br />
+                  <strong>Now:</strong> Instant messaging → constant contact every day.
+                </div>
+              </div>
+
+              <div class="check-step" onclick="toggleCheckStep(this)">
+                <div class="check-step-head">
+                  <span class="check-box"></span>
+                  <span>2. Claim 1 (Less meeting time?) → Write 1 Real Result</span>
+                </div>
+                <div class="check-step-detail">
+                  Easier to <strong>organise parties</strong> &amp; group meetings + introduce friends online → <strong>increase social circle</strong>.
+                </div>
+              </div>
+
+              <div class="check-step" onclick="toggleCheckStep(this)">
+                <div class="check-step-head">
+                  <span class="check-box"></span>
+                  <span>3. Personal Example → Add 1 Concrete Detail</span>
+                </div>
+                <div class="check-step-detail">
+                  <em>“I spend time chatting to friends from all over the world every day using social websites and instant messaging.”</em>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Method 2 Interactive T-Chart -->
+            <div class="pill-card neutral">
+              <div class="section-label">
+                <span>Method 2: Interactive T-Chart</span>
+                <span id="tchartStatus" style="font-size:16px; color:var(--terra);">Pick 2 Strongest Points</span>
+              </div>
+
+              <div class="tchart-grid">
+                <div class="tchart-col" id="colAgree">
+                  <div class="tchart-head">
+                    <span>Agree (Negative)</span>
+                    <button class="mini-btn secondary" onclick="toggleCrossAgree()">Cross Out</button>
+                  </div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>1. Less face-to-face eye contact</span><span>☆</span></div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>2. Distracted by phones at dinner</span><span>☆</span></div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>3. Shallow online likes</span><span>☆</span></div>
+                </div>
+
+                <div class="tchart-col" id="colDisagree">
+                  <div class="tchart-head">
+                    <span>Disagree (Positive)</span>
+                    <span style="font-size:14px; color:var(--sage);">Click to Star</span>
+                  </div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>1. Constant daily contact</span><span>☆</span></div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>2. Easier to organise parties</span><span>☆</span></div>
+                  <div class="tchart-point" onclick="toggleStar(this)"><span>3. Cheaper than long-distance calls</span><span>☆</span></div>
+                </div>
+              </div>
+
+              <div class="add-idea-row">
+                <input class="add-idea-input" id="customIdeaInput" type="text" placeholder="Add your own Disagree idea to the T-chart..." onkeydown="if(event.key==='Enter') addCustomIdea()" />
+                <button class="mini-btn" onclick="addCustomIdea()">+ Add Point</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="deck-nav">
+    <button onclick="switchSample(0)">Slide 6: Quantitative Protocol</button>
+    <button onclick="switchSample(1)">Slide 7: Brainstorming Methods</button>
+    <span id="slideCounter">1 / 2</span>
+    <button onclick="window.location.href='index.html'">Back to Main Deck</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function fitStage() {
+      const vp = document.getElementById('deckViewport');
+      const stage = document.getElementById('slideStage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function switchSample(idx) {
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+      document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    /* Slide 6 Interactions */
+    function togglePromptTag(el) {
+      const kind = el.dataset.kind;
+      el.classList.toggle(`found-${kind}`);
+      updatePromptCounters();
+    }
+
+    function updatePromptCounters() {
+      const claims = document.querySelectorAll('.tag-seg.found-claim').length;
+      const types = document.querySelectorAll('.tag-seg.found-type').length;
+      const targets = document.querySelectorAll('.tag-seg.found-target').length;
+
+      const cEl = document.getElementById('cntClaims');
+      const tEl = document.getElementById('cntType');
+      const wEl = document.getElementById('cntTarget');
+
+      cEl.textContent = `Claims: ${claims} / 2`;
+      cEl.classList.toggle('done', claims === 2);
+      tEl.textContent = `Question Type: ${types} / 1`;
+      tEl.classList.toggle('done', types === 1);
+      wEl.textContent = `Word Target: ${targets} / 1`;
+      wEl.classList.toggle('done', targets === 1);
+    }
+
+    function resetSlide6Left() {
+      document.querySelectorAll('.tag-seg').forEach((el) => {
+        el.classList.remove('found-claim', 'found-type', 'found-target');
+      });
+      updatePromptCounters();
+    }
+
+    function revealAllPlan() {
+      document.querySelectorAll('#planList .reveal-item').forEach((item) => item.classList.add('open'));
+    }
+
+    const STANCE_PLANS = {
+      disagree: {
+        intro: 'Paraphrase topic + state <strong>1 clear stance</strong>: I completely disagree that modern communication damages friendships.',
+        body1: '<strong>Reason 1 (Counter Claim 2):</strong> Constant contact via instant messaging makes relationships closer than in the past.',
+        body2: '<strong>Reason 2 (Counter Claim 1):</strong> Easier to organise parties and introduce friends online, increasing social circles.',
+        conc: 'Repeat your opinion clearly (disagree entirely + firmly believe social lives improved) with no new arguments.'
+      },
+      agree: {
+        intro: 'Paraphrase topic + state <strong>1 clear stance</strong>: I completely agree that online messaging reduces face-to-face time and harms friendships.',
+        body1: '<strong>Reason 1 (Support Claim 1):</strong> People prefer quick texts over meeting in person, leading to fewer real-world gatherings.',
+        body2: '<strong>Reason 2 (Support Claim 2):</strong> Short messages lack emotional depth, weakening long-term social bonds.',
+        conc: 'Restate full agreement that digital messaging harms real-life social interaction.'
+      },
+      partly: {
+        intro: 'Paraphrase topic + state <strong>balanced stance</strong>: While messaging reduces casual visits, it overall strengthens long-distance social lives.',
+        body1: '<strong>Side 1 (Concession):</strong> Some young people spend less time meeting locally due to screen habits.',
+        body2: '<strong>Side 2 (Main Stance):</strong> However, messaging keeps busy friends in constant contact and helps organise group events.',
+        conc: 'Summarize both sides and reaffirm your balanced conclusion.'
+      }
+    };
+
+    function selectStance(btn, key) {
+      document.querySelectorAll('.stance-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = STANCE_PLANS[key];
+      document.getElementById('planIntro').innerHTML = p.intro;
+      document.getElementById('planBody1').innerHTML = p.body1;
+      document.getElementById('planBody2').innerHTML = p.body2;
+      document.getElementById('planConc').innerHTML = p.conc;
+      revealAllPlan();
+    }
+
+    /* Slide 7 Interactions */
+    function toggleCheckStep(el) {
+      el.classList.toggle('checked');
+      el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+      const done = document.querySelectorAll('.check-step.checked').length;
+      document.getElementById('checklistProgress').textContent = `${done} / 3 Done`;
+    }
+
+    function toggleCrossAgree() {
+      const col = document.getElementById('colAgree');
+      col.classList.toggle('crossed');
+    }
+
+    function toggleStar(el) {
+      if (el.closest('.tchart-col').classList.contains('crossed')) return;
+      el.classList.toggle('starred');
+      el.lastElementChild.textContent = el.classList.contains('starred') ? '★' : '☆';
+      const starredCount = document.querySelectorAll('#colDisagree .tchart-point.starred').length;
+      document.getElementById('tchartStatus').textContent = `${starredCount} / 2 Starred`;
+    }
+
+    function addCustomIdea() {
+      const inp = document.getElementById('customIdeaInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const col = document.getElementById('colDisagree');
+      const count = col.querySelectorAll('.tchart-point').length + 1;
+      const div = document.createElement('div');
+      div.className = 'tchart-point';
+      div.onclick = () => toggleStar(div);
+      div.innerHTML = `<span>${count}. ${val.replace(/</g, '&lt;')}</span><span>☆</span>`;
+      col.appendChild(div);
+      inp.value = '';
+    }
+
+    window.addEventListener('resize', fitStage);
+    window.addEventListener('DOMContentLoaded', fitStage);
+  </script>
+</body>
+</html>
