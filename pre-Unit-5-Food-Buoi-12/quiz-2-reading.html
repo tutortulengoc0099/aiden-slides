@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub | Unit 5 Buổi 12 — Quiz 2: Reading (Chinese Food Festival in London)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink); overflow: hidden; user-select: none; display: flex; flex-direction: column;
+    }
+    button, input, select, textarea { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .deck-viewport { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; background: #ffffff; }
+    .slide-stage {
+      position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; min-width: 1920px; min-height: 1080px;
+      flex-shrink: 0; overflow: hidden; background: var(--bg-paper); transform-origin: center center;
+    }
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+    .slide-skill {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 24px 44px 32px;
+      user-select: text;
+    }
+    .quiz-content { position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: #ffffff; border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; border: 2px solid #1a4d42; }
+    .qz-title-pill { background: #ffffff; border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf8ef; border: 2px solid #c98849; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #8f471e; }
+
+    .hover-toggle-btn, .notes-toggle-btn {
+      background: #fff; border: 2px solid var(--qz-border); color: var(--ink);
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on, .notes-toggle-btn.is-on { background: #f4f8f6; border-color: #52917f; color: #1a282b; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--qz-border); background: #ffffff;
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .qz-main-wrap { display: flex; gap: 18px; flex: 1; min-height: 0; }
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 12px 18px; background: #f7f5f2; border-bottom: 2px solid #d8cfc4; flex-wrap: wrap; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #9c9285; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20.5px; line-height: 1.68; color: var(--ink); flex: 1; user-select: text; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: var(--ink-slate); margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid #e7dfd4; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: var(--ink-muted); margin-bottom: 14px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 14px; }
+    .qz-pane-body strong { color: #8f471e; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+    .glossary-item { padding: 8px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18.5px; display: flex; justify-content: space-between; gap: 12px; }
+
+    /* Highlight & Notes */
+    mark.user-hl { background: #fde047; color: #111827; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+    mark.user-hl.has-note { background: #fef08a; border-bottom: 2.5px solid #ca8a04; }
+    .sel-toolbar {
+      position: fixed; z-index: 320; background: #22252a; color: #fff; padding: 6px 10px;
+      border-radius: 12px; display: none; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .sel-toolbar button {
+      background: #f0cf85; color: #22252a; border: none; border-radius: 8px; padding: 5px 12px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .hl-popover {
+      position: fixed; z-index: 330; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 14px;
+      padding: 10px 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.22); display: none; flex-direction: column; gap: 8px; min-width: 240px;
+    }
+    .hl-popover-actions { display: flex; gap: 8px; }
+    .hl-popover button {
+      background: #f7f5f2; border: 1.5px solid var(--qz-border); border-radius: 8px; padding: 5px 12px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .notes-sidebar {
+      width: 320px; min-width: 240px; max-width: 520px; resize: horizontal; overflow: auto;
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 18px;
+      display: none; flex-direction: column; gap: 12px;
+    }
+    .notes-sidebar.open { display: flex; }
+    .note-card { background: #fdf8ef; border: 1.5px solid #c98849; border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+    .note-card-quote { font-style: italic; color: #8f471e; font-weight: 700; margin-bottom: 4px; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c98849; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #22252a; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 18.5px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s; max-width: 420px;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; flex-shrink: 0; }
+    .qz-q-counter { display: inline-block; background: #fdf8ef; border: 1.5px solid #c98849; color: #8f471e; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .qz-q-text { font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #d8cfc4; border-radius: 16px;
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .group-q-prompt { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+    .group-opts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .group-opt-btn {
+      padding: 9px 14px; border: 2px solid #9c9285; border-radius: 12px;
+      font-size: 17.5px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; background: #fff;
+    }
+    .group-opt-btn:hover { border-color: var(--ink); background: #fdf8ef; }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+    .opt-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(34,37,42,0.12); color: var(--ink); font-size: 15px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .open-textarea {
+      width: 100%; min-height: 180px; border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 14px 18px; font-size: 19px; line-height: 1.55; color: var(--ink); background: #fff; resize: vertical; outline: none;
+    }
+    .char-counter { font-size: 16px; font-weight: 700; color: var(--ink-muted); text-align: right; }
+    .char-counter.warn { color: #dc2626; }
+
+    .explain-box {
+      margin-top: 4px; padding: 8px 14px; border-radius: 10px; display: none;
+      background: #fffbeb; border: 1.5px solid #c98849; color: #78350f; font-size: 16.5px; line-height: 1.45;
+    }
+    .explain-box.show { display: block; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; flex-shrink: 0; }
+    .qz-bottombar-actions { display: flex; gap: 12px; align-items: center; }
+    .qz-btn-action {
+      background: var(--qz-sage); color: #fff; border: 2px solid #1a4d42; border-radius: 12px;
+      padding: 9px 20px; font-size: 17.5px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary {
+      background: #fff; color: var(--ink); border: 2px solid var(--qz-border); border-radius: 12px;
+      padding: 8px 18px; font-size: 17.5px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary:hover { background: #f7f5f2; }
+
+    .deck-nav {
+      width: 100%; height: 60px; flex-shrink: 0; background: #2d2a26; border-top: 2px solid #443f39;
+      padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 100;
+      color: #fff; font-size: 16px; font-weight: 800;
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #22252a; border: none; border-radius: 10px;
+      padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-skill active">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="qz-progress-badge">Task 1 / 2</span>
+              <span class="qz-type-badge" id="qz-type-badge">Level 2 · TFNG</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="qz-prev-btn" onclick="stepTask(-1)">⬅️</button>
+              <div class="qz-title-pill" id="qz-task-title">Activity 2a: True / False / Not Given</div>
+              <button class="qz-nav-arrow" id="qz-next-btn" onclick="stepTask(1)">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <button class="notes-toggle-btn" id="notes-toggle-btn" onclick="toggleNotesSidebar()">📝 Notes (0)</button>
+              <span class="qz-score-pill" id="qz-score-pill">Score: 0 / 6</span>
+            </div>
+          </div>
+
+          <div class="qz-main-wrap">
+            <div class="qz-main">
+              <div class="qz-left-pane">
+                <div class="qz-tabs">
+                  <div class="qz-tabs-group">
+                    <button class="qz-tab active" data-tab="p1" onclick="switchTab('p1')">P1: Passage</button>
+                    <button class="qz-tab" data-tab="p2" onclick="switchTab('p2')">P2: Glossary</button>
+                  </div>
+                  <button class="qz-btn-secondary" style="padding:5px 12px; font-size:15px;" onclick="clearAllHighlights()">Clear Highlights</button>
+                </div>
+                <div class="qz-pane-body skill-hl-zone" id="qz-pane-body"></div>
+              </div>
+
+              <div class="qz-right-pane">
+                <div class="qz-question-box">
+                  <div class="qz-q-counter" id="qz-q-counter">Activity 2a (1–6)</div>
+                  <div class="qz-q-step" id="qz-q-step">Đọc đoạn văn bên trái (bôi đen để Highlight / + Note) và chọn True / False / Not Given.</div>
+                  <div class="qz-q-text" id="qz-q-text">Chinese Food Festival in London</div>
+                </div>
+
+                <div class="qz-answer-area" id="qz-answer-area"></div>
+
+                <div class="qz-bottombar">
+                  <div class="qz-bottombar-actions">
+                    <button class="qz-btn-secondary" onclick="showAllAnswers()">👁 Show answers</button>
+                    <button class="qz-btn-secondary" onclick="resetCurrentTask()">↺ Reset</button>
+                  </div>
+                  <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch tasks</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="notes-sidebar" id="notes-sidebar">
+              <div style="font-size:20px; font-weight:800; color:var(--ink-slate); border-bottom:2px solid #d8cfc4; padding-bottom:8px;">📝 Reading Notes</div>
+              <div id="notes-list" style="display:flex; flex-direction:column; gap:10px; font-size:17px; color:var(--ink-muted);">
+                Highlight text in P1 Passage and click "+ Note" to add a note.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="vocab-tooltip" id="vocab-tooltip"></div>
+  <div class="sel-toolbar" id="sel-toolbar">
+    <button onclick="applySelectionHighlight(false)">🖍 Highlight</button>
+    <button onclick="applySelectionHighlight(true)">📝 + Note</button>
+  </div>
+  <div class="hl-popover" id="hl-popover">
+    <div id="hl-popover-note" style="font-size:15.5px; color:var(--ink-slate); font-weight:600; display:none;"></div>
+    <div class="hl-popover-actions">
+      <button onclick="undoActiveHighlight()">🗑 Undo Highlight</button>
+      <button onclick="editActiveHighlightNote()">✏️ Note</button>
+    </div>
+  </div>
+
+  <nav class="deck-nav">
+    <button disabled>⬅️ Prev</button>
+    <span>Unit 5 (Buổi 12) — Standalone Reading Quiz (1 / 1)</span>
+    <button disabled>Next ➡️</button>
+  </nav>
+
+  <script>
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('slide-stage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    const PANE_DATA = {
+      p1: `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:10px;">
+          <div>
+            <h4>CHINESE FOOD FESTIVAL IN LONDON</h4>
+            <div class="sub-heading" style="margin-bottom:0;">Highlight any evidence in the passage while answering 1–6.</div>
+          </div>
+          <img src="assets/irasutoya-festival.png" alt="Food Festival" style="height:82px; border-radius:12px; border:1.5px solid #d8cfc4;" />
+        </div>
+        <p>This year, the Chinese food festival is at the South Bank <span class="vocab-hover" data-meaning="lối đi bộ ven sông"><strong>Riverside Walkway</strong></span> by the River Thames in London.</p>
+        <p>The three-day food festival <span class="vocab-hover" data-meaning="tôn vinh, kỷ niệm"><strong>celebrates</strong></span> real Chinese cooking and dishes from other countries. You can taste wonderful food at the many <span class="vocab-hover" data-meaning="quầy hàng ăn"><strong>food stalls</strong></span>, and watch famous chefs showing you how to make some <span class="vocab-hover" data-meaning="ngon miệng"><strong>tasty</strong></span> dishes. All the family can come and enjoy food, <span class="vocab-hover" data-meaning="truyền thống"><strong>traditional</strong></span> Chinese <span class="vocab-hover" data-meaning="buổi biểu diễn"><strong>performances</strong></span> and try Chinese <span class="vocab-hover" data-meaning="nghệ thuật và thủ công mỹ nghệ"><strong>arts and crafts</strong></span>.</p>
+        <p>The festival starts on 26th September and tickets are free! Just go to our website and <span class="vocab-hover" data-meaning="tải xuống"><strong>download</strong></span> your free ticket.</p>
+      `,
+      p2: `
+        <h4>Glossary — Reading Passage</h4>
+        <div class="sub-heading">Từ vựng chính trong bài đọc Chinese Food Festival in London</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="lối đi bộ ven sông"><strong>Riverside Walkway</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tôn vinh, tổ chức kỷ niệm"><strong>celebrate</strong></span></span><span>v.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="quầy hàng ăn"><strong>food stalls</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="ngon miệng"><strong>tasty</strong></span></span><span>adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="truyền thống"><strong>traditional</strong></span></span><span>adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="buổi biểu diễn"><strong>performances</strong></span></span><span>n.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="nghệ thuật &amp; thủ công"><strong>arts and crafts</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tải xuống"><strong>download</strong></span></span><span>v.</span></div>
+      `
+    };
+
+    let currentTab = 'p1';
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.qz-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('qz-pane-body').innerHTML = PANE_DATA[tab] || '';
+    }
+
+    /* Highlight & Notes */
+    let notesList = [];
+    let pendingRange = null;
+    let activeMarkEl = null;
+
+    document.addEventListener('mouseup', (e) => {
+      const zone = e.target.closest('.skill-hl-zone');
+      const tb = document.getElementById('sel-toolbar');
+      if (!zone) { tb.style.display = 'none'; return; }
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) { tb.style.display = 'none'; return; }
+      pendingRange = sel.getRangeAt(0).cloneRange();
+      const rect = pendingRange.getBoundingClientRect();
+      tb.style.left = Math.max(12, rect.left + rect.width / 2 - 90) + 'px';
+      tb.style.top = Math.max(12, rect.top - 46) + 'px';
+      tb.style.display = 'flex';
+    });
+
+    function applySelectionHighlight(withNote) {
+      const tb = document.getElementById('sel-toolbar');
+      tb.style.display = 'none';
+      if (!pendingRange) return;
+      const text = pendingRange.toString().trim();
+      if (!text) return;
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl';
+      mark.dataset.hlId = String(Date.now());
+      try {
+        pendingRange.surroundContents(mark);
+      } catch {
+        const frag = pendingRange.extractContents();
+        mark.appendChild(frag);
+        pendingRange.insertNode(mark);
+      }
+      window.getSelection().removeAllRanges();
+      pendingRange = null;
+      if (withNote) {
+        const note = prompt('Add note for: "' + text + '"', '');
+        if (note && note.trim()) {
+          mark.classList.add('has-note');
+          mark.dataset.note = note.trim();
+          notesList.push({ id: mark.dataset.hlId, quote: text, note: note.trim() });
+          renderNotesSidebar();
+          document.getElementById('notes-sidebar').classList.add('open');
+          document.getElementById('notes-toggle-btn').classList.add('is-on');
+        }
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('hl-popover');
+      const mark = e.target.closest('mark.user-hl');
+      if (mark) {
+        activeMarkEl = mark;
+        const noteDiv = document.getElementById('hl-popover-note');
+        if (mark.dataset.note) {
+          noteDiv.textContent = '📝 ' + mark.dataset.note;
+          noteDiv.style.display = 'block';
+        } else {
+          noteDiv.style.display = 'none';
+        }
+        const r = mark.getBoundingClientRect();
+        pop.style.left = Math.max(12, r.left) + 'px';
+        pop.style.top = (r.bottom + 8) + 'px';
+        pop.style.display = 'flex';
+      } else if (!e.target.closest('#hl-popover')) {
+        pop.style.display = 'none';
+      }
+    });
+
+    function undoActiveHighlight() {
+      if (!activeMarkEl) return;
+      const id = activeMarkEl.dataset.hlId;
+      const parent = activeMarkEl.parentNode;
+      while (activeMarkEl.firstChild) parent.insertBefore(activeMarkEl.firstChild, activeMarkEl);
+      parent.removeChild(activeMarkEl);
+      notesList = notesList.filter(n => n.id !== id);
+      renderNotesSidebar();
+      document.getElementById('hl-popover').style.display = 'none';
+      activeMarkEl = null;
+    }
+
+    function editActiveHighlightNote() {
+      if (!activeMarkEl) return;
+      const cur = activeMarkEl.dataset.note || '';
+      const next = prompt('Edit note:', cur);
+      if (next === null) return;
+      const id = activeMarkEl.dataset.hlId;
+      if (next.trim()) {
+        activeMarkEl.classList.add('has-note');
+        activeMarkEl.dataset.note = next.trim();
+        const existing = notesList.find(n => n.id === id);
+        if (existing) existing.note = next.trim();
+        else notesList.push({ id, quote: activeMarkEl.textContent, note: next.trim() });
+      }
+      renderNotesSidebar();
+      document.getElementById('hl-popover').style.display = 'none';
+    }
+
+    function clearAllHighlights() {
+      document.querySelectorAll('#qz-pane-body mark.user-hl').forEach(m => {
+        const p = m.parentNode;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+      });
+      notesList = [];
+      renderNotesSidebar();
+    }
+
+    function toggleNotesSidebar() {
+      const sb = document.getElementById('notes-sidebar');
+      const btn = document.getElementById('notes-toggle-btn');
+      sb.classList.toggle('open');
+      btn.classList.toggle('is-on', sb.classList.contains('open'));
+    }
+
+    function renderNotesSidebar() {
+      document.getElementById('notes-toggle-btn').textContent = `📝 Notes (${notesList.length})`;
+      const list = document.getElementById('notes-list');
+      if (!notesList.length) {
+        list.innerHTML = 'Highlight text in P1 Passage and click "+ Note" to add a note.';
+        return;
+      }
+      list.innerHTML = notesList.map(n => `
+        <div class="note-card">
+          <div class="note-card-quote">"${n.quote}"</div>
+          <div>${n.note}</div>
+        </div>
+      `).join('');
+    }
+
+    /* Hover Vocab */
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+    const tooltipEl = document.getElementById('vocab-tooltip');
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const t = e.target.closest('.vocab-hover');
+      if (!t || !t.dataset.meaning) return;
+      tooltipEl.textContent = t.dataset.meaning;
+      tooltipEl.classList.add('visible');
+      const r = t.getBoundingClientRect();
+      const tr = tooltipEl.getBoundingClientRect();
+      let left = Math.max(12, Math.min(r.left + r.width / 2 - tr.width / 2, window.innerWidth - tr.width - 12));
+      let top = r.top - tr.height - 10;
+      if (top < 12) top = r.bottom + 10;
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('.vocab-hover')) tooltipEl.classList.remove('visible'); });
+
+    /* Tasks 2a & 2b */
+    const TFNG_ITEMS = [
+      { id: 1, prompt: '1. The Chinese food festival is in London every year.', ans: 2, exp: '<b>Not Given:</b> Bài đọc chỉ nói "This year, the Chinese food festival is at the South Bank...", không đề cập có tổ chức hằng năm ở London hay không.' },
+      { id: 2, prompt: '2. The festival only includes Chinese cooking.', ans: 1, exp: '<b>False:</b> Đoạn 2 viết "...celebrates real Chinese cooking <u>and dishes from other countries</u>" (không chỉ có món Trung Hoa).' },
+      { id: 3, prompt: '3. You can learn to make some of the Chinese food at the festival.', ans: 0, exp: '<b>True:</b> "...watch famous chefs <u>showing you how to make some tasty dishes</u>."' },
+      { id: 4, prompt: '4. Children can come to the festival.', ans: 0, exp: '<b>True:</b> "<u>All the family</u> can come and enjoy food..." (cả gia đình đều có thể đến, bao gồm trẻ em).' },
+      { id: 5, prompt: '5. The festival is only about cooking.', ans: 1, exp: '<b>False:</b> Ngoài đồ ăn còn có "traditional Chinese <u>performances</u> and try Chinese <u>arts and crafts</u>".' },
+      { id: 6, prompt: "6. If you don't download a ticket, you must pay to enter on the day.", ans: 2, exp: '<b>Not Given:</b> Bài chỉ nói vé miễn phí và tải trên website, không đề cập việc phải trả tiền nếu không tải vé.' }
+    ];
+
+    let taskIdx = 0;
+    const tfngState = {};
+
+    function updateScore() {
+      const c = Object.values(tfngState).filter(Boolean).length;
+      document.getElementById('qz-score-pill').textContent = `Score: ${c} / 6`;
+    }
+
+    function stepTask(d) {
+      const n = taskIdx + d;
+      if (n >= 0 && n <= 1) { taskIdx = n; renderTask(); }
+    }
+
+    function renderTask() {
+      document.getElementById('qz-progress-badge').textContent = `Task ${taskIdx + 1} / 2`;
+      document.getElementById('qz-prev-btn').disabled = taskIdx === 0;
+      document.getElementById('qz-next-btn').disabled = taskIdx === 1;
+      const area = document.getElementById('qz-answer-area');
+
+      if (taskIdx === 0) {
+        document.getElementById('qz-type-badge').textContent = 'Level 2 · TFNG';
+        document.getElementById('qz-task-title').textContent = 'Activity 2a: True / False / Not Given';
+        document.getElementById('qz-q-counter').textContent = 'Activity 2a (1–6)';
+        document.getElementById('qz-q-step').textContent = 'Đọc đoạn văn bên trái và chọn True / False / Not Given.';
+        document.getElementById('qz-q-text').textContent = 'Chinese Food Festival in London';
+        area.innerHTML = `<div class="group-stack">${TFNG_ITEMS.map(it => `
+          <div class="group-q-card" id="qcard-${it.id}">
+            <div class="group-q-prompt">${it.prompt}</div>
+            <div class="group-opts-grid">
+              ${['True', 'False', 'Not Given'].map((lbl, oi) => `
+                <button class="group-opt-btn" onclick="pickTfng(${it.id}, ${oi}, ${it.ans})">
+                  <span class="opt-num">${oi + 1}</span><span>${lbl}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="explain-box" id="exp-${it.id}">${it.exp}</div>
+          </div>
+        `).join('')}</div>`;
+      } else {
+        document.getElementById('qz-type-badge').textContent = 'Level 4 · Open-ended';
+        document.getElementById('qz-task-title').textContent = 'Activity 2b: Skill Tips';
+        document.getElementById('qz-q-counter').textContent = 'Activity 2b';
+        document.getElementById('qz-q-step').textContent = 'Rút ra lưu ý khi làm dạng bài True / False / Not Given.';
+        document.getElementById('qz-q-text').textContent = 'Sau khi hoàn thành bài đọc trên, bạn rút ra được lưu ý gì khi thực hành kỹ năng đọc hiểu?';
+        area.innerHTML = `
+          <textarea class="open-textarea" id="open-2b" maxlength="1000" placeholder="Nhập các lưu ý đọc hiểu (Skill tips) tại đây..." oninput="updateCharCount()"></textarea>
+          <div class="char-counter" id="char-2b">0 / 1000</div>
+          <div><button class="qz-btn-action" onclick="toggleSample2b()">Compare with Sample</button></div>
+          <div class="explain-box" id="sample-2b" style="white-space:pre-line;">
+            <b>Sample Skill Tips (TFNG):</b>
+1. Phân biệt rõ <b>False</b> (thông tin trong bài <u>trái ngược</u> hoàn toàn với câu hỏi, ví dụ "only Chinese cooking" vs "dishes from other countries") và <b>Not Given</b> (bài đọc <u>không nhắc tới</u>, không tự suy diễn như "every year" hay "must pay on the day").
+2. Chú ý các từ mang tính tuyệt đối như <b>only, every, all, must</b> — đây thường là dấu hiệu của câu False hoặc Not Given.
+3. Tìm từ đồng nghĩa / diễn đạt lại (ví dụ: <i>Children</i> ↔ <i>All the family</i>).
+          </div>
+        `;
+      }
+    }
+
+    function pickTfng(qid, chosen, ans) {
+      const card = document.getElementById(`qcard-${qid}`);
+      card.querySelectorAll('.group-opt-btn').forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === ans) b.classList.add('is-correct');
+        else if (i === chosen) b.classList.add('is-wrong');
+      });
+      document.getElementById(`exp-${qid}`).classList.add('show');
+      tfngState[qid] = (chosen === ans);
+      updateScore();
+    }
+
+    function updateCharCount() {
+      const ta = document.getElementById('open-2b');
+      const cc = document.getElementById('char-2b');
+      if (!ta || !cc) return;
+      cc.textContent = `${ta.value.length} / 1000`;
+      cc.classList.toggle('warn', ta.value.length >= 800);
+    }
+
+    function toggleSample2b() {
+      document.getElementById('sample-2b').classList.toggle('show');
+    }
+
+    function showAllAnswers() {
+      if (taskIdx === 0) TFNG_ITEMS.forEach(it => pickTfng(it.id, it.ans, it.ans));
+      else document.getElementById('sample-2b').classList.add('show');
+    }
+
+    function resetCurrentTask() {
+      if (taskIdx === 0) {
+        TFNG_ITEMS.forEach(it => delete tfngState[it.id]);
+        updateScore();
+      }
+      renderTask();
+    }
+
+    scaleStage();
+    switchTab('p1');
+    renderTask();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub | Unit 5: Food — Buổi 12 (Grammar / Reading / Writing)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink); overflow: hidden; user-select: none; display: flex; flex-direction: column;
+    }
+    button, input, select, textarea { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .deck-viewport { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; background: #ffffff; }
+    .slide-stage {
+      position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; min-width: 1920px; min-height: 1080px;
+      flex-shrink: 0; overflow: hidden; background: var(--bg-paper); transform-origin: center center;
+    }
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 36px 56px 44px;
+    }
+    .slide-quiz, .slide-skill { padding: 24px 44px 32px; user-select: text; }
+    .theory-content, .quiz-content { position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+
+    /* Brand Bar & Theory */
+    .brand-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-shrink: 0; }
+    .brand-left {
+      display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid var(--qz-border);
+      border-radius: 16px; padding: 8px 18px;
+    }
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+    .section-tag { background: var(--qz-sage); color: #fff; padding: 8px 22px; border-radius: 14px; font-size: 19px; font-weight: 800; border: 2px solid #1a4d42; }
+
+    .pill-title {
+      align-self: center; background: #ffffff; border: 2px solid var(--qz-border); padding: 12px 44px;
+      border-radius: 26px; font-size: 52px; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .pill-subtitle {
+      align-self: center; background: #ffffff; border: 2px solid var(--qz-border); padding: 8px 34px;
+      border-radius: 20px; font-size: 26px; font-weight: 600; font-style: italic; color: var(--ink-muted); text-align: center; margin-top: 10px;
+    }
+    .pill-card {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 22px 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .pill-card-title {
+      font-size: 24px; font-weight: 800; color: var(--ink-slate); padding-bottom: 8px; margin-bottom: 14px;
+      border-bottom: 2px solid #d8cfc4;
+    }
+    .two-col { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 28px; align-items: center; flex: 1; min-height: 0; margin-top: 16px; }
+    .two-col-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; min-height: 0; margin-top: 16px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; margin-top: 16px; }
+
+    .visual-box {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 24px; padding: 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; max-height: 680px;
+    }
+    .visual-box img { max-width: 100%; max-height: 450px; object-fit: contain; border-radius: 14px; display: block; }
+    .visual-caption { margin-top: 14px; font-size: 19px; font-weight: 700; color: var(--ink-muted); text-align: center; }
+
+    .cover-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; margin-top: 10px; }
+    .cover-img-card {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 28px; padding: 22px 46px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center;
+    }
+    .cover-img-card img { height: 390px; width: auto; object-fit: contain; display: block; }
+    .cover-prompt-bar {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 40px;
+      text-align: center; font-size: 25px; font-weight: 700; color: var(--ink-slate);
+    }
+
+    .theory-table { width: 100%; border-collapse: collapse; font-size: 19px; }
+    .theory-table th, .theory-table td { border: 1.5px solid #d8cfc4; padding: 10px 14px; text-align: left; vertical-align: top; }
+    .theory-table th { background: #fdf8ef; color: #8f471e; font-weight: 800; }
+    .theory-table tr:nth-child(even) td { background: #faf8f5; }
+
+    .bullet-list { list-style: disc; padding-left: 30px; font-size: 23px; line-height: 1.55; color: var(--ink); }
+    .bullet-list li { margin-bottom: 12px; }
+    .bullet-list b { color: var(--ink-slate); }
+
+    .vocab-cat-card { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; overflow-y: auto; }
+    .vocab-cat-card.tone-a { background: #fdf8ef; border-color: #c98849; }
+    .vocab-cat-card.tone-b { background: #f4f8f6; border-color: #52917f; }
+    .vocab-cat-card.tone-c { background: #fdf3f1; border-color: #c77d73; }
+    .vocab-cat-header { font-size: 21px; font-weight: 800; color: var(--ink-slate); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 2px solid rgba(0,0,0,0.12); }
+    .vocab-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px dashed rgba(0,0,0,0.12); font-size: 18px; }
+    .vocab-row b { color: #8f471e; }
+    .vocab-row span { color: var(--ink-muted); font-weight: 600; text-align: right; }
+
+    /* Shared Quiz & Skill Styles */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: #ffffff; border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; border: 2px solid #1a4d42; }
+    .qz-title-pill { background: #ffffff; border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf8ef; border: 2px solid #c98849; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #8f471e; }
+
+    .hover-toggle-btn, .notes-toggle-btn {
+      background: #fff; border: 2px solid var(--qz-border); color: var(--ink);
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on, .notes-toggle-btn.is-on { background: #f4f8f6; border-color: #52917f; color: #1a282b; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--qz-border); background: #ffffff;
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .qz-main-wrap { display: flex; gap: 18px; flex: 1; min-height: 0; }
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 12px 18px; background: #f7f5f2; border-bottom: 2px solid #d8cfc4; flex-wrap: wrap; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #9c9285; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .qz-pane-body { padding: 20px 24px; overflow-y: auto; font-size: 19.5px; line-height: 1.65; color: var(--ink); flex: 1; }
+    .qz-pane-body h4 { font-size: 22px; font-weight: 800; color: var(--ink-slate); margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid #e7dfd4; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 17.5px; color: var(--ink-muted); margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 12px; }
+    .qz-pane-body strong { color: #8f471e; background: #fef3c7; padding: 1px 6px; border-radius: 6px; font-weight: 800; }
+    .rule-box { background: #faf8f5; border: 1.5px solid #d8cfc4; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+    .rule-box-title { font-size: 17.5px; font-weight: 800; color: var(--qz-sage); margin-bottom: 6px; }
+    .glossary-group-title { font-size: 16.5px; font-weight: 800; color: var(--qz-sage); text-transform: uppercase; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #d8cfc4; }
+    .glossary-item { padding: 7px 4px; border-bottom: 1.5px solid #efe8de; font-size: 18px; display: flex; justify-content: space-between; gap: 10px; }
+
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; flex-shrink: 0; }
+    .qz-q-counter { display: inline-block; background: #fdf8ef; border: 1.5px solid #c98849; color: #8f471e; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .qz-q-text { font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+    .qz-answer-area { flex: 1; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card { background: #faf6f0; border: 2px solid #d8cfc4; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .group-q-prompt { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+    .group-opts-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .group-opts-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .group-opts-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .group-opt-btn {
+      padding: 9px 14px; border: 2px solid #9c9285; border-radius: 12px; font-size: 17.5px; font-weight: 700;
+      color: var(--ink); text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; background: #fff;
+    }
+    .group-opt-btn:hover { border-color: var(--ink); background: #fdf8ef; }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+    .opt-num {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(34,37,42,0.12); color: var(--ink); font-size: 15px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .tpl-row { background: #faf6f0; border: 1.5px solid #d8cfc4; border-radius: 14px; padding: 10px 14px; font-size: 18px; line-height: 1.65; }
+    .tpl-badge { display: inline-block; background: var(--qz-sage); color: #fff; font-size: 14px; font-weight: 800; padding: 2px 9px; border-radius: 7px; margin-right: 8px; }
+    .inline-blank-input {
+      display: inline-block; min-width: 140px; max-width: 250px; padding: 2px 10px; margin: 0 4px;
+      border: none; border-bottom: 2.5px solid #8f471e; border-radius: 6px 6px 0 0;
+      background: #fff; color: var(--ink); font-size: 17.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .open-textarea {
+      width: 100%; min-height: 190px; border: 2px solid var(--qz-border); border-radius: 16px;
+      padding: 14px 18px; font-size: 19px; line-height: 1.55; color: var(--ink); background: #fff; resize: vertical; outline: none;
+    }
+    .char-counter { font-size: 16px; font-weight: 700; color: var(--ink-muted); text-align: right; }
+    .char-counter.warn { color: #dc2626; }
+    .explain-box { margin-top: 4px; padding: 10px 14px; border-radius: 10px; display: none; background: #fffbeb; border: 1.5px solid #c98849; color: #78350f; font-size: 17px; line-height: 1.5; }
+    .explain-box.show { display: block; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; flex-shrink: 0; }
+    .qz-bottombar-actions { display: flex; gap: 12px; align-items: center; }
+    .qz-btn-action { background: var(--qz-sage); color: #fff; border: 2px solid #1a4d42; border-radius: 12px; padding: 9px 20px; font-size: 17.5px; font-weight: 800; cursor: pointer; }
+    .qz-btn-secondary { background: #fff; color: var(--ink); border: 2px solid var(--qz-border); border-radius: 12px; padding: 8px 18px; font-size: 17.5px; font-weight: 800; cursor: pointer; }
+    .qz-btn-secondary:hover { background: #f7f5f2; }
+
+    /* Reading Highlight & Notes */
+    mark.user-hl { background: #fde047; color: #111827; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+    mark.user-hl.has-note { background: #fef08a; border-bottom: 2.5px solid #ca8a04; }
+    .sel-toolbar { position: fixed; z-index: 320; background: #22252a; color: #fff; padding: 6px 10px; border-radius: 12px; display: none; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .sel-toolbar button { background: #f0cf85; color: #22252a; border: none; border-radius: 8px; padding: 5px 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .hl-popover { position: fixed; z-index: 330; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 14px; padding: 10px 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.22); display: none; flex-direction: column; gap: 8px; min-width: 240px; }
+    .hl-popover-actions { display: flex; gap: 8px; }
+    .hl-popover button { background: #f7f5f2; border: 1.5px solid var(--qz-border); border-radius: 8px; padding: 5px 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .notes-sidebar { width: 320px; min-width: 240px; max-width: 520px; resize: horizontal; overflow: auto; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 18px; display: none; flex-direction: column; gap: 12px; }
+    .notes-sidebar.open { display: flex; }
+    .note-card { background: #fdf8ef; border: 1.5px solid #c98849; border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+    .note-card-quote { font-style: italic; color: #8f471e; font-weight: 700; margin-bottom: 4px; }
+
+    /* Hover Vocab */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c98849; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #22252a; color: #fff; padding: 10px 18px; border-radius: 12px;
+      font-size: 18.5px; font-weight: 700; box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s; max-width: 420px;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Docked Global Nav */
+    .deck-nav {
+      width: 100%; height: 60px; flex-shrink: 0; background: #2d2a26; border-top: 2px solid #443f39;
+      padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 100;
+      color: #fff; font-size: 16px; font-weight: 800;
+    }
+    .deck-nav button { background: #f0cf85; color: #22252a; border: none; border-radius: 10px; padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer; }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select { background: #3d3832; color: #fff; border: 1.5px solid #6b6156; border-radius: 10px; padding: 7px 14px; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover — Unit 5 Buổi 12">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">Grammar · Reading · Writing</span>
+          </div>
+          <div class="pill-title">Unit 5: Food — Buổi 12</div>
+          <div class="pill-subtitle">Countable &amp; Uncountable Nouns · Chinese Food Festival · Food in Your Country</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-pho.png" alt="Unit 5 Food" />
+            </div>
+            <div class="cover-prompt-bar">
+              1. Grammar (Lead-in) &nbsp;|&nbsp; 2. Reading (Đọc hiểu) &nbsp;|&nbsp; 3. Writing (Luyện tập Viết) &nbsp;|&nbsp; 4. Homework
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: GRAMMAR THEORY 1 -->
+      <section class="slide slide-paper" data-title="2. Grammar Theory — Countable &amp; Uncountable">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">1a. Lý thuyết (1/2)</span>
+          </div>
+          <div class="pill-title">Countable &amp; Uncountable Nouns</div>
+          <div class="two-col">
+            <div class="pill-card" style="overflow-y:auto;">
+              <table class="theory-table">
+                <thead>
+                  <tr><th>Loại danh từ</th><th>Quy tắc cốt lõi</th><th>Ví dụ</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>Đếm được (Countable)</b><br/>Dạng thức &amp; Động từ</td><td>Có cả số ít và số nhiều; chia động từ số ít hoặc số nhiều tương ứng.</td><td><i>a chair / three chairs</i><br/><i>The student is... / The students are...</i></td></tr>
+                  <tr><td><b>Từ hạn định đi kèm</b></td><td>Dùng với <b>a, an, many, a few</b>, hoặc số đếm.</td><td><i>an orange, many people, two boxes</i></td></tr>
+                  <tr><td><b>Số nhiều bất quy tắc</b></td><td>Có dạng đặc biệt, không thêm -s/-es.</td><td><i>child → children, man → men, foot → feet</i></td></tr>
+                  <tr><td><b>Không đếm được (Uncountable)</b></td><td>Không có dạng số nhiều; luôn chia động từ số ít (kể cả khi kết thúc bằng -s).</td><td><i>water, sugar</i> (không dùng waters)<br/><i>The news is bad. / Mathematics is difficult.</i></td></tr>
+                  <tr><td><b>Danh từ phổ biến &amp; Từ hạn định</b></td><td>Thường gặp: <i>advice, bread, furniture, money, rice, information</i>.<br/>Dùng với: <b>a little, much, a bit of, a piece of</b>.</td><td><i>much information, a piece of paper</i></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-grammar.png" alt="Grammar Theory" />
+              <div class="visual-caption">Chú ý danh từ không đếm được luôn đi với động từ số ít</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: GRAMMAR THEORY 2 -->
+      <section class="slide slide-paper" data-title="3. Grammar Theory — Shared &amp; Special Rules">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">1a. Lý thuyết (2/2)</span>
+          </div>
+          <div class="pill-title">Từ dùng chung &amp; Lưu ý đặc biệt</div>
+          <div class="two-col-eq">
+            <div class="pill-card">
+              <div class="pill-card-title">Cả hai loại danh từ</div>
+              <ul class="bullet-list">
+                <li><b>Từ dùng chung:</b> Dùng được cho cả danh từ đếm được (số nhiều) và không đếm được: <b>some, a lot of</b>.<br/><i>VD: some apples / some milk, a lot of time</i>.</li>
+                <li><b>Câu phủ định &amp; nghi vấn:</b> Dùng <b>any</b> cho cả hai loại.<br/><i>VD: There isn't any bread. / Are there any eggs?</i></li>
+              </ul>
+            </div>
+            <div class="pill-card">
+              <div class="pill-card-title">Lưu ý đặc biệt</div>
+              <ul class="bullet-list">
+                <li><b>Luôn ở dạng số nhiều:</b> Một số danh từ đặc biệt luôn đi với động từ số nhiều.<br/><i>VD: My clothes are dirty. / These jeans are expensive.</i></li>
+                <li><b>Thay đổi nghĩa theo đếm được / không đếm được:</b><br/>• <i>glass</i> (chất liệu thủy tinh) vs. <i>a glass</i> (cái ly)<br/>• <i>hair</i> (mái tóc - tổng thể) vs. <i>a hair</i> (một sợi tóc)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: GRAMMAR PRACTICE (1b) -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Grammar Practice (Activity 1b)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="g-progress-badge">Set 1 / 2</span>
+              <span class="qz-type-badge">Level 1 · Grammar MCQ</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="g-prev-btn" onclick="stepGrammar(-1)">⬅️</button>
+              <div class="qz-title-pill" id="g-task-title">Activity 1b: Questions 1–4</div>
+              <button class="qz-nav-arrow" id="g-next-btn" onclick="stepGrammar(1)">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="g-score-pill">Score: 0 / 8</span>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button class="qz-tab active" data-gtab="p1" onclick="switchGTab('p1')">P1: Grammar Rules</button>
+                  <button class="qz-tab" data-gtab="p2" onclick="switchGTab('p2')">P2: Key Nouns</button>
+                </div>
+              </div>
+              <div class="qz-pane-body" id="g-pane-body"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="g-q-counter">Activity 1b (1–4)</div>
+                <div class="qz-q-step">Chọn đáp án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi ngữ pháp.</div>
+                <div class="qz-q-text">Countable &amp; Uncountable Nouns Practice</div>
+              </div>
+              <div class="qz-answer-area" id="g-answer-area"></div>
+              <div class="qz-bottombar">
+                <div class="qz-bottombar-actions">
+                  <button class="qz-btn-secondary" onclick="showGrammarAnswers()">👁 Show answers</button>
+                  <button class="qz-btn-secondary" onclick="resetGrammarSet()">↺ Reset</button>
+                </div>
+                <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch sets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: READING PRACTICE (2a & 2b) -->
+      <section class="slide slide-paper slide-skill" data-title="5. Reading Practice (Activity 2a &amp; 2b)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="r-progress-badge">Task 1 / 2</span>
+              <span class="qz-type-badge" id="r-type-badge">Level 2 · TFNG</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="r-prev-btn" onclick="stepReading(-1)">⬅️</button>
+              <div class="qz-title-pill" id="r-task-title">Activity 2a: True / False / Not Given</div>
+              <button class="qz-nav-arrow" id="r-next-btn" onclick="stepReading(1)">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <button class="notes-toggle-btn" id="notes-toggle-btn" onclick="toggleNotesSidebar()">📝 Notes (0)</button>
+              <span class="qz-score-pill" id="r-score-pill">Score: 0 / 6</span>
+            </div>
+          </div>
+          <div class="qz-main-wrap">
+            <div class="qz-main">
+              <div class="qz-left-pane">
+                <div class="qz-tabs">
+                  <div class="qz-tabs-group">
+                    <button class="qz-tab active" data-rtab="p1" onclick="switchRTab('p1')">P1: Passage</button>
+                    <button class="qz-tab" data-rtab="p2" onclick="switchRTab('p2')">P2: Glossary</button>
+                  </div>
+                  <button class="qz-btn-secondary" style="padding:5px 12px; font-size:15px;" onclick="clearAllHighlights()">Clear Highlights</button>
+                </div>
+                <div class="qz-pane-body skill-hl-zone" id="r-pane-body"></div>
+              </div>
+              <div class="qz-right-pane">
+                <div class="qz-question-box">
+                  <div class="qz-q-counter" id="r-q-counter">Activity 2a (1–6)</div>
+                  <div class="qz-q-step" id="r-q-step">Đọc đoạn văn bên trái (bôi đen để Highlight / + Note) và chọn True / False / Not Given.</div>
+                  <div class="qz-q-text" id="r-q-text">Chinese Food Festival in London</div>
+                </div>
+                <div class="qz-answer-area" id="r-answer-area"></div>
+                <div class="qz-bottombar">
+                  <div class="qz-bottombar-actions">
+                    <button class="qz-btn-secondary" onclick="showReadingAnswers()">👁 Show answers</button>
+                    <button class="qz-btn-secondary" onclick="resetReadingTask()">↺ Reset</button>
+                  </div>
+                  <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch tasks</div>
+                </div>
+              </div>
+            </div>
+            <aside class="notes-sidebar" id="notes-sidebar">
+              <div style="font-size:20px; font-weight:800; color:var(--ink-slate); border-bottom:2px solid #d8cfc4; padding-bottom:8px;">📝 Reading Notes</div>
+              <div id="notes-list" style="display:flex; flex-direction:column; gap:10px; font-size:17px; color:var(--ink-muted);">
+                Highlight text in P1 Passage and click "+ Note" to add a note.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: WRITING ANALYSIS (3a) -->
+      <section class="slide slide-paper" data-title="6. Writing Analysis (Activity 3a)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">3a. Phân tích bài mẫu</span>
+          </div>
+          <div class="pill-title">Writing: Food in Your Country (3a)</div>
+          <div class="two-col">
+            <div class="pill-card" style="overflow-y:auto;">
+              <div class="pill-card-title">Model Essay: Pho Bo &amp; 4 Câu hỏi phân tích</div>
+              <p style="font-size:20px; line-height:1.55; margin-bottom:14px; background:#fdf8ef; border:1.5px solid #c98849; border-radius:14px; padding:12px 16px;">
+                <b>1. Đề bài:</b> Viết bài luận về một món ăn phổ biến ở Việt Nam hoặc món bạn thích (gồm: <i>nguyên liệu, cách làm, lý do phổ biến</i>).<br/>
+                <b>2. Bố cục 3 phần:</b> Mở đầu giới thiệu món ăn → Nguyên liệu &amp; Cách chế biến → Lý do yêu thích &amp; phổ biến.<br/>
+                <b>3. Cách đặt tên món:</b> Giữ tên tiếng Việt trước (<i>Pho Bo</i>) rồi giải thích bằng tiếng Anh trong ngoặc để người đọc nước ngoài dễ hình dung thay vì dịch thô.<br/>
+                <b>4. Quy trình viết:</b> Lên ý tưởng → Lập dàn ý 3 phần → Viết theo từ nối (<i>First of all, After this, Next, Finally</i>) → Kiểm tra danh từ đếm được/không đếm được.
+              </p>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-writing.png" alt="Writing Analysis" />
+              <div class="visual-caption">Giữ tên món Việt + giải thích bằng tiếng Anh</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: WRITING VOCABULARY BANK -->
+      <section class="slide slide-paper" data-title="7. Writing Vocabulary Bank (33 Words)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">3b. Từ vựng nấu ăn</span>
+          </div>
+          <div class="pill-title">Writing Vocabulary Bank (33 Items)</div>
+          <div class="three-col">
+            <div class="vocab-cat-card tone-a">
+              <div class="vocab-cat-header">🔥 Cooking Verbs (11)</div>
+              <div class="vocab-row"><b>Boil (v)</b><span>Luộc, đun sôi</span></div>
+              <div class="vocab-row"><b>Fry (v)</b><span>Chiên, rán</span></div>
+              <div class="vocab-row"><b>Stir-fry (v)</b><span>Xào</span></div>
+              <div class="vocab-row"><b>Steam (v)</b><span>Hấp</span></div>
+              <div class="vocab-row"><b>Grill / Roast (v)</b><span>Nướng</span></div>
+              <div class="vocab-row"><b>Simmer / Stew (v)</b><span>Ninh, hầm</span></div>
+              <div class="vocab-row"><b>Marinate (v)</b><span>Tẩm ướp</span></div>
+              <div class="vocab-row"><b>Chop (v)</b><span>Băm, thái nhỏ</span></div>
+              <div class="vocab-row"><b>Slice (v)</b><span>Thái lát</span></div>
+              <div class="vocab-row"><b>Peel (v)</b><span>Gọt vỏ</span></div>
+              <div class="vocab-row"><b>Crush (v)</b><span>Giã, nghiền</span></div>
+            </div>
+            <div class="vocab-cat-card tone-b">
+              <div class="vocab-cat-header">🧂 Seasonings &amp; Ingredients (11)</div>
+              <div class="vocab-row"><b>Fish sauce (n phr.)</b><span>Nước mắm</span></div>
+              <div class="vocab-row"><b>Soy sauce (n phr.)</b><span>Nước tương (xì dầu)</span></div>
+              <div class="vocab-row"><b>Salt (n)</b><span>Muối</span></div>
+              <div class="vocab-row"><b>Sugar (n)</b><span>Đường</span></div>
+              <div class="vocab-row"><b>Seasoning powder</b><span>Hạt nêm</span></div>
+              <div class="vocab-row"><b>MSG (n - abbr.)</b><span>Bột ngọt (mì chính)</span></div>
+              <div class="vocab-row"><b>Black pepper (n phr.)</b><span>Tiêu đen</span></div>
+              <div class="vocab-row"><b>Cooking oil (n phr.)</b><span>Dầu ăn</span></div>
+              <div class="vocab-row"><b>Garlic (n)</b><span>Tỏi</span></div>
+              <div class="vocab-row"><b>Shallot (n)</b><span>Hành tím</span></div>
+              <div class="vocab-row"><b>Turmeric (n)</b><span>Nghệ</span></div>
+            </div>
+            <div class="vocab-cat-card tone-c">
+              <div class="vocab-cat-header">🍳 Kitchen Tools &amp; Utensils (11)</div>
+              <div class="vocab-row"><b>Pan (n)</b><span>Chảo</span></div>
+              <div class="vocab-row"><b>Pot (n)</b><span>Nồi</span></div>
+              <div class="vocab-row"><b>Knife (n)</b><span>Dao</span></div>
+              <div class="vocab-row"><b>Cutting board</b><span>Thớt</span></div>
+              <div class="vocab-row"><b>Ladle (n)</b><span>Vá, môi múc canh</span></div>
+              <div class="vocab-row"><b>Spatula (n)</b><span>Vá xào nấu</span></div>
+              <div class="vocab-row"><b>Rice cooker (n phr.)</b><span>Nồi cơm điện</span></div>
+              <div class="vocab-row"><b>Steamer (n)</b><span>Nồi hấp, xửng hấp</span></div>
+              <div class="vocab-row"><b>Mortar and pestle</b><span>Cối và chày</span></div>
+              <div class="vocab-row"><b>Bowl (n)</b><span>Bát, tô</span></div>
+              <div class="vocab-row"><b>Chopsticks (n)</b><span>Đũa</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: WRITING PRACTICE (3a & 3b) -->
+      <section class="slide slide-paper slide-quiz" data-title="8. Writing Practice (Activity 3b)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="w-progress-badge">Step 1 / 3</span>
+              <span class="qz-type-badge" id="w-type-badge">Level 2 · Model Analysis</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="w-prev-btn" onclick="stepWriting(-1)">⬅️</button>
+              <div class="qz-title-pill" id="w-task-title">Activity 3a: Model Essay Analysis</div>
+              <button class="qz-nav-arrow" id="w-next-btn" onclick="stepWriting(1)">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="w-score-pill">CCQs: 0 / 3</span>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button class="qz-tab active" data-wtab="p1" onclick="switchWTab('p1')">P1: Prompt</button>
+                  <button class="qz-tab" data-wtab="p2" onclick="switchWTab('p2')">P2: Glossary (33)</button>
+                  <button class="qz-tab" data-wtab="p3" onclick="switchWTab('p3')">P3: Model Essay</button>
+                </div>
+              </div>
+              <div class="qz-pane-body" id="w-pane-body"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="w-q-counter">Activity 3a</div>
+                <div class="qz-q-step" id="w-q-step">Phân tích đề bài và bài mẫu Phở Bò.</div>
+                <div class="qz-q-text" id="w-q-text">Model Essay Analysis CCQs</div>
+              </div>
+              <div class="qz-answer-area" id="w-answer-area"></div>
+              <div class="qz-bottombar">
+                <div class="qz-bottombar-actions">
+                  <button class="qz-btn-secondary" onclick="showWritingAnswers()">👁 Show answers</button>
+                  <button class="qz-btn-secondary" onclick="resetWritingStep()">↺ Reset</button>
+                </div>
+                <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch steps</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: HOMEWORK & WRAP-UP -->
+      <section class="slide slide-paper" data-title="9. Homework &amp; Wrap-up">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 5: Food — Buổi 12</span>
+            </div>
+            <span class="section-tag">4. Bài tập về nhà</span>
+          </div>
+          <div class="pill-title">Homework &amp; Consolidation</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="pill-card-title">4. Bài tập về nhà</div>
+              <ul class="bullet-list">
+                <li><b>a. Ngữ pháp:</b> Truy cập link Wayground / mở file <b>quiz-1-grammar.html</b> để hoàn thành lại bài tập Danh từ đếm được &amp; không đếm được.</li>
+                <li><b>b. Luyện viết:</b> Thực hành lại hoạt động 3 (viết bài 10 câu về món ăn Việt Nam bạn yêu thích trong <b>quiz-3-writing.html</b>).</li>
+                <li><b>c. (Optional) Đọc hiểu:</b> Đọc lại bài <i>Chinese Food Festival in London</i> (<b>quiz-2-reading.html</b>), dịch sang tiếng Việt dựa vào từ vựng đã cho và ghi chú các lối diễn đạt chưa hiểu.</li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-festival.png" alt="Homework" />
+              <div class="visual-caption">Unit 5: Food — Buổi 12 Complete</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="vocab-tooltip" id="vocab-tooltip"></div>
+  <div class="sel-toolbar" id="sel-toolbar">
+    <button onclick="applySelectionHighlight(false)">🖍 Highlight</button>
+    <button onclick="applySelectionHighlight(true)">📝 + Note</button>
+  </div>
+  <div class="hl-popover" id="hl-popover">
+    <div id="hl-popover-note" style="font-size:15.5px; color:var(--ink-slate); font-weight:600; display:none;"></div>
+    <div class="hl-popover-actions">
+      <button onclick="undoActiveHighlight()">🗑 Undo Highlight</button>
+      <button onclick="editActiveHighlightNote()">✏️ Note</button>
+    </div>
+  </div>
+
+  <nav class="deck-nav">
+    <button id="nav-prev" onclick="goSlide(-1)">⬅️ Prev</button>
+    <select id="nav-select" onchange="jumpSlide(this.value)"></select>
+    <span id="nav-counter">1 / 9</span>
+    <button id="nav-next" onclick="goSlide(1)">Next ➡️</button>
+  </nav>
+
+  <script>
+    const SLIDES = Array.from(document.querySelectorAll('.slide'));
+    let currentSlideIdx = 0;
+
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('slide-stage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    function initDeckNav() {
+      const sel = document.getElementById('nav-select');
+      sel.innerHTML = SLIDES.map((s, i) => `<option value="${i}">${s.dataset.title || ('Slide ' + (i + 1))}</option>`).join('');
+      updateDeckNav();
+    }
+    function updateDeckNav() {
+      SLIDES.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+      document.getElementById('nav-select').value = String(currentSlideIdx);
+      document.getElementById('nav-counter').textContent = `${currentSlideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('nav-prev').disabled = currentSlideIdx === 0;
+      document.getElementById('nav-next').disabled = currentSlideIdx === SLIDES.length - 1;
+    }
+    function goSlide(d) {
+      const n = currentSlideIdx + d;
+      if (n >= 0 && n < SLIDES.length) { currentSlideIdx = n; updateDeckNav(); }
+    }
+    function jumpSlide(v) {
+      const idx = Number(v);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < SLIDES.length) { currentSlideIdx = idx; updateDeckNav(); }
+    }
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft') goSlide(-1);
+      if (e.key === 'ArrowRight') goSlide(1);
+    });
+
+    /* ================= HOVER VOCAB ================= */
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+    const tooltipEl = document.getElementById('vocab-tooltip');
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const t = e.target.closest('.vocab-hover');
+      if (!t || !t.dataset.meaning) return;
+      tooltipEl.textContent = t.dataset.meaning;
+      tooltipEl.classList.add('visible');
+      const r = t.getBoundingClientRect();
+      const tr = tooltipEl.getBoundingClientRect();
+      let left = Math.max(12, Math.min(r.left + r.width / 2 - tr.width / 2, window.innerWidth - tr.width - 12));
+      let top = r.top - tr.height - 10;
+      if (top < 12) top = r.bottom + 10;
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('.vocab-hover')) tooltipEl.classList.remove('visible'); });
+
+    /* ================= SLIDE 4: GRAMMAR QUIZ ================= */
+    const G_PANE = {
+      p1: `
+        <h4>Lý thuyết: Countable &amp; Uncountable Nouns</h4>
+        <div class="sub-heading">Tóm tắt nhanh</div>
+        <div class="rule-box"><div class="rule-box-title">Countable</div>Dùng với <b>a, an, many, a few</b>. Bất quy tắc: <i>foot → feet, child → children</i>.</div>
+        <div class="rule-box"><div class="rule-box-title">Uncountable</div>Không có -s, chia động từ số ít (<i>information, bread, furniture, advice, news</i>). Dùng với <b>much, a little, a piece of</b>.</div>
+        <div class="rule-box"><div class="rule-box-title">Dùng chung &amp; Đặc biệt</div><b>some, a lot of, any</b> dùng cho cả 2. <i>clothes, jeans</i> luôn số nhiều. <i>a glass</i> = cái ly.</div>
+      `,
+      p2: `
+        <h4>Key Nouns in Activity 1b</h4>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="thông tin (Uncountable)"><strong>information</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="bàn chân (số nhiều của foot)"><strong>feet</strong></span></span><span>Countable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="bánh mì (Uncountable)"><strong>bread</strong></span> / <span class="vocab-hover" data-meaning="nội thất (Uncountable)"><strong>furniture</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="quần áo (luôn số nhiều)"><strong>clothes</strong></span></span><span>Always Plural</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="cái ly (Countable)"><strong>a glass</strong></span> / <span class="vocab-hover" data-meaning="lời khuyên (Uncountable)"><strong>advice</strong></span> / <span class="vocab-hover" data-meaning="tin tức (Uncountable)"><strong>news</strong></span></span><span>Mixed</span></div>
+      `
+    };
+    const G_SETS = [
+      {
+        title: 'Activity 1b: Questions 1–4', counter: 'Activity 1b (1–4)',
+        items: [
+          { id: 1, prompt: "1. I don't have __________ information about the meeting.", opts: ['A. many', 'B. much', 'C. a', 'D. a few'], ans: 1, exp: '<b>B. much:</b> "information" là danh từ không đếm được.' },
+          { id: 2, prompt: '2. My two __________ are hurting after the long walk.', opts: ['A. foot', 'B. foots', 'C. feet', 'D. feets'], ans: 2, exp: '<b>C. feet:</b> Số nhiều bất quy tắc của "foot".' },
+          { id: 3, prompt: '3. Would you like __________ bread with your soup?', opts: ['A. a', 'B. an', 'C. many', 'D. some'], ans: 3, exp: '<b>D. some:</b> "bread" không đếm được; câu mời dùng "some".' },
+          { id: 4, prompt: '4. The __________ in this room is very modern.', opts: ['A. furniture', 'B. furnitures', 'C. a furniture', 'D. many furnitures'], ans: 0, exp: '<b>A. furniture:</b> Không đếm được, động từ số ít "is".' }
+        ]
+      },
+      {
+        title: 'Activity 1b: Questions 5–8', counter: 'Activity 1b (5–8)',
+        items: [
+          { id: 5, prompt: '5. My __________ are in the washing machine.', opts: ['A. cloth', 'B. clothes', 'C. cloths', 'D. clothing'], ans: 1, exp: '<b>B. clothes:</b> Luôn ở dạng số nhiều, đi với "are".' },
+          { id: 6, prompt: "6. I can't see anything. I need __________ to drink from.", opts: ['A. glass', 'B. a glass', 'C. some glass', 'D. much glass'], ans: 1, exp: '<b>B. a glass:</b> Nghĩa là "cái ly" (đếm được số ít).' },
+          { id: 7, prompt: '7. He always gives me __________ good advice.', opts: ['A. a', 'B. an', 'C. some', 'D. many'], ans: 2, exp: '<b>C. some:</b> "advice" là danh từ không đếm được.' },
+          { id: 8, prompt: '8. The __________ was very shocking to everyone.', opts: ['A. news', 'B. newses', 'C. new', 'D. a news'], ans: 0, exp: '<b>A. news:</b> Kết thúc bằng -s nhưng không đếm được, chia số ít "was".' }
+        ]
+      }
+    ];
+    let gSetIdx = 0; const gState = {};
+    function switchGTab(t) {
+      document.querySelectorAll('[data-gtab]').forEach(b => b.classList.toggle('active', b.dataset.gtab === t));
+      document.getElementById('g-pane-body').innerHTML = G_PANE[t] || '';
+    }
+    function stepGrammar(d) { const n = gSetIdx + d; if (n >= 0 && n < G_SETS.length) { gSetIdx = n; renderGrammar(); } }
+    function renderGrammar() {
+      const s = G_SETS[gSetIdx];
+      document.getElementById('g-progress-badge').textContent = `Set ${gSetIdx + 1} / 2`;
+      document.getElementById('g-task-title').textContent = s.title;
+      document.getElementById('g-q-counter').textContent = s.counter;
+      document.getElementById('g-prev-btn').disabled = gSetIdx === 0;
+      document.getElementById('g-next-btn').disabled = gSetIdx === 1;
+      document.getElementById('g-answer-area').innerHTML = `<div class="group-stack">${s.items.map(it => `
+        <div class="group-q-card" id="gq-${it.id}">
+          <div class="group-q-prompt">${it.prompt}</div>
+          <div class="group-opts-grid-4">${it.opts.map((o, oi) => `<button class="group-opt-btn" onclick="pickG(${it.id},${oi},${it.ans})"><span class="opt-num">${oi + 1}</span><span>${o}</span></button>`).join('')}</div>
+          <div class="explain-box" id="gexp-${it.id}">${it.exp}</div>
+        </div>`).join('')}</div>`;
+    }
+    function pickG(qid, chosen, ans) {
+      document.getElementById(`gq-${qid}`).querySelectorAll('.group-opt-btn').forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === ans) b.classList.add('is-correct'); else if (i === chosen) b.classList.add('is-wrong');
+      });
+      document.getElementById(`gexp-${qid}`).classList.add('show');
+      gState[qid] = (chosen === ans);
+      document.getElementById('g-score-pill').textContent = `Score: ${Object.values(gState).filter(Boolean).length} / 8`;
+    }
+    function showGrammarAnswers() { G_SETS[gSetIdx].items.forEach(it => pickG(it.id, it.ans, it.ans)); }
+    function resetGrammarSet() { G_SETS[gSetIdx].items.forEach(it => delete gState[it.id]); document.getElementById('g-score-pill').textContent = `Score: ${Object.values(gState).filter(Boolean).length} / 8`; renderGrammar(); }
+
+    /* ================= SLIDE 5: READING SKILL ================= */
+    const R_PANE = {
+      p1: `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:10px;">
+          <div><h4>CHINESE FOOD FESTIVAL IN LONDON</h4><div class="sub-heading" style="margin-bottom:0;">Bôi đen văn bản để Highlight / + Note.</div></div>
+          <img src="assets/irasutoya-festival.png" alt="Festival" style="height:78px; border-radius:12px; border:1.5px solid #d8cfc4;" />
+        </div>
+        <p>This year, the Chinese food festival is at the South Bank <span class="vocab-hover" data-meaning="lối đi bộ ven sông"><strong>Riverside Walkway</strong></span> by the River Thames in London.</p>
+        <p>The three-day food festival <span class="vocab-hover" data-meaning="tôn vinh, kỷ niệm"><strong>celebrates</strong></span> real Chinese cooking and dishes from other countries. You can taste wonderful food at the many <span class="vocab-hover" data-meaning="quầy hàng ăn"><strong>food stalls</strong></span>, and watch famous chefs showing you how to make some <span class="vocab-hover" data-meaning="ngon miệng"><strong>tasty</strong></span> dishes. All the family can come and enjoy food, <span class="vocab-hover" data-meaning="truyền thống"><strong>traditional</strong></span> Chinese <span class="vocab-hover" data-meaning="buổi biểu diễn"><strong>performances</strong></span> and try Chinese <span class="vocab-hover" data-meaning="nghệ thuật &amp; thủ công"><strong>arts and crafts</strong></span>.</p>
+        <p>The festival starts on 26th September and tickets are free! Just go to our website and <span class="vocab-hover" data-meaning="tải xuống"><strong>download</strong></span> your free ticket.</p>
+      `,
+      p2: `
+        <h4>Glossary — Reading Passage</h4>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="lối đi bộ ven sông"><strong>Riverside Walkway</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tôn vinh, kỷ niệm"><strong>celebrate</strong></span></span><span>v.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="quầy hàng ăn"><strong>food stalls</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="ngon miệng"><strong>tasty</strong></span></span><span>adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="truyền thống"><strong>traditional</strong></span></span><span>adj.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="buổi biểu diễn"><strong>performances</strong></span></span><span>n.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="nghệ thuật &amp; thủ công"><strong>arts and crafts</strong></span></span><span>n. phr.</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tải xuống"><strong>download</strong></span></span><span>v.</span></div>
+      `
+    };
+    const TFNG_ITEMS = [
+      { id: 1, prompt: '1. The Chinese food festival is in London every year.', ans: 2, exp: '<b>Not Given:</b> Chỉ nói "This year...", không nói có diễn ra hằng năm hay không.' },
+      { id: 2, prompt: '2. The festival only includes Chinese cooking.', ans: 1, exp: '<b>False:</b> Có cả "dishes from other countries".' },
+      { id: 3, prompt: '3. You can learn to make some of the Chinese food at the festival.', ans: 0, exp: '<b>True:</b> "...watch famous chefs showing you how to make some tasty dishes."' },
+      { id: 4, prompt: '4. Children can come to the festival.', ans: 0, exp: '<b>True:</b> "All the family can come..."' },
+      { id: 5, prompt: '5. The festival is only about cooking.', ans: 1, exp: '<b>False:</b> Còn có "performances" và "arts and crafts".' },
+      { id: 6, prompt: "6. If you don't download a ticket, you must pay to enter on the day.", ans: 2, exp: '<b>Not Given:</b> Không đề cập việc phải trả tiền nếu không tải vé.' }
+    ];
+    let rTaskIdx = 0; const rState = {};
+    function switchRTab(t) {
+      document.querySelectorAll('[data-rtab]').forEach(b => b.classList.toggle('active', b.dataset.rtab === t));
+      document.getElementById('r-pane-body').innerHTML = R_PANE[t] || '';
+    }
+    function stepReading(d) { const n = rTaskIdx + d; if (n >= 0 && n <= 1) { rTaskIdx = n; renderReading(); } }
+    function renderReading() {
+      document.getElementById('r-progress-badge').textContent = `Task ${rTaskIdx + 1} / 2`;
+      document.getElementById('r-prev-btn').disabled = rTaskIdx === 0;
+      document.getElementById('r-next-btn').disabled = rTaskIdx === 1;
+      const area = document.getElementById('r-answer-area');
+      if (rTaskIdx === 0) {
+        document.getElementById('r-type-badge').textContent = 'Level 2 · TFNG';
+        document.getElementById('r-task-title').textContent = 'Activity 2a: True / False / Not Given';
+        document.getElementById('r-q-counter').textContent = 'Activity 2a (1–6)';
+        document.getElementById('r-q-step').textContent = 'Đọc đoạn văn bên trái và chọn True / False / Not Given.';
+        document.getElementById('r-q-text').textContent = 'Chinese Food Festival in London';
+        area.innerHTML = `<div class="group-stack">${TFNG_ITEMS.map(it => `
+          <div class="group-q-card" id="rq-${it.id}">
+            <div class="group-q-prompt">${it.prompt}</div>
+            <div class="group-opts-grid-3">${['True', 'False', 'Not Given'].map((lbl, oi) => `<button class="group-opt-btn" onclick="pickR(${it.id},${oi},${it.ans})"><span class="opt-num">${oi + 1}</span><span>${lbl}</span></button>`).join('')}</div>
+            <div class="explain-box" id="rexp-${it.id}">${it.exp}</div>
+          </div>`).join('')}</div>`;
+      } else {
+        document.getElementById('r-type-badge').textContent = 'Level 4 · Open-ended';
+        document.getElementById('r-task-title').textContent = 'Activity 2b: Skill Tips';
+        document.getElementById('r-q-counter').textContent = 'Activity 2b';
+        document.getElementById('r-q-step').textContent = 'Rút ra lưu ý khi làm dạng bài True / False / Not Given.';
+        document.getElementById('r-q-text').textContent = 'Sau khi hoàn thành bài đọc trên, bạn rút ra được lưu ý gì?';
+        area.innerHTML = `
+          <textarea class="open-textarea" id="open-2b" maxlength="1000" placeholder="Nhập các lưu ý đọc hiểu tại đây..." oninput="updateCC('open-2b','char-2b')"></textarea>
+          <div class="char-counter" id="char-2b">0 / 1000</div>
+          <div><button class="qz-btn-action" onclick="document.getElementById('sample-2b').classList.toggle('show')">Compare with Sample</button></div>
+          <div class="explain-box" id="sample-2b" style="white-space:pre-line;"><b>Sample Skill Tips:</b>\n1. Phân biệt False (trái ngược thông tin bài) vs Not Given (không nhắc tới).\n2. Cảnh giác với từ tuyệt đối: only, every, must.\n3. Tìm từ đồng nghĩa (Children ↔ All the family).</div>`;
+      }
+    }
+    function pickR(qid, chosen, ans) {
+      document.getElementById(`rq-${qid}`).querySelectorAll('.group-opt-btn').forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === ans) b.classList.add('is-correct'); else if (i === chosen) b.classList.add('is-wrong');
+      });
+      document.getElementById(`rexp-${qid}`).classList.add('show');
+      rState[qid] = (chosen === ans);
+      document.getElementById('r-score-pill').textContent = `Score: ${Object.values(rState).filter(Boolean).length} / 6`;
+    }
+    function showReadingAnswers() { if (rTaskIdx === 0) TFNG_ITEMS.forEach(it => pickR(it.id, it.ans, it.ans)); else document.getElementById('sample-2b').classList.add('show'); }
+    function resetReadingTask() { if (rTaskIdx === 0) { TFNG_ITEMS.forEach(it => delete rState[it.id]); document.getElementById('r-score-pill').textContent = 'Score: 0 / 6'; } renderReading(); }
+
+    /* Highlight & Notes */
+    let notesList = []; let pendingRange = null; let activeMarkEl = null;
+    document.addEventListener('mouseup', (e) => {
+      const zone = e.target.closest('.skill-hl-zone');
+      const tb = document.getElementById('sel-toolbar');
+      if (!zone) { tb.style.display = 'none'; return; }
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) { tb.style.display = 'none'; return; }
+      pendingRange = sel.getRangeAt(0).cloneRange();
+      const rect = pendingRange.getBoundingClientRect();
+      tb.style.left = Math.max(12, rect.left + rect.width / 2 - 90) + 'px';
+      tb.style.top = Math.max(12, rect.top - 46) + 'px';
+      tb.style.display = 'flex';
+    });
+    function applySelectionHighlight(withNote) {
+      document.getElementById('sel-toolbar').style.display = 'none';
+      if (!pendingRange) return;
+      const text = pendingRange.toString().trim();
+      if (!text) return;
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl'; mark.dataset.hlId = String(Date.now());
+      try { pendingRange.surroundContents(mark); } catch { const f = pendingRange.extractContents(); mark.appendChild(f); pendingRange.insertNode(mark); }
+      window.getSelection().removeAllRanges(); pendingRange = null;
+      if (withNote) {
+        const note = prompt('Add note for: "' + text + '"', '');
+        if (note && note.trim()) {
+          mark.classList.add('has-note'); mark.dataset.note = note.trim();
+          notesList.push({ id: mark.dataset.hlId, quote: text, note: note.trim() });
+          renderNotesSidebar();
+          document.getElementById('notes-sidebar').classList.add('open');
+          document.getElementById('notes-toggle-btn').classList.add('is-on');
+        }
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('hl-popover');
+      const mark = e.target.closest('mark.user-hl');
+      if (mark) {
+        activeMarkEl = mark;
+        const nd = document.getElementById('hl-popover-note');
+        if (mark.dataset.note) { nd.textContent = '📝 ' + mark.dataset.note; nd.style.display = 'block'; } else nd.style.display = 'none';
+        const r = mark.getBoundingClientRect();
+        pop.style.left = Math.max(12, r.left) + 'px'; pop.style.top = (r.bottom + 8) + 'px'; pop.style.display = 'flex';
+      } else if (!e.target.closest('#hl-popover')) pop.style.display = 'none';
+    });
+    function undoActiveHighlight() {
+      if (!activeMarkEl) return;
+      const id = activeMarkEl.dataset.hlId; const p = activeMarkEl.parentNode;
+      while (activeMarkEl.firstChild) p.insertBefore(activeMarkEl.firstChild, activeMarkEl);
+      p.removeChild(activeMarkEl);
+      notesList = notesList.filter(n => n.id !== id); renderNotesSidebar();
+      document.getElementById('hl-popover').style.display = 'none'; activeMarkEl = null;
+    }
+    function editActiveHighlightNote() {
+      if (!activeMarkEl) return;
+      const next = prompt('Edit note:', activeMarkEl.dataset.note || '');
+      if (next === null) return;
+      const id = activeMarkEl.dataset.hlId;
+      if (next.trim()) {
+        activeMarkEl.classList.add('has-note'); activeMarkEl.dataset.note = next.trim();
+        const ex = notesList.find(n => n.id === id);
+        if (ex) ex.note = next.trim(); else notesList.push({ id, quote: activeMarkEl.textContent, note: next.trim() });
+      }
+      renderNotesSidebar(); document.getElementById('hl-popover').style.display = 'none';
+    }
+    function clearAllHighlights() {
+      document.querySelectorAll('#r-pane-body mark.user-hl').forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); });
+      notesList = []; renderNotesSidebar();
+    }
+    function toggleNotesSidebar() {
+      const sb = document.getElementById('notes-sidebar'); const btn = document.getElementById('notes-toggle-btn');
+      sb.classList.toggle('open'); btn.classList.toggle('is-on', sb.classList.contains('open'));
+    }
+    function renderNotesSidebar() {
+      document.getElementById('notes-toggle-btn').textContent = `📝 Notes (${notesList.length})`;
+      const list = document.getElementById('notes-list');
+      list.innerHTML = notesList.length ? notesList.map(n => `<div class="note-card"><div class="note-card-quote">"${n.quote}"</div><div>${n.note}</div></div>`).join('') : 'Highlight text in P1 Passage and click "+ Note" to add a note.';
+    }
+
+    /* ================= SLIDE 8: WRITING PRACTICE ================= */
+    const W_PANE = {
+      p1: `<h4>WRITING: FOOD IN YOUR COUNTRY</h4><div class="sub-heading">Activity 3a &amp; 3b</div><div class="rule-box">Write an essay about a meal that is popular in your country or one that you enjoy. Include:<br/>• what ingredients you need.<br/>• the instructions about how you make it.<br/>• the reasons why it is popular.</div>`,
+      p2: `<h4>Glossary (33 Cooking Words)</h4><div class="glossary-group-title">Verbs</div><div class="glossary-item"><span><b>Boil, Fry, Stir-fry, Steam, Grill/Roast, Simmer/Stew, Marinate, Chop, Slice, Peel, Crush</b></span></div><div class="glossary-group-title">Seasonings</div><div class="glossary-item"><span><b>Fish sauce, Soy sauce, Salt, Sugar, Seasoning powder, MSG, Black pepper, Cooking oil, Garlic, Shallot, Turmeric</b></span></div><div class="glossary-group-title">Utensils</div><div class="glossary-item"><span><b>Pan, Pot, Knife, Cutting board, Ladle, Spatula, Rice cooker, Steamer, Mortar and pestle, Bowl, Chopsticks</b></span></div>`,
+      p3: `<h4>Model Essay: Pho Bo</h4><p>My favourite meal is <strong>Pho Bo</strong> (Vietnamese beef noodle soup with thin slices of beef and fresh herbs in a hot, savory broth).</p><p>To make this dish, you need rice noodles, beef, ginger, onions, and spices like star anise. First of all, you need to boil beef bones for a long time to make a tasty broth. After this, you add ginger and onions to the soup for a better smell. Next, you put the rice noodles and thin slices of beef into a large bowl. Finally, you pour the hot broth into the bowl and add some fresh herbs like cilantro. It is now ready to eat.</p><p>Pho Bo is my favourite dish because it is very healthy and delicious. I think it is popular in Vietnam because it is a traditional meal and people can enjoy it for breakfast, lunch, or dinner.</p>`
+    };
+    const W_CCQS = [
+      { id: 1, prompt: '1. Bài mẫu của tác giả có bao nhiêu phần?', opts: ['2 phần', '3 phần: Mở đầu, Nguyên liệu & Cách làm, Lý do'], ans: 1, exp: '<b>3 phần:</b> Mở đầu → Nguyên liệu & Cách chế biến → Lý do phổ biến.' },
+      { id: 2, prompt: '2. Tác giả đặt tên món ăn Việt Nam như thế nào?', opts: ['Dịch word-by-word', 'Giữ tên tiếng Việt + giải thích bằng tiếng Anh trong ngoặc'], ans: 1, exp: '<b>Giữ tên tiếng Việt + giải thích tiếng Anh:</b> Pho Bo (Vietnamese beef noodle soup...).' },
+      { id: 3, prompt: '3. Tại sao không nên dịch thô tên món ăn Việt?', opts: ['Người đọc nước ngoài không mường tượng được', 'Vì tên tiếng Việt ngắn hơn'], ans: 0, exp: '<b>Chính xác:</b> Giữ tên Việt + mô tả giúp người đọc hiểu nguyên liệu và cách chế biến.' }
+    ];
+    let wStepIdx = 0; const wState = {};
+    function switchWTab(t) {
+      document.querySelectorAll('[data-wtab]').forEach(b => b.classList.toggle('active', b.dataset.wtab === t));
+      document.getElementById('w-pane-body').innerHTML = W_PANE[t] || '';
+    }
+    function stepWriting(d) { const n = wStepIdx + d; if (n >= 0 && n <= 2) { wStepIdx = n; renderWriting(); } }
+    function renderWriting() {
+      document.getElementById('w-progress-badge').textContent = `Step ${wStepIdx + 1} / 3`;
+      document.getElementById('w-prev-btn').disabled = wStepIdx === 0;
+      document.getElementById('w-next-btn').disabled = wStepIdx === 2;
+      const area = document.getElementById('w-answer-area');
+      if (wStepIdx === 0) {
+        document.getElementById('w-type-badge').textContent = 'Level 2 · Model Analysis';
+        document.getElementById('w-task-title').textContent = 'Activity 3a: Model Essay Analysis';
+        document.getElementById('w-q-counter').textContent = 'Activity 3a';
+        document.getElementById('w-q-step').textContent = 'Đọc Prompt (P1) và Model Essay (P3) rồi trả lời 3 câu hỏi phân tích.';
+        document.getElementById('w-q-text').textContent = 'Understanding Structure & Dish Naming';
+        area.innerHTML = `<div class="group-stack">${W_CCQS.map(it => `
+          <div class="group-q-card" id="wq-${it.id}">
+            <div class="group-q-prompt">${it.prompt}</div>
+            <div class="group-opts-grid-2">${it.opts.map((o, oi) => `<button class="group-opt-btn" onclick="pickW(${it.id},${oi},${it.ans})"><span class="opt-num">${oi + 1}</span><span>${o}</span></button>`).join('')}</div>
+            <div class="explain-box" id="wexp-${it.id}">${it.exp}</div>
+          </div>`).join('')}</div>`;
+      } else if (wStepIdx === 1) {
+        document.getElementById('w-type-badge').textContent = 'Level 3 · 10-Sentence Template';
+        document.getElementById('w-task-title').textContent = 'Activity 3b: Guided 10-Sentence Builder';
+        document.getElementById('w-q-counter').textContent = 'Activity 3b (Câu 1–10)';
+        document.getElementById('w-q-step').textContent = 'Điền từ vào 10 câu khung rồi bấm Generate Full Essay.';
+        document.getElementById('w-q-text').textContent = 'Write About a Meal in Your Country';
+        area.innerHTML = `
+          <div class="group-stack">
+            <div class="tpl-row"><span class="tpl-badge">Câu 1</span>My favourite meal is <input class="inline-blank-input" id="bw1-name" placeholder="Bun Bo Hue" /> (<input class="inline-blank-input" id="bw1-desc" placeholder="spicy beef noodle soup" />).</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 2</span>To make this dish, you need <input class="inline-blank-input" id="bw2-i1" placeholder="rice noodles" />, <input class="inline-blank-input" id="bw2-i2" placeholder="beef" />, and <input class="inline-blank-input" id="bw2-i3" placeholder="lemongrass" />.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 3</span>First of all, you need to <input class="inline-blank-input" id="bw3-act" placeholder="simmer" /> the <input class="inline-blank-input" id="bw3-ing" placeholder="beef bones" /> for a long time.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 4</span>After this, you add <input class="inline-blank-input" id="bw4-ing" placeholder="lemongrass and shallots" /> to the soup for a better smell.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 5</span>Next, you put the <input class="inline-blank-input" id="bw5-i1" placeholder="noodles" /> and <input class="inline-blank-input" id="bw5-i2" placeholder="sliced beef" /> into a large bowl.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 6</span>Finally, you pour the <input class="inline-blank-input" id="bw6-liq" placeholder="hot broth" /> into the bowl and add <input class="inline-blank-input" id="bw6-top" placeholder="fresh herbs and chili" />.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 7</span>It is now ready to eat.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 8</span><input class="inline-blank-input" id="bw8-name" placeholder="Bun Bo Hue" /> is my favourite because it is <input class="inline-blank-input" id="bw8-a1" placeholder="tasty" /> and <input class="inline-blank-input" id="bw8-a2" placeholder="delicious" />.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 9</span>I think it is popular because it is a <input class="inline-blank-input" id="bw9-type" placeholder="traditional" /> meal.</div>
+            <div class="tpl-row"><span class="tpl-badge">Câu 10</span>People can enjoy it for <input class="inline-blank-input" id="bw10-meal" placeholder="breakfast, lunch, or dinner" />.</div>
+          </div>
+          <div><button class="qz-btn-action" onclick="genDeckEssay()">✨ Generate Full Essay</button></div>
+          <div class="explain-box" id="bw-preview"></div>`;
+      } else {
+        document.getElementById('w-type-badge').textContent = 'Level 4 · Production';
+        document.getElementById('w-task-title').textContent = 'Activity 3b: Full Essay Practice';
+        document.getElementById('w-q-counter').textContent = 'Free Writing';
+        document.getElementById('w-q-step').textContent = 'Viết bài hoàn chỉnh (3 đoạn) và kiểm tra danh từ đếm được / không đếm được.';
+        document.getElementById('w-q-text').textContent = 'Write Your Essay (Max 1000 characters)';
+        area.innerHTML = `
+          <textarea class="open-textarea" id="open-3b" maxlength="1000" placeholder="Viết bài luận 3 đoạn về món ăn Việt Nam bạn yêu thích tại đây..." oninput="updateCC('open-3b','char-3b')"></textarea>
+          <div class="char-counter" id="char-3b">0 / 1000</div>
+          <div><button class="qz-btn-action" onclick="document.getElementById('sample-3b').classList.toggle('show')">Compare with Sample</button></div>
+          <div class="explain-box" id="sample-3b" style="white-space:pre-line;"><b>Sample Essay (Pho Bo):</b>\nMy favourite meal is Pho Bo (Vietnamese beef noodle soup with thin slices of beef and fresh herbs in a hot, savory broth).\n\nTo make this dish, you need rice noodles, beef, ginger, onions, and spices like star anise. First of all, you need to boil beef bones for a long time to make a tasty broth. After this, you add ginger and onions to the soup for a better smell. Next, you put the rice noodles and thin slices of beef into a large bowl. Finally, you pour the hot broth into the bowl and add some fresh herbs like cilantro. It is now ready to eat.\n\nPho Bo is my favourite dish because it is very healthy and delicious. I think it is popular in Vietnam because it is a traditional meal and people can enjoy it for breakfast, lunch, or dinner.</div>`;
+      }
+    }
+    function pickW(qid, chosen, ans) {
+      document.getElementById(`wq-${qid}`).querySelectorAll('.group-opt-btn').forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === ans) b.classList.add('is-correct'); else if (i === chosen) b.classList.add('is-wrong');
+      });
+      document.getElementById(`wexp-${qid}`).classList.add('show');
+      wState[qid] = (chosen === ans);
+      document.getElementById('w-score-pill').textContent = `CCQs: ${Object.values(wState).filter(Boolean).length} / 3`;
+    }
+    function bwVal(id, fb) { const el = document.getElementById(id); return (el && el.value.trim()) ? el.value.trim() : fb; }
+    function genDeckEssay() {
+      const box = document.getElementById('bw-preview');
+      box.innerHTML = `<b>Your Generated Essay:</b><br/><br/>My favourite meal is <b>${bwVal('bw1-name','Bun Bo Hue')}</b> (${bwVal('bw1-desc','spicy beef noodle soup')}).<br/><br/>To make this dish, you need <b>${bwVal('bw2-i1','rice noodles')}</b>, <b>${bwVal('bw2-i2','beef')}</b>, and <b>${bwVal('bw2-i3','lemongrass')}</b>. First of all, you need to <b>${bwVal('bw3-act','simmer')}</b> the <b>${bwVal('bw3-ing','beef bones')}</b> for a long time. After this, you add <b>${bwVal('bw4-ing','lemongrass and shallots')}</b> to the soup for a better smell. Next, you put the <b>${bwVal('bw5-i1','noodles')}</b> and <b>${bwVal('bw5-i2','sliced beef')}</b> into a large bowl. Finally, you pour the <b>${bwVal('bw6-liq','hot broth')}</b> into the bowl and add <b>${bwVal('bw6-top','fresh herbs and chili')}</b>. It is now ready to eat.<br/><br/><b>${bwVal('bw8-name','Bun Bo Hue')}</b> is my favourite because it is <b>${bwVal('bw8-a1','tasty')}</b> and <b>${bwVal('bw8-a2','delicious')}</b>. I think it is popular because it is a <b>${bwVal('bw9-type','traditional')}</b> meal. People can enjoy it for <b>${bwVal('bw10-meal','breakfast, lunch, or dinner')}</b>.`;
+      box.classList.add('show');
+    }
+    function showWritingAnswers() { if (wStepIdx === 0) W_CCQS.forEach(it => pickW(it.id, it.ans, it.ans)); else if (wStepIdx === 1) genDeckEssay(); else document.getElementById('sample-3b').classList.add('show'); }
+    function resetWritingStep() { if (wStepIdx === 0) { W_CCQS.forEach(it => delete wState[it.id]); document.getElementById('w-score-pill').textContent = 'CCQs: 0 / 3'; } renderWriting(); }
+
+    function updateCC(taId, ccId) {
+      const ta = document.getElementById(taId); const cc = document.getElementById(ccId);
+      if (!ta || !cc) return;
+      cc.textContent = `${ta.value.length} / 1000`;
+      cc.classList.toggle('warn', ta.value.length >= 800);
+    }
+
+    /* ================= INIT ================= */
+    scaleStage();
+    initDeckNav();
+    switchGTab('p1'); renderGrammar();
+    switchRTab('p1'); renderReading();
+    switchWTab('p1'); renderWriting();
+  </script>
+</body>
+</html>

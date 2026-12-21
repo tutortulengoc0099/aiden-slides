@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub | Unit 5 Buổi 12 — Quiz 1: Grammar (Countable &amp; Uncountable Nouns)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink); overflow: hidden; user-select: none; display: flex; flex-direction: column;
+    }
+    button, input, select, textarea { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .deck-viewport { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; background: #ffffff; }
+    .slide-stage {
+      position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; min-width: 1920px; min-height: 1080px;
+      flex-shrink: 0; overflow: hidden; background: var(--bg-paper); transform-origin: center center;
+    }
+    .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+    .slide.active { display: flex; }
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 24px 44px 32px;
+      user-select: text;
+    }
+    .quiz-content { position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 14px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: #ffffff; border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; border: 2px solid #1a4d42; }
+    .qz-title-pill { background: #ffffff; border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf8ef; border: 2px solid #c98849; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #8f471e; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid var(--qz-border); color: var(--ink);
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #f4f8f6; border-color: #52917f; color: #1a282b; }
+
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--qz-border); background: #ffffff;
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .qz-main { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 10px; padding: 12px 18px; background: #f7f5f2; border-bottom: 2px solid #d8cfc4; flex-wrap: wrap; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #9c9285; color: var(--ink-muted); padding: 7px 18px; border-radius: 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .qz-pane-body { padding: 20px 24px; overflow-y: auto; font-size: 19px; line-height: 1.6; color: var(--ink); flex: 1; }
+    .qz-pane-body h4 { font-size: 22px; font-weight: 800; color: var(--ink-slate); margin-bottom: 6px; padding-bottom: 8px; border-bottom: 2px solid #e7dfd4; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 17.5px; color: var(--ink-muted); margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body strong { color: #8f471e; background: #fef3c7; padding: 1px 6px; border-radius: 6px; font-weight: 800; }
+
+    .rule-box { background: #faf8f5; border: 1.5px solid #d8cfc4; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+    .rule-box-title { font-size: 17.5px; font-weight: 800; color: var(--qz-sage); margin-bottom: 6px; }
+    .glossary-item { padding: 8px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18px; display: flex; justify-content: space-between; gap: 12px; }
+
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c98849; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #22252a; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 18.5px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s; max-width: 420px;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; flex-shrink: 0; }
+    .qz-q-counter { display: inline-block; background: #fdf8ef; border: 1.5px solid #c98849; color: #8f471e; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+    .qz-q-text { font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: #ffffff; border: 2px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #d8cfc4; border-radius: 16px;
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .group-q-prompt { font-size: 19.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+    .group-opts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .group-opt-btn {
+      padding: 10px 14px; border: 2px solid #9c9285; border-radius: 12px;
+      font-size: 18px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; background: #fff;
+    }
+    .group-opt-btn:hover { border-color: var(--ink); background: #fdf8ef; }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(34,37,42,0.12); color: var(--ink); font-size: 15px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .explain-box {
+      margin-top: 4px; padding: 8px 14px; border-radius: 10px; display: none;
+      background: #fffbeb; border: 1.5px solid #c98849; color: #78350f; font-size: 16.5px; line-height: 1.45;
+    }
+    .explain-box.show { display: block; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 10px; flex-shrink: 0; }
+    .qz-bottombar-actions { display: flex; gap: 12px; align-items: center; }
+    .qz-btn-secondary {
+      background: #fff; color: var(--ink); border: 2px solid var(--qz-border); border-radius: 12px;
+      padding: 8px 18px; font-size: 17.5px; font-weight: 800; cursor: pointer;
+    }
+    .qz-btn-secondary:hover { background: #f7f5f2; }
+
+    .deck-nav {
+      width: 100%; height: 60px; flex-shrink: 0; background: #2d2a26; border-top: 2px solid #443f39;
+      padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 100;
+      color: #fff; font-size: 16px; font-weight: 800;
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #22252a; border: none; border-radius: 10px;
+      padding: 9px 22px; font-size: 15.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+      <section class="slide slide-paper active">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="qz-progress-badge">Set 1 / 2</span>
+              <span class="qz-type-badge">Level 1 · Grammar MCQ</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="qz-prev-btn" onclick="stepSet(-1)">⬅️</button>
+              <div class="qz-title-pill" id="qz-task-title">Activity 1b: Questions 1–4</div>
+              <button class="qz-nav-arrow" id="qz-next-btn" onclick="stepSet(1)">➡️</button>
+            </div>
+            <div class="qz-topbar-left">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="qz-score-pill">Score: 0 / 8</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button class="qz-tab active" data-tab="p1" onclick="switchTab('p1')">P1: Grammar Rules</button>
+                  <button class="qz-tab" data-tab="p2" onclick="switchTab('p2')">P2: Key Nouns</button>
+                </div>
+                <img src="assets/irasutoya-grammar.png" alt="Grammar" style="height:36px; border-radius:8px;" />
+              </div>
+              <div class="qz-pane-body" id="qz-pane-body"></div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qz-q-counter">Activity 1b (1–4)</div>
+                <div class="qz-q-step">Chọn đáp án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi ngữ pháp.</div>
+                <div class="qz-q-text" id="qz-q-text">Countable &amp; Uncountable Nouns Practice</div>
+              </div>
+
+              <div class="qz-answer-area" id="qz-answer-area"></div>
+
+              <div class="qz-bottombar">
+                <div class="qz-bottombar-actions">
+                  <button class="qz-btn-secondary" onclick="showAllAnswers()">👁 Show answers</button>
+                  <button class="qz-btn-secondary" onclick="resetCurrentSet()">↺ Reset</button>
+                </div>
+                <div style="font-size:17px; font-weight:700; color:var(--ink-muted);">Use ⬅️ ➡️ above to switch sets</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="vocab-tooltip" id="vocab-tooltip"></div>
+
+  <nav class="deck-nav">
+    <button disabled>⬅️ Prev</button>
+    <span>Unit 5 (Buổi 12) — Standalone Grammar Quiz (1 / 1)</span>
+    <button disabled>Next ➡️</button>
+  </nav>
+
+  <script>
+    function scaleStage() {
+      const vp = document.querySelector('.deck-viewport');
+      const stage = document.getElementById('slide-stage');
+      if (!vp || !stage) return;
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    const PANE_DATA = {
+      p1: `
+        <h4>Lý thuyết: Danh từ đếm được &amp; không đếm được</h4>
+        <div class="sub-heading">Unit 5: Food — Grammar Reference</div>
+        <div class="rule-box">
+          <div class="rule-box-title">1. Danh từ đếm được (Countable Nouns)</div>
+          • Có cả số ít và số nhiều (<i>a chair / three chairs</i>).<br/>
+          • Dùng với: <b>a, an, many, a few, số đếm</b>.<br/>
+          • Số nhiều bất quy tắc: <i>child → children, man → men, foot → feet</i>.
+        </div>
+        <div class="rule-box">
+          <div class="rule-box-title">2. Danh từ không đếm được (Uncountable Nouns)</div>
+          • Không có dạng số nhiều (<i>water, sugar, advice, bread, furniture, money, rice, information</i>).<br/>
+          • Luôn chia động từ số ít, kể cả khi kết thúc bằng -s (<i>The news is bad</i>).<br/>
+          • Dùng với: <b>a little, much, a bit of, a piece of</b>.
+        </div>
+        <div class="rule-box">
+          <div class="rule-box-title">3. Từ dùng chung &amp; Lưu ý đặc biệt</div>
+          • <b>some / a lot of / any</b> dùng được cho cả đếm được số nhiều và không đếm được.<br/>
+          • Luôn số nhiều: <i>My clothes are dirty. / These jeans are expensive.</i><br/>
+          • Thay đổi nghĩa: <i>glass</i> (thủy tinh) vs. <i>a glass</i> (cái ly); <i>hair</i> (tóc) vs. <i>a hair</i> (một sợi tóc).
+        </div>
+      `,
+      p2: `
+        <h4>Key Nouns in Activity 1b</h4>
+        <div class="sub-heading">Di chuột vào từ in đậm để xem nghĩa &amp; loại danh từ.</div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="thông tin (Uncountable)"><strong>information</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="đôi bàn chân (Irregular plural of foot)"><strong>feet</strong></span></span><span>Countable (Plural)</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="bánh mì (Uncountable)"><strong>bread</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="nội thất (Uncountable)"><strong>furniture</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="quần áo (Always plural)"><strong>clothes</strong></span></span><span>Always Plural</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="cái ly (Countable) vs thủy tinh (Uncountable)"><strong>a glass / glass</strong></span></span><span>Meaning Shift</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="lời khuyên (Uncountable)"><strong>advice</strong></span></span><span>Uncountable</span></div>
+        <div class="glossary-item"><span><span class="vocab-hover" data-meaning="tin tức (Uncountable - động từ số ít)"><strong>news</strong></span></span><span>Uncountable</span></div>
+      `
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll('.qz-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('qz-pane-body').innerHTML = PANE_DATA[tab] || '';
+    }
+
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+    }
+
+    const tooltipEl = document.getElementById('vocab-tooltip');
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const t = e.target.closest('.vocab-hover');
+      if (!t || !t.dataset.meaning) return;
+      tooltipEl.textContent = t.dataset.meaning;
+      tooltipEl.classList.add('visible');
+      const r = t.getBoundingClientRect();
+      const tr = tooltipEl.getBoundingClientRect();
+      let left = Math.max(12, Math.min(r.left + r.width / 2 - tr.width / 2, window.innerWidth - tr.width - 12));
+      let top = r.top - tr.height - 10;
+      if (top < 12) top = r.bottom + 10;
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('.vocab-hover')) tooltipEl.classList.remove('visible'); });
+
+    const SETS = [
+      {
+        title: 'Activity 1b: Questions 1–4',
+        counter: 'Activity 1b (1–4)',
+        items: [
+          { id: 1, prompt: "1. I don't have __________ information about the meeting.", opts: ['A. many', 'B. much', 'C. a', 'D. a few'], ans: 1, exp: '<b>B. much:</b> "information" là danh từ không đếm được nên đi với "much" trong câu phủ định.' },
+          { id: 2, prompt: '2. My two __________ are hurting after the long walk.', opts: ['A. foot', 'B. foots', 'C. feet', 'D. feets'], ans: 2, exp: '<b>C. feet:</b> Số nhiều bất quy tắc của "foot" là "feet" (không thêm -s).' },
+          { id: 3, prompt: '3. Would you like __________ bread with your soup?', opts: ['A. a', 'B. an', 'C. many', 'D. some'], ans: 3, exp: '<b>D. some:</b> "bread" không đếm được, và câu mời lịch sự dùng "some".' },
+          { id: 4, prompt: '4. The __________ in this room is very modern.', opts: ['A. furniture', 'B. furnitures', 'C. a furniture', 'D. many furnitures'], ans: 0, exp: '<b>A. furniture:</b> "furniture" là danh từ không đếm được, không thêm -s và chia động từ số ít (is).' }
+        ]
+      },
+      {
+        title: 'Activity 1b: Questions 5–8',
+        counter: 'Activity 1b (5–8)',
+        items: [
+          { id: 5, prompt: '5. My __________ are in the washing machine.', opts: ['A. cloth', 'B. clothes', 'C. cloths', 'D. clothing'], ans: 1, exp: '<b>B. clothes:</b> "clothes" là danh từ đặc biệt luôn ở dạng số nhiều, đi với động từ "are".' },
+          { id: 6, prompt: "6. I can't see anything. I need __________ to drink from.", opts: ['A. glass', 'B. a glass', 'C. some glass', 'D. much glass'], ans: 1, exp: '<b>B. a glass:</b> Khi mang nghĩa "cái ly", "glass" là danh từ đếm được số ít → "a glass".' },
+          { id: 7, prompt: '7. He always gives me __________ good advice.', opts: ['A. a', 'B. an', 'C. some', 'D. many'], ans: 2, exp: '<b>C. some:</b> "advice" là danh từ không đếm được, không dùng a/an/many → dùng "some".' },
+          { id: 8, prompt: '8. The __________ was very shocking to everyone.', opts: ['A. news', 'B. newses', 'C. new', 'D. a news'], ans: 0, exp: '<b>A. news:</b> "news" kết thúc bằng -s nhưng là danh từ không đếm được, chia động từ số ít (was).' }
+        ]
+      }
+    ];
+
+    let setIdx = 0;
+    const answersState = {};
+
+    function updateScore() {
+      const correct = Object.values(answersState).filter(Boolean).length;
+      document.getElementById('qz-score-pill').textContent = `Score: ${correct} / 8`;
+    }
+
+    function stepSet(d) {
+      const n = setIdx + d;
+      if (n >= 0 && n < SETS.length) { setIdx = n; renderSet(); }
+    }
+
+    function renderSet() {
+      const s = SETS[setIdx];
+      document.getElementById('qz-progress-badge').textContent = `Set ${setIdx + 1} / ${SETS.length}`;
+      document.getElementById('qz-task-title').textContent = s.title;
+      document.getElementById('qz-q-counter').textContent = s.counter;
+      document.getElementById('qz-prev-btn').disabled = setIdx === 0;
+      document.getElementById('qz-next-btn').disabled = setIdx === SETS.length - 1;
+
+      const area = document.getElementById('qz-answer-area');
+      area.innerHTML = `<div class="group-stack">${s.items.map(it => `
+        <div class="group-q-card" id="qcard-${it.id}">
+          <div class="group-q-prompt">${it.prompt}</div>
+          <div class="group-opts-grid">
+            ${it.opts.map((o, oi) => `
+              <button class="group-opt-btn" onclick="pickOpt(${it.id}, ${oi}, ${it.ans})">
+                <span class="opt-num">${oi + 1}</span><span>${o}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="explain-box" id="exp-${it.id}">${it.exp}</div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function pickOpt(qid, chosen, ans) {
+      const card = document.getElementById(`qcard-${qid}`);
+      const btns = card.querySelectorAll('.group-opt-btn');
+      btns.forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === ans) b.classList.add('is-correct');
+        else if (i === chosen) b.classList.add('is-wrong');
+      });
+      document.getElementById(`exp-${qid}`).classList.add('show');
+      answersState[qid] = (chosen === ans);
+      updateScore();
+    }
+
+    function showAllAnswers() {
+      SETS[setIdx].items.forEach(it => pickOpt(it.id, it.ans, it.ans));
+    }
+
+    function resetCurrentSet() {
+      SETS[setIdx].items.forEach(it => delete answersState[it.id]);
+      updateScore();
+      renderSet();
+    }
+
+    scaleStage();
+    switchTab('p1');
+    renderSet();
+  </script>
+</body>
+</html>
