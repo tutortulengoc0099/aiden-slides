@@ -23,7 +23,12 @@
       --qz-wrong-bg: #fee2e2;
       --qz-wrong-border: #dc2626;
       --qz-wrong-ink: #7f1d1d;
+      --qz-scale: 1;
     }
+
+    body[data-qz-font="S"] { --qz-scale: 0.88; }
+    body[data-qz-font="M"] { --qz-scale: 1; }
+    body[data-qz-font="L"] { --qz-scale: 1.18; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -302,58 +307,67 @@
       border-radius: 8px;
     }
 
-    /* Cover Layout */
-    .cover-wrap {
+    /* Centered Cover Slide Framework (Canva Template Aligned) */
+    .cover-stack {
       flex: 1;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: center;
-      min-height: 0;
-    }
-
-    .cover-prompt-box {
-      background: #ffffff;
-      border: 2px solid #8c8275;
-      border-radius: 20px;
-      padding: 28px 32px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 20px;
+      min-height: 0;
+      padding: 8px 24px;
     }
 
-    .cover-prompt-label {
-      display: inline-block;
-      align-self: flex-start;
-      background: #246658;
-      color: #ffffff;
-      font-size: 18px;
+    .cover-middle-visual {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 680px;
+      max-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #8c8275;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .cover-middle-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .cover-lower-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 1460px;
+    }
+
+    .cover-lower-title {
+      font-size: 46px;
       font-weight: 800;
-      padding: 6px 18px;
-      border-radius: 999px;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      padding: 10px 34px;
     }
 
-    .cover-prompt-text {
-      font-size: 28px;
+    .cover-prompt-subtitle {
+      font-size: 24px;
+      font-weight: 600;
       line-height: 1.5;
       color: var(--ink);
-      font-weight: 500;
-    }
-
-    .cover-meta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .meta-pill {
       background: #fdf8ef;
-      border: 1.5px solid #c98849;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--ink-slate);
+      border: 2px solid #c98849;
+      border-radius: 16px;
+      padding: 14px 28px;
     }
 
     /* Vocab Grid */
@@ -527,7 +541,7 @@
       flex: 1;
       padding: 18px 22px;
       overflow-y: auto;
-      font-size: 21px;
+      font-size: calc(21px * var(--qz-scale));
       line-height: 1.65;
       color: var(--ink);
       display: flex;
@@ -546,7 +560,7 @@
     .pane-section-box.sage { background: #f4f8f6; border-color: #52917f; }
 
     .pane-label {
-      font-size: 16px;
+      font-size: calc(16px * var(--qz-scale));
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -594,14 +608,14 @@
     }
 
     .qz-q-text {
-      font-size: 25px;
+      font-size: calc(25px * var(--qz-scale));
       font-weight: 800;
       line-height: 1.4;
       color: var(--ink-slate);
     }
 
     .qz-instruction {
-      font-size: 19px;
+      font-size: calc(19px * var(--qz-scale));
       font-weight: 700;
       color: var(--terra);
       background: #fdf8ef;
@@ -621,7 +635,7 @@
       border-radius: 14px;
       border: 2px solid #c98849;
       background: #fdf8ef;
-      font-size: 20px;
+      font-size: calc(20px * var(--qz-scale));
       font-weight: 700;
       color: var(--ink);
       text-align: left;
@@ -661,7 +675,7 @@
       border: 2px solid #9c9285;
       border-radius: 16px;
       padding: 20px 22px;
-      font-size: 22px;
+      font-size: calc(22px * var(--qz-scale));
       line-height: 1.7;
       font-weight: 600;
       color: var(--ink);
@@ -676,7 +690,7 @@
       border: 2px solid #8c8275;
       border-radius: 10px;
       background: #ffffff;
-      font-size: 20px;
+      font-size: calc(20px * var(--qz-scale));
       font-weight: 800;
       color: var(--ink-slate);
       text-align: center;
@@ -692,7 +706,7 @@
       border: 2px solid #c98849;
       border-radius: 12px;
       padding: 12px 16px;
-      font-size: 19px;
+      font-size: calc(19px * var(--qz-scale));
       font-weight: 800;
       color: var(--ink-slate);
       display: flex;
@@ -728,7 +742,7 @@
     }
 
     .match-prompt {
-      font-size: 19px;
+      font-size: calc(19px * var(--qz-scale));
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -741,7 +755,7 @@
       border-radius: 10px;
       background: #ffffff;
       padding: 8px 14px;
-      font-size: 18px;
+      font-size: calc(18px * var(--qz-scale));
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -779,7 +793,7 @@
       background: #ffffff;
       border: 2px solid #8c8275;
       border-radius: 10px;
-      font-size: 18px;
+      font-size: calc(18px * var(--qz-scale));
       font-weight: 700;
       color: var(--ink);
       cursor: grab;
@@ -814,7 +828,7 @@
       border: 2px solid #8c8275;
       border-radius: 14px;
       padding: 14px 18px;
-      font-size: 20px;
+      font-size: calc(20px * var(--qz-scale));
       line-height: 1.5;
       color: var(--ink);
       background: #ffffff;
@@ -825,7 +839,7 @@
     .open-textarea:focus { border-color: #c98849; }
 
     .char-counter {
-      font-size: 16px;
+      font-size: calc(16px * var(--qz-scale));
       font-weight: 700;
       color: var(--ink-muted);
       text-align: right;
@@ -839,7 +853,7 @@
       border: 2px solid #246658;
       border-radius: 14px;
       padding: 14px 18px;
-      font-size: 20px;
+      font-size: calc(20px * var(--qz-scale));
       line-height: 1.55;
       color: #14532d;
       font-weight: 600;
@@ -865,7 +879,7 @@
     }
 
     .group-q-title {
-      font-size: 19px;
+      font-size: calc(19px * var(--qz-scale));
       font-weight: 700;
       color: var(--ink);
       line-height: 1.45;
@@ -882,7 +896,7 @@
       padding: 9px 14px;
       border: 2px solid #8c8275;
       border-radius: 10px;
-      font-size: 17px;
+      font-size: calc(17px * var(--qz-scale));
       font-weight: 700;
       color: var(--ink);
       text-align: left;
@@ -902,7 +916,7 @@
       border: 2px solid #8c8275;
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 18px;
+      font-size: calc(18px * var(--qz-scale));
       line-height: 1.4;
       color: var(--ink);
       background: #ffffff;
@@ -917,7 +931,7 @@
       color: #14532d;
       border-radius: 10px;
       padding: 8px 14px;
-      font-size: 17px;
+      font-size: calc(17px * var(--qz-scale));
       font-weight: 700;
     }
 
@@ -954,11 +968,13 @@
     }
 
     .qz-feedback {
-      font-size: 19px;
+      font-size: calc(19px * var(--qz-scale));
       font-weight: 800;
       padding: 10px 16px;
       border-radius: 12px;
       display: none;
+      margin: 0 22px 10px;
+      flex-shrink: 0;
     }
 
     .qz-feedback.ok { display: block; background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
@@ -969,7 +985,7 @@
       border: 1.5px solid #c98849;
       border-radius: 12px;
       padding: 10px 16px;
-      font-size: 17px;
+      font-size: calc(17px * var(--qz-scale));
       color: var(--ink);
       line-height: 1.45;
     }
@@ -983,6 +999,43 @@
       justify-content: space-between;
       gap: 12px;
       flex-shrink: 0;
+    }
+
+    /* Quiz Font Size Control (S / M / L) */
+    .qz-font-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 5px 10px;
+    }
+
+    .qz-font-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .qz-font-btn {
+      min-width: 36px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+
+    .qz-font-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
     }
 
     /* Vocab Hover Tooltip */
@@ -1076,7 +1129,7 @@
       border: 1.5px solid #c98849;
       border-radius: 10px;
       padding: 8px 14px;
-      font-size: 18px;
+      font-size: calc(18px * var(--qz-scale));
       line-height: 1.45;
       color: var(--ink);
     }
@@ -1216,24 +1269,20 @@
     <section class="slide slide-paper active" data-title="1. Cover — Beechwood Farm (1950 & Today)">
       <div class="theory-content">
         <header class="theory-header">
-          <div class="class-badge">Aiden dạy IELTS</div>
           <div class="theory-title-wrap">
-            <h1 class="pill-title">IELTS WRITING TASK 1</h1>
-            <div class="pill-subtitle">Map Comparison: Beechwood Farm (1950 &amp; Today)</div>
+            <h1 class="pill-title">Aiden dạy IELTS</h1>
           </div>
           <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo" />
         </header>
-        <div class="cover-wrap">
-          <div class="cover-prompt-box">
-            <span class="cover-prompt-label">OFFICIAL TASK PROMPT</span>
-            <p class="cover-prompt-text">
-              The plans below show the site of a farm in 1950 and the same site today.<br /><br />
-              Summarise the information by selecting and reporting the main features, and make comparisons where relevant.<br /><br />
-              Write at least 150 words.
-            </p>
-          </div>
-          <div class="illus-box" style="height: 100%;">
+        <div class="cover-stack">
+          <div class="cover-middle-visual">
             <img src="assets/irasutoya/farm.png" alt="Beechwood Farm Illustration" />
+          </div>
+          <div class="cover-lower-group">
+            <div class="cover-lower-title">Writing Task 1 — Beechwood Farm (1950 &amp; Today)</div>
+            <div class="cover-prompt-subtitle">
+              The plans below show the site of a farm in 1950 and the same site today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.
+            </div>
           </div>
         </div>
       </div>
@@ -2230,12 +2279,16 @@
             <span style="font-size:17px; font-weight:800; color:var(--ink-muted);">Solved: ${st.solved.size} / ${totalSteps}</span>
           </div>
           <div class="qz-right-body" id="right-body-${quizId}"></div>
+          <div id="fb-${quizId}" class="qz-feedback"></div>
           <div class="qz-bottom-bar">
-            <div style="display:flex; gap:10px;">
-              <button type="button" class="btn-secondary" data-action="show-answers">👁 Show answers</button>
-              <button type="button" class="btn-secondary" data-action="reset-step">↻ Reset</button>
+            <button type="button" class="btn-secondary" data-action="show-answers">👁 Show answers</button>
+            <div class="qz-font-control" role="group" aria-label="Quiz font size">
+              <span class="qz-font-label">Font size:</span>
+              <button type="button" class="qz-font-btn ${(document.body.dataset.qzFont || "M") === "S" ? "active" : ""}" data-role="font-size-btn" data-size="S">S</button>
+              <button type="button" class="qz-font-btn ${(document.body.dataset.qzFont || "M") === "M" ? "active" : ""}" data-role="font-size-btn" data-size="M">M</button>
+              <button type="button" class="qz-font-btn ${(document.body.dataset.qzFont || "M") === "L" ? "active" : ""}" data-role="font-size-btn" data-size="L">L</button>
             </div>
-            <div id="fb-${quizId}" class="qz-feedback"></div>
+            <button type="button" class="btn-secondary" data-action="reset-step">↻ Reset</button>
           </div>
         </div>
       </div>
@@ -2689,8 +2742,20 @@
         btn.textContent = `💡 Hover Vocab: ${isOff ? "OFF" : "ON"}`;
       });
     });
+    container.querySelectorAll('[data-role="font-size-btn"]').forEach(btn => {
+      btn.addEventListener("click", () => setQuizFontSize(btn.dataset.size));
+    });
   }
 
+  function setQuizFontSize(size) {
+    const valid = ["S", "M", "L"].includes(size) ? size : "M";
+    document.body.dataset.qzFont = valid;
+    document.querySelectorAll('[data-role="font-size-btn"]').forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.size === valid);
+    });
+  }
+
+  document.body.dataset.qzFont = "M";
   Object.keys(QUIZZES).forEach(renderQuiz);
 
   /* Global Floating Vocab Tooltip */
