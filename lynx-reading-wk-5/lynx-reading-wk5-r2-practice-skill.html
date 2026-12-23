@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS — Lynx | Week 5 · Reading 2 Pick from a List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+  :root {
+    --bg-paper: #ffffff;
+    --grid-line: #d4dce0;
+    --ink: #22252a;
+    --ink-slate: #1a282b;
+    --ink-muted: #43474e;
+    --qz-border: #8c8275;
+    --qz-neutral-border: #9c9285;
+    --qz-accent: #c98849;
+    --qz-accent-dark: #8f471e;
+    --qz-sage: #246658;
+    --qz-sage-border: #52917f;
+    --qz-rose-border: #c77d73;
+    --qz-correct-bg: #dcfce7;
+    --qz-correct-border: #16a34a;
+    --qz-correct-ink: #14532d;
+    --qz-wrong-bg: #fee2e2;
+    --qz-wrong-border: #dc2626;
+    --qz-wrong-ink: #7f1d1d;
+    --qz-scale: 1;
+  }
+
+  body[data-qz-font="S"] { --qz-scale: 0.88; }
+  body[data-qz-font="M"] { --qz-scale: 1; }
+  body[data-qz-font="L"] { --qz-scale: 1.18; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #221f1c;
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button, input, select, textarea {
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .deck-viewport {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #e9e4dc;
+  }
+
+  .slide-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    min-width: 1920px;
+    min-height: 1080px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--bg-paper);
+    transform-origin: center center;
+  }
+
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; overflow: hidden; }
+  .slide.active { display: flex; }
+
+  .slide-paper {
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    padding: 44px 68px 48px;
+  }
+
+  .slide-quiz, .slide-skill { padding: 26px 48px 28px; user-select: text; }
+
+  .theory-content, .quiz-content {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%; min-height: 0;
+    display: flex; flex-direction: column;
+  }
+
+  /* Theory Header & Brand Logo */
+  .theory-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 78px;
+    width: auto;
+    object-fit: contain;
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 14px;
+    padding: 6px 12px;
+  }
+
+  .pill-title {
+    display: inline-block;
+    align-self: center;
+    text-align: center;
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    padding: 12px 44px;
+    border-radius: 24px;
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+
+  .pill-subtitle {
+    display: inline-block;
+    align-self: center;
+    text-align: center;
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    padding: 8px 34px;
+    border-radius: 18px;
+    font-size: 32px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink-slate);
+  }
+
+  /* Cover Stack */
+  .cover-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 20px;
+    min-height: 0;
+    padding: 16px 24px;
+  }
+
+  .cover-middle-visual {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 680px;
+    max-height: 460px;
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 26px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .cover-middle-visual img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cover-lower-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 1480px;
+  }
+
+  .cover-lower-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--ink-slate);
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 18px;
+    padding: 10px 36px;
+  }
+
+  .cover-prompt-subtitle {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    border-radius: 16px;
+    padding: 14px 32px;
+  }
+
+  /* Theory Cards & Columns */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.32fr 0.88fr;
+    gap: 34px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+    margin-top: 24px;
+  }
+
+  .pill-card {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 22px;
+    padding: 28px 36px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  }
+
+  .card-heading {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--ink-slate);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #d4dce0;
+  }
+
+  .bullet-list {
+    list-style: disc;
+    padding-left: 34px;
+    font-size: 28px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .bullet-list li { margin-bottom: 14px; }
+  .bullet-list li:last-child { margin-bottom: 0; }
+
+  .strategy-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .strategy-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--qz-neutral-border);
+    background: #f7f5f2;
+    font-size: 25px;
+    line-height: 1.45;
+  }
+
+  .strategy-step.tone-cream { background: #fdf8ef; border-color: var(--qz-accent); }
+  .strategy-step.tone-sage { background: #f4f8f6; border-color: var(--qz-sage-border); }
+  .strategy-step.tone-rose { background: #fdf3f1; border-color: var(--qz-rose-border); }
+
+  .step-num-pill {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--qz-sage);
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .art-frame {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 540px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  }
+
+  .art-frame img { max-width: 100%; max-height: 430px; object-fit: contain; display: block; }
+  .art-caption {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: #f7f5f2;
+    border: 1.5px solid var(--qz-neutral-border);
+    border-radius: 12px;
+    padding: 6px 16px;
+    text-align: center;
+  }
+
+  .vocab-preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .mini-info-box {
+    background: #f4f8f6;
+    border: 2px solid var(--qz-sage-border);
+    border-radius: 16px;
+    padding: 18px 22px;
+  }
+
+  .mini-info-box.cream { background: #fdf8ef; border-color: var(--qz-accent); }
+  .mini-info-box h4 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink-slate);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.12);
+  }
+  .mini-info-box p { font-size: 21px; line-height: 1.5; color: var(--ink); }
+
+  /* Answer Key Modal on Wrap-up */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 26, 0.6);
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 1120px;
+    max-width: 95%;
+    max-height: 88vh;
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 26px;
+    background: #f7f5f2;
+    border-bottom: 2px solid var(--qz-border);
+  }
+  .modal-head h3 { font-size: 26px; font-weight: 800; color: var(--ink-slate); }
+  .modal-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .ak-box {
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    border-radius: 16px;
+    padding: 18px 22px;
+  }
+  .ak-box.sage { background: #f4f8f6; border-color: var(--qz-sage-border); }
+  .ak-box h4 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink-slate);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.14);
+  }
+  .ak-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 20px; }
+  .ak-list li {
+    background: #ffffff;
+    border: 1.5px solid var(--qz-neutral-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+
+  /* Quiz & Skill Top Bar (Centered Title Nav) */
+  .qz-topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    margin-bottom: 14px;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .qz-topbar-left {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qz-title-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .qz-top-actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qz-badge {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    color: var(--ink);
+    padding: 7px 16px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .qz-type-badge {
+    background: var(--qz-sage);
+    border: 2px solid #1b4d42;
+    color: #ffffff;
+    padding: 7px 16px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .qz-title-pill {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    padding: 8px 26px;
+    border-radius: 16px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .qz-score-pill {
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    padding: 7px 16px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #7c3f14;
+  }
+
+  .qz-nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2px solid var(--qz-border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: var(--qz-accent); }
+  .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .hover-toggle-btn, .notes-toggle-btn {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    color: var(--ink);
+    padding: 7px 15px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hover-toggle-btn.is-on { background: #f4f8f6; border-color: var(--qz-sage-border); color: #1a473c; }
+  .notes-toggle-btn.is-on { background: #fdf8ef; border-color: var(--qz-accent); color: #7c3f14; }
+
+  /* Split-Pane Main */
+  .skill-layout-wrap { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .skill-layout-wrap .qz-main { flex: 1; min-width: 0; }
+
+  .qz-main {
+    display: grid;
+    grid-template-columns: 0.96fr 1.14fr;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .qz-left-pane {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  }
+
+  .qz-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #f7f5f2;
+    border-bottom: 2px solid var(--qz-border);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .qz-tabs-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .qz-tab {
+    background: #ffffff;
+    border: 2px solid var(--qz-neutral-border);
+    color: var(--ink-muted);
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .qz-tab.active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+  .clear-hl-btn {
+    background: #fdf3f1;
+    border: 1.5px solid var(--qz-rose-border);
+    color: #7f1d1d;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .qz-pane-body {
+    padding: 20px 26px;
+    overflow-y: auto;
+    font-size: calc(21px * var(--qz-scale));
+    line-height: 1.65;
+    color: var(--ink);
+    flex: 1;
+    background: #ffffff;
+  }
+
+  .qz-pane-body h4 {
+    font-size: calc(24px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink-slate);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #d4dce0;
+  }
+
+  .qz-pane-body .sub-heading {
+    font-style: italic;
+    font-size: calc(19px * var(--qz-scale));
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .qz-pane-body p { margin-bottom: 14px; }
+  .qz-pane-body .passage-credit { font-size: calc(18px * var(--qz-scale)); color: var(--ink-muted); margin-top: 8px; }
+
+  .qz-pane-body strong {
+    color: var(--qz-accent-dark);
+    background: #fef3c7;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .sample-box {
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: calc(19px * var(--qz-scale));
+  }
+  .sample-box h5 {
+    font-size: calc(20px * var(--qz-scale));
+    font-weight: 800;
+    color: #7c3f14;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #e6cca3;
+  }
+  .sample-opt-list { list-style: none; padding-left: 4px; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+
+  /* Glossary List (P2) */
+  .glossary-group-title {
+    font-size: calc(20px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink-slate);
+    background: #f4f8f6;
+    border: 1.5px solid var(--qz-sage-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin: 6px 0 10px;
+  }
+
+  .glossary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .glossary-list li {
+    background: #f7f5f2;
+    border: 1.5px solid var(--qz-neutral-border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: calc(19px * var(--qz-scale));
+    line-height: 1.45;
+  }
+  .glossary-list li strong {
+    background: transparent;
+    padding: 0;
+    color: var(--qz-accent-dark);
+  }
+  .glossary-list li em { color: var(--ink-muted); font-weight: 600; }
+
+  /* Hover Vocab */
+  .vocab-hover { display: inline; cursor: help; }
+  .vocab-hover strong { border-bottom: 2px dotted #c98849; }
+  .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+  body.hover-off .vocab-hover { cursor: text; }
+  body.hover-off .vocab-hover strong { border-bottom: none; }
+  body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: var(--qz-accent-dark); }
+
+  .vocab-tooltip {
+    position: fixed;
+    z-index: 350;
+    background: #221f1c;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.14s, transform 0.14s;
+    max-width: 400px;
+    line-height: 1.35;
+  }
+  .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+  /* Right Pane (Quiz & Skill) */
+  .qz-right-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .qz-question-box {
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 20px;
+    padding: 16px 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    flex-shrink: 0;
+  }
+
+  .qz-q-counter {
+    display: inline-block;
+    background: #fdf8ef;
+    border: 1.5px solid var(--qz-accent);
+    color: #7c3f14;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-size: calc(16px * var(--qz-scale));
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .qz-q-step {
+    font-size: calc(18px * var(--qz-scale));
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .qz-q-text {
+    font-size: calc(25px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+
+  .qz-answer-area {
+    flex: 1;
+    background: #ffffff;
+    border: 2px solid var(--qz-border);
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .qz-options-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .qz-opt-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid var(--qz-border);
+    border-radius: 16px;
+    font-size: calc(20px * var(--qz-scale));
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+    transition: transform 0.1s;
+  }
+  .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: var(--qz-accent); }
+  .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: var(--qz-sage-border); }
+  .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: var(--qz-rose-border); }
+  .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: var(--qz-neutral-border); }
+  .qz-opt-btn:hover { transform: translateY(-1px); }
+  .qz-opt-btn.selected { border-color: var(--qz-accent-dark); background: #fef3c7 !important; box-shadow: 0 0 0 2px rgba(143,71,30,0.22); }
+  .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+  .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+  .opt-num, .chip-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: rgba(34,37,42,0.12);
+    color: var(--ink);
+    font-size: calc(16px * var(--qz-scale));
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Match & Categorize */
+  .slot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #f7f5f2;
+    border: 1.5px solid var(--qz-neutral-border);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: calc(19px * var(--qz-scale));
+    font-weight: 700;
+  }
+
+  .drop-slot {
+    min-width: 280px;
+    min-height: 42px;
+    border: 2px dashed var(--qz-border);
+    border-radius: 10px;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 14px;
+    font-weight: 700;
+    font-size: calc(18px * var(--qz-scale));
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-align: center;
+  }
+  .drop-slot.drag-over { border-color: var(--qz-accent); background: #fef3c7; }
+  .drop-slot.filled { border-style: solid; border-color: var(--qz-accent-dark); background: #fdf8ef; color: var(--ink); }
+  .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+  .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cat-bucket {
+    background: #f7f5f2;
+    border: 2px dashed var(--qz-border);
+    border-radius: 16px;
+    padding: 14px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cat-bucket.drag-over { border-color: var(--qz-accent); background: #fef3c7; }
+  .cat-bucket-title {
+    font-size: calc(19px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink-slate);
+    padding-bottom: 8px;
+    border-bottom: 2px solid #d4dce0;
+    text-align: center;
+  }
+  .cat-items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    border-radius: 14px;
+  }
+
+  .word-chip {
+    background: #ffffff;
+    color: var(--ink);
+    border: 2px solid var(--qz-neutral-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: calc(18px * var(--qz-scale));
+    font-weight: 800;
+    cursor: grab;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+  }
+  .word-chip.used { opacity: 0.35; pointer-events: none; }
+  .word-chip.active-chip { outline: 3px solid var(--qz-accent); background: #fef3c7; }
+  .word-chip.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+  .word-chip.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+  /* Grouped Questions */
+  .group-stack { display: flex; flex-direction: column; gap: 12px; }
+  .group-q-card {
+    background: #f7f5f2;
+    border: 2px solid var(--qz-neutral-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .group-q-title {
+    font-size: calc(19.5px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .group-opt-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .group-opt-btn {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    border: 2px solid var(--qz-border);
+    border-radius: 12px;
+    font-size: calc(18px * var(--qz-scale));
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+  }
+  .group-opt-btn:hover { border-color: var(--qz-accent); }
+  .group-opt-btn.selected { background: #fef3c7 !important; border-color: var(--qz-accent-dark) !important; }
+  .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+  .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+  /* Inline Blanks */
+  .gap-sentence-row {
+    background: #f7f5f2;
+    border: 2px solid var(--qz-neutral-border);
+    border-radius: 14px;
+    padding: 13px 18px;
+    font-size: calc(19.5px * var(--qz-scale));
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .inline-blank-input {
+    display: inline-block;
+    min-width: 170px;
+    max-width: 280px;
+    padding: 3px 12px;
+    margin: 0 6px;
+    border: 2px solid var(--qz-neutral-border);
+    border-bottom: 3px solid var(--qz-accent-dark);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: calc(19px * var(--qz-scale));
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+  }
+  .inline-blank-input:focus { border-color: var(--qz-accent); }
+  .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+  .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+  .ans-tag {
+    display: none;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 8px;
+    background: var(--qz-correct-bg);
+    border: 1.5px solid var(--qz-correct-border);
+    color: var(--qz-correct-ink);
+    font-size: calc(16px * var(--qz-scale));
+    font-weight: 800;
+  }
+  .ans-tag.show { display: inline-block; }
+
+  /* Pick from a List Skill Cards */
+  .pfl-card {
+    background: #f7f5f2;
+    border: 2px solid var(--qz-neutral-border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pfl-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pfl-q-text {
+    font-size: calc(19.5px * var(--qz-scale));
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .pfl-pill {
+    font-size: calc(14px * var(--qz-scale));
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: #fdf8ef;
+    border: 1.5px solid var(--qz-accent);
+    color: #7c3f14;
+    white-space: nowrap;
+  }
+  .pfl-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .pfl-opt-btn {
+    padding: 10px 14px;
+    border: 2px solid var(--qz-border);
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: calc(17.5px * var(--qz-scale));
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pfl-opt-btn:hover { border-color: var(--qz-accent); }
+  .pfl-opt-btn.selected { background: #fef3c7; border-color: var(--qz-accent-dark); box-shadow: 0 0 0 2px rgba(143,71,30,0.2); }
+  .pfl-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+  .pfl-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+  /* Feedback & Explanations */
+  .qz-feedback {
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: calc(18.5px * var(--qz-scale));
+    font-weight: 700;
+    display: none;
+    line-height: 1.5;
+  }
+  .qz-feedback.show { display: block; }
+  .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+  .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+  .qz-feedback.partial { background: #fef3c7; border: 2px solid var(--qz-accent); color: #7c3f14; }
+
+  .explain-box {
+    display: none;
+    margin-top: 8px;
+    padding: 11px 15px;
+    border-radius: 12px;
+    background: #fdf8ef;
+    border: 1.5px solid var(--qz-accent);
+    color: #4a2409;
+    font-size: calc(17px * var(--qz-scale));
+    line-height: 1.5;
+  }
+  .explain-box.show { display: block; }
+  .explain-box b { color: var(--qz-accent-dark); }
+
+  /* Bottom Bar + Font Size Control */
+  .qz-bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    margin-top: 12px;
+    flex-shrink: 0;
+    gap: 14px;
+  }
+
+  .qz-bottom-group { display: flex; align-items: center; gap: 10px; }
+
+  .qz-btn-action {
+    background: var(--ink);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 9px 22px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qz-btn-action.primary-sage { background: var(--qz-sage); border-color: #1b4d42; }
+  .qz-btn-action.secondary { background: #ffffff; color: var(--ink); border: 2px solid var(--qz-border); }
+  .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .qz-font-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f7f5f2;
+    border: 2px solid var(--qz-border);
+    border-radius: 12px;
+    padding: 5px 10px;
+  }
+  .qz-font-label { font-size: 16px; font-weight: 800; color: var(--ink-muted); margin-right: 2px; }
+  .qz-font-btn {
+    min-width: 36px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--qz-border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+  .qz-font-btn.active { background: var(--qz-sage); border-color: var(--qz-sage); color: #ffffff; }
+
+  /* Highlight & Notes Sidebar (Skill Practice Only) */
+  mark.user-hl { background: #fde047; color: #1f2937; padding: 1px 4px; border-radius: 4px; cursor: pointer; }
+  mark.user-hl.has-note { border-bottom: 3px solid #ea580c; background: #fef08a; }
+
+  .sel-toolbar, .hl-popover {
+    position: fixed;
+    z-index: 360;
+    background: #221f1c;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  }
+  .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+  .sel-toolbar-row, .hl-popover-actions { display: flex; align-items: center; gap: 8px; }
+  .sel-toolbar button, .hl-popover button {
+    background: #f0cf85;
+    color: #2f2a24;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sel-toolbar button.note-btn, .hl-popover button.note-btn { background: #93c5fd; color: #1e3a8a; }
+  .hl-popover button.undo-btn { background: #fecaca; color: #7f1d1d; }
+  .hl-popover-note-text { font-size: 15px; line-height: 1.4; color: #fef3c7; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 6px; word-break: break-word; }
+
+  .notes-sidebar {
+    width: 320px;
+    min-width: 220px;
+    max-width: 480px;
+    background: #fdf8ef;
+    border: 2px solid var(--qz-accent);
+    border-radius: 20px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    resize: horizontal;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  }
+  .notes-sidebar.open { display: flex; }
+  .notes-head {
+    padding: 13px 16px;
+    background: #f7ebd9;
+    border-bottom: 2px solid var(--qz-accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 800;
+    color: #7c3f14;
+  }
+  .notes-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .note-card {
+    background: #ffffff;
+    border: 1.5px solid var(--qz-accent);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note-quote { font-style: italic; color: var(--ink-muted); font-size: 15px; border-left: 3px solid var(--qz-accent); padding-left: 8px; }
+  .note-text { color: var(--ink); font-weight: 700; }
+
+  /* Global Docked Deck Nav Bar */
+  .deck-nav {
+    width: 100%;
+    height: 60px;
+    flex-shrink: 0;
+    background: #2d2a26;
+    border-top: 2px solid #443f39;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 100;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .deck-nav button {
+    background: #f0cf85;
+    color: #2f2a24;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 22px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .deck-nav select {
+    background: #3d3934;
+    color: #ffffff;
+    border: 1.5px solid #5c564f;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    max-width: 440px;
+  }
+</style>
+</head>
+<body data-qz-font="M">
+  <div class="deck-viewport" id="deckViewport">
+    <div class="slide-stage" id="slideStage">
+      
+    <section class="slide slide-paper slide-skill active" data-skill-id="r2skill">
+      <div class="quiz-content">
+        <div class="qz-topbar">
+          <div class="qz-topbar-left">
+            <span class="qz-badge">Reading 2 · Q1–7</span>
+            <span class="qz-type-badge">Pick from a List</span>
+          </div>
+          <div class="qz-title-nav">
+            <span class="qz-title-pill">Humpback whale breaks migration record</span>
+          </div>
+          <div class="qz-top-actions">
+            <button type="button" class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+            <button type="button" class="notes-toggle-btn" id="notes-btn-r2skill" onclick="toggleNotesSidebar('r2skill')">📝 Notes</button>
+            <span class="qz-score-pill" id="r2-score">Score: 0 / 7</span>
+          </div>
+        </div>
+
+        <div class="skill-layout-wrap">
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <div class="qz-tabs-group">
+                  <button type="button" class="qz-tab active" data-tab="P1" onclick="switchSkillTab('r2skill', 'P1', this)">P1: Passage</button>
+                  <button type="button" class="qz-tab" data-tab="P2" onclick="switchSkillTab('r2skill', 'P2', this)">P2: Glossary</button>
+                </div>
+                <button type="button" class="clear-hl-btn" onclick="clearSkillHighlights('r2skill')">🧹 Clear Highlights</button>
+              </div>
+              <div class="qz-pane-body skill-hl-zone" id="skill-pane-r2skill" data-skill="r2skill">
+  <h4>Humpback whale breaks migration record</h4>
+  <p class="sub-heading">A whale surprises researchers with her journey.</p>
+  <p>A lone humpback whale travelled more than 9,800 kilometres from <span class="vocab-hover" data-meaning="n. phr. — khu vực sinh sản"><strong>breeding areas</strong></span> in Brazil to those in Madagascar, <span class="vocab-hover" data-meaning="v. phr. — lập kỷ lục"><strong>setting a record</strong></span> for the longest mammal migration ever <span class="vocab-hover" data-meaning="v. — ghi nhận, lưu lại bằng tư liệu"><strong>documented</strong></span>.</p>
+  <p>Humpback whales (<em>Megaptera novaeangliae</em>) are known to have some of the longest migration distances of all mammals, and this huge journey is about 400 kilometres farther than the previous humpback record. The finding was made by Peter Stevick, a biologist at the College of the Atlantic in Bar Harbor, Maine.</p>
+  <p>The whale's journey was unusual not only for its length, but also because it travelled across almost 90 degrees of longitude from west to east. Typically, humpbacks move in a north-south direction between cold <span class="vocab-hover" data-meaning="n. phr. — khu vực kiếm ăn"><strong>feeding areas</strong></span> and warm <span class="vocab-hover" data-meaning="n. phr. — khu vực sinh sản"><strong>breeding grounds</strong></span> – and the longest journeys which have been recorded until now have been between breeding and <span class="vocab-hover" data-meaning="n. phr. — khu vực kiếm ăn"><strong>feeding sites</strong></span>.</p>
+  <p>The whale, a female, was first spotted off the coast of Brazil, where researchers photographed its tail fluke and took skin samples for chromosome testing to <span class="vocab-hover" data-meaning="v. — xác định"><strong>determine</strong></span> the animal's sex. Two years later, a tourist on a whale-watching boat snapped a photo of the humpback near Madagascar.</p>
+  <p>To match the two <span class="vocab-hover" data-meaning="n. — lần bắt gặp, quan sát thấy"><strong>sightings</strong></span>, Stevick's team used an <span class="vocab-hover" data-meaning="adj. — rộng lớn, bao quát"><strong>extensive</strong></span> international catalogue of photographs of the undersides of tail flukes, which have <span class="vocab-hover" data-meaning="n. phr. — dấu hiệu nhận dạng đặc biệt"><strong>distinctive markings</strong></span>. Researchers <span class="vocab-hover" data-meaning="adv. — một cách thường xuyên"><strong>routinely</strong></span> compare the markings in each new photograph to those in the <span class="vocab-hover" data-meaning="n. — kho lưu trữ"><strong>archive</strong></span>.</p>
+  <p>The scientists then <span class="vocab-hover" data-meaning="v. — ước tính"><strong>estimated</strong></span> the animal's shortest possible route: an arc skirting the southern tip of South Africa and heading north-east towards Madagascar. The minimum distance is 9,800 kilometres, says Stevick, but this is likely to be an <span class="vocab-hover" data-meaning="n. — sự ước tính thấp hơn thực tế"><strong>underestimate</strong></span>, because the whale probably <span class="vocab-hover" data-meaning="v. phr. — đi đường vòng"><strong>took a detour</strong></span> to feed on krill in the Southern Ocean near Antarctica before reaching its <span class="vocab-hover" data-meaning="n. — điểm đến"><strong>destination</strong></span>.</p>
+  <p>Most humpback-whale researchers <span class="vocab-hover" data-meaning="v. phr. — tập trung nỗ lực vào"><strong>focus their efforts on</strong></span> the Northern Hemisphere because the Southern Ocean near the Antarctic is a <span class="vocab-hover" data-meaning="n. phr. — môi trường khắc nghiệt"><strong>hostile environment</strong></span> and it is hard to get to, explains Rochelle Constantine, who studies the <span class="vocab-hover" data-meaning="n. — sinh thái học"><strong>ecology</strong></span> of humpback whales at the University of Auckland in New Zealand. But, for whales, oceans in the Southern Hemisphere are wider and easier to travel across, says Constantine. Scientists will probably observe more long-distance migrations in the Southern Hemisphere as <span class="vocab-hover" data-meaning="n. phr. — theo dõi qua vệ tinh"><strong>satellite tracking</strong></span> becomes increasingly common, she adds.</p>
+  <p>Daniel Palacios, an oceanographer at the University of Hawaii at Manoa, says that the <span class="vocab-hover" data-meaning="adj. — phá kỷ lục"><strong>record-breaking</strong></span> journey could indicate that migration patterns are <span class="vocab-hover" data-meaning="v. — thay đổi, dịch chuyển"><strong>shifting</strong></span> as populations begin to <span class="vocab-hover" data-meaning="phr. v. — phục hồi sau"><strong>recover from</strong></span> <span class="vocab-hover" data-meaning="n. phr. — bờ vực tuyệt chủng"><strong>near-extinction</strong></span> and the population increases. But the reasons why the whale did not follow the usual migration routes <span class="vocab-hover" data-meaning="v. phr. — vẫn còn là điều bí ẩn"><strong>remain a mystery</strong></span>. She could have been exploring new <span class="vocab-hover" data-meaning="n. — môi trường sống"><strong>habitats</strong></span>, or simply have lost her way. 'We generally think of humpback whales as very well studied, but then they surprise us with things like this,' Palacios says. 'Undoubtedly there are a lot of things we still don't know about whale migration.'</p>
+  <p class="passage-credit"><em>(by Janelle Weaver, published online in Nature)</em></p>
+</div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter">CHOOSE TWO LETTERS (A–E)</div>
+                <div class="qz-q-text">Questions 1–7: Select TWO answers for each question.</div>
+              </div>
+              <div class="qz-answer-area">
+                <div class="group-stack">
+      <div class="pfl-card" data-r2-card="1">
+        <div class="pfl-header">
+          <div class="pfl-q-text">1. What TWO aspects of the whale's journey surprised researchers?</div>
+          <span class="pfl-pill">Sample · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="1" data-letter="A" onclick="toggleR2Option(1, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>the destination</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="1" data-letter="B" onclick="toggleR2Option(1, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>the direction</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="1" data-letter="C" onclick="toggleR2Option(1, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>the distance</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="1" data-letter="D" onclick="toggleR2Option(1, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>the reason</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="1" data-letter="E" onclick="toggleR2Option(1, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>the season</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-1">
+          <div><b>Đáp án đúng:</b> B, C</div>
+          <div><b>Bằng chứng:</b> "The whale's journey was unusual not only for its length, but also because it travelled across almost 90 degrees of longitude from west to east. Typically, humpbacks move in a north-south direction..."</div>
+          <div><b>Giải thích:</b> Hành trình bất thường ở hai khía cạnh: độ dài kỷ lục (length = the distance) và hướng di chuyển từ tây sang đông thay vì bắc-nam (from west to east = the direction).</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="2">
+        <div class="pfl-header">
+          <div class="pfl-q-text">2. The passage mentions reasons why whales generally migrate. What TWO reasons are given?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="2" data-letter="A" onclick="toggleR2Option(2, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>to avoid humans</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="2" data-letter="B" onclick="toggleR2Option(2, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>to be safe</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="2" data-letter="C" onclick="toggleR2Option(2, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>to eat</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="2" data-letter="D" onclick="toggleR2Option(2, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>to keep warm</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="2" data-letter="E" onclick="toggleR2Option(2, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>to produce young</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-2">
+          <div><b>Đáp án đúng:</b> C, E</div>
+          <div><b>Bằng chứng:</b> "Typically, humpbacks move in a north-south direction between cold feeding areas and warm breeding grounds..."</div>
+          <div><b>Giải thích:</b> Cá voi thường di cư giữa vùng kiếm ăn (feeding areas = to eat) và vùng sinh sản (breeding grounds = to produce young).</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="3">
+        <div class="pfl-header">
+          <div class="pfl-q-text">3. What TWO methods did researchers use to record the identity of the whale near Brazil?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="3" data-letter="A" onclick="toggleR2Option(3, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>They analysed part of the whale's body.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="3" data-letter="B" onclick="toggleR2Option(3, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>They marked its tail.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="3" data-letter="C" onclick="toggleR2Option(3, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>They made notes of its behaviour.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="3" data-letter="D" onclick="toggleR2Option(3, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>They recorded the sounds it made.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="3" data-letter="E" onclick="toggleR2Option(3, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>They took a picture.</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-3">
+          <div><b>Đáp án đúng:</b> A, E</div>
+          <div><b>Bằng chứng:</b> "The whale, a female, was first spotted off the coast of Brazil, where researchers photographed its tail fluke and took skin samples for chromosome testing to determine the animal's sex."</div>
+          <div><b>Giải thích:</b> Các nhà nghiên cứu đã chụp ảnh vây đuôi (photographed its tail fluke = They took a picture) và lấy mẫu da để xét nghiệm nhiễm sắc thể (took skin samples for chromosome testing = They analysed part of the whale's body).</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="4">
+        <div class="pfl-header">
+          <div class="pfl-q-text">4. The passage mentions places the whale may have passed close to on its journey. Which TWO places may the whale have passed?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="4" data-letter="A" onclick="toggleR2Option(4, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>Antarctica</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="4" data-letter="B" onclick="toggleR2Option(4, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>Hawaii</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="4" data-letter="C" onclick="toggleR2Option(4, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>Maine</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="4" data-letter="D" onclick="toggleR2Option(4, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>New Zealand</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="4" data-letter="E" onclick="toggleR2Option(4, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>South Africa</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-4">
+          <div><b>Đáp án đúng:</b> A, E</div>
+          <div><b>Bằng chứng:</b> "The scientists then estimated the animal's shortest possible route: an arc skirting the southern tip of South Africa and heading north-east towards Madagascar... the whale probably took a detour to feed on krill in the Southern Ocean near Antarctica before reaching its destination."</div>
+          <div><b>Giải thích:</b> Cá voi đi vòng qua mũi phía nam của South Africa và có thể đã rẽ qua Nam Đại Dương gần Antarctica để kiếm ăn.</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="5">
+        <div class="pfl-header">
+          <div class="pfl-q-text">5. The passage says that more research is done in the Northern Hemisphere. Which TWO reasons are given for this?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="5" data-letter="A" onclick="toggleR2Option(5, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>It contains more whales.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="5" data-letter="B" onclick="toggleR2Option(5, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>It has friendlier surroundings.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="5" data-letter="C" onclick="toggleR2Option(5, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>There are more samples available.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="5" data-letter="D" onclick="toggleR2Option(5, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>It is easier to reach.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="5" data-letter="E" onclick="toggleR2Option(5, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>It contains smaller whales.</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-5">
+          <div><b>Đáp án đúng:</b> B, D</div>
+          <div><b>Bằng chứng:</b> "Most humpback-whale researchers focus their efforts on the Northern Hemisphere because the Southern Ocean near the Antarctic is a hostile environment and it is hard to get to..."</div>
+          <div><b>Giải thích:</b> Nam Đại Dương có môi trường khắc nghiệt (hostile environment) và khó tiếp cận (hard to get to), đồng nghĩa với việc Bắc bán cầu có môi trường thuận lợi hơn (It has friendlier surroundings) và dễ tiếp cận hơn (It is easier to reach).</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="6">
+        <div class="pfl-header">
+          <div class="pfl-q-text">6. The passage suggests why the whale made a different journey from usual. Which TWO reasons does it suggest?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="6" data-letter="A" onclick="toggleR2Option(6, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>She did not know where she was going.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="6" data-letter="B" onclick="toggleR2Option(6, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>She did not want to breed.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="6" data-letter="C" onclick="toggleR2Option(6, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>She wanted to escape a danger.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="6" data-letter="D" onclick="toggleR2Option(6, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>She was looking for a new place to live.</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="6" data-letter="E" onclick="toggleR2Option(6, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>She was recovering from an illness.</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-6">
+          <div><b>Đáp án đúng:</b> A, D</div>
+          <div><b>Bằng chứng:</b> "She could have been exploring new habitats, or simply have lost her way."</div>
+          <div><b>Giải thích:</b> Cá voi có thể đang khám phá môi trường sống mới (exploring new habitats = She was looking for a new place to live) hoặc đơn giản là bị lạc đường (lost her way = She did not know where she was going).</div>
+        </div>
+      </div>
+    
+      <div class="pfl-card" data-r2-card="7">
+        <div class="pfl-header">
+          <div class="pfl-q-text">7. Which TWO methods of finding out where whales migrate are mentioned in the passage?</div>
+          <span class="pfl-pill">Independent · Choose 2</span>
+        </div>
+        <div class="pfl-opts">
+        <button type="button" class="pfl-opt-btn" data-r2-q="7" data-letter="A" onclick="toggleR2Option(7, 'A', this)">
+          <span class="opt-num">A</span>
+          <span>attaching radio transmitters</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="7" data-letter="B" onclick="toggleR2Option(7, 'B', this)">
+          <span class="opt-num">B</span>
+          <span>comparing pictures taken in different places</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="7" data-letter="C" onclick="toggleR2Option(7, 'C', this)">
+          <span class="opt-num">C</span>
+          <span>following them in boats</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="7" data-letter="D" onclick="toggleR2Option(7, 'D', this)">
+          <span class="opt-num">D</span>
+          <span>placing cameras in key positions</span>
+        </button>
+      
+        <button type="button" class="pfl-opt-btn" data-r2-q="7" data-letter="E" onclick="toggleR2Option(7, 'E', this)">
+          <span class="opt-num">E</span>
+          <span>following their movements from space</span>
+        </button>
+      </div>
+        <div class="explain-box" id="r2-exp-7">
+          <div><b>Đáp án đúng:</b> B, E</div>
+          <div><b>Bằng chứng:</b> "Researchers routinely compare the markings in each new photograph to those in the archive." / "Scientists will probably observe more long-distance migrations in the Southern Hemisphere as satellite tracking becomes increasingly common..."</div>
+          <div><b>Giải thích:</b> Hai phương pháp được nhắc đến là đối chiếu ảnh chụp ở các địa điểm khác nhau (comparing pictures taken in different places) và theo dõi bằng vệ tinh (satellite tracking = following their movements from space).</div>
+        </div>
+      </div>
+    </div>
+                <div class="qz-feedback" id="r2-feedback"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes-sidebar" id="notes-sidebar-r2skill">
+            <div class="notes-head">
+              <span>📝 Passage Notes</span>
+              <button type="button" class="qz-nav-arrow" style="width:32px;height:32px;font-size:14px;" onclick="toggleNotesSidebar('r2skill')">✕</button>
+            </div>
+            <div class="notes-list" id="notes-list-r2skill">
+              <p style="font-size:15px;color:#5a5a5a;">Select text in P1 Passage to highlight or add a note.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="qz-bottombar">
+          <div class="qz-bottom-group">
+            <button type="button" class="qz-btn-action primary-sage" onclick="checkR2Skill()">✓ Check Answers</button>
+            <button type="button" class="qz-btn-action secondary" onclick="showR2Skill()">👁 Show answers</button>
+          </div>
+          
+    <div class="qz-font-control" role="group" aria-label="Quiz font size">
+      <span class="qz-font-label">Font size:</span>
+      <button type="button" class="qz-font-btn" data-role="font-size-btn" data-size="S">S</button>
+      <button type="button" class="qz-font-btn active" data-role="font-size-btn" data-size="M">M</button>
+      <button type="button" class="qz-font-btn" data-role="font-size-btn" data-size="L">L</button>
+    </div>
+  
+          <div class="qz-bottom-group">
+            <button type="button" class="qz-btn-action secondary" onclick="resetR2Skill()">↻ Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </div>
+  </div>
+  
+  
+
+  <div class="vocab-tooltip" id="vocabTooltip"></div>
+
+  <div class="sel-toolbar" id="selToolbar">
+    <div class="sel-toolbar-row">
+      <button type="button" onclick="applyHighlight(false)">🖍 Highlight</button>
+      <button type="button" class="note-btn" onclick="applyHighlight(true)">📝 + Note</button>
+    </div>
+  </div>
+
+  <div class="hl-popover" id="hlPopover">
+    <div class="hl-popover-note-text" id="hlPopoverNote"></div>
+    <div class="hl-popover-actions">
+      <button type="button" class="undo-btn" onclick="undoActiveHighlight()">✕ Undo Highlight</button>
+      <button type="button" class="note-btn" onclick="editActiveHighlightNote()">📝 Note</button>
+    </div>
+  </div>
+
+  
+  <script>
+    const QUIZ_DATA = {};
+    const SKILL_PANES = {"r2skill":{"P1":"\n  <h4>Humpback whale breaks migration record</h4>\n  <p class=\"sub-heading\">A whale surprises researchers with her journey.</p>\n  <p>A lone humpback whale travelled more than 9,800 kilometres from <span class=\"vocab-hover\" data-meaning=\"n. phr. — khu vực sinh sản\"><strong>breeding areas</strong></span> in Brazil to those in Madagascar, <span class=\"vocab-hover\" data-meaning=\"v. phr. — lập kỷ lục\"><strong>setting a record</strong></span> for the longest mammal migration ever <span class=\"vocab-hover\" data-meaning=\"v. — ghi nhận, lưu lại bằng tư liệu\"><strong>documented</strong></span>.</p>\n  <p>Humpback whales (<em>Megaptera novaeangliae</em>) are known to have some of the longest migration distances of all mammals, and this huge journey is about 400 kilometres farther than the previous humpback record. The finding was made by Peter Stevick, a biologist at the College of the Atlantic in Bar Harbor, Maine.</p>\n  <p>The whale's journey was unusual not only for its length, but also because it travelled across almost 90 degrees of longitude from west to east. Typically, humpbacks move in a north-south direction between cold <span class=\"vocab-hover\" data-meaning=\"n. phr. — khu vực kiếm ăn\"><strong>feeding areas</strong></span> and warm <span class=\"vocab-hover\" data-meaning=\"n. phr. — khu vực sinh sản\"><strong>breeding grounds</strong></span> – and the longest journeys which have been recorded until now have been between breeding and <span class=\"vocab-hover\" data-meaning=\"n. phr. — khu vực kiếm ăn\"><strong>feeding sites</strong></span>.</p>\n  <p>The whale, a female, was first spotted off the coast of Brazil, where researchers photographed its tail fluke and took skin samples for chromosome testing to <span class=\"vocab-hover\" data-meaning=\"v. — xác định\"><strong>determine</strong></span> the animal's sex. Two years later, a tourist on a whale-watching boat snapped a photo of the humpback near Madagascar.</p>\n  <p>To match the two <span class=\"vocab-hover\" data-meaning=\"n. — lần bắt gặp, quan sát thấy\"><strong>sightings</strong></span>, Stevick's team used an <span class=\"vocab-hover\" data-meaning=\"adj. — rộng lớn, bao quát\"><strong>extensive</strong></span> international catalogue of photographs of the undersides of tail flukes, which have <span class=\"vocab-hover\" data-meaning=\"n. phr. — dấu hiệu nhận dạng đặc biệt\"><strong>distinctive markings</strong></span>. Researchers <span class=\"vocab-hover\" data-meaning=\"adv. — một cách thường xuyên\"><strong>routinely</strong></span> compare the markings in each new photograph to those in the <span class=\"vocab-hover\" data-meaning=\"n. — kho lưu trữ\"><strong>archive</strong></span>.</p>\n  <p>The scientists then <span class=\"vocab-hover\" data-meaning=\"v. — ước tính\"><strong>estimated</strong></span> the animal's shortest possible route: an arc skirting the southern tip of South Africa and heading north-east towards Madagascar. The minimum distance is 9,800 kilometres, says Stevick, but this is likely to be an <span class=\"vocab-hover\" data-meaning=\"n. — sự ước tính thấp hơn thực tế\"><strong>underestimate</strong></span>, because the whale probably <span class=\"vocab-hover\" data-meaning=\"v. phr. — đi đường vòng\"><strong>took a detour</strong></span> to feed on krill in the Southern Ocean near Antarctica before reaching its <span class=\"vocab-hover\" data-meaning=\"n. — điểm đến\"><strong>destination</strong></span>.</p>\n  <p>Most humpback-whale researchers <span class=\"vocab-hover\" data-meaning=\"v. phr. — tập trung nỗ lực vào\"><strong>focus their efforts on</strong></span> the Northern Hemisphere because the Southern Ocean near the Antarctic is a <span class=\"vocab-hover\" data-meaning=\"n. phr. — môi trường khắc nghiệt\"><strong>hostile environment</strong></span> and it is hard to get to, explains Rochelle Constantine, who studies the <span class=\"vocab-hover\" data-meaning=\"n. — sinh thái học\"><strong>ecology</strong></span> of humpback whales at the University of Auckland in New Zealand. But, for whales, oceans in the Southern Hemisphere are wider and easier to travel across, says Constantine. Scientists will probably observe more long-distance migrations in the Southern Hemisphere as <span class=\"vocab-hover\" data-meaning=\"n. phr. — theo dõi qua vệ tinh\"><strong>satellite tracking</strong></span> becomes increasingly common, she adds.</p>\n  <p>Daniel Palacios, an oceanographer at the University of Hawaii at Manoa, says that the <span class=\"vocab-hover\" data-meaning=\"adj. — phá kỷ lục\"><strong>record-breaking</strong></span> journey could indicate that migration patterns are <span class=\"vocab-hover\" data-meaning=\"v. — thay đổi, dịch chuyển\"><strong>shifting</strong></span> as populations begin to <span class=\"vocab-hover\" data-meaning=\"phr. v. — phục hồi sau\"><strong>recover from</strong></span> <span class=\"vocab-hover\" data-meaning=\"n. phr. — bờ vực tuyệt chủng\"><strong>near-extinction</strong></span> and the population increases. But the reasons why the whale did not follow the usual migration routes <span class=\"vocab-hover\" data-meaning=\"v. phr. — vẫn còn là điều bí ẩn\"><strong>remain a mystery</strong></span>. She could have been exploring new <span class=\"vocab-hover\" data-meaning=\"n. — môi trường sống\"><strong>habitats</strong></span>, or simply have lost her way. 'We generally think of humpback whales as very well studied, but then they surprise us with things like this,' Palacios says. 'Undoubtedly there are a lot of things we still don't know about whale migration.'</p>\n  <p class=\"passage-credit\"><em>(by Janelle Weaver, published online in Nature)</em></p>\n","P2":"<h5 class=\"glossary-group-title\">Reading 2 — Humpback whale breaks migration record (24 items)</h5><ul class=\"glossary-list\"><li><strong>breeding areas / grounds</strong> (<em>n. phr.</em>): khu vực sinh sản</li><li><strong>set a record</strong> (<em>v. phr.</em>): lập kỷ lục</li><li><strong>document</strong> (<em>v.</em>): ghi nhận, lưu lại bằng tư liệu</li><li><strong>feeding areas / sites</strong> (<em>n. phr.</em>): khu vực kiếm ăn</li><li><strong>determine</strong> (<em>v.</em>): xác định</li><li><strong>sighting</strong> (<em>n.</em>): lần bắt gặp, quan sát thấy</li><li><strong>extensive</strong> (<em>adj.</em>): rộng lớn, bao quát</li><li><strong>distinctive markings</strong> (<em>n. phr.</em>): dấu hiệu nhận dạng đặc biệt</li><li><strong>routinely</strong> (<em>adv.</em>): một cách thường xuyên</li><li><strong>archive</strong> (<em>n.</em>): kho lưu trữ</li><li><strong>estimate</strong> (<em>v.</em>): ước tính</li><li><strong>underestimate</strong> (<em>n.</em>): sự ước tính thấp hơn thực tế</li><li><strong>take a detour</strong> (<em>v. phr.</em>): đi đường vòng</li><li><strong>destination</strong> (<em>n.</em>): điểm đến</li><li><strong>focus efforts on</strong> (<em>v. phr.</em>): tập trung nỗ lực vào</li><li><strong>hostile environment</strong> (<em>n. phr.</em>): môi trường khắc nghiệt</li><li><strong>ecology</strong> (<em>n.</em>): sinh thái học</li><li><strong>satellite tracking</strong> (<em>n. phr.</em>): theo dõi qua vệ tinh</li><li><strong>record-breaking</strong> (<em>adj.</em>): phá kỷ lục</li><li><strong>shift</strong> (<em>v.</em>): thay đổi, dịch chuyển</li><li><strong>recover from</strong> (<em>phr. v.</em>): phục hồi sau</li><li><strong>near-extinction</strong> (<em>n. phr.</em>): bờ vực tuyệt chủng</li><li><strong>remain a mystery</strong> (<em>v. phr.</em>): vẫn còn là điều bí ẩn</li><li><strong>habitat</strong> (<em>n.</em>): môi trường sống</li></ul>"}};
+    const R1_ANSWERS = [{"num":1,"answers":["flying insects","insects"],"display":"(flying) insects"},{"num":2,"answers":["poison"],"display":"poison"},{"num":3,"answers":["river valleys"],"display":"river valleys"},{"num":4,"answers":["africa"],"display":"Africa"},{"num":5,"answers":["predators"],"display":"predators"},{"num":6,"answers":["tunnels"],"display":"tunnels"},{"num":7,"answers":["chicks"],"display":"chicks"},{"num":8,"answers":["pesticides"],"display":"pesticides"}];
+    const R2_ANSWERS = [{"num":1,"correct":["B","C"]},{"num":2,"correct":["C","E"]},{"num":3,"correct":["A","E"]},{"num":4,"correct":["A","E"]},{"num":5,"correct":["B","D"]},{"num":6,"correct":["A","D"]},{"num":7,"correct":["B","E"]}];
+
+    // 1. Viewport Scaling (1920x1080)
+    function scaleStage() {
+      const vp = document.getElementById('deckViewport');
+      const stage = document.getElementById('slideStage');
+      if (!vp || !stage) return;
+      const s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', scaleStage);
+
+    
+
+    // 3. Global Font Size Control (S / M / L)
+    function setQuizFontSize(size) {
+      document.body.dataset.qzFont = size;
+      document.querySelectorAll('[data-role="font-size-btn"]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.size === size);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-role="font-size-btn"]');
+      if (btn && btn.dataset.size) setQuizFontSize(btn.dataset.size);
+    });
+
+    // 4. Hover Vocab Tooltip & Global Toggle
+    let hoverVocabOn = true;
+    const vocabTooltip = document.getElementById('vocabTooltip');
+
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!hoverVocabOn && vocabTooltip) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn || !vocabTooltip) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      vocabTooltip.textContent = target.dataset.meaning || '';
+      const rect = target.getBoundingClientRect();
+      vocabTooltip.classList.add('visible');
+      const tw = vocabTooltip.offsetWidth;
+      const th = vocabTooltip.offsetHeight;
+      let left = rect.left + rect.width / 2 - tw / 2;
+      let top = rect.top - th - 10;
+      if (left < 12) left = 12;
+      if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+      if (top < 12) top = rect.bottom + 10;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!vocabTooltip) return;
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    // 5. Quiz Engine (MCQ, Multi-select, Match, Categorize, MCQ-Group, Fill-Group)
+    const quizState = {};
+    Object.keys(QUIZ_DATA).forEach((qid) => {
+      quizState[qid] = { step: 0, solved: new Set(), activeChip: null };
+    });
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchQuizTab(qid, tabKey, btnEl) {
+      const q = QUIZ_DATA[qid];
+      if (!q) return;
+      const body = document.getElementById('pane-body-' + qid);
+      if (body) body.innerHTML = q.panes[tabKey].html;
+      const parent = btnEl.closest('.qz-tabs-group');
+      if (parent) parent.querySelectorAll('.qz-tab').forEach((b) => b.classList.toggle('active', b === btnEl));
+    }
+
+    function updateQuizScore(qid) {
+      const st = quizState[qid];
+      const q = QUIZ_DATA[qid];
+      const el = document.getElementById('q-score-' + qid);
+      if (el) el.textContent = 'Done: ' + st.solved.size + ' / ' + q.steps.length;
+    }
+
+    function stepQuiz(qid, delta) {
+      const st = quizState[qid];
+      const q = QUIZ_DATA[qid];
+      const next = st.step + delta;
+      if (next < 0 || next >= q.steps.length) return;
+      st.step = next;
+      renderQuizStep(qid);
+    }
+
+    function resetQuizStep(qid) {
+      const st = quizState[qid];
+      st.solved.delete(st.step);
+      st.activeChip = null;
+      updateQuizScore(qid);
+      renderQuizStep(qid);
+    }
+
+    function renderQuizStep(qid) {
+      const q = QUIZ_DATA[qid];
+      const st = quizState[qid];
+      if (!q || !st) return;
+      const step = q.steps[st.step];
+
+      document.getElementById('q-step-badge-' + qid).textContent = 'Step ' + (st.step + 1) + ' / ' + q.steps.length;
+      document.getElementById('q-type-badge-' + qid).textContent = step.level;
+      document.getElementById('q-prev-' + qid).disabled = st.step === 0;
+      document.getElementById('q-next-' + qid).disabled = st.step === q.steps.length - 1;
+      document.getElementById('q-counter-' + qid).textContent = 'Step ' + (st.step + 1);
+      document.getElementById('q-step-label-' + qid).textContent = step.stepLabel || '';
+      document.getElementById('q-text-' + qid).textContent = step.question;
+
+      const area = document.getElementById('q-area-' + qid);
+      area.innerHTML = '';
+
+      if (step.type === 'mcq') {
+        const stack = document.createElement('div');
+        stack.className = 'qz-options-stack';
+        step.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'qz-opt-btn tone-' + (i % 4);
+          btn.dataset.idx = String(i);
+          btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + opt + '</span>';
+          btn.onclick = () => {
+            stack.querySelectorAll('.qz-opt-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            if (i === step.correct) {
+              btn.classList.add('is-correct');
+              st.solved.add(st.step);
+              updateQuizScore(qid);
+              showStepFeedback(qid, 'ok', 'Correct! ' + (step.explanation || ''));
+            } else {
+              btn.classList.add('is-wrong');
+              const correctBtn = stack.querySelector('[data-idx="' + step.correct + '"]');
+              if (correctBtn) correctBtn.classList.add('is-correct');
+              showStepFeedback(qid, 'err', 'Not quite. ' + (step.explanation || ''));
+            }
+          };
+          stack.appendChild(btn);
+        });
+        area.appendChild(stack);
+      } else if (step.type === 'multi') {
+        const stack = document.createElement('div');
+        stack.className = 'qz-options-stack';
+        step.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'qz-opt-btn tone-' + (i % 4);
+          btn.dataset.idx = String(i);
+          btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + opt + '</span>';
+          btn.onclick = () => {
+            btn.classList.toggle('selected');
+            btn.classList.remove('is-correct', 'is-wrong');
+          };
+          stack.appendChild(btn);
+        });
+        area.appendChild(stack);
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'qz-btn-action primary-sage';
+        checkBtn.style.alignSelf = 'flex-start';
+        checkBtn.textContent = '✓ Check Selection';
+        checkBtn.onclick = () => {
+          const picked = Array.from(stack.querySelectorAll('.qz-opt-btn.selected')).map((b) => Number(b.dataset.idx));
+          if (!picked.length) {
+            showStepFeedback(qid, 'err', 'Please select at least one option.');
+            return;
+          }
+          const correctSet = new Set(step.correct);
+          let rightCount = 0;
+          let wrongCount = 0;
+          stack.querySelectorAll('.qz-opt-btn').forEach((b) => {
+            const idx = Number(b.dataset.idx);
+            b.classList.remove('is-correct', 'is-wrong');
+            if (b.classList.contains('selected')) {
+              if (correctSet.has(idx)) { b.classList.add('is-correct'); rightCount++; }
+              else { b.classList.add('is-wrong'); wrongCount++; }
+            }
+          });
+          if (rightCount === step.correct.length && wrongCount === 0) {
+            st.solved.add(st.step);
+            updateQuizScore(qid);
+            showStepFeedback(qid, 'ok', 'Correct! ' + (step.explanation || ''));
+          } else if (rightCount > 0 && wrongCount === 0) {
+            showStepFeedback(qid, 'partial', rightCount + '/' + step.correct.length + ' correct — select all matching options.');
+          } else {
+            showStepFeedback(qid, 'err', 'Some selections are incorrect. Try again or click Show answers.');
+          }
+        };
+        area.appendChild(checkBtn);
+      } else if (step.type === 'match') {
+        const rows = document.createElement('div');
+        rows.className = 'group-stack';
+        step.pairs.forEach((p, i) => {
+          const row = document.createElement('div');
+          row.className = 'slot-row';
+          row.innerHTML = '<span><strong>' + (i + 1) + '.</strong> ' + p.left + '</span>';
+          const slot = document.createElement('div');
+          slot.className = 'drop-slot';
+          slot.dataset.expected = p.right;
+          slot.dataset.val = '';
+          slot.textContent = 'Drop or click here';
+          slot.ondragover = (ev) => { ev.preventDefault(); slot.classList.add('drag-over'); };
+          slot.ondragleave = () => slot.classList.remove('drag-over');
+          slot.ondrop = (ev) => {
+            ev.preventDefault();
+            slot.classList.remove('drag-over');
+            const val = ev.dataTransfer.getData('text/plain');
+            assignChipToSlot(qid, val, slot);
+          };
+          slot.onclick = () => {
+            if (slot.dataset.val) {
+              releaseSlotChip(qid, slot);
+            } else if (st.activeChip) {
+              assignChipToSlot(qid, st.activeChip.dataset.val, slot);
+            }
+          };
+          row.appendChild(slot);
+          rows.appendChild(row);
+        });
+        area.appendChild(rows);
+
+        const bank = document.createElement('div');
+        bank.className = 'chip-bank';
+        shuffleArr(step.pairs.map((p) => p.right)).forEach((val, idx) => {
+          const chip = document.createElement('div');
+          chip.className = 'word-chip';
+          chip.draggable = true;
+          chip.dataset.val = val;
+          chip.innerHTML = '<span class="chip-num">' + (idx + 1) + '</span><span>' + val + '</span>';
+          chip.ondragstart = (ev) => ev.dataTransfer.setData('text/plain', val);
+          chip.onclick = () => selectBankChip(qid, chip);
+          bank.appendChild(chip);
+        });
+        area.appendChild(bank);
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'qz-btn-action primary-sage';
+        checkBtn.style.alignSelf = 'flex-start';
+        checkBtn.textContent = '✓ Check Matches';
+        checkBtn.onclick = () => {
+          let ok = 0;
+          const slots = area.querySelectorAll('.drop-slot');
+          slots.forEach((s) => {
+            s.classList.remove('is-correct', 'is-wrong');
+            if (s.dataset.val === s.dataset.expected) { s.classList.add('is-correct'); ok++; }
+            else { s.classList.add('is-wrong'); }
+          });
+          if (ok === slots.length) {
+            st.solved.add(st.step);
+            updateQuizScore(qid);
+            showStepFeedback(qid, 'ok', 'All ' + ok + ' matches correct! ' + (step.explanation || ''));
+          } else {
+            showStepFeedback(qid, 'err', ok + ' / ' + slots.length + ' correct. Click a filled slot to return it and try again.');
+          }
+        };
+        area.appendChild(checkBtn);
+      } else if (step.type === 'categorize') {
+        const grid = document.createElement('div');
+        grid.className = 'cat-grid';
+        step.categories.forEach((cat) => {
+          const bucket = document.createElement('div');
+          bucket.className = 'cat-bucket';
+          bucket.dataset.category = cat;
+          bucket.innerHTML = '<div class="cat-bucket-title">' + cat + '</div><div class="cat-items"></div>';
+          bucket.ondragover = (ev) => { ev.preventDefault(); bucket.classList.add('drag-over'); };
+          bucket.ondragleave = () => bucket.classList.remove('drag-over');
+          bucket.ondrop = (ev) => {
+            ev.preventDefault();
+            bucket.classList.remove('drag-over');
+            const val = ev.dataTransfer.getData('text/plain');
+            placeChipInBucket(qid, val, bucket);
+          };
+          bucket.onclick = (ev) => {
+            if (ev.target.closest('.word-chip')) return;
+            if (st.activeChip) placeChipInBucket(qid, st.activeChip.dataset.val, bucket);
+          };
+          grid.appendChild(bucket);
+        });
+        area.appendChild(grid);
+
+        const bank = document.createElement('div');
+        bank.className = 'chip-bank';
+        shuffleArr(step.items).forEach((item, idx) => {
+          const chip = document.createElement('div');
+          chip.className = 'word-chip';
+          chip.draggable = true;
+          chip.dataset.val = item.text;
+          chip.dataset.expectedCat = item.category;
+          chip.innerHTML = '<span class="chip-num">' + (idx + 1) + '</span><span>' + item.text + '</span>';
+          chip.ondragstart = (ev) => ev.dataTransfer.setData('text/plain', item.text);
+          chip.onclick = () => selectBankChip(qid, chip);
+          bank.appendChild(chip);
+        });
+        area.appendChild(bank);
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'qz-btn-action primary-sage';
+        checkBtn.style.alignSelf = 'flex-start';
+        checkBtn.textContent = '✓ Check Categories';
+        checkBtn.onclick = () => {
+          let ok = 0;
+          const total = step.items.length;
+          grid.querySelectorAll('.cat-bucket').forEach((b) => {
+            const cat = b.dataset.category;
+            b.querySelectorAll('.word-chip').forEach((c) => {
+              c.classList.remove('is-correct', 'is-wrong');
+              if (c.dataset.expectedCat === cat) { c.classList.add('is-correct'); ok++; }
+              else { c.classList.add('is-wrong'); }
+            });
+          });
+          if (ok === total) {
+            st.solved.add(st.step);
+            updateQuizScore(qid);
+            showStepFeedback(qid, 'ok', 'All ' + total + ' items categorized correctly! ' + (step.explanation || ''));
+          } else {
+            showStepFeedback(qid, 'err', ok + ' / ' + total + ' placed correctly. Click a placed chip to return it to the bank.');
+          }
+        };
+        area.appendChild(checkBtn);
+      } else if (step.type === 'mcq-group') {
+        const stack = document.createElement('div');
+        stack.className = 'group-stack';
+        const solvedItems = new Set();
+        step.items.forEach((item, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'group-q-card';
+          card.innerHTML = '<div class="group-q-title">' + item.q + '</div>';
+          const row = document.createElement('div');
+          row.className = 'group-opt-row';
+          item.options.forEach((opt, oIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'group-opt-btn';
+            btn.dataset.qidx = String(qIdx);
+            btn.dataset.oidx = String(oIdx);
+            btn.innerHTML = '<span class="opt-num">' + (oIdx + 1) + '</span><span>' + opt + '</span>';
+            btn.onclick = () => {
+              row.querySelectorAll('.group-opt-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+              if (oIdx === item.correct) {
+                btn.classList.add('is-correct');
+                solvedItems.add(qIdx);
+                if (solvedItems.size === step.items.length) {
+                  st.solved.add(st.step);
+                  updateQuizScore(qid);
+                  showStepFeedback(qid, 'ok', 'All 4 collocations solved! ' + (step.explanation || ''));
+                }
+              } else {
+                btn.classList.add('is-wrong');
+                const cb = row.querySelector('[data-oidx="' + item.correct + '"]');
+                if (cb) cb.classList.add('is-correct');
+              }
+            };
+            row.appendChild(btn);
+          });
+          card.appendChild(row);
+          stack.appendChild(card);
+        });
+        area.appendChild(stack);
+      } else if (step.type === 'fill-group') {
+        const stack = document.createElement('div');
+        stack.className = 'group-stack';
+        step.items.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'gap-sentence-row';
+          row.innerHTML = item.before + '<input type="text" class="inline-blank-input" data-fidx="' + idx + '" placeholder="..." />' + item.after + '<span class="ans-tag" data-fans="' + idx + '">✓ ' + item.answers[0] + '</span>';
+          stack.appendChild(row);
+        });
+        area.appendChild(stack);
+
+        const checkFn = () => {
+          let ok = 0;
+          step.items.forEach((item, idx) => {
+            const inp = stack.querySelector('[data-fidx="' + idx + '"]');
+            const val = (inp.value || '').trim().toLowerCase();
+            const matched = item.answers.some((a) => a.toLowerCase() === val);
+            inp.classList.remove('is-correct', 'is-wrong');
+            if (matched) { inp.classList.add('is-correct'); ok++; }
+            else { inp.classList.add('is-wrong'); }
+          });
+          if (ok === step.items.length) {
+            st.solved.add(st.step);
+            updateQuizScore(qid);
+            showStepFeedback(qid, 'ok', 'All ' + ok + ' blanks correct! ' + (step.explanation || ''));
+          } else {
+            showStepFeedback(qid, 'err', ok + ' / ' + step.items.length + ' correct. Check spelling or click Show answers.');
+          }
+        };
+
+        stack.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') checkFn(); });
+        });
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'qz-btn-action primary-sage';
+        checkBtn.style.alignSelf = 'flex-start';
+        checkBtn.textContent = '✓ Check All Answers';
+        checkBtn.onclick = checkFn;
+        area.appendChild(checkBtn);
+      }
+
+      const fb = document.createElement('div');
+      fb.className = 'qz-feedback';
+      fb.id = 'q-fb-' + qid;
+      area.appendChild(fb);
+    }
+
+    function selectBankChip(qid, chip) {
+      const st = quizState[qid];
+      const area = document.getElementById('q-area-' + qid);
+      if (st.activeChip === chip) {
+        chip.classList.remove('active-chip');
+        st.activeChip = null;
+        return;
+      }
+      area.querySelectorAll('.word-chip').forEach((c) => c.classList.remove('active-chip'));
+      chip.classList.add('active-chip');
+      st.activeChip = chip;
+    }
+
+    function assignChipToSlot(qid, val, slot) {
+      const area = document.getElementById('q-area-' + qid);
+      const bankChip = Array.from(area.querySelectorAll('.chip-bank .word-chip')).find((c) => c.dataset.val === val && !c.classList.contains('used'));
+      if (!bankChip) return;
+      if (slot.dataset.val) releaseSlotChip(qid, slot);
+      slot.dataset.val = val;
+      slot.textContent = val;
+      slot.classList.add('filled');
+      slot.classList.remove('is-correct', 'is-wrong');
+      bankChip.classList.add('used');
+      bankChip.classList.remove('active-chip');
+      quizState[qid].activeChip = null;
+    }
+
+    function releaseSlotChip(qid, slot) {
+      const area = document.getElementById('q-area-' + qid);
+      const oldVal = slot.dataset.val;
+      const bankChip = Array.from(area.querySelectorAll('.chip-bank .word-chip')).find((c) => c.dataset.val === oldVal);
+      if (bankChip) bankChip.classList.remove('used');
+      slot.dataset.val = '';
+      slot.textContent = 'Drop or click here';
+      slot.classList.remove('filled', 'is-correct', 'is-wrong');
+    }
+
+    function placeChipInBucket(qid, val, bucket) {
+      const area = document.getElementById('q-area-' + qid);
+      const bankChip = Array.from(area.querySelectorAll('.chip-bank .word-chip')).find((c) => c.dataset.val === val && !c.classList.contains('used'));
+      if (!bankChip) return;
+      bankChip.classList.add('used');
+      bankChip.classList.remove('active-chip');
+      quizState[qid].activeChip = null;
+
+      const clone = document.createElement('div');
+      clone.className = 'word-chip';
+      clone.dataset.val = val;
+      clone.dataset.expectedCat = bankChip.dataset.expectedCat;
+      clone.textContent = val;
+      clone.title = 'Click to return to bank';
+      clone.onclick = () => {
+        clone.remove();
+        bankChip.classList.remove('used');
+      };
+      bucket.querySelector('.cat-items').appendChild(clone);
+    }
+
+    function showStepFeedback(qid, cls, msg) {
+      const fb = document.getElementById('q-fb-' + qid);
+      if (!fb) return;
+      fb.className = 'qz-feedback show ' + cls;
+      fb.textContent = msg;
+    }
+
+    function showQuizAnswer(qid) {
+      const q = QUIZ_DATA[qid];
+      const st = quizState[qid];
+      if (!q || !st) return;
+      const step = q.steps[st.step];
+      const area = document.getElementById('q-area-' + qid);
+
+      if (step.type === 'mcq') {
+        area.querySelectorAll('.qz-opt-btn').forEach((b) => {
+          b.classList.toggle('is-correct', Number(b.dataset.idx) === step.correct);
+          b.classList.remove('is-wrong');
+        });
+      } else if (step.type === 'multi') {
+        const cset = new Set(step.correct);
+        area.querySelectorAll('.qz-opt-btn').forEach((b) => {
+          const isOk = cset.has(Number(b.dataset.idx));
+          b.classList.toggle('is-correct', isOk);
+          b.classList.toggle('selected', isOk);
+          b.classList.remove('is-wrong');
+        });
+      } else if (step.type === 'match') {
+        area.querySelectorAll('.drop-slot').forEach((s) => {
+          s.dataset.val = s.dataset.expected;
+          s.textContent = s.dataset.expected;
+          s.classList.add('filled', 'is-correct');
+          s.classList.remove('is-wrong');
+        });
+        area.querySelectorAll('.chip-bank .word-chip').forEach((c) => c.classList.add('used'));
+      } else if (step.type === 'categorize') {
+        area.querySelectorAll('.cat-items').forEach((el) => (el.innerHTML = ''));
+        area.querySelectorAll('.chip-bank .word-chip').forEach((c) => c.classList.add('used'));
+        step.items.forEach((item) => {
+          const bucket = Array.from(area.querySelectorAll('.cat-bucket')).find((b) => b.dataset.category === item.category);
+          if (!bucket) return;
+          const clone = document.createElement('div');
+          clone.className = 'word-chip is-correct';
+          clone.dataset.val = item.text;
+          clone.dataset.expectedCat = item.category;
+          clone.textContent = item.text;
+          bucket.querySelector('.cat-items').appendChild(clone);
+        });
+      } else if (step.type === 'mcq-group') {
+        step.items.forEach((item, qIdx) => {
+          area.querySelectorAll('[data-qidx="' + qIdx + '"]').forEach((b) => {
+            b.classList.toggle('is-correct', Number(b.dataset.oidx) === item.correct);
+            b.classList.remove('is-wrong');
+          });
+        });
+      } else if (step.type === 'fill-group') {
+        step.items.forEach((item, idx) => {
+          const inp = area.querySelector('[data-fidx="' + idx + '"]');
+          const tag = area.querySelector('[data-fans="' + idx + '"]');
+          if (inp) { inp.value = item.answers[0]; inp.classList.add('is-correct'); inp.classList.remove('is-wrong'); }
+          if (tag) tag.classList.add('show');
+        });
+      }
+      st.solved.add(st.step);
+      updateQuizScore(qid);
+      showStepFeedback(qid, 'ok', step.explanation || 'Answers revealed.');
+    }
+
+    // 6. Skill Practice Tabs + Reading 1 & Reading 2 Grading
+    const savedSkillP1Html = {};
+    function switchSkillTab(skillId, tabKey, btnEl) {
+      const pane = document.getElementById('skill-pane-' + skillId);
+      if (!pane || !SKILL_PANES[skillId]) return;
+      const currentActive = btnEl.closest('.qz-tabs-group').querySelector('.qz-tab.active');
+      if (currentActive && currentActive.dataset.tab === 'P1') {
+        savedSkillP1Html[skillId] = pane.innerHTML;
+      }
+      if (tabKey === 'P1') {
+        pane.innerHTML = savedSkillP1Html[skillId] || SKILL_PANES[skillId].P1;
+        pane.classList.add('skill-hl-zone');
+      } else {
+        pane.innerHTML = SKILL_PANES[skillId].P2;
+        pane.classList.remove('skill-hl-zone');
+      }
+      btnEl.closest('.qz-tabs-group').querySelectorAll('.qz-tab').forEach((b) => b.classList.toggle('active', b === btnEl));
+    }
+
+    function checkR1Skill() {
+      let ok = 0;
+      R1_ANSWERS.forEach((item) => {
+        const inp = document.getElementById('r1-inp-' + item.num);
+        if (!inp) return;
+        const val = (inp.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const matched = item.answers.includes(val);
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (matched) { inp.classList.add('is-correct'); ok++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      const sc = document.getElementById('r1-score');
+      if (sc) sc.textContent = 'Score: ' + ok + ' / ' + R1_ANSWERS.length;
+      const fb = document.getElementById('r1-feedback');
+      if (fb) {
+        fb.className = 'qz-feedback show ' + (ok === R1_ANSWERS.length ? 'ok' : ok >= 5 ? 'partial' : 'err');
+        fb.textContent = 'You got ' + ok + ' / ' + R1_ANSWERS.length + ' correct. Click Show answers to review evidence & Vietnamese explanations.';
+      }
+    }
+
+    function showR1Skill() {
+      R1_ANSWERS.forEach((item) => {
+        const inp = document.getElementById('r1-inp-' + item.num);
+        const tag = document.getElementById('r1-ans-' + item.num);
+        const exp = document.getElementById('r1-exp-' + item.num);
+        if (inp) { inp.value = item.display; inp.classList.add('is-correct'); inp.classList.remove('is-wrong'); }
+        if (tag) tag.classList.add('show');
+        if (exp) exp.classList.add('show');
+      });
+      const sc = document.getElementById('r1-score');
+      if (sc) sc.textContent = 'Score: ' + R1_ANSWERS.length + ' / ' + R1_ANSWERS.length;
+    }
+
+    function resetR1Skill() {
+      R1_ANSWERS.forEach((item) => {
+        const inp = document.getElementById('r1-inp-' + item.num);
+        const tag = document.getElementById('r1-ans-' + item.num);
+        const exp = document.getElementById('r1-exp-' + item.num);
+        if (inp) { inp.value = ''; inp.classList.remove('is-correct', 'is-wrong'); }
+        if (tag) tag.classList.remove('show');
+        if (exp) exp.classList.remove('show');
+      });
+      const sc = document.getElementById('r1-score');
+      if (sc) sc.textContent = 'Score: 0 / ' + R1_ANSWERS.length;
+      const fb = document.getElementById('r1-feedback');
+      if (fb) { fb.className = 'qz-feedback'; fb.textContent = ''; }
+    }
+
+    // Reading 2 Pick from a List
+    const r2Selections = {};
+    R2_ANSWERS.forEach((q) => { r2Selections[q.num] = new Set(); });
+
+    function toggleR2Option(qNum, letter, btnEl) {
+      const set = r2Selections[qNum];
+      if (!set) return;
+      if (set.has(letter)) {
+        set.delete(letter);
+        btnEl.classList.remove('selected', 'is-correct', 'is-wrong');
+      } else {
+        if (set.size >= 2) {
+          const first = set.values().next().value;
+          set.delete(first);
+          const oldBtn = document.querySelector('[data-r2-q="' + qNum + '"][data-letter="' + first + '"]');
+          if (oldBtn) oldBtn.classList.remove('selected', 'is-correct', 'is-wrong');
+        }
+        set.add(letter);
+        btnEl.classList.add('selected');
+        btnEl.classList.remove('is-correct', 'is-wrong');
+      }
+    }
+
+    function checkR2Skill() {
+      let fullOk = 0;
+      let partialOk = 0;
+      R2_ANSWERS.forEach((item) => {
+        const set = r2Selections[item.num] || new Set();
+        const cset = new Set(item.correct);
+        let right = 0;
+        let wrong = 0;
+        document.querySelectorAll('[data-r2-q="' + item.num + '"]').forEach((btn) => {
+          btn.classList.remove('is-correct', 'is-wrong');
+          const l = btn.dataset.letter;
+          if (set.has(l)) {
+            if (cset.has(l)) { btn.classList.add('is-correct'); right++; }
+            else { btn.classList.add('is-wrong'); wrong++; }
+          }
+        });
+        if (right === 2 && wrong === 0) fullOk++;
+        else if (right === 1 && wrong === 0) partialOk++;
+      });
+      const sc = document.getElementById('r2-score');
+      if (sc) sc.textContent = 'Score: ' + fullOk + ' / ' + R2_ANSWERS.length;
+      const fb = document.getElementById('r2-feedback');
+      if (fb) {
+        fb.className = 'qz-feedback show ' + (fullOk === R2_ANSWERS.length ? 'ok' : fullOk >= 4 ? 'partial' : 'err');
+        fb.textContent = 'Full matches: ' + fullOk + ' / ' + R2_ANSWERS.length + (partialOk ? ' (' + partialOk + ' partial)' : '') + '. Click Show answers to view evidence & Vietnamese explanations.';
+      }
+    }
+
+    function showR2Skill() {
+      R2_ANSWERS.forEach((item) => {
+        const cset = new Set(item.correct);
+        r2Selections[item.num] = new Set(item.correct);
+        document.querySelectorAll('[data-r2-q="' + item.num + '"]').forEach((btn) => {
+          const isOk = cset.has(btn.dataset.letter);
+          btn.classList.toggle('is-correct', isOk);
+          btn.classList.toggle('selected', isOk);
+          btn.classList.remove('is-wrong');
+        });
+        const exp = document.getElementById('r2-exp-' + item.num);
+        if (exp) exp.classList.add('show');
+      });
+      const sc = document.getElementById('r2-score');
+      if (sc) sc.textContent = 'Score: ' + R2_ANSWERS.length + ' / ' + R2_ANSWERS.length;
+    }
+
+    function resetR2Skill() {
+      R2_ANSWERS.forEach((item) => {
+        r2Selections[item.num] = new Set();
+        document.querySelectorAll('[data-r2-q="' + item.num + '"]').forEach((btn) => {
+          btn.classList.remove('selected', 'is-correct', 'is-wrong');
+        });
+        const exp = document.getElementById('r2-exp-' + item.num);
+        if (exp) exp.classList.remove('show');
+      });
+      const sc = document.getElementById('r2-score');
+      if (sc) sc.textContent = 'Score: 0 / ' + R2_ANSWERS.length;
+      const fb = document.getElementById('r2-feedback');
+      if (fb) { fb.className = 'qz-feedback'; fb.textContent = ''; }
+    }
+
+    // 7. Highlight & Notes Engine (Strictly .skill-hl-zone inside .slide-skill)
+    const selToolbar = document.getElementById('selToolbar');
+    const hlPopover = document.getElementById('hlPopover');
+    let activeRange = null;
+    let activeSkillId = null;
+    let activeMark = null;
+    let hlCounter = 0;
+
+    function hideFloatingUIs() {
+      if (selToolbar) selToolbar.classList.remove('visible');
+      if (hlPopover) hlPopover.classList.remove('visible');
+    }
+
+    function toggleNotesSidebar(skillId) {
+      const sb = document.getElementById('notes-sidebar-' + skillId);
+      const btn = document.getElementById('notes-btn-' + skillId);
+      if (!sb) return;
+      const isOpen = sb.classList.toggle('open');
+      if (btn) btn.classList.toggle('is-on', isOpen);
+    }
+
+    function refreshNotesList(skillId) {
+      const pane = document.getElementById('skill-pane-' + skillId);
+      const list = document.getElementById('notes-list-' + skillId);
+      if (!pane || !list) return;
+      const marks = Array.from(pane.querySelectorAll('mark.user-hl[data-note]')).filter((m) => m.dataset.note.trim());
+      if (!marks.length) {
+        list.innerHTML = '<p style="font-size:15px;color:#5a5a5a;">Select text in P1 Passage to highlight or add a note.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      marks.forEach((m) => {
+        const card = document.createElement('div');
+        card.className = 'note-card';
+        card.innerHTML = '<div class="note-quote">"' + m.textContent.slice(0, 90) + '"</div><div class="note-text"></div>';
+        card.querySelector('.note-text').textContent = m.dataset.note;
+        card.onclick = () => m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        list.appendChild(card);
+      });
+    }
+
+    function clearSkillHighlights(skillId) {
+      const pane = document.getElementById('skill-pane-' + skillId);
+      if (!pane) return;
+      pane.querySelectorAll('mark.user-hl').forEach((m) => {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        parent.removeChild(m);
+        parent.normalize();
+      });
+      savedSkillP1Html[skillId] = pane.innerHTML;
+      refreshNotesList(skillId);
+      hideFloatingUIs();
+    }
+
+    document.addEventListener('mouseup', (e) => {
+      if (e.target.closest('.sel-toolbar') || e.target.closest('.hl-popover')) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        if (selToolbar) selToolbar.classList.remove('visible');
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+      const zone = container ? container.closest('.slide-skill .skill-hl-zone') : null;
+      if (!zone) {
+        if (selToolbar) selToolbar.classList.remove('visible');
+        return;
+      }
+      activeRange = range.cloneRange();
+      activeSkillId = zone.dataset.skill;
+      const rect = range.getBoundingClientRect();
+      if (selToolbar) {
+        selToolbar.classList.add('visible');
+        selToolbar.style.left = Math.max(12, Math.min(window.innerWidth - 260, rect.left)) + 'px';
+        selToolbar.style.top = Math.max(12, rect.top - 56) + 'px';
+      }
+    });
+
+    function applyHighlight(withNote) {
+      if (!activeRange || !activeSkillId) return;
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl';
+      mark.dataset.hlId = 'hl-' + (++hlCounter);
+      mark.dataset.skill = activeSkillId;
+      try {
+        activeRange.surroundContents(mark);
+      } catch (_) {
+        const frag = activeRange.extractContents();
+        mark.appendChild(frag);
+        activeRange.insertNode(mark);
+      }
+      window.getSelection().removeAllRanges();
+      if (withNote) {
+        const txt = window.prompt('Enter note for this highlight:', '');
+        if (txt && txt.trim()) {
+          mark.dataset.note = txt.trim();
+          mark.classList.add('has-note');
+          const sb = document.getElementById('notes-sidebar-' + activeSkillId);
+          if (sb && !sb.classList.contains('open')) toggleNotesSidebar(activeSkillId);
+        }
+      }
+      refreshNotesList(activeSkillId);
+      hideFloatingUIs();
+    }
+
+    document.addEventListener('click', (e) => {
+      const mark = e.target.closest('.slide-skill mark.user-hl');
+      if (mark && hlPopover) {
+        activeMark = mark;
+        const noteEl = document.getElementById('hlPopoverNote');
+        if (mark.dataset.note) {
+          noteEl.textContent = mark.dataset.note;
+          noteEl.style.display = 'block';
+        } else {
+          noteEl.textContent = '';
+          noteEl.style.display = 'none';
+        }
+        const rect = mark.getBoundingClientRect();
+        hlPopover.classList.add('visible');
+        hlPopover.style.left = Math.max(12, Math.min(window.innerWidth - 320, rect.left)) + 'px';
+        hlPopover.style.top = Math.min(window.innerHeight - 120, rect.bottom + 8) + 'px';
+        return;
+      }
+      if (!e.target.closest('.hl-popover') && hlPopover) {
+        hlPopover.classList.remove('visible');
+      }
+    });
+
+    function undoActiveHighlight() {
+      if (!activeMark) return;
+      const skillId = activeMark.dataset.skill;
+      const parent = activeMark.parentNode;
+      while (activeMark.firstChild) parent.insertBefore(activeMark.firstChild, activeMark);
+      parent.removeChild(activeMark);
+      parent.normalize();
+      activeMark = null;
+      refreshNotesList(skillId);
+      hideFloatingUIs();
+    }
+
+    function editActiveHighlightNote() {
+      if (!activeMark) return;
+      const skillId = activeMark.dataset.skill;
+      const cur = activeMark.dataset.note || '';
+      const next = window.prompt('Edit note (leave blank to remove note):', cur);
+      if (next === null) return;
+      if (next.trim()) {
+        activeMark.dataset.note = next.trim();
+        activeMark.classList.add('has-note');
+      } else {
+        delete activeMark.dataset.note;
+        activeMark.classList.remove('has-note');
+      }
+      refreshNotesList(skillId);
+      hideFloatingUIs();
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      scaleStage();
+      Object.keys(QUIZ_DATA).forEach((qid) => renderQuizStep(qid));
+    });
+  </script>
+  
+</body>
+</html>
