@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden dạy IELTS | ADH - Pre IELTS — Mini Review 3 (Unit 5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #22252a;
+      --ink-slate: #1a282b;
+      --ink-muted: #43474e;
+      --terra: #8f471e;
+      --qz-border: #8c8275;
+      --qz-sage: #246658;
+      --qz-sage-border: #52917f;
+      --qz-gold-bg: #fdf8ef;
+      --qz-gold-border: #c98849;
+      --qz-rose-bg: #fdf3f1;
+      --qz-rose-border: #c77d73;
+      --qz-neutral-bg: #f7f5f2;
+      --qz-neutral-border: #9c9285;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+      --qz-scale: 1;
+    }
+
+    body[data-qz-font="S"] { --qz-scale: 0.88; }
+    body[data-qz-font="M"] { --qz-scale: 1; }
+    body[data-qz-font="L"] { --qz-scale: 1.18; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #e9e4dc;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 44px;
+    }
+
+    .slide-quiz {
+      padding: 24px 48px 26px;
+      user-select: text;
+    }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Theory Header & Cover Stack */
+    .theory-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 92px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 80px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 14px;
+      padding: 6px 12px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 14px 48px;
+      border-radius: 26px;
+      font-size: 60px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      display: inline-block;
+      align-self: center;
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 12px;
+    }
+
+    .cover-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 20px;
+      min-height: 0;
+      padding: 10px 24px 18px;
+    }
+
+    .cover-middle-visual {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 680px;
+      max-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 28px;
+      padding: 20px 44px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .cover-middle-visual img {
+      max-width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cover-lower-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 1480px;
+    }
+
+    .cover-lower-title {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--ink-slate);
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 18px;
+      padding: 12px 38px;
+    }
+
+    .cover-prompt-subtitle {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--qz-gold-bg);
+      border: 2px solid var(--qz-gold-border);
+      border-radius: 16px;
+      padding: 14px 32px;
+    }
+
+    /* Overview & Summary Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin-top: 24px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-content: center;
+    }
+
+    .part-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .part-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .part-card.tone-gold { background: var(--qz-gold-bg); border-color: var(--qz-gold-border); }
+    .part-card.tone-sage { background: #f4f8f6; border-color: var(--qz-sage-border); }
+    .part-card.tone-rose { background: var(--qz-rose-bg); border-color: var(--qz-rose-border); }
+    .part-card.tone-neutral { background: var(--qz-neutral-bg); border-color: var(--qz-neutral-border); }
+
+    .part-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .part-card-title {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+
+    .part-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--qz-border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--terra);
+    }
+
+    .part-card-desc {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .visual-box {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .visual-box img {
+      max-width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .visual-caption {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+      background: var(--qz-neutral-bg);
+      border: 1.5px solid var(--qz-neutral-border);
+      border-radius: 12px;
+      padding: 8px 18px;
+    }
+
+    /* Quiz Topbar (Centered Title Nav + Right Actions) */
+    .qz-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .qz-top-left {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qz-badge {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      color: var(--ink);
+      padding: 7px 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .qz-type-badge {
+      background: var(--qz-sage);
+      color: #ffffff;
+      padding: 7px 16px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      border: 2px solid #1a4d42;
+    }
+
+    .qz-title-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .qz-title-pill {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      padding: 8px 26px;
+      border-radius: 16px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .qz-nav-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qz-nav-arrow:hover:not(:disabled) {
+      background: #f0cf85;
+      border-color: var(--qz-gold-border);
+    }
+
+    .qz-nav-arrow:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qz-top-actions {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qz-score-pill {
+      background: var(--qz-gold-bg);
+      border: 2px solid var(--qz-gold-border);
+      padding: 7px 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--terra);
+    }
+
+    .hover-toggle-btn {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hover-toggle-btn.is-on {
+      background: #f4f8f6;
+      border-color: var(--qz-sage-border);
+      color: var(--ink-slate);
+    }
+
+    /* Split-Pane Main Area */
+    .qz-main {
+      display: grid;
+      grid-template-columns: 0.82fr 1.28fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .qz-left-pane, .qz-right-pane {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .qz-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--qz-neutral-bg);
+      border-bottom: 2px solid #d8cfc4;
+      flex-wrap: wrap;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .qz-tab {
+      background: #ffffff;
+      border: 2px solid var(--qz-neutral-border);
+      color: var(--ink-muted);
+      padding: 7px 18px;
+      border-radius: 24px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qz-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .qz-pane-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      font-size: calc(20px * var(--qz-scale));
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .qz-pane-body h3 {
+      font-size: calc(23px * var(--qz-scale));
+      font-weight: 800;
+      color: var(--ink-slate);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #d8cfc4;
+    }
+
+    .qz-pane-body p {
+      margin-bottom: 12px;
+    }
+
+    .prompt-box {
+      background: var(--qz-gold-bg);
+      border: 2px solid var(--qz-gold-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-box ul {
+      padding-left: 26px;
+      margin-top: 8px;
+    }
+
+    .prompt-box li {
+      margin-bottom: 6px;
+    }
+
+    .info-box {
+      background: #f4f8f6;
+      border: 2px solid var(--qz-sage-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .glossary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-list li {
+      background: var(--qz-neutral-bg);
+      border: 1.5px solid var(--qz-neutral-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: calc(19px * var(--qz-scale));
+      line-height: 1.5;
+    }
+
+    .glossary-list strong { color: var(--terra); }
+    .glossary-list em { color: var(--qz-sage); font-style: italic; }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(18px * var(--qz-scale));
+      margin-top: 8px;
+    }
+
+    .ref-table th, .ref-table td {
+      border: 1.5px solid #c9bfb2;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      background: var(--qz-gold-bg);
+      color: var(--terra);
+      font-weight: 800;
+    }
+
+    /* Right Pane Question Area */
+    .qz-right-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qz-q-text {
+      font-size: calc(23px * var(--qz-scale));
+      font-weight: 800;
+      color: var(--ink-slate);
+      line-height: 1.4;
+      background: var(--qz-gold-bg);
+      border: 2px solid var(--qz-gold-border);
+      border-radius: 16px;
+      padding: 12px 18px;
+    }
+
+    /* Grouped Question Cards */
+    .group-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-q-card {
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-q-card.tone-0 { background: var(--qz-gold-bg); border-color: var(--qz-gold-border); }
+    .group-q-card.tone-1 { background: #f4f8f6; border-color: var(--qz-sage-border); }
+    .group-q-card.tone-2 { background: var(--qz-rose-bg); border-color: var(--qz-rose-border); }
+    .group-q-card.tone-3 { background: var(--qz-neutral-bg); border-color: var(--qz-neutral-border); }
+
+    .group-q-title {
+      font-size: calc(20px * var(--qz-scale));
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .group-opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .group-opt-btn {
+      flex: 1 1 180px;
+      padding: 11px 16px;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      font-size: calc(19px * var(--qz-scale));
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .group-opt-btn:hover { border-color: var(--qz-gold-border); background: #fffdf9; }
+    .group-opt-btn.selected { background: #eef4f2; border-color: var(--qz-sage); }
+    .group-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .group-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ink-slate);
+      color: #ffffff;
+      font-size: calc(15px * var(--qz-scale));
+      font-weight: 800;
+      flex-shrink: 0;
+      padding: 0 6px;
+    }
+
+    /* Inline Blank Input */
+    .inline-blank-input {
+      display: inline-block;
+      width: 190px;
+      padding: 4px 12px;
+      margin: 0 4px;
+      border: 2px solid var(--qz-border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: calc(19px * var(--qz-scale));
+      font-weight: 800;
+      outline: none;
+      vertical-align: baseline;
+    }
+
+    .inline-blank-input:focus { border-color: var(--qz-gold-border); background: #fffdf9; }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Drag & Drop Word Bank and Drop Slots */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f4f8f6;
+      border: 2px solid var(--qz-sage-border);
+      border-radius: 16px;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: calc(18px * var(--qz-scale));
+      font-weight: 700;
+      color: var(--ink);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .word-chip:hover { border-color: var(--qz-gold-border); background: var(--qz-gold-bg); }
+    .word-chip.selected-chip { border-color: var(--qz-sage); background: #dcfce7; box-shadow: 0 0 0 3px rgba(36, 102, 88, 0.2); }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    .drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 175px;
+      min-height: 38px;
+      padding: 4px 12px;
+      margin: 0 4px;
+      border: 2px dashed var(--qz-border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: calc(18px * var(--qz-scale));
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .drop-slot.drag-over { border-color: var(--qz-sage); background: #e8f5f0; }
+    .drop-slot.filled { border-style: solid; border-color: var(--qz-sage); color: var(--ink-slate); background: #f4f8f6; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Match Grid */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .match-stem {
+      font-size: calc(18.5px * var(--qz-scale));
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .match-slot {
+      width: 100%;
+      min-height: 46px;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 8px 12px;
+      line-height: 1.4;
+    }
+
+    .match-bank {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: var(--qz-gold-bg);
+      border: 2px solid var(--qz-gold-border);
+      border-radius: 16px;
+    }
+
+    .match-bank .word-chip {
+      align-items: flex-start;
+      line-height: 1.4;
+      font-size: calc(17px * var(--qz-scale));
+    }
+
+    /* Action & Feedback */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .primary-btn {
+      background: var(--qz-sage);
+      color: #ffffff;
+      border: 2px solid #1a4d42;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: calc(18px * var(--qz-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { background: #1c5347; }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 9px 18px;
+      font-size: calc(17px * var(--qz-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover { background: var(--qz-gold-bg); border-color: var(--qz-gold-border); }
+
+    .feedback-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: calc(18px * var(--qz-scale));
+      font-weight: 800;
+      border: 2px solid transparent;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .feedback-banner.bad { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+    .feedback-banner.info { background: var(--qz-gold-bg); border-color: var(--qz-gold-border); color: var(--terra); }
+
+    /* Writing & Speaking Controls */
+    .open-textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 310px;
+      border: 2px solid var(--qz-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: calc(20px * var(--qz-scale));
+      line-height: 1.6;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .open-textarea:focus { border-color: var(--qz-gold-border); }
+
+    .counter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .counter-pill {
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: calc(17px * var(--qz-scale));
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+
+    .counter-pill.in-range { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .counter-pill.warn { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .checklist-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f4f8f6;
+      border: 2px solid var(--qz-sage-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: calc(17px * var(--qz-scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sample-box {
+      display: none;
+      background: #f4f8f6;
+      border: 2px solid var(--qz-sage-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: calc(18.5px * var(--qz-scale));
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .sample-box.show { display: block; }
+
+    .timer-box {
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-size: calc(30px * var(--qz-scale));
+      font-weight: 800;
+      color: var(--qz-sage);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prep-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prep-card {
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-card label {
+      font-size: calc(18px * var(--qz-scale));
+      font-weight: 800;
+      color: var(--ink-slate);
+    }
+
+    .prep-input {
+      width: 100%;
+      min-height: 68px;
+      border: 2px solid var(--qz-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: calc(18px * var(--qz-scale));
+      line-height: 1.45;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .prep-input:focus { border-color: var(--qz-gold-border); }
+
+    /* Quiz Bottom Bar with Centered S/M/L Font Control */
+    .qz-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px solid #d8cfc4;
+      flex-shrink: 0;
+    }
+
+    .qz-bottom-btn {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      color: var(--ink);
+      padding: 9px 20px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qz-bottom-btn:hover { background: var(--qz-gold-bg); border-color: var(--qz-gold-border); }
+
+    .qz-font-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-border);
+      border-radius: 12px;
+      padding: 5px 12px;
+    }
+
+    .qz-font-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .qz-font-btn {
+      min-width: 36px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--qz-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+
+    .qz-font-btn.active {
+      background: var(--qz-sage);
+      border-color: var(--qz-sage);
+      color: #ffffff;
+    }
+
+    /* Hover Vocab */
+    .vocab-hover {
+      background: #fef3c7;
+      border-bottom: 2px dotted #c98849;
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: help;
+    }
+
+    body.hover-off .vocab-hover {
+      background: transparent;
+      border-bottom-color: transparent;
+      cursor: text;
+    }
+
+    .vocab-tooltip {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      max-width: 340px;
+      background: #1a282b;
+      color: #ffffff;
+      border: 2px solid #f0cf85;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Score Summary Dashboard */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-content: center;
+    }
+
+    .score-card {
+      background: #ffffff;
+      border: 2px solid var(--qz-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .score-card.total-card {
+      grid-column: span 2;
+      background: var(--qz-gold-bg);
+      border-color: var(--qz-gold-border);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .score-big {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--qz-sage);
+    }
+
+    /* Answer Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 40, 43, 0.65);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 86vh;
+      background: #ffffff;
+      border: 2.5px solid var(--qz-border);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 26px;
+      background: var(--qz-neutral-bg);
+      border-bottom: 2px solid #d8cfc4;
+    }
+
+    .modal-header h2 { font-size: 26px; font-weight: 800; color: var(--ink-slate); }
+
+    .modal-body {
+      padding: 22px 26px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .key-block {
+      background: var(--qz-neutral-bg);
+      border: 2px solid var(--qz-neutral-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .key-block h4 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--terra);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #d8cfc4;
+    }
+
+    .key-block ol { padding-left: 24px; }
+    .key-block li { margin-bottom: 4px; }
+
+    /* Global Docked Footer Nav */
+    .deck-nav {
+      width: 100%;
+      height: 60px;
+      flex-shrink: 0;
+      background: #2d2a26;
+      border-top: 2px solid #443f39;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .deck-nav button {
+      background: #f0cf85;
+      color: #2f2a24;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .deck-nav select {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #f0cf85;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body data-qz-font="M">
+  <div class="deck-viewport" id="deckViewport">
+    <div class="slide-stage" id="slideStage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover — Mini Review 3">
+        <div class="theory-content">
+          <div class="cover-stack">
+            <div class="theory-header" style="width:100%;">
+              <div class="pill-title">Aiden dạy IELTS</div>
+              <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS Logo" />
+            </div>
+            <div class="cover-middle-visual">
+              <img src="assets/irasutoya-dumplings.png" alt="Unit 5 Food Illustration" />
+            </div>
+            <div class="cover-lower-group">
+              <div class="cover-lower-title">ADH - Pre IELTS — Mini Review 3</div>
+              <div class="cover-prompt-subtitle">Unit 5: Food • Assessment (Vocabulary • Grammar • Writing • Speaking)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: ASSESSMENT OVERVIEW -->
+      <section class="slide slide-paper" data-title="2. Assessment Overview">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Mini Review 3 — Assessment Structure</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS Logo" />
+          </div>
+          <div class="pill-subtitle">ADH - Pre IELTS • Unit 5: Food • Click any section card to jump directly</div>
+          <div class="two-col">
+            <div class="overview-grid">
+              <div class="part-card tone-gold" onclick="goToSlide(2)">
+                <div class="part-card-head">
+                  <div class="part-card-title">a. Vocabulary</div>
+                  <div class="part-chip">18 points</div>
+                </div>
+                <div class="part-card-desc">
+                  • <b>Question 1:</b> Circle the correct word or phrase (6 items)<br />
+                  • <b>Question 2:</b> Complete using the words in the box (6 items)<br />
+                  • <b>Question 3:</b> Match to make sentences (6 pairs)
+                </div>
+              </div>
+              <div class="part-card tone-sage" onclick="goToSlide(3)">
+                <div class="part-card-head">
+                  <div class="part-card-title">b. Grammar (Ngữ pháp)</div>
+                  <div class="part-chip">10 points</div>
+                </div>
+                <div class="part-card-desc">
+                  • Countable &amp; Uncountable Nouns<br />
+                  • Subject–Verb Agreement (<i>is/are, was/were, has/have</i>)<br />
+                  • Quantifiers (<i>any, much, many</i>) &amp; Word Choice (10 items)
+                </div>
+              </div>
+              <div class="part-card tone-rose" onclick="goToSlide(4)">
+                <div class="part-card-head">
+                  <div class="part-card-title">c. Writing (Viết câu)</div>
+                  <div class="part-chip">80–100 words</div>
+                </div>
+                <div class="part-card-desc">
+                  • Topic: <b>A Traditional Vietnamese Drink or Dish</b><br />
+                  • Cover ingredients, step-by-step instructions, and why it is popular.<br />
+                  • Includes live word counter &amp; sample comparison.
+                </div>
+              </div>
+              <div class="part-card tone-neutral" onclick="goToSlide(5)">
+                <div class="part-card-head">
+                  <div class="part-card-title">d. Speaking (Thuyết trình)</div>
+                  <div class="part-chip">5-min prep</div>
+                </div>
+                <div class="part-card-desc">
+                  • Topic: <b>A Meal That You Enjoy</b><br />
+                  • Cover who prepares it, when you eat it, and why you like it.<br />
+                  • Includes built-in 5:00 countdown timer &amp; prep notes.
+                </div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-study.png" alt="Assessment Study Illustration" />
+              <div class="visual-caption">Complete Parts A–D in order, then review your live score on Slide 7.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PART A — VOCABULARY -->
+      <section class="slide slide-paper slide-quiz" data-title="3. Part A: Vocabulary (Q1–Q3)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-top-left">
+              <span class="qz-badge">Part A • Vocabulary</span>
+              <span class="qz-type-badge" id="vocabTypeBadge">Level 1 • MCQ Group</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="vocabPrevBtn" onclick="stepVocab(-1)" title="Previous question">⬅️</button>
+              <div class="qz-title-pill" id="vocabStepTitle">Question 1 of 3: Circle the Correct Word</div>
+              <button class="qz-nav-arrow" id="vocabNextBtn" onclick="stepVocab(1)" title="Next question">➡️</button>
+            </div>
+            <div class="qz-top-actions">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="vocabScorePill">Score: 0 / 18</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <button class="qz-tab active" data-pane="vocab" data-tab="p1" onclick="switchPaneTab('vocab','p1',this)">P1: Task Guide</button>
+                <button class="qz-tab" data-pane="vocab" data-tab="p2" onclick="switchPaneTab('vocab','p2',this)">P2: Unit 5 Glossary</button>
+              </div>
+              <div class="qz-pane-body" id="vocabLeftBody"></div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-right-scroll" id="vocabRightBody"></div>
+            </div>
+          </div>
+
+          <div class="qz-bottombar">
+            <button class="qz-bottom-btn" onclick="showVocabAnswers()">👁 Show answers</button>
+            <div class="qz-font-control">
+              <span class="qz-font-label">Font size:</span>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="S" onclick="setQzFont('S')">S</button>
+              <button class="qz-font-btn active" data-role="font-size-btn" data-size="M" onclick="setQzFont('M')">M</button>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="L" onclick="setQzFont('L')">L</button>
+            </div>
+            <button class="qz-bottom-btn" onclick="resetVocabStep()">↻ Reset Step</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PART B — GRAMMAR -->
+      <section class="slide slide-paper slide-quiz" data-title="4. Part B: Grammar (Q1–Q10)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-top-left">
+              <span class="qz-badge">Part B • Grammar</span>
+              <span class="qz-type-badge" id="gramTypeBadge">Level 1–3 • Choice &amp; Fill</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="gramPrevBtn" onclick="stepGrammar(-1)" title="Previous set">⬅️</button>
+              <div class="qz-title-pill" id="gramStepTitle">Grammar Set 1 of 2 (Questions 1–5)</div>
+              <button class="qz-nav-arrow" id="gramNextBtn" onclick="stepGrammar(1)" title="Next set">➡️</button>
+            </div>
+            <div class="qz-top-actions">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="gramScorePill">Score: 0 / 10</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <button class="qz-tab active" data-pane="gram" data-tab="p1" onclick="switchPaneTab('gram','p1',this)">P1: Instructions</button>
+                <button class="qz-tab" data-pane="gram" data-tab="p2" onclick="switchPaneTab('gram','p2',this)">P2: Grammar Reference</button>
+              </div>
+              <div class="qz-pane-body" id="gramLeftBody"></div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-right-scroll" id="gramRightBody"></div>
+            </div>
+          </div>
+
+          <div class="qz-bottombar">
+            <button class="qz-bottom-btn" onclick="showGrammarAnswers()">👁 Show answers</button>
+            <div class="qz-font-control">
+              <span class="qz-font-label">Font size:</span>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="S" onclick="setQzFont('S')">S</button>
+              <button class="qz-font-btn active" data-role="font-size-btn" data-size="M" onclick="setQzFont('M')">M</button>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="L" onclick="setQzFont('L')">L</button>
+            </div>
+            <button class="qz-bottom-btn" onclick="resetGrammarStep()">↻ Reset Step</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PART C — WRITING -->
+      <section class="slide slide-paper slide-quiz" data-title="5. Part C: Writing (80–100 words)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-top-left">
+              <span class="qz-badge">Part C • Writing</span>
+              <span class="qz-type-badge">Level 4 • Open-Ended</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" disabled>⬅️</button>
+              <div class="qz-title-pill">Writing: A Traditional Vietnamese Drink or Dish</div>
+              <button class="qz-nav-arrow" disabled>➡️</button>
+            </div>
+            <div class="qz-top-actions">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="writingStatusPill">Words: 0 / 80–100</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <button class="qz-tab active" data-pane="write" data-tab="p1" onclick="switchPaneTab('write','p1',this)">P1: Prompt</button>
+                <button class="qz-tab" data-pane="write" data-tab="p2" onclick="switchPaneTab('write','p2',this)">P2: Glossary</button>
+                <button class="qz-tab" data-pane="write" data-tab="p3" onclick="switchPaneTab('write','p3',this)">P3: Template &amp; Model</button>
+              </div>
+              <div class="qz-pane-body" id="writeLeftBody"></div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-right-scroll">
+                <div class="qz-q-text">Viết một bài tiểu luận 80–100 từ về một món ăn đường phố hoặc đồ uống truyền thống Việt Nam.</div>
+                <div class="checklist-row">
+                  <label class="check-pill"><input type="checkbox" id="chkIng" onchange="updateSummary()" /> 1. Ingredients needed</label>
+                  <label class="check-pill"><input type="checkbox" id="chkInst" onchange="updateSummary()" /> 2. How to make it</label>
+                  <label class="check-pill"><input type="checkbox" id="chkPop" onchange="updateSummary()" /> 3. Why it is popular</label>
+                </div>
+                <textarea class="open-textarea" id="writingTextarea" maxlength="1000" placeholder="Write your 80–100 word essay here... (e.g., Banh mi, Pho, Ca phe sua da)" oninput="updateWritingCounters()"></textarea>
+                <div class="counter-bar">
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <span class="counter-pill" id="writingWordPill">0 words (Target: 80–100)</span>
+                    <span class="counter-pill" id="writingCharPill">0 / 1000 chars</span>
+                  </div>
+                  <button class="primary-btn" onclick="toggleWritingSample()">Compare with Sample</button>
+                </div>
+                <div class="sample-box" id="writingSampleBox">
+                  <strong>Model Essay — Cà phê sữa đá (92 words):</strong><br />
+                  Vietnamese iced milk coffee, or <em>cà phê sữa đá</em>, is a traditional drink found on almost every street corner in Vietnam. To make it, you need dark roast ground coffee, hot water, sweetened condensed milk, and ice cubes. First of all, pour condensed milk into a glass and place a metal <em>phin</em> filter on top. Next, add ground coffee and hot water, and wait for it to drip slowly. At this stage, stir well and add ice. It is popular because it is affordable, refreshing, and gives people energy for the day.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qz-bottombar">
+            <button class="qz-bottom-btn" onclick="showWritingSample()">👁 Show answers</button>
+            <div class="qz-font-control">
+              <span class="qz-font-label">Font size:</span>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="S" onclick="setQzFont('S')">S</button>
+              <button class="qz-font-btn active" data-role="font-size-btn" data-size="M" onclick="setQzFont('M')">M</button>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="L" onclick="setQzFont('L')">L</button>
+            </div>
+            <button class="qz-bottom-btn" onclick="resetWriting()">↻ Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: PART D — SPEAKING -->
+      <section class="slide slide-paper slide-quiz" data-title="6. Part D: Speaking (5-Min Prep)">
+        <div class="quiz-content">
+          <div class="qz-topbar">
+            <div class="qz-top-left">
+              <span class="qz-badge">Part D • Speaking</span>
+              <span class="qz-type-badge">Level 4 • Presentation</span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" disabled>⬅️</button>
+              <div class="qz-title-pill">Speaking: Talk About a Meal That You Enjoy</div>
+              <button class="qz-nav-arrow" disabled>➡️</button>
+            </div>
+            <div class="qz-top-actions">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleHoverVocab()">💡 Hover Vocab: ON</button>
+              <span class="qz-score-pill" id="speakingStatusPill">Prep: Not started</span>
+            </div>
+          </div>
+
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs">
+                <button class="qz-tab active" data-pane="speak" data-tab="p1" onclick="switchPaneTab('speak','p1',this)">P1: Cue Card &amp; Timer</button>
+                <button class="qz-tab" data-pane="speak" data-tab="p2" onclick="switchPaneTab('speak','p2',this)">P2: Useful Phrases</button>
+                <button class="qz-tab" data-pane="speak" data-tab="p3" onclick="switchPaneTab('speak','p3',this)">P3: Sample Talk</button>
+              </div>
+              <div class="qz-pane-body" id="speakLeftBody"></div>
+            </div>
+
+            <div class="qz-right-pane">
+              <div class="qz-right-scroll">
+                <div class="qz-q-text">Đọc qua câu hỏi và dành ra 5 phút để chuẩn bị câu trả lời. Trao đổi với GV nếu bí ý hoặc từ vựng.</div>
+                <div class="prep-grid">
+                  <div class="prep-card">
+                    <label for="spNote1">1. Who prepares it for you?</label>
+                    <textarea class="prep-input" id="spNote1" maxlength="1000" placeholder="e.g., My mother / grandmother cooks it from scratch using fresh ingredients..." oninput="updateSpeakingStatus()"></textarea>
+                  </div>
+                  <div class="prep-card">
+                    <label for="spNote2">2. When do you eat it?</label>
+                    <textarea class="prep-input" id="spNote2" maxlength="1000" placeholder="e.g., Every Sunday evening / during Tet holidays / after a long week at school..." oninput="updateSpeakingStatus()"></textarea>
+                  </div>
+                  <div class="prep-card">
+                    <label for="spNote3">3. Why do you like it?</label>
+                    <textarea class="prep-input" id="spNote3" maxlength="1000" placeholder="e.g., Rich flavour, fresh herbs, brings my whole family together..." oninput="updateSpeakingStatus()"></textarea>
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button class="primary-btn" onclick="toggleSpeakingSample()">Compare with Sample</button>
+                </div>
+                <div class="sample-box" id="speakingSampleBox">
+                  <strong>Sample Talk (Pre-IELTS Band 5.5–6.0):</strong><br />
+                  I would like to talk about a traditional family meal that I really enjoy, which is homemade <em>bún chả</em>. Usually, my mother prepares it for my family, and I often help her chop up the fresh herbs and vegetables. We normally eat this meal on Sunday afternoons when everyone is at home and not busy with work or school. I really look forward to eating it because the grilled pork is tasty, the dipping sauce has a perfect balance of sweet and sour flavours, and sharing it together makes me feel relaxed and happy.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qz-bottombar">
+            <button class="qz-bottom-btn" onclick="showSpeakingSample()">👁 Show answers</button>
+            <div class="qz-font-control">
+              <span class="qz-font-label">Font size:</span>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="S" onclick="setQzFont('S')">S</button>
+              <button class="qz-font-btn active" data-role="font-size-btn" data-size="M" onclick="setQzFont('M')">M</button>
+              <button class="qz-font-btn" data-role="font-size-btn" data-size="L" onclick="setQzFont('L')">L</button>
+            </div>
+            <button class="qz-bottom-btn" onclick="resetSpeaking()">↻ Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: SCORE SUMMARY & ANSWER KEY -->
+      <section class="slide slide-paper" data-title="7. Score Summary & Answer Key">
+        <div class="theory-content">
+          <div class="theory-header">
+            <div class="pill-title">Mini Review 3 — Score Summary</div>
+            <img class="brand-logo" src="assets/aiden-logo-transparent.png" alt="Aiden dạy IELTS Logo" />
+          </div>
+          <div class="pill-subtitle">ADH - Pre IELTS • Unit 5: Food • Live Results Dashboard</div>
+          <div class="two-col">
+            <div class="summary-grid">
+              <div class="score-card total-card">
+                <div>
+                  <div style="font-size:28px; font-weight:800; color:var(--ink-slate);">Total Objective Score (Parts A + B)</div>
+                  <div style="font-size:19px; color:var(--ink-muted); margin-top:4px;">Vocabulary (18) + Grammar (10) = 28 auto-graded points</div>
+                </div>
+                <div class="score-big" id="sumTotalScore">0 / 28</div>
+              </div>
+              <div class="score-card">
+                <div class="part-card-title">a. Vocabulary</div>
+                <div class="score-big" id="sumVocabScore">0 / 18</div>
+                <div style="font-size:18px; color:var(--ink-muted);" id="sumVocabDetail">Q1: 0/6 • Q2: 0/6 • Q3: 0/6</div>
+              </div>
+              <div class="score-card">
+                <div class="part-card-title">b. Grammar</div>
+                <div class="score-big" id="sumGramScore">0 / 10</div>
+                <div style="font-size:18px; color:var(--ink-muted);" id="sumGramDetail">Set 1: 0/5 • Set 2: 0/5</div>
+              </div>
+              <div class="score-card">
+                <div class="part-card-title">c. Writing (80–100 words)</div>
+                <div style="font-size:26px; font-weight:800; color:var(--terra);" id="sumWriteStatus">0 words written</div>
+                <div style="font-size:18px; color:var(--ink-muted);" id="sumWriteChecks">Checklist: 0 / 3 points ticked</div>
+              </div>
+              <div class="score-card">
+                <div class="part-card-title">d. Speaking (5-Min Prep)</div>
+                <div style="font-size:26px; font-weight:800; color:var(--terra);" id="sumSpeakStatus">0 / 3 note boxes filled</div>
+                <div style="font-size:18px; color:var(--ink-muted);">Discuss with teacher during feedback</div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-guts.png" alt="Completion Illustration" />
+              <button class="primary-btn" style="font-size:20px; padding:12px 26px;" onclick="openAnswerKeyModal()">🔑 View Official Answer Key</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- DOCKED FULL-WIDTH FOOTER NAVIGATION -->
+  <footer class="deck-nav">
+    <button id="deckPrevBtn" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 7</span>
+    <button id="deckNextBtn" onclick="changeSlide(1)">Next ➡️</button>
+  </footer>
+
+  <!-- FLOATING HOVER VOCAB TOOLTIP -->
+  <div class="vocab-tooltip" id="vocabTooltip"></div>
+
+  <!-- OFFICIAL ANSWER KEY MODAL -->
+  <div class="modal-backdrop" id="answerKeyModal" onclick="if(event.target===this) closeAnswerKeyModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Official Answer Key — ADH - Pre IELTS • Mini Review 3 (Unit 5)</h2>
+        <button class="secondary-btn" onclick="closeAnswerKeyModal()">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="key-block">
+          <h4>a. Vocabulary — Question 1</h4>
+          <ol>
+            <li>celebrates</li>
+            <li>showing around</li>
+            <li>popular</li>
+            <li>look forward to</li>
+            <li>ingredients</li>
+            <li>preparing for</li>
+          </ol>
+        </div>
+        <div class="key-block">
+          <h4>a. Vocabulary — Question 2</h4>
+          <ol>
+            <li>be back</li>
+            <li>First of all</li>
+            <li>famous chefs</li>
+            <li>at this stage</li>
+            <li>on holiday</li>
+            <li>recipes</li>
+          </ol>
+        </div>
+        <div class="key-block">
+          <h4>a. Vocabulary — Question 3</h4>
+          <ol>
+            <li>1 — D (...to noodles by preparing the dough from basic ingredients first.)</li>
+            <li>2 — A (...the cabbage and spring onions finely before mixing them with the minced meat.)</li>
+            <li>3 — B (...stick together securely during the high-heat cooking process.)</li>
+            <li>4 — E (...they are all the same size so that they cook evenly in the oven.)</li>
+            <li>5 — F (...attending the international food festival with my family this weekend.)</li>
+            <li>6 — C (...around the local wet market to buy fresh raw materials.)</li>
+          </ol>
+        </div>
+        <div class="key-block">
+          <h4>b. Grammar (Questions 1–10)</h4>
+          <ol>
+            <li>is</li>
+            <li>hair</li>
+            <li>were</li>
+            <li>has</li>
+            <li>any</li>
+            <li>advice</li>
+            <li>much</li>
+            <li>is</li>
+            <li>many</li>
+            <li>glass</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================
+       1. STAGE SCALING & DECK NAV
+    ======================== */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function fitStage() {
+      const vp = document.getElementById('deckViewport');
+      const stage = document.getElementById('slideStage');
+      const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function initDeckNav() {
+      const sel = document.getElementById('slideSelector');
+      sel.innerHTML = slides.map((s, i) => `<option value="${i}">${s.dataset.title || ('Slide ' + (i + 1))}</option>`).join('');
+      goToSlide(0);
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('slideSelector').value = String(currentSlide);
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('deckPrevBtn').disabled = currentSlide === 0;
+      document.getElementById('deckNextBtn').disabled = currentSlide === slides.length - 1;
+      if (currentSlide === slides.length - 1) updateSummary();
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    window.addEventListener('resize', fitStage);
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'Escape') closeAnswerKeyModal();
+    });
+
+    /* ========================
+       2. FONT SIZE & HOVER VOCAB
+    ======================== */
+    function setQzFont(size) {
+      document.body.setAttribute('data-qz-font', size);
+      document.querySelectorAll('[data-role="font-size-btn"]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.size === size);
+      });
+    }
+
+    let hoverVocabOn = true;
+    function toggleHoverVocab() {
+      hoverVocabOn = !hoverVocabOn;
+      document.body.classList.toggle('hover-off', !hoverVocabOn);
+      document.querySelectorAll('[data-role="hover-toggle"]').forEach(btn => {
+        btn.classList.toggle('is-on', hoverVocabOn);
+        btn.textContent = hoverVocabOn ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!hoverVocabOn) hideTooltip();
+    }
+
+    const tooltipEl = document.getElementById('vocabTooltip');
+    function hideTooltip() { tooltipEl.style.display = 'none'; }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!hoverVocabOn) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target) return;
+      tooltipEl.textContent = target.dataset.meaning || '';
+      tooltipEl.style.display = 'block';
+      positionTooltip(e);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (tooltipEl.style.display === 'block') positionTooltip(e);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) hideTooltip();
+    });
+
+    function positionTooltip(e) {
+      const pad = 14;
+      const rect = tooltipEl.getBoundingClientRect();
+      let left = e.clientX + pad;
+      let top = e.clientY + pad;
+      if (left + rect.width > window.innerWidth - 10) left = e.clientX - rect.width - pad;
+      if (top + rect.height > window.innerHeight - 10) top = e.clientY - rect.height - pad;
+      tooltipEl.style.left = `${Math.max(10, left)}px`;
+      tooltipEl.style.top = `${Math.max(10, top)}px`;
+    }
+
+    /* ========================
+       3. LEFT PANE CONTENT (P1 / P2 / P3)
+    ======================== */
+    const leftPaneData = {
+      vocab: {
+        p1: `
+          <h3>Part A — Vocabulary Instructions</h3>
+          <div class="prompt-box">
+            <p>Use the ⬅️ ➡️ arrows at the top center to move across all 3 Vocabulary questions:</p>
+            <ul>
+              <li><strong>Question 1 (6 pts):</strong> Click the correct word or phrase to complete each sentence.</li>
+              <li><strong>Question 2 (6 pts):</strong> Drag (or click) words from the box into the 6 blanks.</li>
+              <li><strong>Question 3 (6 pts):</strong> Drag (or click) sentence endings A–F to match stems 1–6.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <strong>Context Tip:</strong> All sentences come from <span class="vocab-hover" data-meaning="Đơn vị bài học 5: Ẩm thực (bánh bao, lễ hội ẩm thực, công thức nấu ăn)"><strong>Unit 5: Food</strong></span>, focusing on <span class="vocab-hover" data-meaning="quy trình nấu ăn và chuẩn bị nguyên liệu"><strong>cooking processes</strong></span>, <span class="vocab-hover" data-meaning="sự kiện ẩm thực"><strong>culinary events</strong></span>, and phrasal verbs.
+          </div>
+        `,
+        p2: `
+          <h3>Unit 5 — Target Vocabulary Glossary</h3>
+          <ul class="glossary-list">
+            <li><strong>celebrate</strong> (<em>v</em>): tổ chức kỷ niệm, tôn vinh</li>
+            <li><strong>look forward to + V-ing</strong> (<em>phr v</em>): mong chờ, háo hức làm gì</li>
+            <li><strong>show (someone) around</strong> (<em>phr v</em>): dẫn ai đi tham quan xung quanh</li>
+            <li><strong>prepare for</strong> (<em>phr v</em>): chuẩn bị cho</li>
+            <li><strong>chop up</strong> (<em>phr v</em>): thái nhỏ, băm nhỏ</li>
+            <li><strong>ingredient</strong> (<em>n</em>): nguyên liệu nấu ăn</li>
+            <li><strong>recipe</strong> (<em>n</em>): công thức nấu ăn</li>
+            <li><strong>dough</strong> (<em>n</em>): bột nhào</li>
+            <li><strong>filling</strong> (<em>n</em>): nhân bánh</li>
+            <li><strong>at this stage</strong> (<em>phr</em>): ở giai đoạn này</li>
+            <li><strong>first of all</strong> (<em>phr</em>): trước hết, đầu tiên</li>
+            <li><strong>stick together</strong> (<em>phr v</em>): kết dính lại với nhau</li>
+          </ul>
+        `
+      },
+      gram: {
+        p1: `
+          <h3>Part B — Grammar Instructions</h3>
+          <div class="prompt-box">
+            <p><strong>Choose or type the correct answer</strong> for Questions 1–10 (split into 2 sets of 5):</p>
+            <ul>
+              <li>For choice items (e.g., <em>is / are</em>), click the correct option button.</li>
+              <li>For blank items (Q2, Q5, Q7), type the missing word directly into the inline box and press <strong>Check Answers</strong> (or hit <code>Enter</code>).</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <strong>Grammar Focus:</strong> <span class="vocab-hover" data-meaning="Danh từ đếm được và không đếm được"><strong>Countable &amp; Uncountable Nouns</strong></span>, <span class="vocab-hover" data-meaning="Sự hòa hợp giữa chủ ngữ và động từ"><strong>Subject–Verb Agreement</strong></span>, and <span class="vocab-hover" data-meaning="Lượng từ (any, much, many)"><strong>Quantifiers</strong></span>.
+          </div>
+        `,
+        p2: `
+          <h3>Quick Grammar Reference</h3>
+          <table class="ref-table">
+            <thead>
+              <tr><th>Category</th><th>Rule &amp; Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Uncountable Nouns</strong></td>
+                <td>Always singular verb (<em>is / has</em>), no <em>-s</em>:<br /><em>furniture, news, advice, bread, money, information</em></td>
+              </tr>
+              <tr>
+                <td><strong>Always Plural Nouns</strong></td>
+                <td>Always plural verb (<em>are / were</em>):<br /><em>clothes, people, trousers, scissors</em></td>
+              </tr>
+              <tr>
+                <td><strong>Subjects ending in -ics</strong></td>
+                <td>Singular verb (<em>is</em>):<br /><em>Mathematics is..., Physics is...</em></td>
+              </tr>
+              <tr>
+                <td><strong>Quantifiers</strong></td>
+                <td><em>many</em> + plural countable (<em>many people</em>)<br /><em>much</em> + uncountable (<em>how much money</em>)<br /><em>any</em> in questions/negatives (<em>Is there any bread?</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Dual Nouns</strong></td>
+                <td><em>glass</em> (material, U) vs. <em>glasses</em> (eyewear, pl.)<br /><em>a hair</em> (single strand, C) vs. <em>hair</em> (on head, U)</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      write: {
+        p1: `
+          <h3>WRITING: A TRADITIONAL VIETNAMESE DRINK OR DISH</h3>
+          <div class="prompt-box">
+            <p>Use the information from this unit to write an essay about a <span class="vocab-hover" data-meaning="món ăn đường phố phổ biến"><strong>popular street food</strong></span> or <span class="vocab-hover" data-meaning="thức uống truyền thống"><strong>traditional drink</strong></span> that you can easily find in your <span class="vocab-hover" data-meaning="khu phố địa phương"><strong>local neighborhood</strong></span> in Vietnam.</p>
+            <p><strong>In your essay, you should include:</strong></p>
+            <ul>
+              <li>what <span class="vocab-hover" data-meaning="nguyên liệu"><strong>ingredients</strong></span> you need.</li>
+              <li>the <span class="vocab-hover" data-meaning="hướng dẫn cách làm"><strong>instructions</strong></span> about how you make it.</li>
+              <li>the reasons why it is <span class="vocab-hover" data-meaning="phổ biến, được ưa chuộng"><strong>popular</strong></span>.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <strong>Target Length:</strong> 80–100 words. Use sequencing words from Unit 5 (<em>First of all, Next, At this stage, Finally</em>).
+          </div>
+        `,
+        p2: `
+          <h3>Useful Food &amp; Process Glossary</h3>
+          <ul class="glossary-list">
+            <li><strong>street food</strong> (<em>n phr</em>): ẩm thực đường phố</li>
+            <li><strong>condensed milk</strong> (<em>n phr</em>): sữa đặc có đường</li>
+            <li><strong>herbs</strong> (<em>n</em>): rau thơm, thảo mộc</li>
+            <li><strong>broth</strong> (<em>n</em>): nước dùng</li>
+            <li><strong>crispy</strong> (<em>adj</em>): giòn</li>
+            <li><strong>refreshing</strong> (<em>adj</em>): mát lạnh, sảng khoái</li>
+            <li><strong>affordable</strong> (<em>adj</em>): giá cả phải chăng</li>
+            <li><strong>pour</strong> (<em>v</em>): rót, đổ</li>
+            <li><strong>stir</strong> (<em>v</em>): khuấy</li>
+            <li><strong>simmer</strong> (<em>v</em>): ninh nhỏ lửa</li>
+          </ul>
+        `,
+        p3: `
+          <h3>Essay Structure &amp; Template (80–100 words)</h3>
+          <div class="info-box">
+            <strong>1. Introduction (1 sentence):</strong> Name the dish/drink and where it is found.<br />
+            <em>"[Dish/Drink] is a popular traditional [food/drink] that you can easily find in..."</em>
+          </div>
+          <div class="info-box">
+            <strong>2. Ingredients &amp; Instructions (3 sentences):</strong><br />
+            <em>"To make it, you need [ingredients]. First of all, [step 1]. Next, [step 2]. At this stage, [step 3]."</em>
+          </div>
+          <div class="info-box">
+            <strong>3. Why it is popular (1–2 sentences):</strong><br />
+            <em>"It is popular among locals and tourists because it is [reason 1] and [reason 2]."</em>
+          </div>
+        `
+      },
+      speak: {
+        p1: `
+          <h3>Cue Card — A Meal That You Enjoy</h3>
+          <div class="timer-box">
+            <div>
+              <div style="font-size:15px; font-weight:800; color:var(--ink-muted);">5-MINUTE PREPARATION TIMER</div>
+              <div class="timer-display" id="prepTimerDisplay">05:00</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="primary-btn" id="timerToggleBtn" onclick="togglePrepTimer()">▶ Start</button>
+              <button class="secondary-btn" onclick="resetPrepTimer()">↻ Reset</button>
+            </div>
+          </div>
+          <div class="prompt-box">
+            <p><strong>You are going to talk about a <span class="vocab-hover" data-meaning="bữa ăn mà bạn yêu thích"><strong>meal that you enjoy</strong></span>. In your talk, you should speak about the following:</strong></p>
+            <ul>
+              <li>who <span class="vocab-hover" data-meaning="chuẩn bị / nấu món ăn đó"><strong>prepares</strong></span> it for you.</li>
+              <li>when you eat it.</li>
+              <li>why you like it.</li>
+            </ul>
+          </div>
+        `,
+        p2: `
+          <h3>Useful Speaking Phrases</h3>
+          <ul class="glossary-list">
+            <li><strong>from scratch</strong> (<em>phr</em>): làm hoàn toàn từ đầu bằng nguyên liệu tươi</li>
+            <li><strong>home-cooked meal</strong> (<em>n phr</em>): bữa ăn nấu tại nhà</li>
+            <li><strong>mouth-watering</strong> (<em>adj</em>): ngon chảy nước miếng</li>
+            <li><strong>a balance of flavours</strong> (<em>n phr</em>): sự cân bằng hương vị</li>
+            <li><strong>bring the family together</strong> (<em>v phr</em>): gắn kết cả gia đình</li>
+            <li><strong>look forward to + V-ing</strong> (<em>phr v</em>): mong chờ điều gì</li>
+          </ul>
+        `,
+        p3: `
+          <h3>Speaking Outline (1–2 Minutes)</h3>
+          <div class="info-box">
+            <strong>Opening:</strong> <em>"I would like to talk about a meal that I really enjoy, which is..."</em><br /><br />
+            <strong>Who prepares it:</strong> <em>"Usually, my [mother / grandmother] prepares it for me, and sometimes I help..."</em><br /><br />
+            <strong>When you eat it:</strong> <em>"We normally have it on [weekends / special occasions] when..."</em><br /><br />
+            <strong>Why you like it:</strong> <em>"I really look forward to eating it because..."</em>
+          </div>
+        `
+      }
+    };
+
+    function switchPaneTab(paneKey, tabKey, btnEl) {
+      document.querySelectorAll(`.qz-tab[data-pane="${paneKey}"]`).forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const targetId = paneKey === 'vocab' ? 'vocabLeftBody'
+        : paneKey === 'gram' ? 'gramLeftBody'
+        : paneKey === 'write' ? 'writeLeftBody'
+        : 'speakLeftBody';
+      document.getElementById(targetId).innerHTML = leftPaneData[paneKey][tabKey];
+      if (paneKey === 'speak' && tabKey === 'p1') renderTimerDisplay();
+    }
+
+    /* ========================
+       4. PART A: VOCABULARY (Q1, Q2, Q3)
+    ======================== */
+    const vocabQ1 = [
+      { id: 1, text: '1. The three-day food festival _____ real Chinese cooking and culture every year.', opts: ['celebrates', 'looks forward to'], ans: 'celebrates' },
+      { id: 2, text: '2. Pierre is currently _____ his parents around London to see famous sights like Big Ben.', opts: ['showing around', 'preparing for'], ans: 'showing around' },
+      { id: 3, text: '3. Jiaozi is a type of traditional food that has been _____ for thousands of years in China.', opts: ['popular', 'holiday'], ans: 'popular' },
+      { id: 4, text: '4. Families who attend the weekend event usually _____ watching the traditional Chinese performances.', opts: ['celebrate', 'look forward to'], ans: 'look forward to' },
+      { id: 5, text: '5. Our restaurant only uses fresh _____ to make the filling for our handmade dumplings.', opts: ['ingredients', 'recipes'], ans: 'ingredients' },
+      { id: 6, text: '6. The young apprentice is _____ an important culinary exam that takes place tomorrow morning.', opts: ['preparing for', 'chopping up'], ans: 'preparing for' }
+    ];
+
+    const vocabQ2Words = ['famous chefs', 'on holiday', 'first of all', 'recipes', 'at this stage', 'be back'];
+    const vocabQ2 = [
+      { id: 1, before: "1. My assistant won't ", after: ' from his trip to Italy until the week after the food festival concludes.', ans: 'be back' },
+      { id: 2, before: '2. ', after: ', you need to mix the flour and water together to make the dough cases before adding meat.', ans: 'first of all' },
+      { id: 3, before: '3. At the international culinary event, you can watch ', after: ' showing the audience how to make tasty dishes.', ans: 'famous chefs' },
+      { id: 4, before: "4. Don't add too much water to the mixture ", after: ' or the dough will become far too sticky to handle.', ans: 'at this stage' },
+      { id: 5, before: '5. Our restaurant manager is currently ', after: ' in Paris, so she cannot attend the cooking demonstration today.', ans: 'on holiday' },
+      { id: 6, before: '6. Today, the expert cook is going to share one of his favourite ', after: ' for traditional handmade dumplings.', ans: 'recipes' }
+    ];
+
+    const vocabQ3Stems = [
+      { id: 1, text: 'You start making dumplings in a similar way...', ans: 'D' },
+      { id: 2, text: 'You need to chop up...', ans: 'A' },
+      { id: 3, text: 'Add some vegetable oil to the filling to help everything...', ans: 'B' },
+      { id: 4, text: 'Before you cut the dough, make sure...', ans: 'E' },
+      { id: 5, text: 'I am really looking forward to...', ans: 'F' },
+      { id: 6, text: 'Pierre is going to show his friends...', ans: 'C' }
+    ];
+
+    const vocabQ3Endings = [
+      { key: 'A', text: '...the cabbage and spring onions finely before mixing them with the minced meat.' },
+      { key: 'B', text: '...stick together securely during the high-heat cooking process.' },
+      { key: 'C', text: '...around the local wet market to buy fresh raw materials.' },
+      { key: 'D', text: '...to noodles by preparing the dough from basic ingredients first.' },
+      { key: 'E', text: '...they are all the same size so that they cook evenly in the oven.' },
+      { key: 'F', text: '...attending the international food festival with my family this weekend.' }
+    ];
+
+    let vocabStep = 0; // 0 = Q1, 1 = Q2, 2 = Q3
+    const vocabState = {
+      q1: {}, // id -> chosen string
+      q2: {}, // id -> placed word string
+      q2Checked: false,
+      q3: {}, // id -> placed key ('A'..'F')
+      q3Checked: false
+    };
+    let selectedChipVal = null;
+
+    function getVocabScores() {
+      let s1 = 0, s2 = 0, s3 = 0;
+      vocabQ1.forEach(q => { if (vocabState.q1[q.id] === q.ans) s1++; });
+      vocabQ2.forEach(q => { if ((vocabState.q2[q.id] || '').toLowerCase() === q.ans.toLowerCase()) s2++; });
+      vocabQ3Stems.forEach(q => { if (vocabState.q3[q.id] === q.ans) s3++; });
+      return { s1, s2, s3, total: s1 + s2 + s3 };
+    }
+
+    function updateVocabScoreUI() {
+      const sc = getVocabScores();
+      document.getElementById('vocabScorePill').textContent = `Score: ${sc.total} / 18`;
+      updateSummary();
+    }
+
+    function stepVocab(delta) {
+      const next = vocabStep + delta;
+      if (next < 0 || next > 2) return;
+      vocabStep = next;
+      selectedChipVal = null;
+      renderVocabStep();
+    }
+
+    function renderVocabStep() {
+      document.getElementById('vocabPrevBtn').disabled = vocabStep === 0;
+      document.getElementById('vocabNextBtn').disabled = vocabStep === 2;
+      const body = document.getElementById('vocabRightBody');
+
+      if (vocabStep === 0) {
+        document.getElementById('vocabTypeBadge').textContent = 'Level 1 • MCQ Group';
+        document.getElementById('vocabStepTitle').textContent = 'Question 1 of 3: Circle the Correct Word';
+        body.innerHTML = `
+          <div class="qz-q-text">Question 1: Circle the correct word or phrase (6 items)</div>
+          <div class="group-stack">
+            ${vocabQ1.map((q, i) => {
+              const chosen = vocabState.q1[q.id];
+              return `
+                <div class="group-q-card tone-${i % 4}">
+                  <div class="group-q-title">${q.text}</div>
+                  <div class="group-opt-row">
+                    ${q.opts.map((opt, oi) => {
+                      let cls = 'group-opt-btn';
+                      if (chosen) {
+                        if (opt === q.ans) cls += ' is-correct';
+                        else if (opt === chosen && chosen !== q.ans) cls += ' is-wrong';
+                      }
+                      return `<button class="${cls}" onclick="pickVocabQ1(${q.id}, '${opt.replace(/'/g, "\\'")}')"><span class="opt-num">${oi + 1}</span><span>${opt}</span></button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (vocabStep === 1) {
+        document.getElementById('vocabTypeBadge').textContent = 'Level 2 • Drag & Drop';
+        document.getElementById('vocabStepTitle').textContent = 'Question 2 of 3: Complete Using the Box';
+        const usedWords = Object.values(vocabState.q2);
+        body.innerHTML = `
+          <div class="qz-q-text">Question 2: Complete using the words in the box (Drag or click a word, then click a blank)</div>
+          <div class="word-bank">
+            ${vocabQ2Words.map((w, idx) => {
+              const isUsed = usedWords.includes(w);
+              const isSel = selectedChipVal === w;
+              return `<div class="word-chip ${isUsed ? 'used' : ''} ${isSel ? 'selected-chip' : ''}" draggable="${!isUsed}" data-val="${w}" ondragstart="onChipDragStart(event)" onclick="selectChip('${w.replace(/'/g, "\\'")}')"><span class="chip-num">${idx + 1}</span><span>${w}</span></div>`;
+            }).join('')}
+          </div>
+          <div class="group-stack">
+            ${vocabQ2.map((q, i) => {
+              const val = vocabState.q2[q.id] || '';
+              let slotCls = 'drop-slot' + (val ? ' filled' : '');
+              if (vocabState.q2Checked && val) {
+                slotCls += (val.toLowerCase() === q.ans.toLowerCase()) ? ' is-correct' : ' is-wrong';
+              }
+              const displayVal = (q.id === 2 && val === 'first of all') ? 'First of all' : val;
+              return `
+                <div class="group-q-card tone-${i % 4}">
+                  <div class="group-q-title">
+                    ${q.before}<span class="${slotCls}" data-qid="${q.id}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onVocabQ2Drop(event, ${q.id})" onclick="clickVocabQ2Slot(${q.id})">${displayVal || 'Drop word here'}</span>${q.after}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="action-row">
+            <button class="primary-btn" onclick="checkVocabQ2()">Check All Answers</button>
+          </div>
+          <div class="feedback-banner ${vocabState.q2Checked ? 'show ' + (getVocabScores().s2 === 6 ? 'ok' : 'bad') : ''}" id="vocabQ2Feedback">
+            ${vocabState.q2Checked ? `Question 2 Result: ${getVocabScores().s2} / 6 correct.` : ''}
+          </div>`;
+      } else {
+        document.getElementById('vocabTypeBadge').textContent = 'Level 1 • Match';
+        document.getElementById('vocabStepTitle').textContent = 'Question 3 of 3: Match to Make Sentences';
+        const usedKeys = Object.values(vocabState.q3);
+        body.innerHTML = `
+          <div class="qz-q-text">Question 3: Match stems 1–6 with endings A–F (Drag or click an ending, then click a slot)</div>
+          <div class="match-list">
+            ${vocabQ3Stems.map(stem => {
+              const placedKey = vocabState.q3[stem.id] || '';
+              const endingObj = vocabQ3Endings.find(e => e.key === placedKey);
+              let slotCls = 'drop-slot match-slot' + (placedKey ? ' filled' : '');
+              if (vocabState.q3Checked && placedKey) {
+                slotCls += (placedKey === stem.ans) ? ' is-correct' : ' is-wrong';
+              }
+              return `
+                <div class="match-row">
+                  <div class="match-stem"><span class="opt-num">${stem.id}</span><span>${stem.text}</span></div>
+                  <div class="${slotCls}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onVocabQ3Drop(event, ${stem.id})" onclick="clickVocabQ3Slot(${stem.id})">
+                    ${endingObj ? `<strong>${endingObj.key}.</strong>&nbsp;${endingObj.text}` : 'Drop ending A–F here'}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="match-bank">
+            ${vocabQ3Endings.map((end, idx) => {
+              const isUsed = usedKeys.includes(end.key);
+              const isSel = selectedChipVal === end.key;
+              return `<div class="word-chip ${isUsed ? 'used' : ''} ${isSel ? 'selected-chip' : ''}" draggable="${!isUsed}" data-val="${end.key}" ondragstart="onChipDragStart(event)" onclick="selectChip('${end.key}')"><span class="chip-num">${end.key}</span><span>${end.text}</span></div>`;
+            }).join('')}
+          </div>
+          <div class="action-row">
+            <button class="primary-btn" onclick="checkVocabQ3()">Check Matches</button>
+          </div>
+          <div class="feedback-banner ${vocabState.q3Checked ? 'show ' + (getVocabScores().s3 === 6 ? 'ok' : 'bad') : ''}">
+            ${vocabState.q3Checked ? `Question 3 Result: ${getVocabScores().s3} / 6 correct.` : ''}
+          </div>`;
+      }
+      updateVocabScoreUI();
+    }
+
+    function pickVocabQ1(id, opt) {
+      vocabState.q1[id] = opt;
+      renderVocabStep();
+    }
+
+    function onChipDragStart(e) {
+      const val = e.currentTarget.dataset.val;
+      e.dataTransfer.setData('text/plain', val);
+      selectedChipVal = val;
+    }
+
+    function onSlotDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function onSlotDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function selectChip(val) {
+      selectedChipVal = (selectedChipVal === val) ? null : val;
+      renderVocabStep();
+    }
+
+    function onVocabQ2Drop(e, qid) {
+      e.preventDefault();
+      const val = e.dataTransfer.getData('text/plain') || selectedChipVal;
+      if (!val) return;
+      Object.keys(vocabState.q2).forEach(k => { if (vocabState.q2[k] === val) delete vocabState.q2[k]; });
+      vocabState.q2[qid] = val;
+      vocabState.q2Checked = false;
+      selectedChipVal = null;
+      renderVocabStep();
+    }
+
+    function clickVocabQ2Slot(qid) {
+      if (selectedChipVal) {
+        Object.keys(vocabState.q2).forEach(k => { if (vocabState.q2[k] === selectedChipVal) delete vocabState.q2[k]; });
+        vocabState.q2[qid] = selectedChipVal;
+        vocabState.q2Checked = false;
+        selectedChipVal = null;
+      } else if (vocabState.q2[qid]) {
+        delete vocabState.q2[qid];
+        vocabState.q2Checked = false;
+      }
+      renderVocabStep();
+    }
+
+    function checkVocabQ2() {
+      vocabState.q2Checked = true;
+      renderVocabStep();
+    }
+
+    function onVocabQ3Drop(e, qid) {
+      e.preventDefault();
+      const val = e.dataTransfer.getData('text/plain') || selectedChipVal;
+      if (!val) return;
+      Object.keys(vocabState.q3).forEach(k => { if (vocabState.q3[k] === val) delete vocabState.q3[k]; });
+      vocabState.q3[qid] = val;
+      vocabState.q3Checked = false;
+      selectedChipVal = null;
+      renderVocabStep();
+    }
+
+    function clickVocabQ3Slot(qid) {
+      if (selectedChipVal) {
+        Object.keys(vocabState.q3).forEach(k => { if (vocabState.q3[k] === selectedChipVal) delete vocabState.q3[k]; });
+        vocabState.q3[qid] = selectedChipVal;
+        vocabState.q3Checked = false;
+        selectedChipVal = null;
+      } else if (vocabState.q3[qid]) {
+        delete vocabState.q3[qid];
+        vocabState.q3Checked = false;
+      }
+      renderVocabStep();
+    }
+
+    function checkVocabQ3() {
+      vocabState.q3Checked = true;
+      renderVocabStep();
+    }
+
+    function showVocabAnswers() {
+      if (vocabStep === 0) {
+        vocabQ1.forEach(q => { vocabState.q1[q.id] = q.ans; });
+      } else if (vocabStep === 1) {
+        vocabQ2.forEach(q => { vocabState.q2[q.id] = q.ans; });
+        vocabState.q2Checked = true;
+      } else {
+        vocabQ3Stems.forEach(q => { vocabState.q3[q.id] = q.ans; });
+        vocabState.q3Checked = true;
+      }
+      selectedChipVal = null;
+      renderVocabStep();
+    }
+
+    function resetVocabStep() {
+      if (vocabStep === 0) {
+        vocabState.q1 = {};
+      } else if (vocabStep === 1) {
+        vocabState.q2 = {};
+        vocabState.q2Checked = false;
+      } else {
+        vocabState.q3 = {};
+        vocabState.q3Checked = false;
+      }
+      selectedChipVal = null;
+      renderVocabStep();
+    }
+
+    /* ========================
+       5. PART B: GRAMMAR (Q1–Q10)
+    ======================== */
+    const grammarItems = [
+      { id: 1, type: 'choice', text: '1. The furniture in the new university building _____ modern and very well designed.', opts: ['is', 'are'], ans: 'is' },
+      { id: 2, type: 'fill', before: '2. I found a ', after: ' in my bowl of soup, which made me feel quite uncomfortable.', ans: ['hair'] },
+      { id: 3, type: 'choice', text: '3. My new clothes _____ dirty after a long walking tour around the city center.', opts: ['was', 'were'], ans: 'were' },
+      { id: 4, type: 'choice', text: '4. The news about the massive reduction in university fees _____ just been announced.', opts: ['has', 'have'], ans: 'has' },
+      { id: 5, type: 'fill', before: '5. Is there ', after: ' bread left in the kitchen, or do we need to buy some more?', ans: ['any'] },
+      { id: 6, type: 'choice', text: '6. The professor gave us a valuable piece of _____ on how to write a process description.', opts: ['advice', 'advices'], ans: 'advice' },
+      { id: 7, type: 'fill', before: '7. How ', after: ' money did you spend on hiring the electric bikes for the whole group?', ans: ['much'] },
+      { id: 8, type: 'choice', text: '8. Mathematics _____ considered an academically rigorous subject by many university students.', opts: ['is', 'are'], ans: 'is' },
+      { id: 9, type: 'choice', text: "9. There aren't _____ people joining the competitive cookery show this week.", opts: ['many', 'much'], ans: 'many' },
+      { id: 10, type: 'choice', text: '10. The window is made of thick _____, so it can withstand strong wind during the storm.', opts: ['glass', 'glasses'], ans: 'glass' }
+    ];
+
+    let gramStep = 0; // 0 = Q1–5, 1 = Q6–10
+    const gramState = {
+      answers: {}, // id -> string
+      checked: [false, false]
+    };
+
+    function isGramCorrect(item) {
+      const val = (gramState.answers[item.id] || '').trim().toLowerCase();
+      if (item.type === 'choice') return val === item.ans.toLowerCase();
+      return item.ans.some(a => a.toLowerCase() === val);
+    }
+
+    function getGrammarScores() {
+      let s1 = 0, s2 = 0;
+      grammarItems.slice(0, 5).forEach(it => { if (isGramCorrect(it)) s1++; });
+      grammarItems.slice(5, 10).forEach(it => { if (isGramCorrect(it)) s2++; });
+      return { s1, s2, total: s1 + s2 };
+    }
+
+    function updateGramScoreUI() {
+      const sc = getGrammarScores();
+      document.getElementById('gramScorePill').textContent = `Score: ${sc.total} / 10`;
+      updateSummary();
+    }
+
+    function stepGrammar(delta) {
+      const next = gramStep + delta;
+      if (next < 0 || next > 1) return;
+      gramStep = next;
+      renderGrammarStep();
+    }
+
+    function renderGrammarStep() {
+      document.getElementById('gramPrevBtn').disabled = gramStep === 0;
+      document.getElementById('gramNextBtn').disabled = gramStep === 1;
+      const start = gramStep * 5;
+      const subset = grammarItems.slice(start, start + 5);
+      const isChecked = gramState.checked[gramStep];
+      document.getElementById('gramStepTitle').textContent = gramStep === 0
+        ? 'Grammar Set 1 of 2 (Questions 1–5)'
+        : 'Grammar Set 2 of 2 (Questions 6–10)';
+
+      const body = document.getElementById('gramRightBody');
+      const setScore = gramStep === 0 ? getGrammarScores().s1 : getGrammarScores().s2;
+
+      body.innerHTML = `
+        <div class="qz-q-text">Choose or type the correct answer (Questions ${start + 1}–${start + 5})</div>
+        <div class="group-stack">
+          ${subset.map((it, idx) => {
+            const val = gramState.answers[it.id] || '';
+            if (it.type === 'choice') {
+              return `
+                <div class="group-q-card tone-${idx % 4}">
+                  <div class="group-q-title">${it.text}</div>
+                  <div class="group-opt-row">
+                    ${it.opts.map((opt, oi) => {
+                      let cls = 'group-opt-btn';
+                      if (val) {
+                        if (opt === it.ans) cls += ' is-correct';
+                        else if (opt === val && val !== it.ans) cls += ' is-wrong';
+                      }
+                      return `<button class="${cls}" onclick="pickGramChoice(${it.id}, '${opt}')"><span class="opt-num">${oi + 1}</span><span>${opt}</span></button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            } else {
+              let inpCls = 'inline-blank-input';
+              if (isChecked) {
+                inpCls += isGramCorrect(it) ? ' is-correct' : ' is-wrong';
+              }
+              return `
+                <div class="group-q-card tone-${idx % 4}">
+                  <div class="group-q-title">
+                    ${it.before}<input type="text" class="${inpCls}" value="${val.replace(/"/g, '&quot;')}" placeholder="Type word..." oninput="setGramFill(${it.id}, this.value)" onkeydown="if(event.key==='Enter') checkGrammarSet()" />${it.after}
+                  </div>
+                </div>`;
+            }
+          }).join('')}
+        </div>
+        <div class="action-row">
+          <button class="primary-btn" onclick="checkGrammarSet()">Check Set Answers</button>
+        </div>
+        <div class="feedback-banner ${isChecked ? 'show ' + (setScore === 5 ? 'ok' : 'bad') : ''}">
+          ${isChecked ? `Set ${gramStep + 1} Result: ${setScore} / 5 correct.` : ''}
+        </div>`;
+
+      updateGramScoreUI();
+    }
+
+    function pickGramChoice(id, opt) {
+      gramState.answers[id] = opt;
+      renderGrammarStep();
+    }
+
+    function setGramFill(id, val) {
+      gramState.answers[id] = val;
+      updateGramScoreUI();
+    }
+
+    function checkGrammarSet() {
+      gramState.checked[gramStep] = true;
+      renderGrammarStep();
+    }
+
+    function showGrammarAnswers() {
+      const start = gramStep * 5;
+      grammarItems.slice(start, start + 5).forEach(it => {
+        gramState.answers[it.id] = it.type === 'choice' ? it.ans : it.ans[0];
+      });
+      gramState.checked[gramStep] = true;
+      renderGrammarStep();
+    }
+
+    function resetGrammarStep() {
+      const start = gramStep * 5;
+      grammarItems.slice(start, start + 5).forEach(it => {
+        delete gramState.answers[it.id];
+      });
+      gramState.checked[gramStep] = false;
+      renderGrammarStep();
+    }
+
+    /* ========================
+       6. PART C: WRITING
+    ======================== */
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function updateWritingCounters() {
+      const ta = document.getElementById('writingTextarea');
+      const words = countWords(ta.value);
+      const chars = ta.value.length;
+      const wPill = document.getElementById('writingWordPill');
+      const cPill = document.getElementById('writingCharPill');
+      wPill.textContent = `${words} words (Target: 80–100)`;
+      wPill.classList.toggle('in-range', words >= 80 && words <= 100);
+      wPill.classList.toggle('warn', words > 100);
+      cPill.textContent = `${chars} / 1000 chars`;
+      cPill.classList.toggle('warn', chars >= 800);
+      document.getElementById('writingStatusPill').textContent = `Words: ${words} / 80–100`;
+      updateSummary();
+    }
+
+    function toggleWritingSample() {
+      document.getElementById('writingSampleBox').classList.toggle('show');
+    }
+
+    function showWritingSample() {
+      document.getElementById('writingSampleBox').classList.add('show');
+    }
+
+    function resetWriting() {
+      document.getElementById('writingTextarea').value = '';
+      document.getElementById('chkIng').checked = false;
+      document.getElementById('chkInst').checked = false;
+      document.getElementById('chkPop').checked = false;
+      document.getElementById('writingSampleBox').classList.remove('show');
+      updateWritingCounters();
+    }
+
+    /* ========================
+       7. PART D: SPEAKING & 5-MIN TIMER
+    ======================== */
+    let prepSecondsLeft = 300;
+    let prepTimerHandle = null;
+
+    function renderTimerDisplay() {
+      const disp = document.getElementById('prepTimerDisplay');
+      const btn = document.getElementById('timerToggleBtn');
+      if (!disp) return;
+      const m = String(Math.floor(prepSecondsLeft / 60)).padStart(2, '0');
+      const s = String(prepSecondsLeft % 60).padStart(2, '0');
+      disp.textContent = `${m}:${s}`;
+      disp.style.color = prepSecondsLeft <= 30 ? '#dc2626' : '#246658';
+      if (btn) btn.textContent = prepTimerHandle ? '⏸ Pause' : '▶ Start';
+    }
+
+    function togglePrepTimer() {
+      if (prepTimerHandle) {
+        clearInterval(prepTimerHandle);
+        prepTimerHandle = null;
+      } else {
+        if (prepSecondsLeft <= 0) prepSecondsLeft = 300;
+        prepTimerHandle = setInterval(() => {
+          prepSecondsLeft--;
+          if (prepSecondsLeft <= 0) {
+            prepSecondsLeft = 0;
+            clearInterval(prepTimerHandle);
+            prepTimerHandle = null;
+          }
+          renderTimerDisplay();
+        }, 1000);
+      }
+      renderTimerDisplay();
+    }
+
+    function resetPrepTimer() {
+      if (prepTimerHandle) {
+        clearInterval(prepTimerHandle);
+        prepTimerHandle = null;
+      }
+      prepSecondsLeft = 300;
+      renderTimerDisplay();
+    }
+
+    function updateSpeakingStatus() {
+      const filled = ['spNote1', 'spNote2', 'spNote3'].filter(id => document.getElementById(id).value.trim().length > 0).length;
+      document.getElementById('speakingStatusPill').textContent = filled === 0 ? 'Prep: Not started' : `Prep: ${filled} / 3 notes`;
+      updateSummary();
+    }
+
+    function toggleSpeakingSample() {
+      document.getElementById('speakingSampleBox').classList.toggle('show');
+    }
+
+    function showSpeakingSample() {
+      document.getElementById('speakingSampleBox').classList.add('show');
+    }
+
+    function resetSpeaking() {
+      ['spNote1', 'spNote2', 'spNote3'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('speakingSampleBox').classList.remove('show');
+      resetPrepTimer();
+      updateSpeakingStatus();
+    }
+
+    /* ========================
+       8. SUMMARY & ANSWER KEY MODAL
+    ======================== */
+    function updateSummary() {
+      const vs = getVocabScores();
+      const gs = getGrammarScores();
+      const words = countWords(document.getElementById('writingTextarea').value);
+      const checks = ['chkIng', 'chkInst', 'chkPop'].filter(id => document.getElementById(id).checked).length;
+      const spFilled = ['spNote1', 'spNote2', 'spNote3'].filter(id => document.getElementById(id).value.trim().length > 0).length;
+
+      document.getElementById('sumTotalScore').textContent = `${vs.total + gs.total} / 28`;
+      document.getElementById('sumVocabScore').textContent = `${vs.total} / 18`;
+      document.getElementById('sumVocabDetail').textContent = `Q1: ${vs.s1}/6 • Q2: ${vs.s2}/6 • Q3: ${vs.s3}/6`;
+      document.getElementById('sumGramScore').textContent = `${gs.total} / 10`;
+      document.getElementById('sumGramDetail').textContent = `Set 1: ${gs.s1}/5 • Set 2: ${gs.s2}/5`;
+      document.getElementById('sumWriteStatus').textContent = `${words} words written`;
+      document.getElementById('sumWriteChecks').textContent = `Checklist: ${checks} / 3 points ticked`;
+      document.getElementById('sumSpeakStatus').textContent = `${spFilled} / 3 note boxes filled`;
+    }
+
+    function openAnswerKeyModal() {
+      document.getElementById('answerKeyModal').classList.add('open');
+    }
+
+    function closeAnswerKeyModal() {
+      document.getElementById('answerKeyModal').classList.remove('open');
+    }
+
+    /* ========================
+       INIT
+    ======================== */
+    fitStage();
+    initDeckNav();
+    switchPaneTab('vocab', 'p1', document.querySelector('.qz-tab[data-pane="vocab"][data-tab="p1"]'));
+    switchPaneTab('gram', 'p1', document.querySelector('.qz-tab[data-pane="gram"][data-tab="p1"]'));
+    switchPaneTab('write', 'p1', document.querySelector('.qz-tab[data-pane="write"][data-tab="p1"]'));
+    switchPaneTab('speak', 'p1', document.querySelector('.qz-tab[data-pane="speak"][data-tab="p1"]'));
+    renderVocabStep();
+    renderGrammarStep();
+    updateWritingCounters();
+    updateSpeakingStatus();
+  </script>
+</body>
+</html>
