@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiden's English Hub - L&amp;S lessons | Unit 14: Lectures, Summarizing &amp; Climate Change</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --grid-line: #d4dce0;
+      --ink: #3c3c3c;
+      --ink-slate: #24363a;
+      --ink-muted: #5a5a5a;
+      --qz-border: #d8cfc4;
+      --qz-sage: #2f7d6d;
+      --qz-correct-bg: #dcfce7;
+      --qz-correct-border: #16a34a;
+      --qz-correct-ink: #14532d;
+      --qz-wrong-bg: #fee2e2;
+      --qz-wrong-border: #dc2626;
+      --qz-wrong-ink: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: #e9e4dc;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--bg-paper);
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-paper {
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 46px 46px;
+      padding: 40px 64px 84px;
+    }
+
+    .slide-quiz, .slide-skill { padding: 24px 44px 82px; user-select: text; }
+
+    .theory-content, .quiz-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Brand Bar & Theory Elements */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #e6dfd5;
+      border-radius: 16px;
+      padding: 8px 18px;
+    }
+
+    .brand-left img { height: 34px; width: auto; display: block; }
+    .brand-tag { font-size: 20px; font-weight: 800; color: var(--ink-slate); }
+
+    .section-tag {
+      background: var(--qz-sage);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .pill-title {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 14px 46px;
+      border-radius: 26px;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1.15;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-subtitle {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      padding: 8px 34px;
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+      color: #4a4a4a;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .pill-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 28px 36px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .bullet-list {
+      list-style: disc;
+      padding-left: 34px;
+      font-size: 25px;
+      line-height: 1.5;
+      color: #3f3f3f;
+    }
+    .bullet-list li { margin-bottom: 14px; }
+    .bullet-list b { color: var(--ink-slate); }
+    .bullet-list .hl { color: #9a4718; background: #fef3c7; padding: 2px 8px; border-radius: 8px; font-weight: 800; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 20px;
+    }
+
+    .visual-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 680px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .visual-box img {
+      max-width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .visual-caption {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b5e52;
+      text-align: center;
+    }
+
+    .cover-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .cover-img-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 28px;
+      padding: 24px 48px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-img-card img { height: 400px; width: auto; object-fit: contain; display: block; border-radius: 14px; }
+
+    .cover-prompt-bar {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 18px 42px;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .formula-box {
+      background: #faf6f0;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 14px;
+      font-size: 22px;
+      line-height: 1.5;
+      color: #2f2a24;
+    }
+    .formula-label {
+      display: inline-block;
+      background: #9a5228;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .transcript-turn {
+      margin-bottom: 14px;
+      font-size: 21px;
+      line-height: 1.58;
+      color: #2f2f2f;
+    }
+    .transcript-turn .spk {
+      font-weight: 800;
+      color: #9a5228;
+      margin-right: 6px;
+    }
+    .transcript-turn b {
+      color: #9a4718;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .qz-audio-dock {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #faf5ee;
+      border: 2px solid #e6cca3;
+      border-radius: 16px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+    }
+    .qz-audio-dock-label {
+      font-size: 17px;
+      font-weight: 800;
+      color: #7c3f14;
+      white-space: nowrap;
+    }
+    .qz-audio-dock audio {
+      flex: 1;
+      height: 40px;
+      outline: none;
+    }
+
+    /* Quiz & Skill Topbar */
+    .qz-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-bottom: 16px; gap: 14px; flex-shrink: 0; }
+    .qz-topbar-left { display: flex; align-items: center; gap: 12px; }
+    .qz-badge { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); color: var(--ink); padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; }
+    .qz-type-badge { background: var(--qz-sage); color: #fff; padding: 7px 18px; border-radius: 14px; font-size: 18px; font-weight: 800; }
+    .qz-title-pill { background: rgba(255,255,255,0.96); border: 2px solid var(--qz-border); padding: 7px 26px; border-radius: 16px; font-size: 21px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .qz-score-pill { background: #fdf6ec; border: 2px solid #e2b887; padding: 7px 18px; border-radius: 14px; font-size: 19px; font-weight: 800; color: #7c3f14; }
+
+    .hover-toggle-btn {
+      background: #fff; border: 2px solid #cbbba8; color: #3c3c3c;
+      padding: 7px 16px; border-radius: 14px; font-size: 18px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hover-toggle-btn.is-on { background: #eef7f4; border-color: #2f7d6d; color: #1f5c4f; }
+
+    /* Split-Pane Main */
+    .qz-main { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; flex: 1; min-height: 0; }
+    .qz-left-pane {
+      background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .qz-tabs { display: flex; gap: 8px; padding: 14px 16px; background: #faf5ee; border-bottom: 2px solid #ece3d7; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .qz-tabs-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .qz-tab { background: #fff; border: 2px solid #ddd3c7; color: var(--ink-muted); padding: 7px 16px; border-radius: 24px; font-size: 16.5px; font-weight: 800; cursor: pointer; }
+    .qz-tab.active { background: #3c3c3c; border-color: #3c3c3c; color: #fff; }
+    .qz-pane-body { padding: 22px 26px; overflow-y: auto; font-size: 20.5px; line-height: 1.68; color: #3a3a3a; flex: 1; }
+    .qz-pane-body h4 { font-size: 23px; font-weight: 800; color: #2c2c2c; margin-bottom: 6px; }
+    .qz-pane-body .sub-heading { font-style: italic; font-size: 18px; color: #7c5c40; margin-bottom: 12px; font-weight: 600; }
+    .qz-pane-body p { margin-bottom: 14px; }
+    .qz-pane-body strong { color: #9a4718; background: #fef3c7; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+
+    .glossary-item { padding: 9px 6px; border-bottom: 1.5px solid #efe8de; font-size: 18.5px; display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+    .glossary-item b { color: #9a4718; }
+    .glossary-pos { color: #7c5c40; font-size: 16.5px; font-weight: 600; }
+
+    /* Hover Vocab Tooltip */
+    .vocab-hover { display: inline; cursor: help; }
+    .vocab-hover strong { border-bottom: 2.5px dotted #c97b4b; }
+    .vocab-hover:hover strong { background: #fde68a; color: #7c2d12; }
+    body.hover-off .vocab-hover { cursor: text; }
+    body.hover-off .vocab-hover strong { border-bottom: none; }
+    body.hover-off .vocab-hover:hover strong { background: #fef3c7; color: #9a4718; }
+
+    .vocab-tooltip {
+      position: fixed; z-index: 300; background: #2f2a24; color: #fff;
+      padding: 10px 18px; border-radius: 12px; font-size: 19px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); pointer-events: none;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.14s, transform 0.14s;
+      max-width: 420px; line-height: 1.4;
+    }
+    .vocab-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    /* Right Pane */
+    .qz-right-pane { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .qz-question-box { background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px; padding: 16px 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .qz-q-counter { display: inline-block; background: #f4dcc0; color: #6b3b14; padding: 3px 14px; border-radius: 14px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .qz-q-step { font-size: 18px; font-weight: 700; color: #6b5e52; margin-bottom: 4px; }
+    .qz-q-text { font-size: 24px; font-weight: 800; color: #2f2f2f; line-height: 1.38; }
+
+    .qz-answer-area {
+      flex: 1; background: rgba(255,255,255,0.96); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Grouped Question Sets */
+    .group-stack { display: flex; flex-direction: column; gap: 12px; }
+    .group-q-card {
+      background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px;
+      padding: 13px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .group-q-prompt { font-size: 19px; font-weight: 800; color: #2f2f2f; line-height: 1.42; }
+    .group-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .qz-opt-btn {
+      width: 100%; padding: 11px 15px; border: 2px solid #d8cfc4; border-radius: 14px;
+      font-size: 18px; font-weight: 700; color: #343434; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      transition: transform 0.1s;
+    }
+    .qz-opt-btn.tone-0 { background: #fdf8ef; border-color: #e6cca3; }
+    .qz-opt-btn.tone-1 { background: #f4f8f6; border-color: #b7d7cc; }
+    .qz-opt-btn.tone-2 { background: #fdf3f1; border-color: #e7bdb6; }
+    .qz-opt-btn.tone-3 { background: #f7f5f2; border-color: #d6cdc2; }
+    .qz-opt-btn:hover { transform: translateY(-1px); border-color: #8c7a68; }
+    .qz-opt-btn.is-correct { background: var(--qz-correct-bg) !important; border-color: var(--qz-correct-border) !important; color: var(--qz-correct-ink) !important; }
+    .qz-opt-btn.is-wrong { background: var(--qz-wrong-bg) !important; border-color: var(--qz-wrong-border) !important; color: var(--qz-wrong-ink) !important; }
+
+    .opt-num, .chip-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; padding: 0 7px; border-radius: 8px;
+      background: rgba(60,60,60,0.12); color: #2f2f2f; font-size: 15.5px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Match & DnD */
+    .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #faf6f0; border: 2px solid #e7dfd4; padding: 9px 14px; border-radius: 14px; font-size: 18px; }
+    .drop-slot {
+      min-width: 340px; max-width: 480px; min-height: 44px; border: 2.5px dashed #b9aa99; border-radius: 12px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; font-weight: 700;
+      font-size: 17px; color: #8a7968; cursor: pointer; text-align: center; line-height: 1.3;
+    }
+    .drop-slot.drag-over { border-color: #c97b4b; background: #fef3c7; }
+    .drop-slot.filled { border-style: solid; border-color: #9a5228; background: #fef8ef; color: #3c3c3c; }
+    .drop-slot.is-correct { background: var(--qz-correct-bg); border-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .drop-slot.is-wrong { background: var(--qz-wrong-bg); border-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: #faf5ee; border: 2px solid #e7dfd4; border-radius: 16px; }
+    .word-chip {
+      background: #fff; color: #343434; border: 2px solid #c9b9a6; border-radius: 11px;
+      padding: 8px 13px; font-size: 17px; font-weight: 700; cursor: grab; text-align: left;
+      display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 2px 0 rgba(0,0,0,0.07); line-height: 1.3;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .word-chip.active-chip { outline: 3px solid #c97b4b; background: #fef3c7; }
+
+    /* Inline Fill & Gap sentences */
+    .gap-sentence-row { background: #faf6f0; border: 2px solid #e7dfd4; border-radius: 16px; padding: 13px 18px; font-size: 20px; line-height: 1.7; color: #2f2f2f; }
+    .inline-blank-input {
+      display: inline-block; min-width: 170px; max-width: 380px; padding: 3px 12px; margin: 0 5px;
+      border: none; border-bottom: 3px solid #9a5228; border-radius: 8px 8px 0 0;
+      background: #fff; color: #262626; font-size: 19.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    .inline-blank-input.is-correct { background: var(--qz-correct-bg); border-bottom-color: var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .inline-blank-input.is-wrong { background: var(--qz-wrong-bg); border-bottom-color: var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    /* Feedback & Explanations */
+    .qz-feedback { padding: 12px 16px; border-radius: 14px; font-size: 18.5px; font-weight: 700; display: none; line-height: 1.5; }
+    .qz-feedback.show { display: block; }
+    .qz-feedback.ok { background: var(--qz-correct-bg); border: 2px solid var(--qz-correct-border); color: var(--qz-correct-ink); }
+    .qz-feedback.err { background: var(--qz-wrong-bg); border: 2px solid var(--qz-wrong-border); color: var(--qz-wrong-ink); }
+
+    .explain-box {
+      margin-top: 8px; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 2px solid #fde68a; color: #78350f;
+      font-size: 18px; line-height: 1.5;
+    }
+    .explain-box b { color: #9a3412; }
+
+    .qz-bottombar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-top: 12px; flex-shrink: 0; }
+    .qz-title-nav { display: inline-flex; align-items: center; gap: 10px; }
+    .qz-nav-arrow {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 2px solid var(--qz-border); background: rgba(255, 255, 255, 0.96);
+      color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qz-nav-arrow:hover:not(:disabled) { background: #f0cf85; border-color: #c98849; }
+    .qz-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qz-btn-action {
+      background: #3c3c3c; color: #fff; border: none; border-radius: 14px;
+      padding: 10px 22px; font-size: 18.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .qz-btn-action.secondary { background: #fff; color: #3c3c3c; border: 2px solid #cbbba8; }
+    .qz-btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Skill Practice Card */
+    .skill-task-card {
+      background: rgba(255,255,255,0.97); border: 2.5px solid var(--qz-border); border-radius: 22px;
+      padding: 20px 24px; flex: 1; overflow-y: auto; font-size: 19.5px; line-height: 1.72;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Global Bottom Navigation Bar */
+    .deck-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(45, 42, 38, 0.95); border: 2px solid rgba(255,255,255,0.22);
+      padding: 10px 22px; border-radius: 999px; display: flex; align-items: center; gap: 16px;
+      z-index: 100; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .deck-nav button {
+      background: #f0cf85; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 10px 24px; font-size: 16.5px; font-weight: 800; cursor: pointer;
+    }
+    .deck-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .deck-nav select {
+      background: #fff; color: #2f2a24; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 15.5px; font-weight: 800; cursor: pointer; max-width: 340px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 400;
+      display: none; align-items: center; justify-content: center; padding: 32px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 24px; max-width: 960px; width: 100%; max-height: 85vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      padding: 18px 26px; background: #faf5ee; border-bottom: 2px solid #ece3d7;
+      display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 800;
+    }
+    .modal-body { padding: 22px 28px; overflow-y: auto; font-size: 18.5px; line-height: 1.65; }
+    .modal-close { background: #3c3c3c; color: #fff; border: none; border-radius: 10px; padding: 6px 16px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="vocab-tooltip" class="vocab-tooltip"></div>
+
+  <div class="deck-viewport">
+    <div class="slide-stage" id="slide-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-paper active" data-title="1. Cover · Unit 14">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Aiden's English Hub - L&amp;S lessons</span>
+            </div>
+            <span class="section-tag">Listening &amp; Speaking · Unit 14</span>
+          </div>
+          <div class="pill-title">Lectures, Summarizing &amp; Climate Change Solutions</div>
+          <div class="pill-subtitle">Aiden's English Hub - L&amp;S lessons · Signposts, Consequences &amp; Emphasis</div>
+          <div class="cover-hero">
+            <div class="cover-img-card">
+              <img src="assets/irasutoya-climate.png" alt="Climate Change Illustration" />
+            </div>
+            <div class="cover-prompt-bar">Core Skills: Using Signposts · Explaining Consequences · Summarizing Talks · Emphasizing</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WARM-UP -->
+      <section class="slide slide-paper" data-title="2. Warm-up">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 14 · Warm-up</span>
+            </div>
+            <span class="section-tag">IELTS Speaking Part 1 Style</span>
+          </div>
+          <div class="pill-title">Warm-up: Lectures &amp; Climate Action</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li>Have you ever attended a <span class="hl">lecture</span>, <span class="hl">seminar</span>, or presentation in English?</li>
+                <li>What makes a talk informative and easy to understand?</li>
+                <li>How do you usually remember the <span class="hl">main points</span> when listening to a long presentation?</li>
+                <li>Do you think individual actions or government laws are more effective against climate change?</li>
+              </ul>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-lecture.png" alt="Lecture Warm-up" />
+              <div class="visual-caption">Interactive Speaking Reflex · Unit 14</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOCABULARY & CONSOLIDATION QUIZ -->
+      <section class="slide slide-paper slide-quiz" data-title="3. Vocabulary &amp; Consolidation Quiz (25 Items)" data-quiz-id="unit14Quiz"></section>
+
+      <!-- SLIDE 4: LISTEN & POINT -->
+      <section class="slide slide-paper" data-title="4. Listen &amp; Point (Sample Conversation)">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 14 · Listen &amp; Point</span>
+            </div>
+            <span class="section-tag">Sample Conversation</span>
+          </div>
+          <div class="pill-title">Humans and the Planet · Lecture Summary</div>
+          <div class="two-col">
+            <div class="pill-card" style="overflow-y:auto; max-height:700px; padding:26px 32px;">
+              <div class="qz-audio-dock">
+                <span class="qz-audio-dock-label">🎧 Sample Audio:</span>
+                <audio controls preload="metadata">
+                  <source src="assets/audio/unit14-sample-conversation.mp3" type="audio/mpeg" />
+                </audio>
+              </div>
+              <p class="transcript-turn"><span class="spk">Alex:</span> Hey, you went to the <i>Humans and the Planet</i> <b>lecture</b> yesterday, right? Could you <b>summarize</b> it for me?</p>
+              <p class="transcript-turn"><span class="spk">Sam:</span> Sure. <b>Basically, it was about</b> <b>global warming</b> and what <b>consequence</b> it brings. <b>There were three main points.</b> First, we <b>emit</b> much more <b>carbon dioxide</b> now than before. <b>Therefore</b>, melting ice raises the <b>sea level</b>, flooding every <b>coastal area</b>.</p>
+              <p class="transcript-turn"><span class="spk">Alex:</span> That sounds serious. What else did the speaker mention?</p>
+              <p class="transcript-turn"><span class="spk">Sam:</span> <b>They argued that</b> each <b>heat wave</b> leads to <b>wild fire</b> damage and <b>severe drought</b>, meaning crops fail and people can <b>starve to death</b>.</p>
+              <p class="transcript-turn"><span class="spk">Alex:</span> Did they give any solutions?</p>
+              <p class="transcript-turn"><span class="spk">Sam:</span> Yes! <b>For instance</b>, individuals can focus on <b>recycling</b>, buy <b>locally grown</b> food, <b>save energy</b>, take <b>public transport</b>, or form a <b>car pool</b>. <b>Moreover</b>, governments need to <b>enforce</b> strict laws so industry must <b>take responsibility</b>. <b>I think the most interesting part was</b> how simple habits can make a difference!</p>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-presentation.png" alt="Lecture Summary" />
+              <div class="visual-caption">Identify signposts, consequences &amp; summary phrases</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: COMMUNICATIVE FUNCTIONS 4A & 4B -->
+      <section class="slide slide-paper" data-title="5. Functions 4A &amp; 4B · Signposts &amp; Consequences">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 14 · Communicative Functions 4A &amp; 4B</span>
+            </div>
+            <span class="section-tag">Functional Examples</span>
+          </div>
+          <div class="pill-title">Signposts &amp; Explaining Consequences</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">4A · Using Signposts to List Points &amp; Give Examples</div>
+                <div style="margin-bottom:8px;">• <b>Moreover</b>, we can buy locally grown food to reduce transport energy.</div>
+                <div>• <b>For instance</b>, turning off the lights when you leave a room saves energy easily.</div>
+              </div>
+              <div class="formula-box" style="margin-bottom:0; background:#eef7f4; border-color:#b7d7cc;">
+                <div class="formula-label" style="background:#2f7d6d;">4B · Explaining Consequences</div>
+                <div style="margin-bottom:8px;">• The ice is melting fast; <b>therefore</b>, sea levels will rise.</div>
+                <div>• Carbon levels are four times higher. <b>This is why</b> temperatures are increasing.</div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-signpost.png" alt="Signposts" />
+              <div class="visual-caption">Signposts: Moreover · For instance · Therefore</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: COMMUNICATIVE FUNCTIONS 4C & 4D -->
+      <section class="slide slide-paper" data-title="6. Functions 4C &amp; 4D · Summarizing &amp; Emphasizing">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 14 · Communicative Functions 4C &amp; 4D</span>
+            </div>
+            <span class="section-tag">Functional Examples</span>
+          </div>
+          <div class="pill-title">Summarizing &amp; Emphasizing Key Information</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <div class="formula-box">
+                <div class="formula-label">4C · Summarizing a Talk</div>
+                <div style="margin-bottom:8px;">• <b>Basically, it was about</b> global warming and how to fight it.</div>
+                <div>• <b>I think the most interesting part was</b> the practical energy-saving tips.</div>
+              </div>
+              <div class="formula-box" style="margin-bottom:0; background:#eef7f4; border-color:#b7d7cc;">
+                <div class="formula-label" style="background:#2f7d6d;">4D · Emphasizing Important Information</div>
+                <div style="margin-bottom:8px;">• Each government needs to pass <b>effective</b> laws to <b>force</b> industry to take <b>responsibility</b>.</div>
+                <div>• The solution, then, is in the hands of everyone here.</div>
+              </div>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-emphasis.png" alt="Emphasizing" />
+              <div class="visual-caption">Vocal Stress: effective · force · responsibility</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: PRACTICE DIALOGUE (SKILL) -->
+      <section class="slide slide-paper slide-skill" data-title="7. Guided Practice Dialogue (Gap-Fill)" data-skill-id="practiceDialogue"></section>
+
+      <!-- SLIDE 8: WRAP-UP -->
+      <section class="slide slide-paper" data-title="8. Wrap-up &amp; Answer Key">
+        <div class="theory-content">
+          <div class="brand-bar">
+            <div class="brand-left">
+              <img src="assets/aiden-logo-transparent.png" alt="Aiden's English Hub" />
+              <span class="brand-tag">Unit 14 · Wrap-up</span>
+            </div>
+            <span class="section-tag">Consolidation</span>
+          </div>
+          <div class="pill-title">Unit 14 Key Takeaways</div>
+          <div class="two-col">
+            <div class="pill-card">
+              <ul class="bullet-list">
+                <li><b>Academic Formats:</b> <span class="hl">lecture</span>, <span class="hl">tutorial</span>, <span class="hl">seminar</span>, <span class="hl">presentation</span>.</li>
+                <li><b>Climate Impacts:</b> <span class="hl">global warming</span>, <span class="hl">carbon dioxide</span>, <span class="hl">sea level</span>, <span class="hl">heat wave</span>, <span class="hl">severe drought</span>.</li>
+                <li><b>Solutions &amp; Signposts:</b> <span class="hl">recycling</span>, <span class="hl">locally grown</span>, <span class="hl">car pool</span>, <span class="hl">sustainable</span>, <span class="hl">Moreover</span>, <span class="hl">Therefore</span>.</li>
+              </ul>
+              <button class="qz-btn-action" style="margin-top:16px;" onclick="openModal()">📋 View Practice Dialogue Answer Key</button>
+            </div>
+            <div class="visual-box">
+              <img src="assets/irasutoya-recycle.png" alt="Sustainability Wrap-up" />
+              <div class="visual-caption">Sustainable Action &amp; Clear Lecture Summaries</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <nav class="deck-nav">
+    <button id="prevSlideBtn" onclick="changeSlide(-1)">⬅️ Prev</button>
+    <select id="slideSelector" onchange="goToSlide(Number(this.value))"></select>
+    <span id="slideCounter">1 / 8</span>
+    <button id="nextSlideBtn" onclick="changeSlide(1)">Next ➡️</button>
+  </nav>
+
+  <!-- ANSWER KEY MODAL -->
+  <div class="modal-backdrop" id="ansModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Slide 7 · Guided Practice Dialogue Answer Key</span>
+        <button class="modal-close" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <p><b>1.</b> lecture (bài giảng chính thức)</p>
+        <p><b>2.</b> Basically, it was about (nêu chủ đề)</p>
+        <p><b>3.</b> sustainable (bền vững)</p>
+        <p><b>4.</b> main point (ý chính)</p>
+        <p><b>5.</b> consequence / consequences (hậu quả)</p>
+        <p><b>6.</b> carbon dioxide (khí CO2)</p>
+        <p><b>7.</b> For instance (dẫn dắt ví dụ)</p>
+        <p><b>8.</b> heat wave (đợt nắng nóng)</p>
+        <p><b>9.</b> severe drought (hạn hán nghiêm trọng)</p>
+        <p><b>10.</b> save energy (tiết kiệm năng lượng)</p>
+        <p><b>11.</b> recycling (việc tái chế)</p>
+        <p><b>12.</b> locally grown (trồng tại địa phương)</p>
+        <p><b>13.</b> public transport (giao thông công cộng)</p>
+        <p><b>14.</b> car pool (đi chung xe)</p>
+        <p><b>15.</b> enforce (thực thi)</p>
+        <p><b>16.</b> take responsibility (chịu trách nhiệm)</p>
+        <p><b>17.</b> I think the most interesting part was (nêu ý kiến cá nhân)</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let vocabHoverEnabled = true;
+    const vocabTooltip = document.getElementById('vocab-tooltip');
+
+    function toggleVocabHover() {
+      vocabHoverEnabled = !vocabHoverEnabled;
+      document.body.classList.toggle('hover-off', !vocabHoverEnabled);
+      document.querySelectorAll('.hover-toggle-btn[data-role="hover-toggle"]').forEach((btn) => {
+        btn.classList.toggle('is-on', vocabHoverEnabled);
+        btn.textContent = vocabHoverEnabled ? '💡 Hover Vocab: ON' : '💡 Hover Vocab: OFF';
+      });
+      if (!vocabHoverEnabled) vocabTooltip.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      if (!vocabHoverEnabled) return;
+      const target = e.target.closest('.vocab-hover');
+      if (!target || !target.dataset.meaning) return;
+      vocabTooltip.textContent = target.dataset.meaning;
+      vocabTooltip.classList.add('visible');
+      const rect = target.getBoundingClientRect();
+      const ttRect = vocabTooltip.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left + (rect.width - ttRect.width) / 2, window.innerWidth - ttRect.width - 12));
+      let top = rect.top - ttRect.height - 8;
+      if (top < 12) top = rect.bottom + 8;
+      vocabTooltip.style.left = left + 'px';
+      vocabTooltip.style.top = top + 'px';
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.vocab-hover')) vocabTooltip.classList.remove('visible');
+    });
+
+    /* QUIZ DATA */
+    const QUIZZES = {
+      unit14Quiz: {
+        title: "Vocabulary & Consolidation Quiz (25 Items)",
+        tabs: [
+          {
+            label: "P1: Contextual Passage",
+            html: `
+              <h4>Contextual Passage (CEFR B1–B2)</h4>
+              <p class="sub-heading">Unit 14 · Lectures, Summarizing &amp; Climate Change</p>
+              <p>Last week, our department held a <span class="vocab-hover" data-meaning="buổi hội thảo nhóm nhỏ"><strong>seminar</strong></span> and a <span class="vocab-hover" data-meaning="bài giảng chính thức"><strong>lecture</strong></span> on <span class="vocab-hover" data-meaning="hiện tượng nóng lên toàn cầu"><strong>global warming</strong></span>, followed by a student <span class="vocab-hover" data-meaning="bài thuyết trình"><strong>presentation</strong></span> and a one-to-one <span class="vocab-hover" data-meaning="buổi hướng dẫn kèm 1-1"><strong>tutorial</strong></span> to help us <span class="vocab-hover" data-meaning="tóm tắt"><strong>summarize</strong></span> each <span class="vocab-hover" data-meaning="ý chính"><strong>main point</strong></span>. The speaker used clear <span class="vocab-hover" data-meaning="từ dẫn dắt mạch nói"><strong>signpost</strong></span> phrases to explain every <span class="vocab-hover" data-meaning="hậu quả, kết quả"><strong>consequence</strong></span> of rising <span class="vocab-hover" data-meaning="khí CO2"><strong>carbon dioxide</strong></span> levels. Because industries <span class="vocab-hover" data-meaning="thải ra, phát thải"><strong>emit</strong></span> four times more carbon today, <span class="vocab-hover" data-meaning="mực nước biển"><strong>sea level</strong></span> changes threaten every <span class="vocab-hover" data-meaning="vùng ven biển"><strong>coastal area</strong></span>, while each <span class="vocab-hover" data-meaning="đợt nắng nóng"><strong>heat wave</strong></span> triggers a <span class="vocab-hover" data-meaning="cháy rừng"><strong>wild fire</strong></span> or a <span class="vocab-hover" data-meaning="hạn hán nghiêm trọng"><strong>severe drought</strong></span> that causes crops to fail and millions to <span class="vocab-hover" data-meaning="chết đói"><strong>starve to death</strong></span>. To build a <span class="vocab-hover" data-meaning="bền vững"><strong>sustainable</strong></span> future, individuals can practice <span class="vocab-hover" data-meaning="việc tái chế"><strong>recycling</strong></span>, buy <span class="vocab-hover" data-meaning="được trồng tại địa phương"><strong>locally grown</strong></span> produce, <span class="vocab-hover" data-meaning="tiết kiệm năng lượng"><strong>save energy</strong></span> at home, use <span class="vocab-hover" data-meaning="phương tiện giao thông công cộng"><strong>public transport</strong></span>, or share a <span class="vocab-hover" data-meaning="đi chung xe ô tô"><strong>car pool</strong></span>. At the same time, governments must <span class="vocab-hover" data-meaning="thực thi, áp dụng (luật)"><strong>enforce</strong></span> effective laws so both citizens and companies <span class="vocab-hover" data-meaning="chịu trách nhiệm"><strong>take responsibility</strong></span> for the planet.</p>
+            `
+          },
+          {
+            label: "P2: Target Vocab (10)",
+            html: `
+              <h4>Target Vocabulary (10 Core Terms)</h4>
+              <p class="sub-heading">Academic Talks &amp; Responsibility</p>
+              <div>
+                <div class="glossary-item"><span><b>1. lecture</b> <span class="glossary-pos">(n.)</span></span><span>bài giảng chính thức</span></div>
+                <div class="glossary-item"><span><b>2. tutorial</b> <span class="glossary-pos">(n.)</span></span><span>buổi hướng dẫn kèm 1-1</span></div>
+                <div class="glossary-item"><span><b>3. seminar</b> <span class="glossary-pos">(n.)</span></span><span>buổi hội thảo nhóm nhỏ</span></div>
+                <div class="glossary-item"><span><b>4. presentation</b> <span class="glossary-pos">(n.)</span></span><span>bài thuyết trình</span></div>
+                <div class="glossary-item"><span><b>5. signpost</b> <span class="glossary-pos">(n.)</span></span><span>từ dẫn dắt mạch nói</span></div>
+                <div class="glossary-item"><span><b>6. consequence</b> <span class="glossary-pos">(n.)</span></span><span>hậu quả, kết quả</span></div>
+                <div class="glossary-item"><span><b>7. global warming</b> <span class="glossary-pos">(n. phr.)</span></span><span>hiện tượng nóng lên toàn cầu</span></div>
+                <div class="glossary-item"><span><b>8. enforce</b> <span class="glossary-pos">(v.)</span></span><span>thực thi, áp dụng (luật)</span></div>
+                <div class="glossary-item"><span><b>9. take responsibility</b> <span class="glossary-pos">(v. phr.)</span></span><span>chịu trách nhiệm</span></div>
+                <div class="glossary-item"><span><b>10. emit</b> <span class="glossary-pos">(v.)</span></span><span>thải ra, phát thải</span></div>
+              </div>
+            `
+          },
+          {
+            label: "P3: Supplement (15)",
+            html: `
+              <h4>Supplement Target Language (15 Terms)</h4>
+              <p class="sub-heading">Climate Impacts &amp; Sustainable Habits</p>
+              <div>
+                <div class="glossary-item"><span><b>1. summarize</b> <span class="glossary-pos">(v.)</span></span><span>tóm tắt</span></div>
+                <div class="glossary-item"><span><b>2. main point</b> <span class="glossary-pos">(n. phr.)</span></span><span>ý chính</span></div>
+                <div class="glossary-item"><span><b>3. carbon dioxide</b> <span class="glossary-pos">(n. phr.)</span></span><span>khí CO2</span></div>
+                <div class="glossary-item"><span><b>4. sea level</b> <span class="glossary-pos">(n. phr.)</span></span><span>mực nước biển</span></div>
+                <div class="glossary-item"><span><b>5. coastal area</b> <span class="glossary-pos">(n. phr.)</span></span><span>vùng ven biển</span></div>
+                <div class="glossary-item"><span><b>6. heat wave</b> <span class="glossary-pos">(n. phr.)</span></span><span>đợt nắng nóng</span></div>
+                <div class="glossary-item"><span><b>7. wild fire</b> <span class="glossary-pos">(n. phr.)</span></span><span>cháy rừng</span></div>
+                <div class="glossary-item"><span><b>8. severe drought</b> <span class="glossary-pos">(n. phr.)</span></span><span>hạn hán nghiêm trọng</span></div>
+                <div class="glossary-item"><span><b>9. starve to death</b> <span class="glossary-pos">(v. phr.)</span></span><span>chết đói</span></div>
+                <div class="glossary-item"><span><b>10. recycling</b> <span class="glossary-pos">(n.)</span></span><span>việc tái chế</span></div>
+                <div class="glossary-item"><span><b>11. locally grown</b> <span class="glossary-pos">(adj. phr.)</span></span><span>được trồng tại địa phương</span></div>
+                <div class="glossary-item"><span><b>12. save energy</b> <span class="glossary-pos">(v. phr.)</span></span><span>tiết kiệm năng lượng</span></div>
+                <div class="glossary-item"><span><b>13. public transport</b> <span class="glossary-pos">(n. phr.)</span></span><span>phương tiện giao thông công cộng</span></div>
+                <div class="glossary-item"><span><b>14. car pool</b> <span class="glossary-pos">(n. phr.)</span></span><span>đi chung xe ô tô</span></div>
+                <div class="glossary-item"><span><b>15. sustainable</b> <span class="glossary-pos">(adj.)</span></span><span>bền vững</span></div>
+              </div>
+            `
+          }
+        ],
+        items: [
+          {
+            type: "match",
+            badge: "Set 1 · Matching (10 items)",
+            step: "Set 1: Nối từ/cụm từ ở Cột A với nghĩa tương ứng ở Cột B.",
+            questionHtml: "Matching Target Vocabulary (10 Core Terms)",
+            pairs: [
+              { left: "lecture", right: "bài giảng chính thức" },
+              { left: "tutorial", right: "buổi hướng dẫn kèm 1-1" },
+              { left: "seminar", right: "buổi hội thảo nhóm nhỏ" },
+              { left: "presentation", right: "bài thuyết trình" },
+              { left: "signpost", right: "từ dẫn dắt mạch nói" },
+              { left: "consequence", right: "hậu quả, kết quả" },
+              { left: "global warming", right: "hiện tượng nóng lên toàn cầu" },
+              { left: "enforce", right: "thực thi, áp dụng (luật)" },
+              { left: "take responsibility", right: "chịu trách nhiệm" },
+              { left: "emit", right: "thải ra, phát thải" }
+            ],
+            explanation: "10 từ vựng trọng tâm về học thuật và trách nhiệm môi trường."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 2 · MCQs (Q1–5)",
+            step: "Set 2 (Part A): Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Multiple Choice Questions — Items 1 to 5:",
+            questions: [
+              {
+                prompt: "1. At the end of the talk, the speaker asked us to _______________ the key ideas in two sentences.",
+                options: ["enforce", "summarize", "emit", "starve to death"],
+                answer: 1
+              },
+              {
+                prompt: "2. The lecturer wrote each _______________ on the board so students could follow the structure easily.",
+                options: ["heat wave", "car pool", "main point", "wild fire"],
+                answer: 2
+              },
+              {
+                prompt: "3. Burning fossil fuels releases large amounts of _______________ into the atmosphere.",
+                options: ["recycling", "public transport", "tutorial", "carbon dioxide"],
+                answer: 3
+              },
+              {
+                prompt: "4. As polar ice melts rapidly, the average _______________ is projected to rise significantly.",
+                options: ["sea level", "signpost", "lecture", "seminar"],
+                answer: 0
+              },
+              {
+                prompt: "5. Flooding will affect millions of residents living in a low-lying _______________.",
+                options: ["car pool", "coastal area", "presentation", "tutorial"],
+                answer: 1
+              }
+            ],
+            explanation: "<b>Giải thích Q1–5:</b><br>1. <b>summarize</b> (tóm tắt) · 2. <b>main point</b> (ý chính) · 3. <b>carbon dioxide</b> (khí CO2) · 4. <b>sea level</b> (mực nước biển) · 5. <b>coastal area</b> (vùng ven biển)."
+          },
+          {
+            type: "mcq-group",
+            badge: "Set 2 · MCQs (Q6–10)",
+            step: "Set 2 (Part B): Multiple Choice Questions — Choose the correct option to complete each sentence.",
+            questionHtml: "Multiple Choice Questions — Items 6 to 10:",
+            questions: [
+              {
+                prompt: "6. During the summer _______________, temperatures stayed above 40 degrees for ten consecutive days.",
+                options: ["recycling", "signpost", "heat wave", "main point"],
+                answer: 2
+              },
+              {
+                prompt: "7. Dry vegetation and extreme heat caused a massive _______________ across the national forest.",
+                options: ["sea level", "car pool", "presentation", "wild fire"],
+                answer: 3
+              },
+              {
+                prompt: "8. Because there was no rain for eight months, farmers struggled through a _______________.",
+                options: ["severe drought", "public transport", "recycling", "tutorial"],
+                answer: 0
+              },
+              {
+                prompt: "9. When crops fail completely in vulnerable regions, thousands of people risk beginning to _______________.",
+                options: ["save energy", "starve to death", "enforce", "summarize"],
+                answer: 1
+              },
+              {
+                prompt: "10. Sorting plastic, paper, and glass at home makes _______________ an easy daily habit.",
+                options: ["global warming", "carbon dioxide", "recycling", "wild fire"],
+                answer: 2
+              }
+            ],
+            explanation: "<b>Giải thích Q6–10:</b><br>6. <b>heat wave</b> (đợt nắng nóng) · 7. <b>wild fire</b> (cháy rừng) · 8. <b>severe drought</b> (hạn hán nghiêm trọng) · 9. <b>starve to death</b> (chết đói) · 10. <b>recycling</b> (tái chế)."
+          },
+          {
+            type: "fill-multi",
+            badge: "Set 3 · Gap-Fill (5 items)",
+            step: "Set 3: Gap-Fill — Fill in each blank with the correct vocabulary item.",
+            questionHtml: "Type the exact vocabulary item into each inline blank:",
+            sentences: [
+              { text: "Buying ___ fruit reduces the fuel required to transport food across long distances.", answers: ["locally grown"] },
+              { text: "Turning off unused appliances is one of the simplest ways to ___.", answers: ["save energy"] },
+              { text: "Taking the bus or train instead of driving alone encourages wider use of ___.", answers: ["public transport"] },
+              { text: "Office colleagues who live in the same district often join a ___ to cut commuting costs.", answers: ["car pool"] },
+              { text: "Researchers are investing in ___ energy technologies to protect natural resources.", answers: ["sustainable"] }
+            ],
+            explanation: "<b>Giải thích Set 3:</b><br>• <b>locally grown</b>: được trồng tại địa phương.<br>• <b>save energy</b>: tiết kiệm năng lượng.<br>• <b>public transport</b>: giao thông công cộng.<br>• <b>car pool</b>: đi chung xe.<br>• <b>sustainable</b>: bền vững."
+          }
+        ]
+      }
+    };
+
+    const quizStates = {};
+    let activeChipEl = null;
+
+    function initQuizzes() {
+      document.querySelectorAll('.slide-quiz').forEach((section) => {
+        const qid = section.dataset.quizId;
+        const data = QUIZZES[qid];
+        quizStates[qid] = { qIndex: 0, tabIndex: 0, score: 0, checked: {} };
+
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-badge" id="badge-${qid}"></span>
+              <span class="qz-type-badge" id="type-${qid}"></span>
+            </div>
+            <div class="qz-title-nav">
+              <button class="qz-nav-arrow" id="prev-${qid}" onclick="stepQuiz('${qid}', -1)" title="Previous set">⬅️</button>
+              <div class="qz-title-pill">${data.title}</div>
+              <button class="qz-nav-arrow" id="next-${qid}" onclick="stepQuiz('${qid}', 1)" title="Next set">➡️</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="score-${qid}">Score: 0/${data.items.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="tabs-${qid}"></div></div>
+              <div class="qz-pane-body" id="pane-body-${qid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="qz-question-box">
+                <div class="qz-q-counter" id="qcounter-${qid}"></div>
+                <div class="qz-q-step" id="qstep-${qid}"></div>
+                <div class="qz-q-text" id="qtext-${qid}"></div>
+              </div>
+              <div class="qz-answer-area" id="ans-area-${qid}"></div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="showQuizAnswer('${qid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="renderQuizQuestion('${qid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`pane-body-${qid}`).innerHTML = data.tabs[0].html;
+        renderQuizTabs(qid);
+        renderQuizQuestion(qid);
+      });
+    }
+
+    function renderQuizTabs(qid) {
+      const data = QUIZZES[qid];
+      const st = quizStates[qid];
+      document.getElementById(`tabs-${qid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === st.tabIndex ? 'active' : ''}" onclick="switchQuizTab('${qid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchQuizTab(qid, idx) {
+      quizStates[qid].tabIndex = idx;
+      document.getElementById(`pane-body-${qid}`).innerHTML = QUIZZES[qid].tabs[idx].html;
+      renderQuizTabs(qid);
+    }
+
+    function stepQuiz(qid, delta) {
+      const st = quizStates[qid];
+      const next = st.qIndex + delta;
+      if (next >= 0 && next < QUIZZES[qid].items.length) {
+        st.qIndex = next;
+        renderQuizQuestion(qid);
+      }
+    }
+
+    function renderQuizQuestion(qid) {
+      activeChipEl = null;
+      const st = quizStates[qid];
+      const data = QUIZZES[qid];
+      const item = data.items[st.qIndex];
+      const total = data.items.length;
+
+      document.getElementById(`badge-${qid}`).textContent = `${st.qIndex + 1}/${total}`;
+      document.getElementById(`type-${qid}`).textContent = item.badge;
+      document.getElementById(`qcounter-${qid}`).textContent = `Set ${st.qIndex + 1} of ${total}`;
+      document.getElementById(`qstep-${qid}`).textContent = item.step;
+      document.getElementById(`qtext-${qid}`).innerHTML = item.questionHtml;
+      document.getElementById(`prev-${qid}`).disabled = st.qIndex === 0;
+      document.getElementById(`next-${qid}`).disabled = st.qIndex === total - 1;
+
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        area.innerHTML = `
+          <div class="group-stack">
+            ${item.questions.map((q, qIdx) => `
+              <div class="group-q-card" data-gq="${qIdx}">
+                <div class="group-q-prompt">${q.prompt}</div>
+                <div class="group-opts-grid">
+                  ${q.options.map((opt, oIdx) => `
+                    <button class="qz-opt-btn tone-${oIdx % 4}" data-gq="${qIdx}" data-opt="${oIdx}">
+                      <span class="opt-num">${oIdx + 1}</span><span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+        const groupCorrect = new Array(item.questions.length).fill(false);
+        area.querySelectorAll('.qz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gq = Number(btn.dataset.gq);
+            const chosen = Number(btn.dataset.opt);
+            const qObj = item.questions[gq];
+            const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+            card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+            if (chosen === qObj.answer) {
+              btn.classList.add('is-correct');
+              groupCorrect[gq] = true;
+            } else {
+              btn.classList.add('is-wrong');
+              card.querySelector(`[data-opt="${qObj.answer}"]`).classList.add('is-correct');
+              groupCorrect[gq] = false;
+            }
+            const doneCount = groupCorrect.filter(Boolean).length;
+            if (doneCount === item.questions.length) {
+              markQuizCorrect(qid, st.qIndex);
+              showQuizFeedback(qid, true, `All ${item.questions.length} items correct!<div class="explain-box">${item.explanation}</div>`);
+            } else {
+              showQuizFeedback(qid, chosen === qObj.answer, `${doneCount}/${item.questions.length} items solved in this set.`);
+            }
+          });
+        });
+      } else if (item.type === 'fill-multi') {
+        let blankCounter = 0;
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            ${item.sentences.map((s, sIdx) => {
+              const html = s.text.replace(/___/g, () => {
+                const expectedList = s.answers;
+                const primary = expectedList[0];
+                const bIdx = blankCounter++;
+                const w = Math.max(190, Math.min(340, primary.length * 13 + 32));
+                return `<input type="text" class="inline-blank-input" data-blank="${bIdx}" data-expected="${expectedList.join('|').replace(/"/g, '&quot;')}" style="width:${w}px" placeholder="type here" onkeydown="if(event.key==='Enter') checkQuizFill('${qid}')" />`;
+              });
+              return `<div class="gap-sentence-row"><b>${sIdx + 1}.</b> ${html}</div>`;
+            }).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizFill('${qid}')">✓ Check Answers</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      } else if (item.type === 'match') {
+        const shuffled = [...item.pairs.map(p => p.right)].sort(() => 0.5 - Math.random());
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${item.pairs.map((p, i) => `
+              <div class="slot-row">
+                <span style="font-weight:800; display:flex; align-items:center; gap:9px;"><span class="opt-num">${i + 1}</span><span>${p.left}</span></span>
+                <div class="drop-slot" data-slot="${i}" onclick="assignSlot('${qid}', ${i})" ondragover="onSlotDragOver(event, this)" ondragleave="onSlotDragLeave(this)" ondrop="onSlotDrop(event, '${qid}', ${i}, this)">Drag or click chip</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="chip-bank" id="bank-${qid}">
+            ${shuffled.map((txt, i) => `<button class="word-chip" draggable="true" data-chip-idx="${i}" data-val="${txt.replace(/"/g, '&quot;')}" ondragstart="onChipDragStart(event, ${i})" onclick="selectChip('${qid}', this)"><span class="chip-num">${i + 1}</span><span>${txt}</span></button>`).join('')}
+          </div>
+          <button class="qz-btn-action" style="align-self:flex-start;" onclick="checkQuizMatch('${qid}')">✓ Check Matches</button>
+          <div class="qz-feedback" id="fb-${qid}"></div>
+        `;
+      }
+    }
+
+    function selectChip(qid, el) {
+      document.querySelectorAll(`#bank-${qid} .word-chip`).forEach(c => c.classList.remove('active-chip'));
+      activeChipEl = el;
+      el.classList.add('active-chip');
+    }
+
+    function onChipDragStart(e, chipIdx) {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ chipIdx }));
+    }
+    function onSlotDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
+    function onSlotDragLeave(el) { el.classList.remove('drag-over'); }
+    function onSlotDrop(e, qid, slotIdx, el) {
+      e.preventDefault(); el.classList.remove('drag-over');
+      try {
+        const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const chip = document.querySelector(`#bank-${qid} [data-chip-idx="${payload.chipIdx}"]`);
+        if (chip && !chip.classList.contains('used')) {
+          activeChipEl = chip;
+          assignSlot(qid, slotIdx);
+        }
+      } catch (_) {}
+    }
+
+    function assignSlot(qid, slotIdx) {
+      const slot = document.querySelector(`#ans-area-${qid} [data-slot="${slotIdx}"]`);
+      if (!activeChipEl) {
+        if (slot.dataset.assignedChip) {
+          const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+          if (prev) prev.classList.remove('used');
+          slot.textContent = 'Drag or click chip';
+          slot.classList.remove('filled', 'is-correct', 'is-wrong');
+          delete slot.dataset.assignedChip;
+          delete slot.dataset.val;
+        }
+        return;
+      }
+      if (slot.dataset.assignedChip) {
+        const prev = document.querySelector(`#bank-${qid} [data-chip-idx="${slot.dataset.assignedChip}"]`);
+        if (prev) prev.classList.remove('used');
+      }
+      const val = activeChipEl.dataset.val;
+      slot.textContent = val;
+      slot.dataset.val = val;
+      slot.classList.add('filled');
+      slot.dataset.assignedChip = activeChipEl.dataset.chipIdx;
+      activeChipEl.classList.remove('active-chip');
+      activeChipEl.classList.add('used');
+      activeChipEl = null;
+    }
+
+    function checkQuizMatch(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      let correct = 0;
+      item.pairs.forEach((p, i) => {
+        const slot = document.querySelector(`#ans-area-${qid} [data-slot="${i}"]`);
+        slot.classList.remove('is-correct', 'is-wrong');
+        if ((slot.dataset.val || '').trim() === p.right) { slot.classList.add('is-correct'); correct++; }
+        else { slot.classList.add('is-wrong'); }
+      });
+      const ok = correct === item.pairs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${item.pairs.length} matches correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function checkQuizFill(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const inputs = [...document.querySelectorAll(`#ans-area-${qid} .inline-blank-input`)];
+      let correct = 0;
+      inputs.forEach((inp) => {
+        const val = inp.value.trim().toLowerCase();
+        const valid = inp.dataset.expected.split('|').map(a => a.trim().toLowerCase());
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (valid.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      const ok = correct === inputs.length;
+      if (ok) markQuizCorrect(qid, st.qIndex);
+      showQuizFeedback(qid, ok, `${correct}/${inputs.length} blanks correct.<div class="explain-box">${item.explanation}</div>`);
+    }
+
+    function showQuizAnswer(qid) {
+      const st = quizStates[qid];
+      const item = QUIZZES[qid].items[st.qIndex];
+      const area = document.getElementById(`ans-area-${qid}`);
+      if (item.type === 'mcq-group') {
+        item.questions.forEach((q, gq) => {
+          const card = area.querySelector(`.group-q-card[data-gq="${gq}"]`);
+          card.querySelectorAll('.qz-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+          card.querySelector(`[data-opt="${q.answer}"]`).classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'fill-multi') {
+        area.querySelectorAll('.inline-blank-input').forEach(inp => {
+          inp.value = inp.dataset.expected.split('|')[0];
+          inp.classList.remove('is-wrong');
+          inp.classList.add('is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      } else if (item.type === 'match') {
+        item.pairs.forEach((p, i) => {
+          const slot = area.querySelector(`[data-slot="${i}"]`);
+          slot.textContent = p.right;
+          slot.dataset.val = p.right;
+          slot.classList.remove('is-wrong');
+          slot.classList.add('filled', 'is-correct');
+        });
+        showQuizFeedback(qid, true, `Answers revealed.<div class="explain-box">${item.explanation}</div>`);
+      }
+    }
+
+    function markQuizCorrect(qid, idx) {
+      const st = quizStates[qid];
+      if (!st.checked[idx]) {
+        st.checked[idx] = true;
+        st.score += 1;
+        document.getElementById(`score-${qid}`).textContent = `Score: ${st.score}/${QUIZZES[qid].items.length}`;
+      }
+    }
+
+    function showQuizFeedback(qid, ok, htmlMsg) {
+      const fb = document.getElementById(`fb-${qid}`);
+      fb.className = 'qz-feedback show ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = htmlMsg;
+    }
+
+    /* SKILL PRACTICE SLIDE (SLIDE 7: GUIDED PRACTICE DIALOGUE) */
+    const SKILLS = {
+      practiceDialogue: {
+        title: "Guided Practice: Summarizing a Climate Lecture",
+        tabs: [
+          {
+            label: "P1: Task Brief",
+            html: `
+              <h4>Guided Practice Dialogue</h4>
+              <p class="sub-heading">Student &amp; Partner</p>
+              <p>Complete the conversation between the Student and Partner using target vocabulary and communicative functions from Unit 14.</p>
+              <p>Pay attention to the Vietnamese cues in parentheses.</p>
+            `
+          },
+          { label: "P2: Target Vocab (10)", html: QUIZZES.unit14Quiz.tabs[1].html },
+          { label: "P3: Supplement (15)", html: QUIZZES.unit14Quiz.tabs[2].html }
+        ],
+        blanks: [
+          { answers: ["lecture"], display: "lecture" },
+          { answers: ["basically, it was about", "basically it was about"], display: "Basically, it was about" },
+          { answers: ["sustainable"], display: "sustainable" },
+          { answers: ["main point"], display: "main point" },
+          { answers: ["consequence", "consequences"], display: "consequence" },
+          { answers: ["carbon dioxide"], display: "carbon dioxide" },
+          { answers: ["for instance", "for example"], display: "For instance" },
+          { answers: ["heat wave"], display: "heat wave" },
+          { answers: ["severe drought"], display: "severe drought" },
+          { answers: ["save energy"], display: "save energy" },
+          { answers: ["recycling"], display: "recycling" },
+          { answers: ["locally grown"], display: "locally grown" },
+          { answers: ["public transport"], display: "public transport" },
+          { answers: ["car pool"], display: "car pool" },
+          { answers: ["enforce"], display: "enforce" },
+          { answers: ["take responsibility"], display: "take responsibility" },
+          { answers: ["i think the most interesting part was"], display: "I think the most interesting part was" }
+        ]
+      }
+    };
+
+    const skillTabStates = {};
+
+    function initSkills() {
+      document.querySelectorAll('.slide-skill').forEach((section) => {
+        const sid = section.dataset.skillId;
+        const data = SKILLS[sid];
+        skillTabStates[sid] = 0;
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-content';
+        wrap.innerHTML = `
+          <div class="qz-topbar">
+            <div class="qz-topbar-left">
+              <span class="qz-type-badge">Guided Practice · Gap-Fill</span>
+            </div>
+            <div class="qz-title-pill">${data.title}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="hover-toggle-btn is-on" data-role="hover-toggle" onclick="toggleVocabHover()">💡 Hover Vocab: ON</button>
+              <div class="qz-score-pill" id="skill-score-${sid}">Score: 0/${data.blanks.length}</div>
+            </div>
+          </div>
+          <div class="qz-main">
+            <div class="qz-left-pane">
+              <div class="qz-tabs"><div class="qz-tabs-group" id="skill-tabs-${sid}"></div></div>
+              <div class="qz-pane-body" id="skill-pane-${sid}"></div>
+            </div>
+            <div class="qz-right-pane">
+              <div class="skill-task-card" id="skill-form-${sid}">
+                <p class="transcript-turn"><span class="spk">Student:</span> Hi! I missed the environmental <input type="text" class="inline-blank-input" data-blank="0" style="width:160px" placeholder="(1) bài giảng" /> this morning. What did I miss?</p>
+                <p class="transcript-turn"><span class="spk">Partner:</span> <input type="text" class="inline-blank-input" data-blank="1" style="width:270px" placeholder="(2) nêu chủ đề" /> how companies and individuals can build a <input type="text" class="inline-blank-input" data-blank="2" style="width:160px" placeholder="(3) bền vững" /> future.</p>
+                <p class="transcript-turn"><span class="spk">Student:</span> What was the first <input type="text" class="inline-blank-input" data-blank="3" style="width:160px" placeholder="(4) ý chính" />?</p>
+                <p class="transcript-turn"><span class="spk">Partner:</span> The lecturer explained the <input type="text" class="inline-blank-input" data-blank="4" style="width:170px" placeholder="(5) hậu quả" /> of high <input type="text" class="inline-blank-input" data-blank="5" style="width:190px" placeholder="(6) khí CO2" /> levels. <input type="text" class="inline-blank-input" data-blank="6" style="width:170px" placeholder="(7) dẫn dắt ví dụ" />, rising temperatures cause a <input type="text" class="inline-blank-input" data-blank="7" style="width:170px" placeholder="(8) đợt nắng nóng" /> and <input type="text" class="inline-blank-input" data-blank="8" style="width:200px" placeholder="(9) hạn hán" /> in many regions.</p>
+                <p class="transcript-turn"><span class="spk">Student:</span> Did they talk about how to <input type="text" class="inline-blank-input" data-blank="9" style="width:190px" placeholder="(10) tiết kiệm năng lượng" />?</p>
+                <p class="transcript-turn"><span class="spk">Partner:</span> Yes. We should focus on <input type="text" class="inline-blank-input" data-blank="10" style="width:160px" placeholder="(11) tái chế" />, buy <input type="text" class="inline-blank-input" data-blank="11" style="width:180px" placeholder="(12) tại địa phương" /> produce, and use <input type="text" class="inline-blank-input" data-blank="12" style="width:210px" placeholder="(13) GT công cộng" /> or share a <input type="text" class="inline-blank-input" data-blank="13" style="width:150px" placeholder="(14) đi chung xe" />.</p>
+                <p class="transcript-turn"><span class="spk">Student:</span> And what about governments?</p>
+                <p class="transcript-turn"><span class="spk">Partner:</span> The speaker claimed authorities must <input type="text" class="inline-blank-input" data-blank="14" style="width:150px" placeholder="(15) thực thi" /> stricter laws so factories <input type="text" class="inline-blank-input" data-blank="15" style="width:230px" placeholder="(16) chịu trách nhiệm" />. <input type="text" class="inline-blank-input" data-blank="16" style="width:360px" placeholder="(17) nêu ý kiến cá nhân" /> the data on how much energy fresh food saves compared to frozen food.</p>
+                <div class="qz-feedback" id="skill-fb-${sid}" style="margin-top:12px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="qz-bottombar">
+            <div style="display:flex; gap:10px;">
+              <button class="qz-btn-action" onclick="checkSkillForm('${sid}')">✓ Check Answers</button>
+              <button class="qz-btn-action secondary" onclick="showSkillAnswers('${sid}')">👁 Show answers</button>
+              <button class="qz-btn-action secondary" onclick="resetSkillForm('${sid}')">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        section.appendChild(wrap);
+        document.getElementById(`skill-pane-${sid}`).innerHTML = data.tabs[0].html;
+        renderSkillTabs(sid);
+      });
+    }
+
+    function renderSkillTabs(sid) {
+      const data = SKILLS[sid];
+      document.getElementById(`skill-tabs-${sid}`).innerHTML = data.tabs
+        .map((t, idx) => `<button class="qz-tab ${idx === skillTabStates[sid] ? 'active' : ''}" onclick="switchSkillTab('${sid}', ${idx})">${t.label}</button>`)
+        .join('');
+    }
+
+    function switchSkillTab(sid, idx) {
+      skillTabStates[sid] = idx;
+      document.getElementById(`skill-pane-${sid}`).innerHTML = SKILLS[sid].tabs[idx].html;
+      renderSkillTabs(sid);
+    }
+
+    function checkSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      let correct = 0;
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        const val = inp.value.trim().toLowerCase();
+        inp.classList.remove('is-correct', 'is-wrong');
+        if (b.answers.includes(val)) { inp.classList.add('is-correct'); correct++; }
+        else { inp.classList.add('is-wrong'); }
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${correct}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = `qz-feedback show ${correct === data.blanks.length ? 'ok' : 'err'}`;
+      fb.textContent = correct === data.blanks.length
+        ? `All ${data.blanks.length} blanks correct!`
+        : `${correct}/${data.blanks.length} correct. Check the highlighted blanks or click Show answers.`;
+    }
+
+    function showSkillAnswers(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      data.blanks.forEach((b, idx) => {
+        const inp = form.querySelector(`[data-blank="${idx}"]`);
+        inp.value = b.display;
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: ${data.blanks.length}/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback show ok';
+      fb.textContent = 'All model answers displayed.';
+    }
+
+    function resetSkillForm(sid) {
+      const data = SKILLS[sid];
+      const form = document.getElementById(`skill-form-${sid}`);
+      form.querySelectorAll('.inline-blank-input').forEach((inp) => {
+        inp.value = '';
+        inp.classList.remove('is-correct', 'is-wrong');
+      });
+      document.getElementById(`skill-score-${sid}`).textContent = `Score: 0/${data.blanks.length}`;
+      const fb = document.getElementById(`skill-fb-${sid}`);
+      fb.className = 'qz-feedback';
+      fb.textContent = '';
+    }
+
+    /* SLIDE DECK NAVIGATION & 1920x1080 SCALING */
+    const slides = [...document.querySelectorAll('.slide')];
+    let currentSlide = 0;
+    const selector = document.getElementById('slideSelector');
+    slides.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      selector.appendChild(opt);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      selector.value = currentSlide;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    function scaleStage() {
+      const stage = document.getElementById('slide-stage');
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+      const scale = Math.min(vw / 1920, vh / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function openModal() { document.getElementById('ansModal').classList.add('open'); }
+    function closeModal() { document.getElementById('ansModal').classList.remove('open'); }
+
+    window.addEventListener('resize', scaleStage);
+    window.addEventListener('load', scaleStage);
+    document.addEventListener('DOMContentLoaded', scaleStage);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(scaleStage).observe(document.documentElement);
+    }
+
+    scaleStage();
+    initQuizzes();
+    initSkills();
+    goToSlide(0);
+  </script>
+</body>
+</html>
