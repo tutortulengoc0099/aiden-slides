@@ -380,7 +380,7 @@
         <div class="history-strip hidden" id="lobbyHistoryStrip"></div>
         <div class="instruction-box" id="lobbyInstruction"></div>
         <table class="meta-table">
-          <thead><tr><th>Task Page</th><th>Task Format</th><th>Items</th></tr></thead>
+          <thead><tr><th>Task Page</th><th>Task Type</th><th>Items</th></tr></thead>
           <tbody id="lobbyMetaBody"></tbody>
         </table>
         <div class="form-grid">
@@ -524,6 +524,7 @@ const WORKBOOK_CONFIG = {
     {
       "id": "listening",
       "tabLabel": "Listening",
+      "formatLabel": "Preparing for a magazine interview — Note completion (Q1–10)",
       "layout": "split",
       "audio": {
         "label": "Unit 2 Listening — Track 07 (Magazine interview)",
@@ -1028,9 +1029,21 @@ function initLobby() {
     strip.classList.remove("hidden");
   }
 
+  const TYPE_LABELS = {
+    mcq: "Multiple choice", multi: "Pick from a list", tfng: "True / False / Not Given",
+    ynng: "Yes / No / Not Given", tf: "True / False", fill: "Fill in the blanks",
+    dropdown: "Matching / Drop-down", match: "Matching", categorize: "Categorize",
+    "dnd-gap": "Drag-and-drop", reorder: "Reorder", hottext: "Hot text",
+    open: "Short answer", writing: "Essay writing", "table-fill": "Table completion",
+    "flowchart-fill": "Flow-chart completion", "summary-fill": "Summary completion",
+    "form-fill": "Form completion", "note-fill": "Note completion"
+  };
   document.getElementById("lobbyMetaBody").innerHTML = WORKBOOK_CONFIG.sections.map(sec => {
     const count = sec.layout === "writing" ? "1 writing task" : `${(sec.groups || []).reduce((s, g) => s + g.items.length, 0)} items`;
-    return `<tr><td><strong>${escapeHtml(sec.tabLabel)}</strong></td><td>${escapeHtml(sec.formatLabel || "")}</td><td>${count}</td></tr>`;
+    const derived = sec.layout === "writing"
+      ? "Writing Task"
+      : [...new Set((sec.groups || []).map(g => TYPE_LABELS[g.type] || g.tag || g.type))].join(" · ");
+    return `<tr><td><strong>${escapeHtml(sec.tabLabel)}</strong></td><td>${escapeHtml(sec.formatLabel || derived)}</td><td>${count}</td></tr>`;
   }).join("");
 
   document.getElementById("sectionTabs").innerHTML = WORKBOOK_CONFIG.sections.map((sec, idx) =>
