@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiden dạy IELTS - Complete IELTS 4.0-5.0 Workbook (Units 1–10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111315; --ink-soft: #3C4043; --ink-muted: #5F6368;
+    --line: #C4C7C5; --surface: #FFFFFF; --surface-alt: #F6F6F6;
+    --ok-bg: #E6F4EA; --ok-ink: #137333; --ok-line: #81C995;
+    --warn-bg: #FEF7E0; --warn-ink: #B06000; --warn-line: #F9AB00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background-color: #FFFFFF;
+    background-image: linear-gradient(to right, #D4DCE0 1px, transparent 1px), linear-gradient(to bottom, #D4DCE0 1px, transparent 1px);
+    background-size: 46px 46px;
+    padding: 32px 20px;
+    min-height: 100vh;
+  }
+  .shell {
+    max-width: 1060px; margin: 0 auto; background: #FFFFFF;
+    border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+  }
+  .top-header {
+    padding: 24px 30px; border-bottom: 1.5px solid var(--ink);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+  h1 { font-size: 24px; font-weight: 700; }
+  .header-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+  .prog-pill {
+    padding: 6px 12px; background: #FFFFFF; border: 1.5px solid var(--line);
+    border-radius: 6px; font-weight: 600; color: var(--ink-soft);
+  }
+  .layout { display: grid; grid-template-columns: 290px 1fr; min-height: 580px; }
+  .unit-nav {
+    border-right: 1.5px solid var(--line); background: var(--surface-alt);
+    padding: 16px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .nav-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-muted); padding: 4px 10px 8px;
+  }
+  .unit-btn {
+    width: 100%; text-align: left; padding: 11px 12px; border: 1.5px solid transparent;
+    border-radius: 8px; background: transparent; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--ink); transition: background .12s, border-color .12s;
+  }
+  .unit-btn:hover { background: #FFFFFF; border-color: var(--line); }
+  .unit-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .unit-btn-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .unit-num { font-size: 11.5px; font-weight: 700; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.04em; }
+  .unit-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .unit-count {
+    font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+    background: #FFFFFF; color: var(--ink-soft); border: 1px solid var(--line); flex-shrink: 0;
+  }
+  .unit-btn.active .unit-count { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.35); }
+  .unit-count.full { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+  .unit-btn.active .unit-count.full { background: #FFFFFF; color: var(--ok-ink); border-color: #FFFFFF; }
+
+  .detail-pane { padding: 28px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .detail-head { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .detail-unit-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+  .detail-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .detail-sub { font-size: 14px; color: var(--ink-muted); }
+
+  .skill-cards { display: flex; flex-direction: column; gap: 14px; }
+  .skill-card {
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 20px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    background: #FFFFFF; transition: border-color .15s;
+  }
+  .skill-card:hover { border-color: var(--ink); }
+  .skill-left { display: flex; flex-direction: column; gap: 6px; }
+  .skill-top-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .skill-name { font-size: 18px; font-weight: 700; }
+  .skill-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+  .badge {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink-soft);
+  }
+  .badge.done { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+  .badge.draft { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .start-btn {
+    padding: 11px 20px; background: var(--ink); color: #FFFFFF; border-radius: 8px;
+    text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .start-btn:hover { opacity: 0.86; }
+  @media (max-width: 780px) {
+    .layout { grid-template-columns: 1fr; }
+    .unit-nav { border-right: none; border-bottom: 1.5px solid var(--line); flex-direction: row; overflow-x: auto; padding: 12px; }
+    .nav-label { display: none; }
+    .unit-btn { width: auto; flex-shrink: 0; }
+    .skill-card { flex-direction: column; align-items: flex-start; }
+    .start-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top-header">
+      <div>
+        <div class="kicker">Aiden dạy IELTS — Homework Workbook</div>
+        <h1>Complete IELTS Bands 4.0–5.0</h1>
+      </div>
+      <div class="header-meta">
+        <div class="prog-pill" id="overallProgress">0 / 30 done</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="unit-nav" id="unitNav">
+        <div class="nav-label">1. Choose Unit</div>
+      </aside>
+      <main class="detail-pane" id="detailPane"></main>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const UNITS = [{"unitNum":1,"pad":"01","title":"Great places to be","skills":{"listening":{"id":"ci45-u01-listening","href":"listening/unit-01-listening.html","desc":"Renting an apartment — Form completion (Q1–10)","pages":1},"reading":{"id":"ci45-u01-reading","href":"reading/unit-01-reading.html","desc":"Table completion (Q1–8) & Note completion (Q1–7)","pages":2},"writing":{"id":"ci45-u01-writing","href":"writing/unit-01-writing.html","desc":"Task 1 — Describing pie charts and bar charts","pages":1}}},{"unitNum":2,"pad":"02","title":"People's lives","skills":{"listening":{"id":"ci45-u02-listening","href":"listening/unit-02-listening.html","desc":"Preparing for a magazine interview — Note completion (Q1–10)","pages":1},"reading":{"id":"ci45-u02-reading","href":"reading/unit-02-reading.html","desc":"Flow-chart completion (Q1–12), Short-answer (Q1–4), TFNG (Q1–5)","pages":2},"writing":{"id":"ci45-u02-writing","href":"writing/unit-02-writing.html","desc":"Task 2 — Advantages & disadvantages essay (250+ words)","pages":1}}},{"unitNum":3,"pad":"03","title":"Getting from A to B","skills":{"listening":{"id":"ci45-u03-listening","href":"listening/unit-03-listening.html","desc":"Labelling a diagram (Q1–5) & Multiple choice (Q1–5)","pages":2},"reading":{"id":"ci45-u03-reading","href":"reading/unit-03-reading.html","desc":"Labelling a diagram (Q1–7) & Matching headings (A–E)","pages":2},"writing":{"id":"ci45-u03-writing","href":"writing/unit-03-writing.html","desc":"Task 1 — Describing tables and charts (150+ words)","pages":1}}},{"unitNum":4,"pad":"04","title":"It was all new once","skills":{"listening":{"id":"ci45-u04-listening","href":"listening/unit-04-listening.html","desc":"Sentence completion (Q1–6) & Pick from a list (Q1–4)","pages":2},"reading":{"id":"ci45-u04-reading","href":"reading/unit-04-reading.html","desc":"Multiple choice (Q1–5) & Summary completion (Q1–7)","pages":2},"writing":{"id":"ci45-u04-writing","href":"writing/unit-04-writing.html","desc":"Task 2 — Agree or disagree essay (250+ words)","pages":1}}},{"unitNum":5,"pad":"05","title":"Animal world","skills":{"listening":{"id":"ci45-u05-listening","href":"listening/unit-05-listening.html","desc":"Table completion (Q1–8) & Labelling a plan (Q1–5)","pages":2},"reading":{"id":"ci45-u05-reading","href":"reading/unit-05-reading.html","desc":"Sentence completion (Q1–8) & Pick from a list (Q1–5)","pages":2},"writing":{"id":"ci45-u05-writing","href":"writing/unit-05-writing.html","desc":"Task 1 — Summarising two charts (Westhaven)","pages":1}}},{"unitNum":6,"pad":"06","title":"Being human","skills":{"listening":{"id":"ci45-u06-listening","href":"listening/unit-06-listening.html","desc":"Matching (Q1–4) & Pick from a list (Q5–10)","pages":2},"reading":{"id":"ci45-u06-reading","href":"reading/unit-06-reading.html","desc":"Yes / No / Not Given (Q1–7) & Summary completion with a box (Q1–5)","pages":2},"writing":{"id":"ci45-u06-writing","href":"writing/unit-06-writing.html","desc":"Task 2 — Answering a single question (250+ words)","pages":1}}},{"unitNum":7,"pad":"07","title":"Literacy skills","skills":{"listening":{"id":"ci45-u07-listening","href":"listening/unit-07-listening.html","desc":"Form completion (Q1–7) & Multiple choice (Q8–12)","pages":2},"reading":{"id":"ci45-u07-reading","href":"reading/unit-07-reading.html","desc":"Matching information (Q1–7) & Table completion (Q8–14)","pages":1},"writing":{"id":"ci45-u07-writing","href":"writing/unit-07-writing.html","desc":"Task 1 — Describing trends (Line graph, 150+ words)","pages":1}}},{"unitNum":8,"pad":"08","title":"Tourist attractions","skills":{"listening":{"id":"ci45-u08-listening","href":"listening/unit-08-listening.html","desc":"Sentence completion (Q1–6) & Table completion (Q7–14)","pages":2},"reading":{"id":"ci45-u08-reading","href":"reading/unit-08-reading.html","desc":"Summary completion (Q1–8) & Matching features (Q9–13)","pages":1},"writing":{"id":"ci45-u08-writing","href":"writing/unit-08-writing.html","desc":"Task 2 — Answering two questions (250+ words)","pages":1}}},{"unitNum":9,"pad":"09","title":"Every drop counts","skills":{"listening":{"id":"ci45-u09-listening","href":"listening/unit-09-listening.html","desc":"Matching (Q1–5) & Flow-chart completion (Q6–10)","pages":2},"reading":{"id":"ci45-u09-reading","href":"reading/unit-09-reading.html","desc":"Matching headings (Q1–6), Sentence completion (Q7–12), Pick from a list (Q13–14)","pages":1},"writing":{"id":"ci45-u09-writing","href":"writing/unit-09-writing.html","desc":"Task 1 — Summarising & comparing two diagrams (150+ words)","pages":1}}},{"unitNum":10,"pad":"10","title":"Building design","skills":{"listening":{"id":"ci45-u10-listening","href":"listening/unit-10-listening.html","desc":"The Beijing Olympic Stadium — Note completion (Q1–10)","pages":1},"reading":{"id":"ci45-u10-reading","href":"reading/unit-10-reading.html","desc":"MCQ (Q1–4), Matching sentence endings (Q5–8), YNNG (Q9–14)","pages":1},"writing":{"id":"ci45-u10-writing","href":"writing/unit-10-writing.html","desc":"Task 2 — Discussing opposing views & opinion (250+ words)","pages":1}}}];
+  const SKILL_META = [
+    { key: "listening", label: "Listening" },
+    { key: "reading", label: "Reading" },
+    { key: "writing", label: "Writing" }
+  ];
+
+  function getStatus(wbId) {
+    try {
+      const sRaw = localStorage.getItem("aiden_wb_stats_" + wbId);
+      if (sRaw) {
+        const s = JSON.parse(sRaw);
+        if (s && s.attempts > 0) {
+          return {
+            state: "done",
+            label: s.bestTotal > 0 ? "Best: " + s.bestCorrect + "/" + s.bestTotal : "Submitted",
+            cta: "Practice Again"
+          };
+        }
+      }
+      const dRaw = localStorage.getItem("aiden_wb_draft_" + wbId);
+      if (dRaw) {
+        const d = JSON.parse(dRaw);
+        if (d && d.answers && Object.keys(d.answers).length > 0) {
+          return { state: "draft", label: "In progress", cta: "Continue" };
+        }
+      }
+    } catch (e) {}
+    return { state: "new", label: "Not started", cta: "Start Task" };
+  }
+
+  let totalDone = 0;
+  UNITS.forEach(u => {
+    SKILL_META.forEach(sk => {
+      if (u.skills[sk.key] && getStatus(u.skills[sk.key].id).state === "done") totalDone++;
+    });
+  });
+  document.getElementById("overallProgress").textContent = totalDone + " / " + (UNITS.length * SKILL_META.length) + " done";
+
+  let activeUnit = 1;
+  try {
+    const saved = Number(sessionStorage.getItem("aiden_hub_unit"));
+    if (saved >= 1 && saved <= UNITS.length) activeUnit = saved;
+  } catch (e) {}
+
+  function render() {
+    const nav = document.getElementById("unitNav");
+    nav.innerHTML = "<div class=\"nav-label\">1. Choose Unit</div>" + UNITS.map(u => {
+      const doneCount = SKILL_META.filter(sk => u.skills[sk.key] && getStatus(u.skills[sk.key].id).state === "done").length;
+      const isActive = u.unitNum === activeUnit;
+      return `<button type="button" class="unit-btn ${isActive ? "active" : ""}" data-unit="${u.unitNum}">
+        <span class="unit-btn-main">
+          <span class="unit-num">Unit ${u.unitNum}</span>
+          <span class="unit-name">${u.title}</span>
+        </span>
+        <span class="unit-count ${doneCount === 3 ? "full" : ""}">${doneCount}/3</span>
+      </button>`;
+    }).join("");
+
+    nav.querySelectorAll(".unit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeUnit = Number(btn.dataset.unit);
+        try { sessionStorage.setItem("aiden_hub_unit", String(activeUnit)); } catch (e) {}
+        render();
+      });
+    });
+
+    const u = UNITS.find(x => x.unitNum === activeUnit) || UNITS[0];
+    const pane = document.getElementById("detailPane");
+    pane.innerHTML = `
+      <div class="detail-head">
+        <div class="detail-unit-kicker">2. Choose Skill — Unit ${u.unitNum}</div>
+        <div class="detail-title">${u.title}</div>
+        <div class="detail-sub">Select one skill below to open your homework.</div>
+      </div>
+      <div class="skill-cards">
+        ${SKILL_META.map(sk => {
+          const item = u.skills[sk.key];
+          if (!item) return "";
+          const st = getStatus(item.id);
+          const partText = item.pages > 1 ? ` · ${item.pages} parts` : "";
+          return `<div class="skill-card">
+            <div class="skill-left">
+              <div class="skill-top-row">
+                <span class="skill-name">${sk.label}</span>
+                <span class="badge ${st.state === "done" ? "done" : (st.state === "draft" ? "draft" : "")}">${st.label}</span>
+              </div>
+              <div class="skill-desc">${item.desc}${partText}</div>
+            </div>
+            <a class="start-btn" href="${item.href}">${st.cta} →</a>
+          </div>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
