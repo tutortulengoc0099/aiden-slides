@@ -409,6 +409,14 @@
   .sentence-line { font-size: calc(15px * var(--scale)); line-height: 2.05; font-weight: 400; }
   .inline-select, .inline-blank-input { border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface); padding: 3px 9px; font-size: calc(14.5px * var(--scale)); font-weight: 500; margin: 0 4px; }
   .inline-blank-input { width: 160px; }
+  .task-table-title { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin-bottom: 6px; }
+  .task-table-sub { font-size: calc(13.5px * var(--scale)); color: var(--ink-secondary); margin-bottom: 10px; }
+  .task-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.65; }
+  .task-table th, .task-table td { border: 1.5px solid var(--border-strong); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .task-table th { background: var(--surface-muted); font-weight: 700; }
+  .task-table .inline-blank-input { width: 135px; max-width: 100%; margin: 2px 3px; }
+  .inline-blank-input.input-correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .inline-blank-input.input-wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
 
   .match-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
@@ -859,13 +867,37 @@ const WORKBOOK_CONFIG = {
           "title": "Reading 1: Table completion (Questions 1–8)",
           "tag": "ONE WORD ONLY",
           "instruction": "Complete the table using <strong>Passage P1</strong>. Choose <strong>ONE WORD</strong> from the passage for each answer.",
-          "type": "fill",
+          "type": "table-fill",
+          "headers": [
+            "City",
+            "Overall position in survey",
+            "Perceived advantages",
+            "Perceived disadvantages"
+          ],
+          "rows": [
+            [
+              "London",
+              "{{R1}}",
+              "• Is more well-known than the other cities.<br>• Has excellent {{R2}} opportunities.",
+              "Is very {{R3}}"
+            ],
+            [
+              "Sydney",
+              "Second",
+              "• Residents are the {{R4}}<br>• Has the best quality of life.<br>• Has the most pleasant {{R5}}",
+              "Not many things to see."
+            ],
+            [
+              "Paris",
+              "{{R6}}",
+              "• Is more {{R7}} than other cities.",
+              "Has a lot of {{R8}}"
+            ]
+          ],
           "items": [
             {
               "id": "R1",
-              "displayNum": "R1",
-              "before": "<strong>London</strong> — Overall position in survey: 1.",
-              "after": "",
+              "displayNum": "1",
               "answer": [
                 "third",
                 "3rd"
@@ -874,9 +906,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R2",
-              "displayNum": "R2",
-              "before": "London (Advantage): Has excellent 2.",
-              "after": "opportunities.",
+              "displayNum": "2",
               "answer": [
                 "business"
               ],
@@ -884,9 +914,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R3",
-              "displayNum": "R3",
-              "before": "London (Disadvantage): Is very 3.",
-              "after": ".",
+              "displayNum": "3",
               "answer": [
                 "expensive"
               ],
@@ -894,9 +922,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R4",
-              "displayNum": "R4",
-              "before": "<strong>Sydney</strong> (Second) — Residents are the 4.",
-              "after": ".",
+              "displayNum": "4",
               "answer": [
                 "friendliest"
               ],
@@ -904,9 +930,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R5",
-              "displayNum": "R5",
-              "before": "Sydney (Advantage): Has the most pleasant 5.",
-              "after": ".",
+              "displayNum": "5",
               "answer": [
                 "climate"
               ],
@@ -914,9 +938,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R6",
-              "displayNum": "R6",
-              "before": "<strong>Paris</strong> — Overall position in survey: 6.",
-              "after": "",
+              "displayNum": "6",
               "answer": [
                 "first",
                 "1st"
@@ -925,9 +947,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R7",
-              "displayNum": "R7",
-              "before": "Paris (Advantage): Is more 7.",
-              "after": "than other cities.",
+              "displayNum": "7",
               "answer": [
                 "interesting"
               ],
@@ -935,9 +955,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R8",
-              "displayNum": "R8",
-              "before": "Paris (Disadvantage): Has a lot of 8.",
-              "after": ".",
+              "displayNum": "8",
               "answer": [
                 "traffic"
               ],
@@ -1354,7 +1372,7 @@ function renderAllGroups() {
         <div class="group-body">
           ${g.instruction ? `<div class="group-instruction">${g.instruction}</div>` : ""}
           ${gDiag}
-          ${g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
+          ${g.type === "table-fill" ? renderTableFillHTML(g, isChecked) : g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
         </div>
         ${objItems.length ? `
         <div class="group-foot">
@@ -1369,6 +1387,31 @@ function renderAllGroups() {
   });
   bindGroupEvents();
   updateBottomProgress();
+}
+
+function renderTableFillHTML(g, isChecked) {
+  const itemMap = {};
+  (g.items || []).forEach(it => { itemMap[it.id] = it; });
+  const renderCell = cell => String(cell || "").replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, (_, id) => {
+    const q = itemMap[id];
+    if (!q) return "";
+    const val = state.answers[q.id] || "";
+    let cls = "";
+    if (isChecked) cls = checkObjectiveCorrect({ ...q, type: "fill" }) ? "input-correct" : "input-wrong";
+    return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <input class="inline-blank-input ${cls}" data-fill-qid="${q.id}" value="${escapeHtml(val)}" placeholder="answer"></span>`;
+  });
+  return `
+    ${g.tableTitle ? `<div class="task-table-title">${escapeHtml(g.tableTitle)}</div>` : ""}
+    ${g.tableSubtitle ? `<div class="task-table-sub">${escapeHtml(g.tableSubtitle)}</div>` : ""}
+    <div style="overflow-x:auto;">
+      <table class="task-table">
+        <thead><tr>${(g.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${(g.rows || []).map(row => `<tr>${row.map(c => `<td>${renderCell(c)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 
 function renderItemHTML(type, q, isChecked) {
@@ -1565,7 +1608,7 @@ function formatCorrectAnswer(q) {
 
 function checkObjectiveCorrect(q) {
   const u = state.answers[q.id];
-  if (q.type === "fill") { const valid = Array.isArray(q.answer) ? q.answer : [q.answer]; return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase()); }
+  if (q.type === "fill" || q.type === "table-fill") { const valid = Array.isArray(q.answer) ? q.answer : [q.answer]; return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase()); }
   if (q.type === "multi" || q.type === "hottext") return (Array.isArray(u) ? [...u].sort().join(",") : "") === [...q.answer].sort().join(",");
   if (q.type === "dnd-gap" || q.type === "reorder") return Array.isArray(u) && u.length === q.answer.length && u.every((x, i) => x === q.answer[i]);
   if (q.type === "match") return u && q.pairs.every((p, i) => u[i] === p.right);
