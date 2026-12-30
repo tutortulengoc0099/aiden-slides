@@ -22,6 +22,12 @@
     --active-bg: #111315;
     --active-ink: #FFFFFF;
     --hl-yellow: #FFF3A3;
+    --ok-bg: #F1F8F4;
+    --ok-border: #2E7D32;
+    --ok-ink: #1B5E20;
+    --err-bg: #FDF3F1;
+    --err-border: #C62828;
+    --err-ink: #8E0000;
     --scale: 1;
     --split-left: 50%;
     --font-main: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -41,6 +47,12 @@
     --active-bg: #F1F3F4;
     --active-ink: #111315;
     --hl-yellow: #594D00;
+    --ok-bg: #162B1E;
+    --ok-border: #66BB6A;
+    --ok-ink: #A5D6A7;
+    --err-bg: #2E1818;
+    --err-border: #EF5350;
+    --err-ink: #FFCDD2;
   }
 
   body[data-font="S"] { --scale: 0.9; }
@@ -291,6 +303,11 @@
   .glossary-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
   .glossary-list li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); font-size: calc(14.5px * var(--scale)); line-height: 1.55; }
 
+  .transcript-turn { margin-bottom: 10px; line-height: 1.68; }
+  .transcript-turn .spk { font-weight: 700; margin-right: 4px; }
+  .pane-audio-stack { padding: 10px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+  .pane-audio-stack .audio-dock { padding: 9px 12px; border-radius: 6px; }
+
   .vocab-hover { border-bottom: 1.5px dashed var(--border-strong); cursor: help; padding: 0 1px; }
   body.hover-off .vocab-hover { border-bottom: none; cursor: inherit; }
   .vocab-tooltip {
@@ -310,6 +327,14 @@
   }
   .vocab-tooltip.visible { display: block; }
 
+  /* DIAGRAMS & ZOOM LIGHTBOX */
+  .diagram-box { margin: 14px 0; border: 1.5px solid var(--border-strong); border-radius: 6px; background: #FFFFFF; padding: 10px; text-align: center; }
+  .diagram-img { max-width: 100%; height: auto; display: block; margin: 0 auto; cursor: zoom-in; border-radius: 4px; }
+  .diagram-hint { font-size: 12px; color: var(--ink-muted); margin-top: 6px; font-weight: 500; }
+  .zoom-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 150; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+  .zoom-backdrop.open { display: flex; }
+  .zoom-backdrop img { max-width: 94vw; max-height: 92vh; background: #FFFFFF; padding: 12px; border-radius: 8px; border: 2px solid #111315; }
+
   /* GROUPED QUESTION CARD */
   .group-card { background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
   .group-card:last-child { margin-bottom: 0; }
@@ -318,6 +343,25 @@
   .group-tag { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
   .group-body { padding: 18px 20px; }
   .group-instruction { font-size: calc(14px * var(--scale)); color: var(--ink-secondary); line-height: 1.6; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+  /* SKILL PRACTICE GROUP FOOTER (CHECK / RESET) */
+  .group-foot {
+    padding: 11px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .group-foot-actions { display: flex; align-items: center; gap: 8px; }
+  .group-status { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+  .q-item.is-correct { background: var(--ok-bg); border-left: 3px solid var(--ok-border); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .q-item.is-wrong { background: var(--err-bg); border-left: 3px solid var(--err-border); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .q-check-tag { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; }
+  .q-item.is-correct .q-check-tag { color: var(--ok-ink); }
+  .q-item.is-wrong .q-check-tag { color: var(--err-ink); }
 
   .q-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
   .q-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
@@ -370,7 +414,7 @@
   .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
   .match-prompt { padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface-muted); font-size: calc(14px * var(--scale)); font-weight: 500; }
 
-  .drop-slot { min-height: 38px; padding: 6px 10px; border: 1.5px dashed var(--border-strong); border-radius: 6px; background: var(--surface); font-size: calc(14px * var(--scale)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-muted); }
+  .drop-slot { min-height: 38px; padding: 6px 10px; border: 1.5px dashed var(--border-strong); border-radius: 6px; background: var(--surface); font-size: calc(14px * var(--scale)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-muted); text-align: left; }
   .drop-slot.filled { border-style: solid; background: var(--active-bg); color: var(--active-ink); font-weight: 500; }
   .drop-slot.inline-slot { min-width: 120px; min-height: 32px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; }
 
@@ -419,13 +463,102 @@
   .review-table th, .review-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
   .review-table th { background: var(--surface-muted); font-weight: 700; }
 
-  /* ===== FLOATING NOTEPAD ===== */
-  .notepad-modal { display: none; position: fixed; top: 74px; right: 24px; width: 340px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 8px; z-index: 70; box-shadow: 0 8px 24px rgba(0,0,0,0.16); }
-  .notepad-modal.open { display: flex; flex-direction: column; }
-  .notepad-head { padding: 10px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
-  .notepad-area { width: 100%; height: 210px; border: none; padding: 12px 14px; resize: vertical; background: var(--surface); font-size: 14px; line-height: 1.55; outline: none; }
+  /* ===== SKILL PRACTICE HIGHLIGHT, POPOVER & RESIZABLE NOTES SIDEBAR ===== */
+  .workspace-row { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+  .workspace-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 
-  mark.user-hl { background: var(--hl-yellow); color: inherit; padding: 0 2px; border-radius: 2px; cursor: pointer; }
+  .notes-sidebar {
+    width: 300px;
+    min-width: 220px;
+    max-width: 480px;
+    background: var(--surface);
+    border-left: 1.5px solid var(--border-strong);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    resize: horizontal;
+    flex-shrink: 0;
+  }
+  .notes-sidebar.open { display: flex; }
+  .notes-sidebar-head {
+    padding: 12px 14px;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .notes-sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .note-card {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-muted);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note-card-quote {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    border-left: 3px solid var(--border-strong);
+    padding-left: 8px;
+    cursor: pointer;
+    line-height: 1.45;
+  }
+  .note-card-text { font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; }
+  .note-card-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .notes-empty { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+  .notes-scratch-wrap { border-top: 1px solid var(--border); padding: 10px 14px; background: var(--surface-muted); }
+  .notes-scratch-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .notes-scratch { width: 100%; height: 96px; border: 1.5px solid var(--border); border-radius: 6px; padding: 8px 10px; resize: vertical; background: var(--surface); font-size: 13.5px; line-height: 1.5; outline: none; }
+
+  mark.user-hl { background: var(--hl-yellow); color: inherit; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+  mark.user-hl.has-note { border-bottom: 2.5px solid #EA580C; }
+
+  .sel-toolbar, .hl-popover {
+    position: fixed;
+    z-index: 140;
+    background: #1A1C20;
+    color: #FFFFFF;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #3C4043;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+  .pop-row { display: flex; gap: 6px; align-items: center; }
+  .pop-btn {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #5F6368;
+    background: #2C3037;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pop-btn:hover { background: #3C4043; }
+  .pop-btn.primary { background: #FFFFFF; color: #111315; border-color: #FFFFFF; }
+  .pop-note-preview { font-size: 12.5px; color: #E8EAED; line-height: 1.45; white-space: pre-wrap; border-left: 2px solid #FDE047; padding-left: 8px; }
+  .pop-note-input { width: 250px; min-height: 64px; padding: 6px 8px; border-radius: 5px; border: 1px solid #5F6368; background: #121316; color: #FFFFFF; font-size: 13px; resize: vertical; outline: none; }
+
   .hidden { display: none !important; }
 
   @media (max-width: 960px) {
@@ -438,18 +571,10 @@
 
   @media print {
     html, body { overflow: visible; height: auto; background: #FFFFFF; }
-    .topbar, .bottombar, .notepad-modal, .vocab-tooltip { display: none !important; }
+    .topbar, .bottombar, .notes-sidebar, .sel-toolbar, .hl-popover, .vocab-tooltip, .zoom-backdrop { display: none !important; }
     .app-shell, .workspace, .report-wrap { height: auto; overflow: visible; display: block; }
     .review-card { border: 1.5px solid #111315; max-width: 100%; }
   }
-
-  .diagram-box { margin: 14px 0; border: 1.5px solid var(--border-strong); border-radius: 6px; background: #FFFFFF; padding: 10px; text-align: center; }
-  .diagram-img { max-width: 100%; height: auto; display: block; margin: 0 auto; cursor: zoom-in; border-radius: 4px; }
-  .diagram-hint { font-size: 12px; color: var(--ink-muted); margin-top: 6px; font-weight: 500; }
-  .zoom-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 150; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
-  .zoom-backdrop.open { display: flex; }
-  .zoom-backdrop img { max-width: 94vw; max-height: 92vh; background: #FFFFFF; padding: 12px; border-radius: 8px; border: 2px solid #111315; }
-
 </style>
 </head>
 <body data-font="M">
@@ -462,8 +587,7 @@
     </div>
     <div class="topbar-right">
       <button class="tool-btn hidden" id="btnHoverVocab" data-role="hover-toggle">Hover Vocab: ON</button>
-      <button class="tool-btn hidden" id="btnHighlighter">Highlight</button>
-      <button class="tool-btn hidden" id="btnNotepad">Notepad</button>
+      <button class="tool-btn hidden" id="btnNotesToggle" data-role="notes-toggle">Notes</button>
       <div class="font-group">
         <button class="font-btn" data-size="S">S</button>
         <button class="font-btn active" data-size="M">M</button>
@@ -474,13 +598,15 @@
   </header>
 
   <main class="workspace">
+   <div class="workspace-row">
+    <div class="workspace-main">
     <section class="lobby-wrap" id="lobbyScreen">
       <div class="lobby-card">
         <div class="lobby-kicker">Aiden dạy IELTS — Homework Workbook</div>
         <h1 class="lobby-title" id="lobbyTitle"></h1>
         <div class="instruction-box" id="lobbyInstruction"></div>
         <table class="meta-table">
-          <thead><tr><th>Section</th><th>Task Format</th><th>Items</th></tr></thead>
+          <thead><tr><th>Skill / Section</th><th>Task Format</th><th>Items</th></tr></thead>
           <tbody id="lobbyMetaBody"></tbody>
         </table>
         <div class="form-grid">
@@ -530,19 +656,36 @@
           <div class="stat-box"><div class="stat-num" id="repWritingWords">0 words</div><div class="stat-label">Writing / Open Response</div></div>
         </div>
         <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-          <button class="btn-secondary" id="btnToggleKey">Show Answer Key &amp; Review</button>
           <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
-          <button class="btn-secondary" id="btnExportJson">Download JSON Record</button>
         </div>
-        <div id="answerKeySection" class="hidden">
+        <div id="answerKeySection">
           <table class="review-table">
-            <thead><tr><th>Item</th><th>Section</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead>
+            <thead><tr><th>Item</th><th>Section</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th><th>Explanation</th></tr></thead>
             <tbody id="reportKeyBody"></tbody>
           </table>
           <div id="reportWritingMount"></div>
         </div>
       </div>
     </section>
+    </div>
+
+    <aside class="notes-sidebar" id="notesSidebar">
+      <div class="notes-sidebar-head">
+        <span>Passage Notes</span>
+        <div style="display:flex; gap:6px;">
+          <button class="tool-btn" id="btnClearHighlights" data-role="clear-highlights" style="height:26px; padding:0 8px;">Clear Highlights</button>
+          <button class="tool-btn" id="btnCloseNotes" style="height:26px; padding:0 8px;">Close</button>
+        </div>
+      </div>
+      <div class="notes-sidebar-body" id="notesSidebarBody">
+        <div class="notes-empty">Select text in any passage, prompt, or question to Highlight or attach a Note.</div>
+      </div>
+      <div class="notes-scratch-wrap">
+        <div class="notes-scratch-label">Quick Scratchpad</div>
+        <textarea class="notes-scratch" placeholder="Write rough notes or essay outline here..."></textarea>
+      </div>
+    </aside>
+   </div>
   </main>
 
   <footer class="bottombar hidden" id="bottomBar">
@@ -558,27 +701,39 @@
 
 </div>
 
-<div class="notepad-modal" id="notepadModal">
-  <div class="notepad-head">
-    <span>Scratchpad / Notes</span>
-    <button class="tool-btn" id="btnCloseNotepad" style="height:26px;">Close</button>
+<div class="sel-toolbar" id="selToolbar">
+  <div class="pop-row">
+    <button class="pop-btn primary" id="btnSelHighlight" type="button">Highlight</button>
+    <button class="pop-btn" id="btnSelNote" type="button">+ Note</button>
   </div>
-  <textarea class="notepad-area" placeholder="Write rough notes, vocabulary, or outline here..."></textarea>
+</div>
+
+<div class="hl-popover" id="hlPopover">
+  <div class="pop-note-preview hidden" id="hlNotePreview"></div>
+  <div class="hidden" id="hlNoteEditorWrap">
+    <textarea class="pop-note-input" id="hlNoteInput" placeholder="Write your note..."></textarea>
+    <div class="pop-row" style="margin-top:6px; justify-content:flex-end;">
+      <button class="pop-btn" id="btnHlCancelNote" type="button">Cancel</button>
+      <button class="pop-btn primary" id="btnHlSaveNote" type="button">Save Note</button>
+    </div>
+  </div>
+  <div class="pop-row" id="hlActionRow">
+    <button class="pop-btn" id="btnHlUndo" type="button">Undo Highlight</button>
+    <button class="pop-btn primary" id="btnHlEditNote" type="button">Note</button>
+  </div>
 </div>
 
 <div class="vocab-tooltip" id="vocabTooltip"></div>
-
 <div class="zoom-backdrop" id="zoomModal" title="Click anywhere or press Esc to close">
   <img id="zoomImg" alt="Zoomed diagram">
 </div>
-
 
 <script>
 // ===== REPLACE WORKBOOK_CONFIG PER HOMEWORK WORKBOOK =====
 const WORKBOOK_CONFIG = {
   "title": "Aiden dạy IELTS - Complete IELTS 4.0-5.0 - Unit 3 - Reading",
   "shortTitle": "Unit 3 - Reading (Getting from A to B)",
-  "instruction": "Complete the Reading homework for Complete IELTS 4.0–5.0 (Unit 3: Getting from A to B). Enter your Class Code (ADH-lynx-2026) and Full Name to start. Your submission will be recorded automatically in Aiden. dạy IELTS - Roster.",
+  "instruction": "Complete the Reading homework for Complete IELTS 4.0–5.0 (Unit 3: Getting from A to B). Use Check Exercise to self-check as you practice, then click Review & Submit to record your homework in Aiden. dạy IELTS - Roster. Class Code: ADH-lynx-2026.",
   "allowedClassCodes": [
     "ADH-lynx-2026"
   ],
@@ -597,9 +752,9 @@ const WORKBOOK_CONFIG = {
           "type": "passage",
           "title": "The Boeing 787",
           "paragraphs": [
-            "Until now, airliner fuselages have been made of aluminium sheets. Large aircraft can have 1,500 of these sheets with between 40,000 and 50,000 metal fasteners. The 787 is the first airliner to be built with a one-piece fuselage made from a special material called 'composite'. Not only does this make the airliner quicker and easier to build, but it also makes it a lot lighter. The advantage of this weight reduction is that the 787 uses 20 percent less fuel than other airliners of a similar size, which makes it much more environmentally friendly. The reduced weight also means that the Boeing 787 can fly further than many other airliners of a similar size, carrying 210 passengers or more up to 15,200 kilometres before refuelling.",
-            "Sometimes an airliner needs to change from one type of engine to another. This is a difficult and time-consuming process. The 787 has a revolutionary engine attachment on the wing which means that the engines can be changed in a much shorter time. The case containing the engine is also different from those on other airliners. It has been designed to cut down the noise from the engine, making it less noisy for passengers in the cabin as well as for people on the ground.",
-            "In addition to a quieter cabin, passengers will also benefit from windows which are 65 percent larger than those on other airliners, giving them a much better view of the world passing by below them. The windows also have a unique facility which allows passengers or cabin crew to control the amount of light that enters them. This is thanks to a liquid in the window which reacts to an electric current. When a passenger or cabin crew member presses a button, the current causes a chemical reaction in the window which darkens the liquid."
+            "Until now, airliner fuselages have been made of aluminium sheets. Large aircraft can have 1,500 of these sheets with between 40,000 and 50,000 metal fasteners. The 787 is the first airliner to be built with a one-piece <span class=\"vocab-hover\" data-meaning=\"thân máy bay\"><strong>fuselage</strong></span> made from a special material called 'composite'. Not only does this make the airliner quicker and easier to build, but it also makes it a lot lighter. The advantage of this <span class=\"vocab-hover\" data-meaning=\"sự giảm trọng lượng\"><strong>weight reduction</strong></span> is that the 787 uses 20 percent less fuel than other airliners of a similar size, which makes it much more <span class=\"vocab-hover\" data-meaning=\"thân thiện với môi trường\"><strong>environmentally friendly</strong></span>. The reduced weight also means that the Boeing 787 can fly further than many other airliners of a similar size, carrying 210 passengers or more up to 15,200 kilometres before refuelling.",
+            "Sometimes an airliner needs to change from one type of engine to another. This is a difficult and <span class=\"vocab-hover\" data-meaning=\"tốn thời gian\"><strong>time-consuming</strong></span> process. The 787 has a <span class=\"vocab-hover\" data-meaning=\"mang tính cách mạng, đột phá\"><strong>revolutionary</strong></span> engine attachment on the wing which means that the engines can be changed in a much shorter time. The case containing the engine is also different from those on other airliners. It has been designed to <span class=\"vocab-hover\" data-meaning=\"cắt giảm\"><strong>cut down</strong></span> the noise from the engine, making it less noisy for passengers in the cabin as well as for people on the ground.",
+            "In addition to a quieter cabin, passengers will also benefit from windows which are 65 percent larger than those on other airliners, giving them a much better view of the world passing by below them. The windows also have a <span class=\"vocab-hover\" data-meaning=\"tính năng độc đáo\"><strong>unique facility</strong></span> which allows passengers or cabin crew to control the amount of light that enters them. This is thanks to a liquid in the window which reacts to an <span class=\"vocab-hover\" data-meaning=\"dòng điện\"><strong>electric current</strong></span>. When a passenger or cabin crew member presses a button, the current causes a <span class=\"vocab-hover\" data-meaning=\"phản ứng hóa học\"><strong>chemical reaction</strong></span> in the window which darkens the liquid."
           ]
         },
         {
@@ -609,10 +764,123 @@ const WORKBOOK_CONFIG = {
           "title": "Pedestrians only — How traffic-free shopping streets developed",
           "paragraphs": [
             "<strong>A</strong> The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free shopping areas known as souks were built in Middle Eastern countries to allow people to shop in comfort and, more importantly, safety. As far back as 2,000 years ago, road traffic was banned from central Rome during the day to allow for the free movement of pedestrians, and was only allowed in at night when shops and markets had closed for the day. In most other cities, however, pedestrians were forced to share the streets with horses, coaches and, later, with cars and other motorised vehicles.",
-            "<strong>B</strong> The modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations and car ownership increased rapidly. Dirty exhaust fumes from cars and the risks involved in crossing the road were beginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for experimenting with car-free streets, and shopping areas seemed the best place to start.",
-            "<strong>C</strong> At first, there was resistance from shopkeepers. They believed that such a move would be bad for business. They argued that people would avoid streets if they were unable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even noisy demonstrations, as many shopkeepers predicted they would lose customers.",
-            "<strong>D</strong> However, research carried out afterwards in several European cities revealed some unexpected statistics. In Munich, Cologne and Hamburg, visitors to shopping areas increased by 50 percent. On Copenhagen's main shopping street, shopkeepers reported sales increases of 25–40 percent. Shopkeepers in Minneapolis, USA, were so impressed when they learnt this that they even offered to pay for the construction and maintenance costs of their own traffic-free streets.",
+            "<strong>B</strong> The modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations and car ownership increased rapidly. Dirty <span class=\"vocab-hover\" data-meaning=\"khí thải xe cộ\"><strong>exhaust fumes</strong></span> from cars and the risks involved in crossing the road were beginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for experimenting with car-free streets, and shopping areas seemed the best place to start.",
+            "<strong>C</strong> At first, there was <span class=\"vocab-hover\" data-meaning=\"sự phản đối, chống cự\"><strong>resistance</strong></span> from shopkeepers. They believed that such a move would be bad for business. They argued that people would avoid streets if they were unable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even noisy demonstrations, as many shopkeepers predicted they would lose customers.",
+            "<strong>D</strong> However, research carried out afterwards in several European cities revealed some <span class=\"vocab-hover\" data-meaning=\"số liệu thống kê bất ngờ\"><strong>unexpected statistics</strong></span>. In Munich, Cologne and Hamburg, visitors to shopping areas increased by 50 percent. On Copenhagen's main shopping street, shopkeepers reported sales increases of 25–40 percent. Shopkeepers in Minneapolis, USA, were so impressed when they learnt this that they even offered to pay for the construction and maintenance costs of their own traffic-free streets.",
             "<strong>E</strong> With the arrival of the traffic-free shopping street, many shops, especially those selling things like clothes, food and smaller luxury items, prospered. Unfortunately, it wasn't good news for everyone, as shops selling furniture and larger electrical appliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city centre. Today they are a common feature on the outskirts of towns and cities, often situated in out-of-town retail zones with their own car parks and other local facilities."
+          ]
+        },
+        {
+          "key": "P3",
+          "label": "P3: Glossary",
+          "type": "glossary",
+          "title": "Unit 3 Reading Glossary",
+          "entries": [
+            {
+              "word": "fuselage",
+              "pos": "n.",
+              "meaning": "thân máy bay"
+            },
+            {
+              "word": "weight reduction",
+              "pos": "n. phr.",
+              "meaning": "sự giảm trọng lượng"
+            },
+            {
+              "word": "environmentally friendly",
+              "pos": "adj. phr.",
+              "meaning": "thân thiện với môi trường"
+            },
+            {
+              "word": "refuel",
+              "pos": "v.",
+              "meaning": "tiếp nhiên liệu"
+            },
+            {
+              "word": "time-consuming",
+              "pos": "adj.",
+              "meaning": "tốn thời gian"
+            },
+            {
+              "word": "revolutionary",
+              "pos": "adj.",
+              "meaning": "mang tính cách mạng, đột phá"
+            },
+            {
+              "word": "cut down",
+              "pos": "phr. v.",
+              "meaning": "cắt giảm"
+            },
+            {
+              "word": "unique facility",
+              "pos": "n. phr.",
+              "meaning": "tính năng độc đáo"
+            },
+            {
+              "word": "electric current",
+              "pos": "n. phr.",
+              "meaning": "dòng điện"
+            },
+            {
+              "word": "chemical reaction",
+              "pos": "n. phr.",
+              "meaning": "phản ứng hóa học"
+            },
+            {
+              "word": "ban",
+              "pos": "v.",
+              "meaning": "cấm"
+            },
+            {
+              "word": "pedestrian",
+              "pos": "n.",
+              "meaning": "người đi bộ"
+            },
+            {
+              "word": "exhaust fumes",
+              "pos": "n. phr.",
+              "meaning": "khí thải xe cộ"
+            },
+            {
+              "word": "resistance",
+              "pos": "n.",
+              "meaning": "sự phản đối, chống cự"
+            },
+            {
+              "word": "demonstration",
+              "pos": "n.",
+              "meaning": "cuộc biểu tình"
+            },
+            {
+              "word": "unexpected statistics",
+              "pos": "n. phr.",
+              "meaning": "số liệu thống kê bất ngờ"
+            },
+            {
+              "word": "maintenance cost",
+              "pos": "n. phr.",
+              "meaning": "chi phí bảo trì"
+            },
+            {
+              "word": "prosper",
+              "pos": "v.",
+              "meaning": "phát đạt, thịnh vượng"
+            },
+            {
+              "word": "electrical appliance",
+              "pos": "n. phr.",
+              "meaning": "thiết bị điện"
+            },
+            {
+              "word": "outskirt",
+              "pos": "n.",
+              "meaning": "vùng ngoại ô"
+            },
+            {
+              "word": "retail zone",
+              "pos": "n. phr.",
+              "meaning": "khu vực bán lẻ"
+            }
           ]
         }
       ],
@@ -631,7 +899,8 @@ const WORKBOOK_CONFIG = {
               "after": "than traditional aluminium sheets.",
               "answer": [
                 "lighter"
-              ]
+              ],
+              "explanation": "\"much\" = \"a lot\", cần điền tính từ so sánh hơn chỉ trọng lượng của thân máy bay bằng vật liệu composite.\nBằng chứng: \"Not only does this make the airliner quicker and easier to build, but it also makes it a lot lighter.\""
             },
             {
               "id": "R2",
@@ -640,7 +909,8 @@ const WORKBOOK_CONFIG = {
               "after": "that the airliner needs.",
               "answer": [
                 "fuel"
-              ]
+              ],
+              "explanation": "Việc giảm trọng lượng giúp máy bay dùng ít nhiên liệu (\"fuel\") hơn 20%.\nBằng chứng: \"The advantage of this weight reduction is that the 787 uses 20 percent less fuel than other airliners of a similar size...\""
             },
             {
               "id": "R3",
@@ -649,7 +919,8 @@ const WORKBOOK_CONFIG = {
               "after": ".",
               "answer": [
                 "210 passengers"
-              ]
+              ],
+              "explanation": "\"accommodate at least\" = \"carrying ... or more\", cần số lượng hành khách tối thiểu.\nBằng chứng: \"...carrying 210 passengers or more up to 15,200 kilometres before refuelling.\""
             },
             {
               "id": "R4",
@@ -658,7 +929,8 @@ const WORKBOOK_CONFIG = {
               "after": "than it takes on other airliners.",
               "answer": [
                 "shorter time"
-              ]
+              ],
+              "explanation": "Cần cụm danh từ đứng sau \"in a\" chỉ khoảng thời gian thay động cơ ngắn hơn.\nBằng chứng: \"The 787 has a revolutionary engine attachment on the wing which means that the engines can be changed in a much shorter time.\""
             },
             {
               "id": "R5",
@@ -668,7 +940,8 @@ const WORKBOOK_CONFIG = {
               "answer": [
                 "noise",
                 "engine noise"
-              ]
+              ],
+              "explanation": "\"reduces\" = \"cut down\", danh từ đi kèm là \"(engine) noise\".\nBằng chứng: \"It has been designed to cut down the noise from the engine, making it less noisy for passengers in the cabin as well as for people on the ground.\""
             },
             {
               "id": "R6",
@@ -678,7 +951,8 @@ const WORKBOOK_CONFIG = {
               "answer": [
                 "65 percent",
                 "65%"
-              ]
+              ],
+              "explanation": "Cần con số và đơn vị chỉ mức độ lớn hơn của cửa sổ.\nBằng chứng: \"...passengers will also benefit from windows which are 65 percent larger than those on other airliners...\""
             },
             {
               "id": "R7",
@@ -687,22 +961,44 @@ const WORKBOOK_CONFIG = {
               "after": "through them.",
               "answer": [
                 "electric current"
-              ]
+              ],
+              "explanation": "Cần cụm danh từ đứng sau mạo từ \"an\" chỉ dòng điện đi qua để làm tối chất lỏng trong cửa sổ.\nBằng chứng: \"This is thanks to a liquid in the window which reacts to an electric current. When a passenger or cabin crew member presses a button, the current causes a chemical reaction in the window which darkens the liquid.\""
             }
           ]
         },
         {
           "title": "Reading 2: Matching headings — Pedestrians only (Paragraphs A–E)",
-          "tag": "Drop-Down",
-          "instruction": "Match headings i–vii with paragraphs A–E in <strong>P2: Pedestrians only</strong>. There are two extra headings.",
-          "type": "dropdown",
+          "tag": "Drag & Drop Match",
+          "instruction": "Match headings i–vii with paragraphs A–E in <strong>P2: Pedestrians only</strong>. There are two extra headings. Drag each option chip into the matching slot (or click a chip, then click a slot).",
+          "type": "match",
           "items": [
             {
-              "id": "R8",
-              "displayNum": "A",
-              "before": "Paragraph A:",
-              "after": "",
-              "options": [
+              "id": "READING_MATCH_3",
+              "displayNum": "M1",
+              "stem": "Match each item with the correct option:",
+              "pairs": [
+                {
+                  "left": "Paragraph A",
+                  "right": "vi An idea from ancient history"
+                },
+                {
+                  "left": "Paragraph B",
+                  "right": "iv A need for change"
+                },
+                {
+                  "left": "Paragraph C",
+                  "right": "i Facing local opposition"
+                },
+                {
+                  "left": "Paragraph D",
+                  "right": "vii North America learns from Europe"
+                },
+                {
+                  "left": "Paragraph E",
+                  "right": "iii Winners and losers"
+                }
+              ],
+              "bank": [
                 "i Facing local opposition",
                 "ii Some reasons for success",
                 "iii Winners and losers",
@@ -711,71 +1007,7 @@ const WORKBOOK_CONFIG = {
                 "vi An idea from ancient history",
                 "vii North America learns from Europe"
               ],
-              "answer": "vi An idea from ancient history"
-            },
-            {
-              "id": "R9",
-              "displayNum": "B",
-              "before": "Paragraph B:",
-              "after": "",
-              "options": [
-                "i Facing local opposition",
-                "ii Some reasons for success",
-                "iii Winners and losers",
-                "iv A need for change",
-                "v An experiment that went wrong",
-                "vi An idea from ancient history",
-                "vii North America learns from Europe"
-              ],
-              "answer": "iv A need for change"
-            },
-            {
-              "id": "R10",
-              "displayNum": "C",
-              "before": "Paragraph C:",
-              "after": "",
-              "options": [
-                "i Facing local opposition",
-                "ii Some reasons for success",
-                "iii Winners and losers",
-                "iv A need for change",
-                "v An experiment that went wrong",
-                "vi An idea from ancient history",
-                "vii North America learns from Europe"
-              ],
-              "answer": "i Facing local opposition"
-            },
-            {
-              "id": "R11",
-              "displayNum": "D",
-              "before": "Paragraph D:",
-              "after": "",
-              "options": [
-                "i Facing local opposition",
-                "ii Some reasons for success",
-                "iii Winners and losers",
-                "iv A need for change",
-                "v An experiment that went wrong",
-                "vi An idea from ancient history",
-                "vii North America learns from Europe"
-              ],
-              "answer": "vii North America learns from Europe"
-            },
-            {
-              "id": "R12",
-              "displayNum": "E",
-              "before": "Paragraph E:",
-              "after": "",
-              "options": [
-                "i Facing local opposition",
-                "ii Some reasons for success",
-                "iii Winners and losers",
-                "iv A need for change",
-                "v An experiment that went wrong",
-                "vi An idea from ancient history",
-                "vii North America learns from Europe"
-              ],
-              "answer": "iii Winners and losers"
+              "explanation": "Paragraph A: Đoạn A trình bày nguồn gốc lịch sử xa xưa từ thời cổ đại và trung cổ của khu mua sắm cấm xe cộ, khớp với tiêu đề An idea from ancient history. (\"The concept of traffic-free shopping areas goes back a long time. During the Middle Ages... As far back as 2,000 years ago, road traffic was banned from central Rome during the day...\")\nParagraph B: Đoạn B nêu các tác nhân gây hại (khí thải, nguy cơ tai nạn) khiến việc thay đổi sang phố đi bộ trở nên cấp thiết, khớp với A need for change. (\"Dirty exhaust fumes from cars and the risks involved in crossing the road were beginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for experimenting with car-free streets...\")\nParagraph C: Đoạn C tập trung vào sự phản đối và biểu tình từ các chủ cửa hàng địa phương, khớp với Facing local opposition. (\"At first, there was resistance from shopkeepers... When the first streets in Europe were closed to traffic, there were even noisy demonstrations, as many shopkeepers predicted they would lose customers.\")\nParagraph D: Đoạn D nói về kết quả tích cực ở châu Âu đã thuyết phục các chủ cửa hàng ở Mỹ áp dụng theo, khớp với North America learns from Europe. (\"However, research carried out afterwards in several European cities revealed some unexpected statistics... Shopkeepers in Minneapolis, USA, were so impressed when they learnt this that they even offered to pay for the construction and maintenance costs of their own traffic-free streets.\")\nParagraph E: Đoạn E đối chiếu nhóm cửa hàng ăn nên làm ra với nhóm cửa hàng sụt giảm doanh số và phải chuyển đi, khớp với Winners and losers. (\"With the arrival of the traffic-free shopping street, many shops, especially those selling things like clothes, food and smaller luxury items, prospered. Unfortunately, it wasn't good news for everyone, as shops selling furniture and larger electrical appliances actually saw their sales drop.\")"
             }
           ]
         }
@@ -793,7 +1025,9 @@ const state = {
   activeSectionId: WORKBOOK_CONFIG.sections[0] ? WORKBOOK_CONFIG.sections[0].id : "",
   activeLeftTab: {},
   answers: {},
-  highlighterOn: false,
+  checkedGroups: {},
+  hlNotes: {},
+  hlSeq: 0,
   hoverVocabOn: true,
   pickedChip: null
 };
@@ -873,15 +1107,17 @@ document.getElementById("btnStartWorkbook").addEventListener("click", () => {
   state.startedAt = Date.now();
 
   document.getElementById("lobbyScreen").classList.add("hidden");
-  document.getElementById("sectionTabs").classList.remove("hidden");
   document.getElementById("bottomBar").classList.remove("hidden");
-  document.getElementById("btnHighlighter").classList.remove("hidden");
-  document.getElementById("btnNotepad").classList.remove("hidden");
+  document.getElementById("btnNotesToggle").classList.remove("hidden");
 
   buildSectionsDOM();
-  if (document.querySelector(".vocab-hover")) {
-    document.getElementById("btnHoverVocab").classList.remove("hidden");
-  }
+  const hasHover = WORKBOOK_CONFIG.sections.some(sec =>
+    (sec.leftTabs || []).some(t =>
+      (t.paragraphs || []).some(p => p.includes("vocab-hover")) ||
+      (t.tracks || []).some(tk => (tk.turns || []).some(tr => (tr.text || "").includes("vocab-hover")))
+    )
+  );
+  if (hasHover) document.getElementById("btnHoverVocab").classList.remove("hidden");
   if (WORKBOOK_CONFIG.sections[0]) switchSection(WORKBOOK_CONFIG.sections[0].id);
   updateBottomProgress();
 });
@@ -912,7 +1148,7 @@ function buildSectionsDOM() {
           <div class="single-scroll">
             <div class="single-wrap">
               ${audioHTML}
-              <div id="groups-${sec.id}"></div>
+              <div class="skill-hl-zone" id="groups-${sec.id}"></div>
             </div>
           </div>
         </section>
@@ -925,6 +1161,27 @@ function buildSectionsDOM() {
       const tabsHTML = tabs.length > 1
         ? `<div class="pane-tabs">${tabs.map((t, i) => `<button class="pane-tab-btn ${i === 0 ? "active" : ""}" data-left-sec="${sec.id}" data-left-key="${t.key}">${escapeHtml(t.label)}</button>`).join("")}</div>`
         : `<span class="pane-header-title">${escapeHtml(tabs[0] ? tabs[0].label : sec.tabLabel)}</span>`;
+
+      const audioList = [];
+      if (sec.audio && sec.audio.src) audioList.push({ id: sec.id, ...sec.audio });
+      (sec.groups || []).forEach((g, gi) => { if (g.audio && g.audio.src) audioList.push({ id: `${sec.id}_g${gi}`, ...g.audio }); });
+      const leftAudioHTML = audioList.length ? `
+        <div class="pane-audio-stack">
+          ${audioList.map(a => `
+            <div class="audio-dock" data-audio-sec="${a.id}">
+              <audio id="audio-${a.id}" preload="metadata" src="${escapeHtml(a.src)}"></audio>
+              <button class="audio-play-btn" data-audio-play="${a.id}">Play</button>
+              <div class="audio-track-info">
+                <div class="audio-label-row">
+                  <span>${escapeHtml(a.label || "Listening Audio")}</span>
+                  <span id="audio-time-${a.id}">00:00 / 00:00</span>
+                </div>
+                <input type="range" class="audio-progress" id="audio-prog-${a.id}" min="0" max="100" value="0" step="0.1">
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
 
       const rightContent = sec.layout === "writing"
         ? `
@@ -941,7 +1198,7 @@ function buildSectionsDOM() {
             <span class="pane-header-title">Questions</span>
             <span class="pane-header-meta">${(sec.groups || []).reduce((s, g) => s + g.items.length, 0)} items</span>
           </div>
-          <div class="pane-body" id="groups-${sec.id}"></div>
+          <div class="pane-body skill-hl-zone" id="groups-${sec.id}"></div>
         `;
 
       return `
@@ -950,7 +1207,8 @@ function buildSectionsDOM() {
             <div class="split-left">
               <div class="pane-card">
                 <div class="pane-header">${tabsHTML}</div>
-                <div class="pane-body hl-zone" id="left-body-${sec.id}"></div>
+                ${leftAudioHTML}
+                <div class="pane-body skill-hl-zone" id="left-body-${sec.id}"></div>
               </div>
             </div>
             <div class="pane-resizer" title="Drag to resize, double-click to reset"></div>
@@ -967,7 +1225,7 @@ function buildSectionsDOM() {
   WORKBOOK_CONFIG.sections.forEach(sec => {
     if (sec.audio && sec.audio.src) bindAudioDock(sec.id);
     (sec.groups || []).forEach((g, gi) => { if (g.audio && g.audio.src) bindAudioDock(`${sec.id}_g${gi}`); });
-    if (sec.layout === "split" || sec.layout === "writing") renderLeftPane(sec);
+    if (sec.layout === "split" || sec.layout === "writing") initLeftPanePanels(sec);
     if (sec.layout === "writing") {
       const wid = sec.writingId || `W_${sec.id}`;
       const ta = document.getElementById(`editor-${wid}`);
@@ -981,10 +1239,11 @@ function buildSectionsDOM() {
 
   document.querySelectorAll("[data-left-sec]").forEach(btn => {
     btn.onclick = () => {
-      const sec = WORKBOOK_CONFIG.sections.find(s => s.id === btn.dataset.leftSec);
-      state.activeLeftTab[sec.id] = btn.dataset.leftKey;
-      document.querySelectorAll(`[data-left-sec="${sec.id}"]`).forEach(b => b.classList.toggle("active", b === btn));
-      renderLeftPane(sec);
+      const secId = btn.dataset.leftSec;
+      const key = btn.dataset.leftKey;
+      state.activeLeftTab[secId] = key;
+      document.querySelectorAll(`[data-left-sec="${secId}"]`).forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(`[data-panel-sec="${secId}"]`).forEach(p => p.classList.toggle("hidden", p.dataset.panelKey !== key));
     };
   });
 
@@ -992,19 +1251,33 @@ function buildSectionsDOM() {
   renderAllGroups();
 }
 
-function renderLeftPane(sec) {
-  const key = state.activeLeftTab[sec.id];
-  const tab = (sec.leftTabs || []).find(t => t.key === key);
-  const el = document.getElementById(`left-body-${sec.id}`);
-  if (!tab || !el) return;
-
+function buildLeftTabHTML(tab) {
   if (tab.type === "passage") {
-    el.innerHTML = `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}${(tab.paragraphs || []).map(p => `<p>${p}</p>`).join("")}`;
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}${(tab.paragraphs || []).map(p => `<p>${p}</p>`).join("")}`;
   } else if (tab.type === "glossary") {
-    el.innerHTML = `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<ul class="glossary-list">${(tab.entries || []).map(e => `<li><strong>${escapeHtml(e.word)}</strong> (<em>${escapeHtml(e.pos)}</em>): ${escapeHtml(e.meaning)}</li>`).join("")}</ul>`;
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<ul class="glossary-list">${(tab.entries || []).map(e => `<li><strong>${escapeHtml(e.word)}</strong> (<em>${escapeHtml(e.pos)}</em>): ${escapeHtml(e.meaning)}</li>`).join("")}</ul>`;
   } else if (tab.type === "prompt") {
-    el.innerHTML = `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<p>${tab.lead || ""}</p>${tab.tableHTML || ""}${tab.diagramImage ? `<div class="diagram-box"><img class="diagram-img" src="${escapeHtml(tab.diagramImage)}" alt="Task diagram"><div class="diagram-hint">Click diagram to zoom</div></div>` : ""}${tab.bullets && tab.bullets.length ? `<p style="margin-top:12px;"><strong>Requirements:</strong></p><ul class="prompt-list">${tab.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}`;
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<p>${tab.lead || ""}</p>${tab.tableHTML || ""}${tab.diagramImage ? `<div class="diagram-box"><img class="diagram-img" src="${escapeHtml(tab.diagramImage)}" alt="Task diagram"><div class="diagram-hint">Click diagram to zoom</div></div>` : ""}${tab.bullets && tab.bullets.length ? `<p style="margin-top:12px;"><strong>${escapeHtml(tab.bulletsHeading || "Requirements:")}</strong></p><ul class="prompt-list">${tab.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}`;
+  } else if (tab.type === "transcript") {
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}${(tab.tracks || []).map(tr => `
+      <div style="margin-bottom:18px;">
+        ${tr.heading ? `<div style="font-size:14px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border);">${escapeHtml(tr.heading)}</div>` : ""}
+        ${(tr.turns || []).map(t => `<p class="transcript-turn">${t.speaker ? `<span class="spk">${escapeHtml(t.speaker)}:</span>` : ""}${t.text}</p>`).join("")}
+      </div>
+    `).join("")}`;
   }
+  return "";
+}
+
+function initLeftPanePanels(sec) {
+  const el = document.getElementById(`left-body-${sec.id}`);
+  if (!el) return;
+  const activeKey = state.activeLeftTab[sec.id];
+  el.innerHTML = (sec.leftTabs || []).map(tab => `
+    <div class="pane-tab-panel ${tab.key === activeKey ? "" : "hidden"}" data-panel-sec="${sec.id}" data-panel-key="${tab.key}">
+      ${buildLeftTabHTML(tab)}
+    </div>
+  `).join("");
 }
 
 function bindAudioDock(secId) {
@@ -1052,8 +1325,13 @@ function renderAllGroups() {
     if (!sec.groups) return;
     const mount = document.getElementById(`groups-${sec.id}`);
     if (!mount) return;
-    mount.innerHTML = sec.groups.map(g => {
+    mount.innerHTML = sec.groups.map((g, gi) => {
+      const gKey = `${sec.id}_g${gi}`;
+      const isChecked = !!state.checkedGroups[gKey];
       const gDiag = g.diagramImage ? `<div class="diagram-box"><img class="diagram-img" src="${escapeHtml(g.diagramImage)}" alt="Task diagram"><div class="diagram-hint">Click diagram to zoom</div></div>` : "";
+      const objItems = g.type === "open" ? [] : g.items;
+      const okCount = isChecked ? objItems.filter(it => checkObjectiveCorrect({ ...it, type: g.type })).length : 0;
+      const statusText = isChecked && objItems.length ? `Self-check: ${okCount} / ${objItems.length} correct` : "";
       return `
       <div class="group-card">
         <div class="group-head">
@@ -1063,8 +1341,16 @@ function renderAllGroups() {
         <div class="group-body">
           ${g.instruction ? `<div class="group-instruction">${g.instruction}</div>` : ""}
           ${gDiag}
-          ${g.items.map(it => renderItemHTML(g.type, it)).join("")}
+          ${g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
         </div>
+        ${objItems.length ? `
+        <div class="group-foot">
+          <span class="group-status">${statusText}</span>
+          <div class="group-foot-actions">
+            <button class="tool-btn" data-reset-group="${gKey}">Reset</button>
+            <button class="tool-btn active" data-check-group="${gKey}">Check Exercise</button>
+          </div>
+        </div>` : ""}
       </div>`;
     }).join("");
   });
@@ -1072,31 +1358,38 @@ function renderAllGroups() {
   updateBottomProgress();
 }
 
-function renderItemHTML(type, q) {
+function renderItemHTML(type, q, isChecked) {
   const sel = state.answers[q.id];
+  let cls = "";
+  let badge = "";
+  if (isChecked && type !== "open") {
+    const ok = checkObjectiveCorrect({ ...q, type });
+    cls = ok ? "is-correct" : "is-wrong";
+    badge = `<div class="q-check-tag">${ok ? "Correct" : "Try again"}</div>`;
+  }
 
   if (type === "mcq") {
-    return `<div class="q-item" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => `<button class="opt-btn ${sel === o.key ? "selected" : ""}" data-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${escapeHtml(o.key)}</span><span>${o.text}</span></button>`).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => `<button class="opt-btn ${sel === o.key ? "selected" : ""}" data-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${escapeHtml(o.key)}</span><span>${o.text}</span></button>`).join("")}</div>${badge}</div>`;
   }
   if (type === "multi") {
     const arr = Array.isArray(sel) ? sel : [];
-    return `<div class="q-item" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => { const on = arr.includes(o.key); return `<button class="opt-btn ${on ? "selected" : ""}" data-multi-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${on ? "✓" : escapeHtml(o.key)}</span><span>${o.text}</span></button>`; }).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => { const on = arr.includes(o.key); return `<button class="opt-btn ${on ? "selected" : ""}" data-multi-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${on ? "✓" : escapeHtml(o.key)}</span><span>${o.text}</span></button>`; }).join("")}</div>${badge}</div>`;
   }
   if (type === "tfng" || type === "tf" || type === "ynng") {
     const choices = type === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : type === "ynng" ? ["YES", "NO", "NOT GIVEN"] : ["TRUE", "FALSE"];
-    return `<div class="q-item" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="pure-choices">${choices.map(c => `<button class="pure-btn ${sel === c ? "selected" : ""}" data-qid="${q.id}" data-val="${c}">${c}</button>`).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="pure-choices">${choices.map(c => `<button class="pure-btn ${sel === c ? "selected" : ""}" data-qid="${q.id}" data-val="${c}">${c}</button>`).join("")}</div>${badge}</div>`;
   }
   if (type === "fill") {
-    return `<div class="q-item" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <input class="inline-blank-input" data-fill-qid="${q.id}" value="${escapeHtml(sel || "")}" placeholder="type answer"> ${q.after || ""}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <input class="inline-blank-input" data-fill-qid="${q.id}" value="${escapeHtml(sel || "")}" placeholder="type answer"> ${q.after || ""}</div>${badge}</div>`;
   }
   if (type === "dropdown") {
-    return `<div class="q-item" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <select class="inline-select" data-dd-qid="${q.id}"><option value="">Select answer</option>${q.options.map(o => `<option value="${escapeHtml(o)}" ${sel === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select> ${q.after || ""}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <select class="inline-select" data-dd-qid="${q.id}"><option value="">Select answer</option>${q.options.map(o => `<option value="${escapeHtml(o)}" ${sel === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select> ${q.after || ""}</div>${badge}</div>`;
   }
   if (type === "match") {
     const map = (sel && typeof sel === "object") ? sel : {};
     const usedVals = Object.values(map);
     const bank = q.bank || q.pairs.map(p => p.right).slice().sort();
-    return `<div class="q-item" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="match-list">${q.pairs.map((p, idx) => { const val = map[idx] || ""; return `<div class="match-row"><div class="match-prompt">${escapeHtml(p.left)}</div><div class="drop-slot ${val ? "filled" : ""}" data-match-slot="${q.id}" data-slot-idx="${idx}">${val ? escapeHtml(val) : "Drop or click to assign"}</div></div>`; }).join("")}</div><div class="chip-bank">${bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="match" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="match-list">${q.pairs.map((p, idx) => { const val = map[idx] || ""; return `<div class="match-row"><div class="match-prompt">${escapeHtml(p.left)}</div><div class="drop-slot ${val ? "filled" : ""}" data-match-slot="${q.id}" data-slot-idx="${idx}">${val ? escapeHtml(val) : "Drop or click to assign"}</div></div>`; }).join("")}</div><div class="chip-bank">${bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="match" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
   }
   if (type === "dnd-gap") {
     const arr = Array.isArray(sel) ? sel : [];
@@ -1109,21 +1402,21 @@ function renderItemHTML(type, q) {
         html += `<span class="drop-slot inline-slot ${val ? "filled" : ""}" data-dnd-slot="${q.id}" data-slot-idx="${idx}">${val ? escapeHtml(val) : "______"}</span>`;
       }
     });
-    return `<div class="q-item" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="sentence-line">${html}</div><div class="chip-bank">${q.bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="dnd-gap" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="sentence-line">${html}</div><div class="chip-bank">${q.bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="dnd-gap" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
   }
   if (type === "categorize") {
     const buckets = (sel && typeof sel === "object") ? sel : {};
     const usedVals = Object.values(buckets).flat();
-    return `<div class="q-item" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="cat-grid">${q.categories.map(cat => `<div class="cat-bucket"><div class="cat-bucket-head">${escapeHtml(cat)}</div><div class="cat-bucket-body" data-cat-bucket="${q.id}" data-cat-name="${escapeHtml(cat)}">${(buckets[cat] || []).map(v => `<span class="word-chip" data-cat-remove="${q.id}" data-cat-name="${escapeHtml(cat)}" data-val="${escapeHtml(v)}">${escapeHtml(v)} ×</span>`).join("")}</div></div>`).join("")}</div><div class="chip-bank">${q.items.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="categorize" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="cat-grid">${q.categories.map(cat => `<div class="cat-bucket"><div class="cat-bucket-head">${escapeHtml(cat)}</div><div class="cat-bucket-body" data-cat-bucket="${q.id}" data-cat-name="${escapeHtml(cat)}">${(buckets[cat] || []).map(v => `<span class="word-chip" data-cat-remove="${q.id}" data-cat-name="${escapeHtml(cat)}" data-val="${escapeHtml(v)}">${escapeHtml(v)} ×</span>`).join("")}</div></div>`).join("")}</div><div class="chip-bank">${q.items.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="categorize" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
   }
   if (type === "reorder") {
     const arr = Array.isArray(sel) ? sel : [];
     const bank = q.bank || q.chunks.slice().sort();
-    return `<div class="q-item" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="reorder-target">${arr.length ? arr.map((v, i) => `<span class="word-chip picked" data-reorder-remove="${q.id}" data-idx="${i}">${escapeHtml(v)}</span>`).join("") : `<span class="reorder-placeholder">Click chunks below in order...</span>`}</div><div class="chip-bank">${bank.map(v => `<span class="word-chip ${arr.includes(v) ? "used" : ""}" data-reorder-add="${q.id}" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="reorder-target">${arr.length ? arr.map((v, i) => `<span class="word-chip picked" data-reorder-remove="${q.id}" data-idx="${i}">${escapeHtml(v)}</span>`).join("") : `<span class="reorder-placeholder">Click chunks below in order...</span>`}</div><div class="chip-bank">${bank.map(v => `<span class="word-chip ${arr.includes(v) ? "used" : ""}" data-reorder-add="${q.id}" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`).join("")}</div>${badge}</div>`;
   }
   if (type === "hottext") {
     const arr = Array.isArray(sel) ? sel : [];
-    return `<div class="q-item" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="hottext-passage">${q.segments.map(seg => seg.clickable ? `<span class="hottext-span ${arr.includes(seg.key) ? "selected" : ""}" data-hottext-qid="${q.id}" data-val="${escapeHtml(seg.key)}">${escapeHtml(seg.text)}</span>` : escapeHtml(seg.text)).join("")}</div></div>`;
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="hottext-passage">${q.segments.map(seg => seg.clickable ? `<span class="hottext-span ${arr.includes(seg.key) ? "selected" : ""}" data-hottext-qid="${q.id}" data-val="${escapeHtml(seg.key)}">${escapeHtml(seg.text)}</span>` : escapeHtml(seg.text)).join("")}</div>${badge}</div>`;
   }
   if (type === "open") {
     const val = sel || "";
@@ -1133,6 +1426,22 @@ function renderItemHTML(type, q) {
 }
 
 function bindGroupEvents() {
+  document.querySelectorAll("[data-check-group]").forEach(btn => {
+    btn.onclick = () => { state.checkedGroups[btn.dataset.checkGroup] = true; renderAllGroups(); };
+  });
+  document.querySelectorAll("[data-reset-group]").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.resetGroup;
+      const [secId, gIdxStr] = key.split("_g");
+      const sec = WORKBOOK_CONFIG.sections.find(s => s.id === secId);
+      const grp = sec && sec.groups ? sec.groups[Number(gIdxStr)] : null;
+      if (grp) grp.items.forEach(it => delete state.answers[it.id]);
+      delete state.checkedGroups[key];
+      state.pickedChip = null;
+      renderAllGroups();
+    };
+  });
+
   document.querySelectorAll("[data-qid]").forEach(btn => { btn.onclick = () => { state.answers[btn.dataset.qid] = btn.dataset.val; renderAllGroups(); }; });
   document.querySelectorAll("[data-multi-qid]").forEach(btn => {
     btn.onclick = () => {
@@ -1202,11 +1511,11 @@ function switchSection(secId) {
   WORKBOOK_CONFIG.sections.forEach(s => { const el = document.getElementById(`view-${s.id}`); if (el) el.classList.toggle("active", s.id === secId); });
   document.getElementById("bottomBar").classList.remove("hidden");
   document.querySelectorAll(".section-tab").forEach(b => b.classList.toggle("active", b.dataset.section === secId));
-  const idx = WORKBOOK_CONFIG.sections.findIndex(s => s.id === secId);
   const multi = WORKBOOK_CONFIG.sections.length > 1;
+  document.getElementById("sectionTabs").classList.toggle("hidden", !multi);
   document.getElementById("btnPrevSection").classList.toggle("hidden", !multi);
   document.getElementById("btnNextSection").classList.toggle("hidden", !multi);
-  document.getElementById("sectionTabs").classList.toggle("hidden", !multi);
+  const idx = WORKBOOK_CONFIG.sections.findIndex(s => s.id === secId);
   document.getElementById("btnPrevSection").disabled = idx <= 0;
   document.getElementById("btnNextSection").disabled = idx >= WORKBOOK_CONFIG.sections.length - 1;
 }
@@ -1303,7 +1612,17 @@ async function submitWorkbook() {
   document.getElementById("repObjectiveScore").textContent = `${totalOk} / ${objQs.length}`;
   document.getElementById("repWritingWords").textContent = `${countWords(combinedWriting)} words`;
 
-  document.getElementById("reportKeyBody").innerHTML = objQs.map(q => `<tr><td><strong>${escapeHtml(q.displayNum)}</strong></td><td>${escapeHtml(q.sectionLabel)}</td><td>${escapeHtml(formatUserResponse(q))}</td><td><strong>${escapeHtml(formatCorrectAnswer(q))}</strong></td><td>${checkObjectiveCorrect(q) ? "Correct" : "Incorrect"}</td></tr>`).join("");
+  document.getElementById("reportKeyBody").innerHTML = objQs.map(q => {
+    const ok = checkObjectiveCorrect(q);
+    return `<tr>
+      <td><strong>${escapeHtml(q.displayNum)}</strong></td>
+      <td>${escapeHtml(q.sectionLabel)}</td>
+      <td>${escapeHtml(formatUserResponse(q))}</td>
+      <td><strong>${escapeHtml(formatCorrectAnswer(q))}</strong></td>
+      <td><strong>${ok ? "Correct" : "Incorrect"}</strong></td>
+      <td style="white-space:pre-line;">${escapeHtml(q.explanation || "—")}</td>
+    </tr>`;
+  }).join("");
   document.getElementById("reportWritingMount").innerHTML = writingQs.map(q => `<div class="group-card" style="padding:18px 20px;"><div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Submitted Response (${escapeHtml(q.sectionLabel)})</div><div style="white-space:pre-wrap; line-height:1.7; font-size:15px; margin-bottom:${q.sampleAnswer ? "14px" : "0"};">${escapeHtml(state.answers[q.id] || "(No response submitted)")}</div>${q.sampleAnswer ? `<div style="border-top:1px solid var(--border); padding-top:12px;"><div style="font-size:13px; font-weight:700; margin-bottom:6px;">Sample Answer</div><div style="line-height:1.65; font-size:14.5px; color:var(--ink-secondary);">${escapeHtml(q.sampleAnswer)}</div></div>` : ""}</div>`).join("");
 
   const payload = {
@@ -1325,26 +1644,17 @@ async function submitWorkbook() {
 
   const syncBox = document.getElementById("syncStatusBox");
   if (!WORKBOOK_CONFIG.googleSheetWebhookUrl) {
-    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Webhook URL not configured. Download JSON Record and send to your teacher.`;
+    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Webhook URL not configured. Use Print / Save PDF to keep a copy of your work.`;
   } else {
     syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Sending homework to Aiden. dạy IELTS - Roster...`;
     try {
       await fetch(WORKBOOK_CONFIG.googleSheetWebhookUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Homework submitted to <em>Aiden. dạy IELTS - Roster</em>.`;
     } catch (e) {
-      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Network error while syncing. Download JSON Record and send to your teacher.`;
+      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Network error while syncing. Use Print / Save PDF and send to your teacher.`;
     }
   }
 }
-
-document.getElementById("btnToggleKey").onclick = () => document.getElementById("answerKeySection").classList.toggle("hidden");
-document.getElementById("btnExportJson").onclick = () => {
-  const blob = new Blob([JSON.stringify({ workbook: WORKBOOK_CONFIG.shortTitle, classCode: state.classCode, student: state.candidateName, submittedAt: new Date().toISOString(), answers: state.answers }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${state.classCode}-${state.candidateName.replace(/\s+/g, "_")}-workbook.json`;
-  a.click();
-};
 
 document.getElementById("btnHoverVocab").onclick = function() {
   state.hoverVocabOn = !state.hoverVocabOn;
@@ -1364,44 +1674,247 @@ document.addEventListener("mouseover", e => {
 });
 document.addEventListener("mouseout", e => { if (e.target.closest(".vocab-hover")) tooltip.classList.remove("visible"); });
 
-document.getElementById("btnHighlighter").onclick = function() { state.highlighterOn = !state.highlighterOn; this.classList.toggle("active", state.highlighterOn); };
-document.addEventListener("mouseup", () => {
-  if (!state.highlighterOn || !state.started || state.submitted) return;
-  const sel = window.getSelection();
-  if (!sel || sel.isCollapsed) return;
-  const range = sel.getRangeAt(0);
-  const el = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
-  if (!el || (!el.closest(".hl-zone") && !el.closest(".q-stem"))) return;
-  try { const m = document.createElement("mark"); m.className = "user-hl"; m.title = "Click to remove highlight"; range.surroundContents(m); sel.removeAllRanges(); } catch (e) {}
-});
-document.addEventListener("click", e => {
-  const mark = e.target.closest("mark.user-hl");
-  if (!mark) return;
+// Skill Practice Selection Highlight, + Note, Undo Highlight Popover & Resizable Notes Sidebar
+const selToolbar = document.getElementById("selToolbar");
+const hlPopover = document.getElementById("hlPopover");
+const notesSidebar = document.getElementById("notesSidebar");
+const notesSidebarBody = document.getElementById("notesSidebarBody");
+let pendingRange = null;
+let activeMark = null;
+let justSelected = false;
+
+function hidePopovers() {
+  selToolbar.classList.remove("visible");
+  hlPopover.classList.remove("visible");
+  document.getElementById("hlNoteEditorWrap").classList.add("hidden");
+  document.getElementById("hlActionRow").classList.remove("hidden");
+  activeMark = null;
+}
+
+function clampPopover(el, rect) {
+  el.classList.add("visible");
+  const top = rect.top > el.offsetHeight + 14 ? rect.top - el.offsetHeight - 8 : rect.bottom + 8;
+  const left = Math.min(window.innerWidth - el.offsetWidth - 12, Math.max(12, rect.left));
+  el.style.top = `${Math.max(8, top)}px`;
+  el.style.left = `${left}px`;
+}
+
+function unwrapMark(mark) {
+  if (!mark || !mark.parentNode) return;
+  const id = mark.dataset.hlId;
+  if (id) delete state.hlNotes[id];
   const parent = mark.parentNode;
   while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
   parent.removeChild(mark);
   parent.normalize();
+  renderNotesSidebar();
+}
+
+function createHighlightFromRange(range) {
+  const mark = document.createElement("mark");
+  mark.className = "user-hl";
+  mark.dataset.hlId = `hl_${++state.hlSeq}`;
+  try {
+    range.surroundContents(mark);
+  } catch (err) {
+    const frag = range.extractContents();
+    mark.appendChild(frag);
+    range.insertNode(mark);
+  }
+  return mark;
+}
+
+function renderNotesSidebar() {
+  const entries = Object.entries(state.hlNotes);
+  if (!entries.length) {
+    notesSidebarBody.innerHTML = `<div class="notes-empty">Select text in any passage, prompt, or question to Highlight or attach a Note.</div>`;
+    return;
+  }
+  notesSidebarBody.innerHTML = entries.map(([id, item]) => `
+    <div class="note-card">
+      <div class="note-card-quote" data-jump-hl="${id}">"${escapeHtml(item.quote)}"</div>
+      <div class="note-card-text">${escapeHtml(item.note)}</div>
+      <div class="note-card-actions">
+        <button class="tool-btn" data-edit-hl="${id}" style="height:24px; padding:0 8px; font-size:11.5px;">Edit</button>
+        <button class="tool-btn" data-del-hl="${id}" style="height:24px; padding:0 8px; font-size:11.5px;">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  notesSidebarBody.querySelectorAll("[data-jump-hl]").forEach(el => {
+    el.onclick = () => {
+      const m = document.querySelector(`mark.user-hl[data-hl-id="${el.dataset.jumpHl}"]`);
+      if (m) m.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  });
+  notesSidebarBody.querySelectorAll("[data-edit-hl]").forEach(btn => {
+    btn.onclick = () => {
+      const m = document.querySelector(`mark.user-hl[data-hl-id="${btn.dataset.editHl}"]`);
+      if (m) openHlPopover(m, true);
+    };
+  });
+  notesSidebarBody.querySelectorAll("[data-del-hl]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.delHl;
+      const m = document.querySelector(`mark.user-hl[data-hl-id="${id}"]`);
+      delete state.hlNotes[id];
+      if (m) m.classList.remove("has-note");
+      renderNotesSidebar();
+    };
+  });
+}
+
+function openHlPopover(mark, openEditor) {
+  selToolbar.classList.remove("visible");
+  activeMark = mark;
+  const id = mark.dataset.hlId;
+  const existing = state.hlNotes[id] ? state.hlNotes[id].note : "";
+  const preview = document.getElementById("hlNotePreview");
+  const editorWrap = document.getElementById("hlNoteEditorWrap");
+  const actionRow = document.getElementById("hlActionRow");
+  const editBtn = document.getElementById("btnHlEditNote");
+
+  if (existing && !openEditor) {
+    preview.textContent = existing;
+    preview.classList.remove("hidden");
+  } else {
+    preview.classList.add("hidden");
+  }
+  editBtn.textContent = existing ? "Edit Note" : "Note";
+
+  if (openEditor) {
+    document.getElementById("hlNoteInput").value = existing;
+    editorWrap.classList.remove("hidden");
+    actionRow.classList.add("hidden");
+  } else {
+    editorWrap.classList.add("hidden");
+    actionRow.classList.remove("hidden");
+  }
+
+  clampPopover(hlPopover, mark.getBoundingClientRect());
+  if (openEditor) document.getElementById("hlNoteInput").focus();
+}
+
+document.addEventListener("mouseup", e => {
+  if (!state.started || state.submitted) return;
+  if (e.target.closest(".sel-toolbar") || e.target.closest(".hl-popover")) return;
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+    selToolbar.classList.remove("visible");
+    pendingRange = null;
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  const el = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  if (!el || !el.closest(".skill-hl-zone") || el.closest("input, textarea, select, button")) {
+    selToolbar.classList.remove("visible");
+    pendingRange = null;
+    return;
+  }
+  pendingRange = range.cloneRange();
+  justSelected = true;
+  setTimeout(() => { justSelected = false; }, 150);
+  hlPopover.classList.remove("visible");
+  clampPopover(selToolbar, range.getBoundingClientRect());
 });
 
-const notepadModal = document.getElementById("notepadModal");
-document.getElementById("btnNotepad").onclick = function() { notepadModal.classList.toggle("open"); this.classList.toggle("active", notepadModal.classList.contains("open")); };
-document.getElementById("btnCloseNotepad").onclick = () => { notepadModal.classList.remove("open"); document.getElementById("btnNotepad").classList.remove("active"); };
+document.getElementById("btnSelHighlight").onmousedown = e => e.preventDefault();
+document.getElementById("btnSelNote").onmousedown = e => e.preventDefault();
+
+document.getElementById("btnSelHighlight").onclick = e => {
+  e.stopPropagation();
+  if (!pendingRange) return;
+  createHighlightFromRange(pendingRange);
+  window.getSelection().removeAllRanges();
+  pendingRange = null;
+  selToolbar.classList.remove("visible");
+};
+
+document.getElementById("btnSelNote").onclick = e => {
+  e.stopPropagation();
+  if (!pendingRange) return;
+  const mark = createHighlightFromRange(pendingRange);
+  window.getSelection().removeAllRanges();
+  pendingRange = null;
+  selToolbar.classList.remove("visible");
+  openHlPopover(mark, true);
+};
+
+document.getElementById("btnHlUndo").onclick = () => {
+  if (activeMark) unwrapMark(activeMark);
+  hidePopovers();
+};
+
+document.getElementById("btnHlEditNote").onclick = () => {
+  if (activeMark) openHlPopover(activeMark, true);
+};
+
+document.getElementById("btnHlCancelNote").onclick = () => hidePopovers();
+
+document.getElementById("btnHlSaveNote").onclick = () => {
+  if (!activeMark) return;
+  const id = activeMark.dataset.hlId;
+  const txt = document.getElementById("hlNoteInput").value.trim();
+  if (txt) {
+    state.hlNotes[id] = { quote: activeMark.textContent.trim().slice(0, 120), note: txt };
+    activeMark.classList.add("has-note");
+    notesSidebar.classList.add("open");
+    document.getElementById("btnNotesToggle").classList.add("active");
+  } else {
+    delete state.hlNotes[id];
+    activeMark.classList.remove("has-note");
+  }
+  renderNotesSidebar();
+  hidePopovers();
+};
+
+document.getElementById("btnNotesToggle").onclick = function() {
+  const isOpen = notesSidebar.classList.toggle("open");
+  this.classList.toggle("active", isOpen);
+};
+document.getElementById("btnCloseNotes").onclick = () => {
+  notesSidebar.classList.remove("open");
+  document.getElementById("btnNotesToggle").classList.remove("active");
+};
+document.getElementById("btnClearHighlights").onclick = () => {
+  document.querySelectorAll("mark.user-hl").forEach(m => unwrapMark(m));
+  state.hlNotes = {};
+  renderNotesSidebar();
+  hidePopovers();
+};
+
+document.addEventListener("click", e => {
+  const mark = e.target.closest("mark.user-hl");
+  if (mark) {
+    e.stopPropagation();
+    openHlPopover(mark, false);
+    return;
+  }
+  const img = e.target.closest(".diagram-img");
+  if (img) {
+    document.getElementById("zoomImg").src = img.src;
+    document.getElementById("zoomModal").classList.add("open");
+    return;
+  }
+  if (justSelected) {
+    justSelected = false;
+    return;
+  }
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.toString().trim() && selToolbar.classList.contains("visible")) {
+    return;
+  }
+  if (!e.target.closest(".sel-toolbar") && !e.target.closest(".hl-popover")) {
+    hidePopovers();
+  }
+});
+document.getElementById("zoomModal").onclick = () => document.getElementById("zoomModal").classList.remove("open");
+document.addEventListener("keydown", e => { if (e.key === "Escape") { document.getElementById("zoomModal").classList.remove("open"); hidePopovers(); } });
 document.querySelectorAll(".font-btn").forEach(b => b.onclick = () => { document.body.dataset.font = b.dataset.size; document.querySelectorAll(".font-btn").forEach(x => x.classList.toggle("active", x === b)); });
 document.getElementById("btnDarkMode").onclick = function() { document.body.classList.toggle("dark-mode"); this.classList.toggle("active", document.body.classList.contains("dark-mode")); };
 
 function countWords(t) { return (t || "").trim() ? (t || "").trim().split(/\s+/).length : 0; }
 function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-
-
-document.addEventListener("click", e => {
-  const img = e.target.closest(".diagram-img");
-  if (img) {
-    document.getElementById("zoomImg").src = img.src;
-    document.getElementById("zoomModal").classList.add("open");
-  }
-});
-document.getElementById("zoomModal").onclick = () => document.getElementById("zoomModal").classList.remove("open");
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("zoomModal").classList.remove("open"); });
 
 initLobby();
 </script>
