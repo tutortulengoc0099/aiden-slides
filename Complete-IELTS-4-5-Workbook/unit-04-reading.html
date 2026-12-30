@@ -409,6 +409,36 @@
   .sentence-line { font-size: calc(15px * var(--scale)); line-height: 2.05; font-weight: 400; }
   .inline-select, .inline-blank-input { border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface); padding: 3px 9px; font-size: calc(14.5px * var(--scale)); font-weight: 500; margin: 0 4px; }
   .inline-blank-input { width: 160px; }
+  .task-table-title { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin-bottom: 6px; }
+  .task-table-sub { font-size: calc(13.5px * var(--scale)); color: var(--ink-secondary); margin-bottom: 10px; }
+  .task-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.65; }
+  .task-table th, .task-table td { border: 1.5px solid var(--border-strong); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .task-table th { background: var(--surface-muted); font-weight: 700; }
+  .task-table .inline-blank-input { width: 135px; max-width: 100%; margin: 2px 3px; }
+  .inline-blank-input.input-correct, .inline-select.input-correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .inline-blank-input.input-wrong, .inline-select.input-wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+
+  /* STRUCTURED FLOWCHART, SUMMARY, FORM & NOTE COMPLETION */
+  .word-box { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface-muted); padding: 10px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: calc(14px * var(--scale)); font-weight: 500; }
+  .fc-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .fc-step { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); padding: 11px 14px; font-size: calc(14.5px * var(--scale)); line-height: 1.7; }
+  .fc-arrow { text-align: center; font-size: 16px; font-weight: 700; line-height: 1.2; padding: 3px 0; color: var(--ink); user-select: none; }
+  .summary-box { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); padding: 16px 18px; font-size: calc(15px * var(--scale)); line-height: 2.1; }
+  .summary-box p { margin-bottom: 10px; }
+  .summary-box p:last-child { margin-bottom: 0; }
+  .form-card { border: 1.5px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .form-card-head { padding: 11px 16px; background: var(--surface-muted); border-bottom: 1.5px solid var(--border-strong); font-size: calc(15px * var(--scale)); font-weight: 700; }
+  .form-card-sub { font-size: calc(13px * var(--scale)); font-weight: 500; color: var(--ink-secondary); margin-top: 2px; }
+  .form-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.7; }
+  .form-table td { border-bottom: 1px solid var(--border); padding: 9px 14px; vertical-align: middle; }
+  .form-table tr:last-child td { border-bottom: none; }
+  .form-label-cell { width: 38%; font-weight: 600; background: var(--surface-muted); border-right: 1px solid var(--border); }
+  .note-card-box { border: 1.5px solid var(--border-strong); border-radius: 6px; padding: 16px 18px; background: var(--surface); font-size: calc(14.5px * var(--scale)); line-height: 1.85; }
+  .note-section-head { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .note-section-head:first-child { margin-top: 0; }
+  .note-bullets { margin: 0 0 8px 20px; }
+  .note-bullets li { margin-bottom: 6px; }
+  .note-sub-bullets { margin: 4px 0 6px 20px; list-style-type: circle; }
 
   .match-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
@@ -1013,13 +1043,15 @@ const WORKBOOK_CONFIG = {
           "title": "Reading 2: Summary completion (Questions 1–7)",
           "tag": "NO MORE THAN TWO WORDS",
           "instruction": "Complete the summary using <strong>P2: Marcel Bich</strong>. Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.",
-          "type": "fill",
+          "type": "summary-fill",
+          "summaryTitle": "Marcel Bich",
+          "paragraphs": [
+            "It is thanks to Marcel Bich that most people today are able to {{R6}} a ballpoint pen. It was the bad quality and {{R7}} of the pens which were available at the time that inspired him to design a {{R8}} ballpoint pen that would be both inexpensive and reliable. After getting permission from the Biro brothers to base his pen on their {{R9}}, he carefully {{R10}} other ballpoints that were sold in the shops, and in 1950 introduced his own version, the 'Bic Cristal'. It was popular with the {{R11}}, and Bich became very rich. His company, Bic, now makes a variety of cheap {{R12}}, such as lighters and razors."
+          ],
           "items": [
             {
               "id": "R6",
-              "displayNum": "S1",
-              "before": "1. It is thanks to Marcel Bich that most people today are able to",
-              "after": "a ballpoint pen.",
+              "displayNum": "1",
               "answer": [
                 "afford"
               ],
@@ -1027,9 +1059,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R7",
-              "displayNum": "S2",
-              "before": "2. It was the bad quality and",
-              "after": "of the pens which were available at the time...",
+              "displayNum": "2",
               "answer": [
                 "high cost"
               ],
@@ -1037,9 +1067,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R8",
-              "displayNum": "S3",
-              "before": "3. ...that inspired him to design a",
-              "after": "ballpoint pen that would be both inexpensive and reliable.",
+              "displayNum": "3",
               "answer": [
                 "commercially successful"
               ],
@@ -1047,9 +1075,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R9",
-              "displayNum": "S4",
-              "before": "4. After getting permission from the Biro brothers to base his pen on their",
-              "after": ",",
+              "displayNum": "4",
               "answer": [
                 "original invention",
                 "invention"
@@ -1058,9 +1084,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R10",
-              "displayNum": "S5",
-              "before": "5. he carefully",
-              "after": "other ballpoints that were sold in the shops, and in 1950 introduced the 'Bic Cristal'.",
+              "displayNum": "5",
               "answer": [
                 "studied"
               ],
@@ -1068,9 +1092,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R11",
-              "displayNum": "S6",
-              "before": "6. It was popular with the",
-              "after": ", and Bich became very rich.",
+              "displayNum": "6",
               "answer": [
                 "public"
               ],
@@ -1078,9 +1100,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "R12",
-              "displayNum": "S7",
-              "before": "7. His company, Bic, now makes a variety of cheap",
-              "after": ", such as lighters and razors.",
+              "displayNum": "7",
               "answer": [
                 "products"
               ],
@@ -1418,7 +1438,12 @@ function renderAllGroups() {
         <div class="group-body">
           ${g.instruction ? `<div class="group-instruction">${g.instruction}</div>` : ""}
           ${gDiag}
-          ${g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
+          ${g.type === "table-fill" ? renderTableFillHTML(g, isChecked)
+            : g.type === "flowchart-fill" ? renderFlowchartFillHTML(g, isChecked)
+            : g.type === "summary-fill" ? renderSummaryFillHTML(g, isChecked)
+            : g.type === "form-fill" ? renderFormFillHTML(g, isChecked)
+            : g.type === "note-fill" ? renderNoteFillHTML(g, isChecked)
+            : g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
         </div>
         ${objItems.length ? `
         <div class="group-foot">
@@ -1433,6 +1458,104 @@ function renderAllGroups() {
   });
   bindGroupEvents();
   updateBottomProgress();
+}
+
+function renderInlineToken(str, itemMap, isChecked) {
+  return String(str || "").replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, (_, id) => {
+    const q = itemMap[id];
+    if (!q) return "";
+    const val = state.answers[q.id] || "";
+    const hasOpts = Array.isArray(q.options) && q.options.length > 0;
+    let cls = "";
+    if (isChecked) cls = checkObjectiveCorrect({ ...q, type: "fill" }) ? "input-correct" : "input-wrong";
+    if (hasOpts) {
+      return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <select class="inline-select ${cls}" data-dd-qid="${q.id}"><option value="">Select</option>${q.options.map(o => `<option value="${escapeHtml(o)}" ${val === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></span>`;
+    }
+    return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <input class="inline-blank-input ${cls}" data-fill-qid="${q.id}" value="${escapeHtml(val)}" placeholder="answer"></span>`;
+  });
+}
+
+function buildItemMap(g) {
+  const m = {};
+  (g.items || []).forEach(it => { m[it.id] = it; });
+  return m;
+}
+
+function renderTableFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `
+    ${g.tableTitle ? `<div class="task-table-title">${escapeHtml(g.tableTitle)}</div>` : ""}
+    ${g.tableSubtitle ? `<div class="task-table-sub">${escapeHtml(g.tableSubtitle)}</div>` : ""}
+    <div style="overflow-x:auto;">
+      <table class="task-table">
+        <thead><tr>${(g.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${(g.rows || []).map(row => `<tr>${row.map(c => `<td>${renderInlineToken(c, itemMap, isChecked)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderFlowchartFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  const wordBox = Array.isArray(g.wordBox) && g.wordBox.length
+    ? `<div class="word-box">${g.wordBox.map(w => `<span>${escapeHtml(w)}</span>`).join("")}</div>` : "";
+  return `
+    ${g.flowchartTitle ? `<div class="task-table-title">${escapeHtml(g.flowchartTitle)}</div>` : ""}
+    ${wordBox}
+    <div class="fc-wrap">
+      ${(g.steps || []).map((st, idx) => `
+        <div class="fc-step">${renderInlineToken(st, itemMap, isChecked)}</div>
+        ${idx < g.steps.length - 1 ? `<div class="fc-arrow">↓</div>` : ""}
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderSummaryFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  const wordBox = Array.isArray(g.wordBox) && g.wordBox.length
+    ? `<div class="word-box">${g.wordBox.map(w => `<span>${escapeHtml(w)}</span>`).join("")}</div>` : "";
+  return `
+    ${g.summaryTitle ? `<div class="task-table-title">${escapeHtml(g.summaryTitle)}</div>` : ""}
+    ${wordBox}
+    <div class="summary-box">
+      ${(g.paragraphs || []).map(p => `<p>${renderInlineToken(p, itemMap, isChecked)}</p>`).join("")}
+    </div>
+  `;
+}
+
+function renderFormFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `
+    <div class="form-card">
+      ${g.formTitle ? `<div class="form-card-head">${escapeHtml(g.formTitle)}${g.formSubtitle ? `<div class="form-card-sub">${escapeHtml(g.formSubtitle)}</div>` : ""}</div>` : ""}
+      <table class="form-table">
+        <tbody>
+          ${(g.fields || []).map(f => `<tr><td class="form-label-cell">${escapeHtml(f.label)}</td><td>${renderInlineToken(f.value, itemMap, isChecked)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderNoteFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `
+    <div class="note-card-box">
+      ${g.noteTitle ? `<div class="task-table-title" style="margin-bottom:10px;">${escapeHtml(g.noteTitle)}</div>` : ""}
+      ${(g.noteSections || []).map(ns => `
+        ${ns.heading ? `<div class="note-section-head">${escapeHtml(ns.heading)}</div>` : ""}
+        <ul class="note-bullets">
+          ${(ns.bullets || []).map(b => {
+            if (typeof b === "string") return `<li>${renderInlineToken(b, itemMap, isChecked)}</li>`;
+            return `<li>${renderInlineToken(b.text, itemMap, isChecked)}${b.sub && b.sub.length ? `<ul class="note-sub-bullets">${b.sub.map(s => `<li>${renderInlineToken(s, itemMap, isChecked)}</li>`).join("")}</ul>` : ""}</li>`;
+          }).join("")}
+        </ul>
+      `).join("")}
+    </div>
+  `;
 }
 
 function renderItemHTML(type, q, isChecked) {
@@ -1629,7 +1752,11 @@ function formatCorrectAnswer(q) {
 
 function checkObjectiveCorrect(q) {
   const u = state.answers[q.id];
-  if (q.type === "fill") { const valid = Array.isArray(q.answer) ? q.answer : [q.answer]; return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase()); }
+  if (["fill", "table-fill", "flowchart-fill", "summary-fill", "form-fill", "note-fill"].includes(q.type)) {
+    if (Array.isArray(q.options) && q.options.length > 0) return u === q.answer;
+    const valid = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase());
+  }
   if (q.type === "multi" || q.type === "hottext") return (Array.isArray(u) ? [...u].sort().join(",") : "") === [...q.answer].sort().join(",");
   if (q.type === "dnd-gap" || q.type === "reorder") return Array.isArray(u) && u.length === q.answer.length && u.every((x, i) => x === q.answer[i]);
   if (q.type === "match") return u && q.pairs.every((p, i) => u[i] === p.right);
