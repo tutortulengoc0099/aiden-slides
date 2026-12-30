@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiden dạy IELTS - Complete IELTS 4.0-5.0 - Unit 6 - Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-paper: #FFFFFF;
+    --bg-grid: #D4DCE0;
+    --surface: #FFFFFF;
+    --surface-muted: #F6F6F6;
+    --surface-hover: #EFEFEF;
+    --ink: #111315;
+    --ink-secondary: #3C4043;
+    --ink-muted: #5F6368;
+    --border: #C4C7C5;
+    --border-strong: #111315;
+    --active-bg: #111315;
+    --active-ink: #FFFFFF;
+    --hl-yellow: #FFF3A3;
+    --ok-bg: #F1F8F4;
+    --ok-border: #2E7D32;
+    --ok-ink: #1B5E20;
+    --warn-bg: #FFF8E1;
+    --warn-border: #D97706;
+    --warn-ink: #92400E;
+    --err-bg: #FDF3F1;
+    --err-border: #C62828;
+    --err-ink: #8E0000;
+    --scale: 1;
+    --split-left: 50%;
+    --font-main: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body.dark-mode {
+    --bg-paper: #121316;
+    --bg-grid: #24262B;
+    --surface: #1A1C20;
+    --surface-muted: #22252A;
+    --surface-hover: #2C3037;
+    --ink: #F1F3F4;
+    --ink-secondary: #D2D5D9;
+    --ink-muted: #9AA0A6;
+    --border: #3C4043;
+    --border-strong: #F1F3F4;
+    --active-bg: #F1F3F4;
+    --active-ink: #111315;
+    --hl-yellow: #594D00;
+    --ok-bg: #162B1E;
+    --ok-border: #66BB6A;
+    --ok-ink: #A5D6A7;
+    --warn-bg: #2D2310;
+    --warn-border: #F59E0B;
+    --warn-ink: #FDE68A;
+    --err-bg: #2E1818;
+    --err-border: #EF5350;
+    --err-ink: #FFCDD2;
+  }
+
+  body[data-font="S"] { --scale: 0.9; }
+  body[data-font="M"] { --scale: 1; }
+  body[data-font="L"] { --scale: 1.15; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: var(--font-main);
+    color: var(--ink);
+    background-color: var(--bg-paper);
+    background-image: linear-gradient(to right, var(--bg-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 46px 46px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  .app-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+  /* TOP BAR */
+  .topbar { height: 60px; background: var(--surface); border-bottom: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 14px; flex-shrink: 0; z-index: 30; }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-title { font-size: 15.5px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
+  .attempt-pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 5px; border: 1.5px solid var(--border-strong); background: var(--surface-muted); white-space: nowrap; }
+  .section-tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+  .section-tab { background: var(--surface); border: 1.5px solid var(--border); border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .section-tab:hover { background: var(--surface-hover); }
+  .section-tab.active { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
+  .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .tool-btn { height: 34px; padding: 0 11px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tool-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .tool-btn.active { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
+  .font-group { display: inline-flex; border: 1.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .font-btn { width: 28px; height: 31px; border: none; background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer; border-right: 1px solid var(--border); }
+  .font-btn:last-child { border-right: none; }
+  .font-btn.active { background: var(--active-bg); color: var(--active-ink); }
+
+  /* WORKSPACE */
+  .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .workspace-row { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+  .workspace-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* LOBBY */
+  .lobby-wrap { flex: 1; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 28px 20px; }
+  .lobby-card { width: 100%; max-width: 780px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; padding: 32px 36px; }
+  .lobby-kicker { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 6px; }
+  .lobby-title { font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+  .history-strip { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; font-weight: 600; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface-muted); }
+  .instruction-box { border: 1.5px solid var(--border-strong); background: var(--surface-muted); padding: 14px 18px; border-radius: 6px; font-size: 14.5px; line-height: 1.6; margin-bottom: 20px; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px; }
+  .meta-table th, .meta-table td { border: 1px solid var(--border); padding: 9px 13px; text-align: left; }
+  .meta-table th { background: var(--surface-muted); font-weight: 700; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group label { font-size: 13.5px; font-weight: 600; }
+  .text-input { height: 40px; padding: 0 12px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); font-size: 14.5px; }
+  .lobby-error { display: none; border: 1.5px solid var(--border-strong); background: var(--surface-muted); padding: 9px 12px; border-radius: 6px; font-size: 13.5px; font-weight: 600; margin-bottom: 14px; }
+  .lobby-error.visible { display: block; }
+  .lobby-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--active-bg); color: var(--active-ink); border: 1.5px solid var(--border-strong); border-radius: 6px; padding: 11px 22px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong); border-radius: 6px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-secondary:hover { background: var(--surface-hover); }
+
+  /* SECTIONS & AUDIO DOCK */
+  .section-view { flex: 1; min-height: 0; display: none; flex-direction: column; }
+  .section-view.active { display: flex; }
+  .single-scroll { flex: 1; overflow-y: auto; padding: 24px 24px 48px; display: flex; justify-content: center; }
+  .single-wrap { width: 100%; max-width: 920px; height: fit-content; display: flex; flex-direction: column; gap: 18px; }
+
+  .pane-audio-stack { padding: 10px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+  .audio-dock { border: 1.5px solid var(--border-strong); background: var(--surface); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .audio-controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .audio-play-btn { min-width: 64px; height: 32px; border-radius: 5px; border: 1.5px solid var(--border-strong); background: var(--active-bg); color: var(--active-ink); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .audio-skip-btn { height: 32px; padding: 0 9px; border-radius: 5px; border: 1.5px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .audio-skip-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .audio-speed-select { height: 32px; padding: 0 8px; border-radius: 5px; border: 1.5px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .audio-label-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; gap: 10px; }
+  .audio-progress { width: 100%; accent-color: var(--ink); cursor: pointer; }
+
+  /* SPLIT SCREEN */
+  .split-section { flex: 1; min-height: 0; display: flex; padding: 20px 24px; overflow: hidden; }
+  .split-left { width: var(--split-left); min-width: 26%; max-width: 74%; display: flex; flex-direction: column; min-height: 0; }
+  .pane-resizer { width: 14px; flex-shrink: 0; cursor: col-resize; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .pane-resizer::after { content: ""; width: 3px; height: 44px; border-radius: 2px; background: var(--border); }
+  .pane-resizer:hover::after, .pane-resizer.dragging::after { background: var(--border-strong); }
+  .split-right { flex: 1; min-width: 26%; display: flex; flex-direction: column; min-height: 0; }
+  .pane-card { flex: 1; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 8px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .pane-header { padding: 10px 16px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+  .pane-header-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pane-header-meta { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
+  .pane-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pane-tab-btn { border: 1.5px solid var(--border); background: var(--surface); border-radius: 5px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .pane-tab-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .pane-tab-btn.active { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
+  .pane-body { flex: 1; overflow-y: auto; padding: 22px 24px; font-size: calc(15.5px * var(--scale)); line-height: 1.72; }
+  .pane-body p { margin-bottom: 14px; }
+  .pane-body p:last-child { margin-bottom: 0; }
+  .passage-title { font-size: calc(18px * var(--scale)); font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+  .glossary-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .glossary-list li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); font-size: calc(14.5px * var(--scale)); line-height: 1.55; }
+  .transcript-turn { margin-bottom: 10px; line-height: 1.68; }
+  .transcript-turn .spk { font-weight: 700; margin-right: 4px; }
+  .transcript-gate { border: 1.5px dashed var(--border-strong); border-radius: 8px; background: var(--surface-muted); padding: 22px 20px; text-align: center; }
+  .transcript-gate p { font-size: 14.5px; color: var(--ink-secondary); margin-bottom: 14px; }
+
+  .rubric-box { margin-top: 18px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface-muted); padding: 14px 16px; }
+  .rubric-title { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .rubric-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .rubric-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; line-height: 1.45; }
+  .rubric-list input[type="checkbox"] { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--ink); }
+
+  .vocab-hover { border-bottom: 1.5px dashed var(--border-strong); cursor: help; padding: 0 1px; }
+  body.hover-off .vocab-hover { border-bottom: none; cursor: inherit; }
+  .vocab-tooltip { display: none; position: fixed; max-width: 280px; padding: 8px 12px; background: var(--active-bg); color: var(--active-ink); border: 1.5px solid var(--border-strong); border-radius: 6px; font-size: 13px; line-height: 1.45; z-index: 120; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+  .vocab-tooltip.visible { display: block; }
+
+  .diagram-box { margin: 14px 0; border: 1.5px solid var(--border-strong); border-radius: 6px; background: #FFFFFF; padding: 10px; text-align: center; }
+  .diagram-img { max-width: 100%; height: auto; display: block; margin: 0 auto; cursor: zoom-in; border-radius: 4px; }
+  .diagram-hint { font-size: 12px; color: var(--ink-muted); margin-top: 6px; font-weight: 500; }
+  .zoom-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 150; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+  .zoom-backdrop.open { display: flex; }
+  .zoom-backdrop img { max-width: 94vw; max-height: 92vh; background: #FFFFFF; padding: 12px; border-radius: 8px; border: 2px solid #111315; }
+
+  /* GROUP CARDS & QUESTION TYPES */
+  .group-card { background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+  .group-card:last-child { margin-bottom: 0; }
+  .group-head { padding: 12px 18px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .group-title { font-size: 14.5px; font-weight: 700; }
+  .group-tag { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+  .group-body { padding: 18px 20px; }
+  .group-instruction { font-size: calc(14px * var(--scale)); color: var(--ink-secondary); line-height: 1.6; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .group-foot { padding: 11px 18px; border-top: 1px solid var(--border); background: var(--surface-muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .group-foot-actions { display: flex; align-items: center; gap: 8px; }
+  .group-status { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+
+  .q-item { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .q-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .q-item.is-correct { background: var(--ok-bg); border-left: 3px solid var(--ok-border); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .q-item.is-near { background: var(--warn-bg); border-left: 3px solid var(--warn-border); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .q-item.is-wrong { background: var(--err-bg); border-left: 3px solid var(--err-border); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .q-check-tag { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; }
+  .q-item.is-correct .q-check-tag { color: var(--ok-ink); }
+  .q-item.is-near .q-check-tag { color: var(--warn-ink); }
+  .q-item.is-wrong .q-check-tag { color: var(--err-ink); }
+  .q-stem { font-size: calc(15.5px * var(--scale)); font-weight: 600; line-height: 1.55; margin-bottom: 12px; }
+
+  .options-stack { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); font-size: calc(15px * var(--scale)); font-weight: 400; line-height: 1.45; cursor: pointer; }
+  .opt-btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+  .opt-btn.selected { border: 2px solid var(--border-strong); background: var(--surface-muted); font-weight: 600; }
+  .opt-badge { width: 26px; height: 26px; border-radius: 5px; border: 1.5px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; background: var(--surface); color: var(--ink); }
+  .opt-btn.selected .opt-badge { background: var(--active-bg); color: var(--active-ink); }
+
+  .pure-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pure-btn { padding: 8px 16px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); font-size: calc(14px * var(--scale)); font-weight: 600; cursor: pointer; }
+  .pure-btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+  .pure-btn.selected { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
+
+  .sentence-line { font-size: calc(15px * var(--scale)); line-height: 2.05; font-weight: 400; }
+  .inline-select, .inline-blank-input { border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface); padding: 3px 9px; font-size: calc(14.5px * var(--scale)); font-weight: 500; margin: 0 4px; }
+  .inline-blank-input { width: 150px; max-width: 100%; }
+  .inline-blank-input.input-correct, .inline-select.input-correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .inline-blank-input.input-near { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+  .inline-blank-input.input-wrong, .inline-select.input-wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
+  .near-badge { font-size: 11.5px; font-weight: 700; color: var(--warn-ink); margin-left: 4px; }
+
+  .task-table-title { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin-bottom: 6px; }
+  .task-table-sub { font-size: calc(13.5px * var(--scale)); color: var(--ink-secondary); margin-bottom: 10px; }
+  .task-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.65; }
+  .task-table th, .task-table td { border: 1.5px solid var(--border-strong); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .task-table th { background: var(--surface-muted); font-weight: 700; }
+  .task-table .inline-blank-input { width: 135px; margin: 2px 3px; }
+
+  .word-box { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface-muted); padding: 10px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: calc(14px * var(--scale)); font-weight: 500; }
+  .fc-wrap { display: flex; flex-direction: column; align-items: stretch; }
+  .fc-step { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); padding: 11px 14px; font-size: calc(14.5px * var(--scale)); line-height: 1.7; }
+  .fc-arrow { text-align: center; font-size: 16px; font-weight: 700; line-height: 1.2; padding: 3px 0; color: var(--ink); user-select: none; }
+  .summary-box { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); padding: 16px 18px; font-size: calc(15px * var(--scale)); line-height: 2.1; }
+  .summary-box p { margin-bottom: 10px; }
+  .summary-box p:last-child { margin-bottom: 0; }
+  .form-card { border: 1.5px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .form-card-head { padding: 11px 16px; background: var(--surface-muted); border-bottom: 1.5px solid var(--border-strong); font-size: calc(15px * var(--scale)); font-weight: 700; }
+  .form-card-sub { font-size: calc(13px * var(--scale)); font-weight: 500; color: var(--ink-secondary); margin-top: 2px; }
+  .form-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.7; }
+  .form-table td { border-bottom: 1px solid var(--border); padding: 9px 14px; vertical-align: middle; }
+  .form-table tr:last-child td { border-bottom: none; }
+  .form-label-cell { width: 38%; font-weight: 600; background: var(--surface-muted); border-right: 1px solid var(--border); }
+  .note-card-box { border: 1.5px solid var(--border-strong); border-radius: 6px; padding: 16px 18px; background: var(--surface); font-size: calc(14.5px * var(--scale)); line-height: 1.85; }
+  .note-section-head { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .note-section-head:first-child { margin-top: 0; }
+  .note-bullets { margin: 0 0 8px 20px; }
+  .note-bullets li { margin-bottom: 6px; }
+  .note-sub-bullets { margin: 4px 0 6px 20px; list-style-type: circle; }
+
+  .match-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+  .match-prompt { padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface-muted); font-size: calc(14px * var(--scale)); font-weight: 500; }
+  .drop-slot { min-height: 38px; padding: 6px 10px; border: 1.5px dashed var(--border-strong); border-radius: 6px; background: var(--surface); font-size: calc(14px * var(--scale)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-muted); text-align: left; }
+  .drop-slot.filled { border-style: solid; background: var(--active-bg); color: var(--active-ink); font-weight: 500; }
+  .drop-slot.inline-slot { min-width: 120px; min-height: 32px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; }
+  .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); min-height: 46px; margin-top: 8px; }
+  .word-chip { padding: 6px 11px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); font-size: calc(13.5px * var(--scale)); font-weight: 500; cursor: grab; user-select: none; }
+  .word-chip:hover { background: var(--surface-hover); }
+  .word-chip.picked { background: var(--active-bg); color: var(--active-ink); }
+  .word-chip.used { opacity: 0.32; pointer-events: none; }
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .cat-bucket { border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); min-height: 100px; display: flex; flex-direction: column; }
+  .cat-bucket-head { padding: 8px 10px; background: var(--surface-muted); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; }
+  .cat-bucket-body { flex: 1; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; cursor: pointer; }
+  .reorder-target { min-height: 48px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: 6px; background: var(--surface); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .reorder-placeholder { font-size: 13px; color: var(--ink-muted); }
+  .hottext-passage { font-size: calc(15px * var(--scale)); line-height: 2.05; }
+  .hottext-span { display: inline-block; padding: 1px 7px; margin: 0 2px; border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface-muted); font-weight: 500; cursor: pointer; }
+  .hottext-span.selected { background: var(--active-bg); color: var(--active-ink); }
+  .open-textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); font-size: calc(14.5px * var(--scale)); line-height: 1.6; resize: vertical; }
+  .char-counter { font-size: 12px; color: var(--ink-muted); text-align: right; margin-top: 4px; }
+  .prompt-list { margin: 12px 0 0 22px; line-height: 1.7; }
+  .essay-editor { width: 100%; height: 100%; min-height: 360px; border: none; outline: none; resize: none; background: transparent; font-size: calc(16px * var(--scale)); line-height: 1.75; }
+
+  /* BOTTOM BAR */
+  .bottombar { height: 60px; background: var(--surface); border-top: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-shrink: 0; z-index: 30; }
+  .bottombar-group { display: flex; align-items: center; gap: 10px; }
+  .progress-label { font-size: 13.5px; font-weight: 600; color: var(--ink-secondary); }
+  .nav-pill-btn { height: 38px; padding: 0 16px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-pill-btn:hover:not(:disabled) { background: var(--surface-hover); }
+  .nav-pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .nav-pill-btn.primary { background: var(--active-bg); color: var(--active-ink); }
+
+  /* REVIEW & REPORT */
+  .review-wrap, .report-wrap { flex: 1; overflow-y: auto; padding: 32px 24px; display: none; justify-content: center; }
+  .review-wrap.active, .report-wrap.active { display: flex; }
+  .review-card { width: 100%; max-width: 920px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; padding: 30px 34px; height: fit-content; }
+  .review-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 24px; }
+  .stat-box { border: 1.5px solid var(--border); border-radius: 6px; padding: 14px; background: var(--surface-muted); text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 700; }
+  .stat-label { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
+  .review-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13.5px; }
+  .review-table th, .review-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  .review-table th { background: var(--surface-muted); font-weight: 700; }
+  .row-ok { background: var(--ok-bg); }
+  .row-err { background: var(--err-bg); }
+  .res-ok { color: var(--ok-ink); font-weight: 700; }
+  .res-err { color: var(--err-ink); font-weight: 700; }
+
+  /* HIGHLIGHT & NOTES SIDEBAR */
+  .notes-sidebar { width: 300px; min-width: 220px; max-width: 480px; background: var(--surface); border-left: 1.5px solid var(--border-strong); display: none; flex-direction: column; overflow: hidden; resize: horizontal; flex-shrink: 0; }
+  .notes-sidebar.open { display: flex; }
+  .notes-sidebar-head { padding: 12px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; }
+  .notes-sidebar-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+  .note-card { border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface-muted); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .note-card-quote { font-size: 12.5px; color: var(--ink-muted); border-left: 3px solid var(--border-strong); padding-left: 8px; cursor: pointer; line-height: 1.45; }
+  .note-card-text { font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; }
+  .note-card-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .notes-empty { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+  .notes-scratch-wrap { border-top: 1px solid var(--border); padding: 10px 14px; background: var(--surface-muted); }
+  .notes-scratch-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .notes-scratch { width: 100%; height: 96px; border: 1.5px solid var(--border); border-radius: 6px; padding: 8px 10px; resize: vertical; background: var(--surface); font-size: 13.5px; line-height: 1.5; outline: none; }
+
+  mark.user-hl { background: var(--hl-yellow); color: inherit; padding: 1px 3px; border-radius: 4px; cursor: pointer; }
+  mark.user-hl.has-note { border-bottom: 2.5px solid #EA580C; }
+  .sel-toolbar, .hl-popover { position: fixed; z-index: 140; background: #1A1C20; color: #FFFFFF; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #3C4043; display: none; flex-direction: column; gap: 8px; max-width: 300px; box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
+  .sel-toolbar.visible, .hl-popover.visible { display: flex; }
+  .pop-row { display: flex; gap: 6px; align-items: center; }
+  .pop-btn { padding: 5px 10px; border-radius: 5px; border: 1px solid #5F6368; background: #2C3037; color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .pop-btn:hover { background: #3C4043; }
+  .pop-btn.primary { background: #FFFFFF; color: #111315; border-color: #FFFFFF; }
+  .pop-note-preview { font-size: 12.5px; color: #E8EAED; line-height: 1.45; white-space: pre-wrap; border-left: 2px solid #FDE047; padding-left: 8px; }
+  .pop-note-input { width: 250px; min-height: 64px; padding: 6px 8px; border-radius: 5px; border: 1px solid #5F6368; background: #121316; color: #FFFFFF; font-size: 13px; resize: vertical; outline: none; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 960px) {
+    .split-section { flex-direction: column; overflow-y: auto; gap: 16px; }
+    .split-left, .split-right { width: 100% !important; max-width: 100%; min-width: 0; flex: none; }
+    .pane-resizer { display: none; }
+    .form-grid, .match-row, .cat-grid, .review-stats { grid-template-columns: 1fr; }
+    .topbar { flex-wrap: wrap; height: auto; padding: 10px 14px; }
+  }
+  @media print {
+    html, body { overflow: visible; height: auto; background: #FFFFFF; }
+    .topbar, .bottombar, .notes-sidebar, .sel-toolbar, .hl-popover, .vocab-tooltip, .zoom-backdrop { display: none !important; }
+    .app-shell, .workspace, .report-wrap { height: auto; overflow: visible; display: block; }
+    .review-card { border: 1.5px solid #111315; max-width: 100%; }
+  }
+</style>
+</head>
+<body data-font="M">
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-title" id="brandHeader">Aiden dạy IELTS</div>
+      <span class="attempt-pill hidden" id="attemptPill">Attempt #1</span>
+      <nav class="section-tabs hidden" id="sectionTabs"></nav>
+    </div>
+    <div class="topbar-right">
+      <button class="tool-btn hidden" id="btnHoverVocab" data-role="hover-toggle">Hover Vocab: ON</button>
+      <button class="tool-btn hidden" id="btnNotesToggle" data-role="notes-toggle">Notes</button>
+      <div class="font-group">
+        <button class="font-btn" data-size="S">S</button>
+        <button class="font-btn active" data-size="M">M</button>
+        <button class="font-btn" data-size="L">L</button>
+      </div>
+      <button class="tool-btn" id="btnDarkMode">Dark</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+   <div class="workspace-row">
+    <div class="workspace-main">
+
+    <section class="lobby-wrap" id="lobbyScreen">
+      <div class="lobby-card">
+        <div class="lobby-kicker">Aiden dạy IELTS — Homework Workbook</div>
+        <h1 class="lobby-title" id="lobbyTitle"></h1>
+        <div class="history-strip hidden" id="lobbyHistoryStrip"></div>
+        <div class="instruction-box" id="lobbyInstruction"></div>
+        <table class="meta-table">
+          <thead><tr><th>Task Page</th><th>Task Format</th><th>Items</th></tr></thead>
+          <tbody id="lobbyMetaBody"></tbody>
+        </table>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="classCodeInput">Class Code (Required)</label>
+            <input id="classCodeInput" class="text-input" type="text" placeholder="Enter class code..." autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label for="candidateNameInput">Full Name (Required)</label>
+            <input id="candidateNameInput" class="text-input" type="text" placeholder="Enter your full name...">
+          </div>
+        </div>
+        <div class="lobby-error" id="lobbyError"></div>
+        <div class="lobby-actions">
+          <button class="btn-primary" id="btnStartWorkbook">Start Workbook</button>
+          <button class="btn-secondary hidden" id="btnClearDraft">Clear Saved Draft</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="sectionsMount" style="display:contents;"></div>
+
+    <section class="review-wrap" id="reviewScreen">
+      <div class="review-card">
+        <div class="lobby-kicker">Review &amp; Submit Homework</div>
+        <h2 class="lobby-title" style="font-size:24px;">Check Your Answers Before Submitting</h2>
+        <div class="review-stats" style="grid-template-columns:repeat(2,1fr);">
+          <div class="stat-box"><div class="stat-num" id="statAnswered">0</div><div class="stat-label">Completed</div></div>
+          <div class="stat-box"><div class="stat-num" id="statUnanswered">0</div><div class="stat-label">Remaining</div></div>
+        </div>
+        <table class="review-table">
+          <thead><tr><th>Item</th><th>Task</th><th>Status</th><th>Your Response</th><th>Action</th></tr></thead>
+          <tbody id="reviewTableBody"></tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn-secondary" id="btnBackToWorkbook">Back to Workbook</button>
+          <button class="btn-primary" id="btnFinalSubmit">Submit Homework</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-wrap" id="reportScreen">
+      <div class="review-card">
+        <div class="lobby-kicker" id="reportKicker">Homework Recorded</div>
+        <h2 class="lobby-title" style="font-size:24px;">Workbook Completed</h2>
+        <div class="instruction-box" id="reportSummaryMeta"></div>
+        <div class="instruction-box" id="syncStatusBox" style="margin-top:-10px;"></div>
+        <div class="review-stats">
+          <div class="stat-box"><div class="stat-num" id="repObjectiveScore">0 / 0</div><div class="stat-label">This Attempt</div></div>
+          <div class="stat-box"><div class="stat-num" id="repBestScore">0 / 0</div><div class="stat-label">Best Score</div></div>
+          <div class="stat-box"><div class="stat-num" id="repWritingWords">0 words</div><div class="stat-label">Writing / Open Response</div></div>
+        </div>
+        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+          <button class="btn-primary hidden" id="btnRetryWrong">Retry Wrong Answers Only</button>
+          <button class="btn-secondary" id="btnRedoAll">Redo Full Workbook</button>
+          <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div id="answerKeySection">
+          <table class="review-table" id="reportKeyTable">
+            <thead><tr><th>Item</th><th>Task</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th><th>Explanation</th></tr></thead>
+            <tbody id="reportKeyBody"></tbody>
+          </table>
+          <div id="reportWritingMount"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <aside class="notes-sidebar" id="notesSidebar">
+      <div class="notes-sidebar-head">
+        <span>Passage Notes</span>
+        <div style="display:flex; gap:6px;">
+          <button class="tool-btn" id="btnClearHighlights" data-role="clear-highlights" style="height:26px; padding:0 8px;">Clear Highlights</button>
+          <button class="tool-btn" id="btnCloseNotes" style="height:26px; padding:0 8px;">Close</button>
+        </div>
+      </div>
+      <div class="notes-sidebar-body" id="notesSidebarBody">
+        <div class="notes-empty">Select text in any passage, transcript, prompt, or question to Highlight or attach a Note.</div>
+      </div>
+      <div class="notes-scratch-wrap">
+        <div class="notes-scratch-label">Quick Scratchpad (Auto-saved)</div>
+        <textarea class="notes-scratch" id="scratchpadInput" placeholder="Write rough notes or essay outline here..."></textarea>
+      </div>
+    </aside>
+   </div>
+  </main>
+
+  <footer class="bottombar hidden" id="bottomBar">
+    <div class="bottombar-group">
+      <span class="progress-label" id="taskStepLabel"></span>
+      <span class="progress-label" id="progressLabel">0 / 0 completed</span>
+    </div>
+    <div class="bottombar-group">
+      <button class="nav-pill-btn" id="btnPrevSection">← Previous Task</button>
+      <button class="nav-pill-btn primary" id="btnNextSection">Next Task →</button>
+      <button class="nav-pill-btn primary" id="btnGoReview">Review &amp; Submit</button>
+    </div>
+  </footer>
+
+</div>
+
+<div class="sel-toolbar" id="selToolbar">
+  <div class="pop-row">
+    <button class="pop-btn primary" id="btnSelHighlight" type="button">Highlight</button>
+    <button class="pop-btn" id="btnSelNote" type="button">+ Note</button>
+  </div>
+</div>
+
+<div class="hl-popover" id="hlPopover">
+  <div class="pop-note-preview hidden" id="hlNotePreview"></div>
+  <div class="hidden" id="hlNoteEditorWrap">
+    <textarea class="pop-note-input" id="hlNoteInput" placeholder="Write your note..."></textarea>
+    <div class="pop-row" style="margin-top:6px; justify-content:flex-end;">
+      <button class="pop-btn" id="btnHlCancelNote" type="button">Cancel</button>
+      <button class="pop-btn primary" id="btnHlSaveNote" type="button">Save Note</button>
+    </div>
+  </div>
+  <div class="pop-row" id="hlActionRow">
+    <button class="pop-btn" id="btnHlUndo" type="button">Undo Highlight</button>
+    <button class="pop-btn primary" id="btnHlEditNote" type="button">Note</button>
+  </div>
+</div>
+
+<div class="vocab-tooltip" id="vocabTooltip"></div>
+<div class="zoom-backdrop" id="zoomModal" title="Click anywhere or press Esc to close">
+  <img id="zoomImg" alt="Zoomed diagram">
+</div>
+
+<script>
+// ===== REPLACE WORKBOOK_CONFIG PER HOMEWORK WORKBOOK =====
+const WORKBOOK_CONFIG = {
+  "workbookId": "ci45-u06-reading",
+  "title": "Aiden dạy IELTS - Complete IELTS 4.0-5.0 - Unit 6 - Reading",
+  "shortTitle": "Unit 6 - Reading (Being human)",
+  "instruction": "Enter your Class Code and Full Name to start Unit 6: Being human — Reading.",
+  "allowedClassCodeHashes": [
+    "61266bff"
+  ],
+  "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbw4l6aMIiEJAeAQTmFe1M2NLMhuf1_2W9noh_eXi42VMB0fhULX2HcyE40skyKDRMrZiA/exec",
+  "sections": [
+    {
+      "id": "reading-1",
+      "tabLabel": "Reading 1",
+      "layout": "split",
+      "leftTabs": [
+        {
+          "key": "P1",
+          "label": "P1: Breaking the habit",
+          "type": "passage",
+          "title": "Breaking the habit",
+          "paragraphs": [
+            "What is a bad habit? The most common definition is that it is something that we do regularly, almost without thinking about it, and which has some sort of <span class=\"vocab-hover\" data-meaning=\"hệ quả tiêu cực\"><strong>negative consequence</strong></span>. This consequence could affect those around us, or it could affect us personally. Those who <span class=\"vocab-hover\" data-meaning=\"phủ nhận\"><strong>deny</strong></span> having bad habits are probably lying. Bad habits are part of what makes us human.",
+            "Many early habits, like sucking our thumb, are broken when we are very young. We are either told to stop doing it by our parents, or we <span class=\"vocab-hover\" data-meaning=\"một cách có ý thức\"><strong>consciously</strong></span> or <span class=\"vocab-hover\" data-meaning=\"một cách vô thức\"><strong>subconsciously</strong></span> observe that others do not have the same habit, and we gradually <span class=\"vocab-hover\" data-meaning=\"dần bỏ được\"><strong>grow out of</strong></span> it. It is when we <span class=\"vocab-hover\" data-meaning=\"cố ý, có chủ đích\"><strong>intentionally</strong></span> or unintentionally pick up new habits in our later childhood or <span class=\"vocab-hover\" data-meaning=\"giai đoạn đầu trưởng thành\"><strong>early adulthood</strong></span> that it becomes a problem. Unless we can break that habit early on, it becomes a part of our life, and becomes 'programmed' into our brain.",
+            "A recent study of human memory suggests that no matter how hard we try to change our habits, it is the old ways that tend to win, especially in situations where we are rushed, stressed or overworked. Habits that we thought we had got rid of can suddenly come back. During the study programme, the researchers showed a group of volunteers several pictures, and gave them words to <span class=\"vocab-hover\" data-meaning=\"liên tưởng với\"><strong>associate with</strong></span> them (for example, see a picture of tea, and associate it with 'breakfast'). They then showed the volunteers the same pictures again, and gave them new words to associate with them (see a picture of tea, and say 'afternoon').",
+            "A few days later, the volunteers were given a test. The researchers showed them the pictures, and told them to respond with one of the words they had been given for each one. It came as no surprise that their answers were <span class=\"vocab-hover\" data-meaning=\"chia đều giữa\"><strong>split between</strong></span> the first set of words and the second. Two weeks later, they were given the same test again. This time, most of them only gave the first set of words. They appeared to have completely forgotten the second set.",
+            "The study confirms that the responses we learn first are those that remain strongest over time. We may try to change our ways, but after a while, the response that comes to mind first is usually the first one we learned. The more that response is used, the more <span class=\"vocab-hover\" data-meaning=\"mang tính tự động\"><strong>automatic</strong></span> it becomes and the harder it becomes to respond in any other way.",
+            "The study therefore suggests that over time, our bad habits also become <span class=\"vocab-hover\" data-meaning=\"mang tính tự động\"><strong>automatic</strong></span>, learned behaviour. This is not good news for people who picked up bad habits early in life and now want to change or break them. Even when we try to put new, good intentions into practice, those previously learned habits remain stronger in more automatic, <span class=\"vocab-hover\" data-meaning=\"thuộc về vô thức\"><strong>unconscious</strong></span> forms of memory."
+          ]
+        },
+        {
+          "key": "P2",
+          "label": "P2: Glossary",
+          "type": "glossary",
+          "title": "Unit 6 Reading Glossary",
+          "entries": [
+            {
+              "word": "break a habit",
+              "pos": "v. phr.",
+              "meaning": "từ bỏ một thói quen"
+            },
+            {
+              "word": "negative consequence",
+              "pos": "n. phr.",
+              "meaning": "hệ quả tiêu cực"
+            },
+            {
+              "word": "deny",
+              "pos": "v.",
+              "meaning": "phủ nhận"
+            },
+            {
+              "word": "consciously",
+              "pos": "adv.",
+              "meaning": "một cách có ý thức"
+            },
+            {
+              "word": "subconsciously",
+              "pos": "adv.",
+              "meaning": "một cách vô thức"
+            },
+            {
+              "word": "grow out of",
+              "pos": "phr. v.",
+              "meaning": "dần bỏ được"
+            },
+            {
+              "word": "intentionally",
+              "pos": "adv.",
+              "meaning": "cố ý, có chủ đích"
+            },
+            {
+              "word": "early adulthood",
+              "pos": "n. phr.",
+              "meaning": "giai đoạn đầu trưởng thành"
+            },
+            {
+              "word": "get rid of",
+              "pos": "phr. v.",
+              "meaning": "loại bỏ, từ bỏ"
+            },
+            {
+              "word": "associate with",
+              "pos": "phr. v.",
+              "meaning": "liên tưởng với"
+            },
+            {
+              "word": "split between",
+              "pos": "v. phr.",
+              "meaning": "chia đều giữa"
+            },
+            {
+              "word": "automatic",
+              "pos": "adj.",
+              "meaning": "mang tính tự động"
+            },
+            {
+              "word": "put sth into practice",
+              "pos": "v. phr.",
+              "meaning": "đưa điều gì vào thực tế"
+            },
+            {
+              "word": "unconscious",
+              "pos": "adj.",
+              "meaning": "thuộc về vô thức"
+            },
+            {
+              "word": "phobia",
+              "pos": "n.",
+              "meaning": "hội chứng sợ hãi ám ảnh"
+            },
+            {
+              "word": "seek treatment",
+              "pos": "v. phr.",
+              "meaning": "tìm kiếm sự điều trị"
+            },
+            {
+              "word": "be exposed to",
+              "pos": "v. phr.",
+              "meaning": "tiếp xúc với"
+            },
+            {
+              "word": "virtual reality",
+              "pos": "n. phr.",
+              "meaning": "thực tế ảo"
+            },
+            {
+              "word": "therapist",
+              "pos": "n.",
+              "meaning": "nhà trị liệu"
+            },
+            {
+              "word": "simulate",
+              "pos": "v.",
+              "meaning": "mô phỏng"
+            },
+            {
+              "word": "behaviour pattern",
+              "pos": "n. phr.",
+              "meaning": "khuôn mẫu hành vi"
+            },
+            {
+              "word": "presence",
+              "pos": "n.",
+              "meaning": "sự hiện diện"
+            },
+            {
+              "word": "take up",
+              "pos": "phr. v.",
+              "meaning": "bắt đầu theo đuổi"
+            }
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "title": "Reading 1: Yes / No / Not Given (Questions 1–7)",
+          "tag": "YNNG",
+          "instruction": "Do the following statements agree with the claims of the writer in <strong>P1: Breaking the habit</strong>?",
+          "type": "ynng",
+          "items": [
+            {
+              "id": "R1",
+              "displayNum": "1",
+              "stem": "1. We usually develop bad habits when we are very young.",
+              "answer": "NOT GIVEN",
+              "explanation": "Gạch chân từ khóa usually develop bad habits và very young. Bài đọc chỉ nêu nhiều thói quen sớm bị bỏ khi còn rất nhỏ và thói quen mới được hình thành ở cuối thời thơ ấu hoặc đầu tuổi trưởng thành, không khẳng định chúng ta thường hình thành thói quen xấu khi còn rất nhỏ.\nBằng chứng: \"Many early habits, like sucking our thumb, are broken when we are very young. ... It is when we intentionally or unintentionally pick up new habits in our later childhood or early adulthood that it becomes a problem.\""
+            },
+            {
+              "id": "R2",
+              "displayNum": "2",
+              "stem": "2. We can only break bad habits if people tell us to do so.",
+              "answer": "NO",
+              "explanation": "Từ khóa tuyệt đối only... if people tell us. Bài đọc nêu ngoài việc được cha mẹ bảo dừng lại, chúng ta còn có thể tự quan sát người khác và dần bỏ thói quen đó, nên nhận định only trái ngược với bài.\nBằng chứng: \"We are either told to stop doing it by our parents, or we consciously or subconsciously observe that others do not have the same habit, and we gradually grow out of it.\""
+            },
+            {
+              "id": "R3",
+              "displayNum": "3",
+              "stem": "3. Bad habits may return when we are under pressure.",
+              "answer": "YES",
+              "explanation": "return tương ứng với come back; under pressure tương ứng với rushed, stressed or overworked. Thông tin trùng khớp với quan điểm tác giả.\nBằng chứng: \"A recent study of human memory suggests that no matter how hard we try to change our habits, it is the old ways that tend to win, especially in situations where we are rushed, stressed or overworked. Habits that we thought we had got rid of can suddenly come back.\""
+            },
+            {
+              "id": "R4",
+              "displayNum": "4",
+              "stem": "4. Researchers were surprised by the answers that the volunteers gave in the first test.",
+              "answer": "NO",
+              "explanation": "Từ khóa surprised và first test. Bài đọc khẳng định điều đó hoàn toàn không gây ngạc nhiên (came as no surprise), trái ngược với câu hỏi.\nBằng chứng: \"It came as no surprise that their answers were split between the first set of words and the second.\""
+            },
+            {
+              "id": "R5",
+              "displayNum": "5",
+              "stem": "5. The volunteers found the test more difficult when they did it the second time.",
+              "answer": "NOT GIVEN",
+              "explanation": "Từ khóa more difficult và second time. Bài đọc chỉ mô tả kết quả bài kiểm tra lần hai (họ chỉ nhớ nhóm từ đầu tiên), không đề cập đến việc thí sinh có thấy bài thi khó hơn hay không.\nBằng chứng: \"Two weeks later, they were given the same test again. This time, most of them only gave the first set of words. They appeared to have completely forgotten the second set.\""
+            },
+            {
+              "id": "R6",
+              "displayNum": "6",
+              "stem": "6. People find it more difficult to remember things they learnt when they were young.",
+              "answer": "NO",
+              "explanation": "Từ khóa more difficult to remember và learnt when they were young. Bài đọc khẳng định những phản ứng học đầu tiên mới là thứ tồn tại bền vững nhất (remain strongest), trái ngược với câu hỏi.\nBằng chứng: \"The study confirms that the responses we learn first are those that remain strongest over time.\""
+            },
+            {
+              "id": "R7",
+              "displayNum": "7",
+              "stem": "7. If we develop bad habits early in life, they are harder to get rid of.",
+              "answer": "YES",
+              "explanation": "develop bad habits early in life tương ứng với picked up bad habits early in life; harder to get rid of tương ứng với việc các thói quen cũ vẫn mạnh hơn và khó phá bỏ.\nBằng chứng: \"This is not good news for people who picked up bad habits early in life and now want to change or break them. Even when we try to put new, good intentions into practice, those previously learned habits remain stronger...\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "tabLabel": "Reading 2",
+      "layout": "split",
+      "leftTabs": [
+        {
+          "key": "P1",
+          "label": "P1: Fighting fear using VR",
+          "type": "passage",
+          "title": "Fighting fear using virtual reality",
+          "paragraphs": [
+            "Most people have at least one thing they are afraid of. A fear of things like snakes, spiders, dogs, heights or open spaces affects over 90% of the population. In extreme cases, a fear can develop into a <span class=\"vocab-hover\" data-meaning=\"hội chứng sợ hãi ám ảnh\"><strong>phobia</strong></span>, where the fear of something is so powerful it can affect the way the sufferer lives their life. About 10% of people suffer from a phobia. Most sufferers never <span class=\"vocab-hover\" data-meaning=\"tìm kiếm sự điều trị\"><strong>seek treatment</strong></span>, because the most common type of cure – 'exposure therapy' – involves them being exposed to the object of their fear, and this is the last thing many of them are prepared to do.",
+            "There is now a new cure for phobias, using something called <span class=\"vocab-hover\" data-meaning=\"thực tế ảo\"><strong>virtual reality</strong></span> exposure therapy (VRET). The concept is simple. The person with the <span class=\"vocab-hover\" data-meaning=\"hội chứng sợ hãi ám ảnh\"><strong>phobia</strong></span> wears a virtual reality headset. A computer, controlled by a <span class=\"vocab-hover\" data-meaning=\"nhà trị liệu\"><strong>therapist</strong></span>, then simulates a variety of situations in which the sufferer is gradually exposed to the object of their fear, which they view on the headset's screen. At the same time, the therapist explains why they should not be afraid of it. The technique is surprisingly successful, as this case demonstrates.",
+            "Sara Considine had a serious spider <span class=\"vocab-hover\" data-meaning=\"hội chứng sợ hãi ám ảnh\"><strong>phobia</strong></span>, and had developed several spider-related behaviour patterns. Before going to bed, for example, she would check her room for spiders, then seal the windows with tape so none could get in. She had frightening dreams about spiders every night. Eventually, she decided to get treatment.",
+            "During twelve one-hour <span class=\"vocab-hover\" data-meaning=\"thực tế ảo\"><strong>virtual reality</strong></span> sessions over a three-month period, Ms Considine started very slowly. First, she stood a long way from the virtual spider and just looked at it. Slowly, she moved a little closer. The <span class=\"vocab-hover\" data-meaning=\"nhà trị liệu\"><strong>therapist</strong></span> controlling the computer programme then made the virtual spider move. After just two sessions, Ms Considine reported that although she still saw spiders in her dreams, they were no longer frightening, and she had even managed to have an amusing 'conversation' with one of them. A few sessions later, the therapist encouraged her to hold the virtual spider in her virtual hand, and put it in places where the <span class=\"vocab-hover\" data-meaning=\"sự hiện diện\"><strong>presence</strong></span> of a real spider would cause her fear. The next stage was to introduce touch. A large toy spider was placed next to her. Ms Considine then reached out to touch the virtual spider she could see on the screen, and at the same time her real hand touched the toy spider.",
+            "After her sessions were over, Sara Considine was able to stop her spider-related behaviour. She even took up camping, something she would never have considered before therapy. More recently she has appeared on a television nature programme, where for the first time she was able to hold a real spider in her hands."
+          ]
+        },
+        {
+          "key": "P2",
+          "label": "P2: Glossary",
+          "type": "glossary",
+          "title": "Unit 6 Reading Glossary",
+          "entries": [
+            {
+              "word": "break a habit",
+              "pos": "v. phr.",
+              "meaning": "từ bỏ một thói quen"
+            },
+            {
+              "word": "negative consequence",
+              "pos": "n. phr.",
+              "meaning": "hệ quả tiêu cực"
+            },
+            {
+              "word": "deny",
+              "pos": "v.",
+              "meaning": "phủ nhận"
+            },
+            {
+              "word": "consciously",
+              "pos": "adv.",
+              "meaning": "một cách có ý thức"
+            },
+            {
+              "word": "subconsciously",
+              "pos": "adv.",
+              "meaning": "một cách vô thức"
+            },
+            {
+              "word": "grow out of",
+              "pos": "phr. v.",
+              "meaning": "dần bỏ được"
+            },
+            {
+              "word": "intentionally",
+              "pos": "adv.",
+              "meaning": "cố ý, có chủ đích"
+            },
+            {
+              "word": "early adulthood",
+              "pos": "n. phr.",
+              "meaning": "giai đoạn đầu trưởng thành"
+            },
+            {
+              "word": "get rid of",
+              "pos": "phr. v.",
+              "meaning": "loại bỏ, từ bỏ"
+            },
+            {
+              "word": "associate with",
+              "pos": "phr. v.",
+              "meaning": "liên tưởng với"
+            },
+            {
+              "word": "split between",
+              "pos": "v. phr.",
+              "meaning": "chia đều giữa"
+            },
+            {
+              "word": "automatic",
+              "pos": "adj.",
+              "meaning": "mang tính tự động"
+            },
+            {
+              "word": "put sth into practice",
+              "pos": "v. phr.",
+              "meaning": "đưa điều gì vào thực tế"
+            },
+            {
+              "word": "unconscious",
+              "pos": "adj.",
+              "meaning": "thuộc về vô thức"
+            },
+            {
+              "word": "phobia",
+              "pos": "n.",
+              "meaning": "hội chứng sợ hãi ám ảnh"
+            },
+            {
+              "word": "seek treatment",
+              "pos": "v. phr.",
+              "meaning": "tìm kiếm sự điều trị"
+            },
+            {
+              "word": "be exposed to",
+              "pos": "v. phr.",
+              "meaning": "tiếp xúc với"
+            },
+            {
+              "word": "virtual reality",
+              "pos": "n. phr.",
+              "meaning": "thực tế ảo"
+            },
+            {
+              "word": "therapist",
+              "pos": "n.",
+              "meaning": "nhà trị liệu"
+            },
+            {
+              "word": "simulate",
+              "pos": "v.",
+              "meaning": "mô phỏng"
+            },
+            {
+              "word": "behaviour pattern",
+              "pos": "n. phr.",
+              "meaning": "khuôn mẫu hành vi"
+            },
+            {
+              "word": "presence",
+              "pos": "n.",
+              "meaning": "sự hiện diện"
+            },
+            {
+              "word": "take up",
+              "pos": "phr. v.",
+              "meaning": "bắt đầu theo đuổi"
+            }
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "title": "Reading 2: Summary completion with a box (Questions 1–5)",
+          "tag": "Summary with Box (A–J)",
+          "instruction": "Complete the summary using <strong>P2: Fighting fear using VR</strong> and the list of words and phrases, A–J, below.",
+          "type": "summary-fill",
+          "summaryTitle": "Treating a phobia using VRET",
+          "wordBox": [
+            "A afraid of",
+            "B amused by",
+            "C contact",
+            "D held",
+            "E observed",
+            "F quickly",
+            "G slowly",
+            "H touch",
+            "I three",
+            "J twelve"
+          ],
+          "paragraphs": [
+            "Sara Considine's programme of treatments lasted for {{R8}} months. At first, the sessions did not move very {{R9}}, as she just {{R10}} the virtual spider through her headset. It only took two sessions for her to stop being {{R11}} the spiders in her dreams. After a while, she could hold the virtual spider in her virtual hand, and the next stage involved making physical {{R12}} with a toy spider."
+          ],
+          "items": [
+            {
+              "id": "R8",
+              "displayNum": "1",
+              "options": [
+                "A afraid of",
+                "B amused by",
+                "C contact",
+                "D held",
+                "E observed",
+                "F quickly",
+                "G slowly",
+                "H touch",
+                "I three",
+                "J twelve"
+              ],
+              "answer": "I three",
+              "explanation": "Cần một số đếm đứng trước months. Chương trình kéo dài trong khoảng thời gian 3 tháng (three-month period), tương ứng lựa chọn I (three).\nBằng chứng: \"During twelve one-hour virtual reality sessions over a three-month period, Ms Considine started very slowly.\""
+            },
+            {
+              "id": "R9",
+              "displayNum": "2",
+              "options": [
+                "A afraid of",
+                "B amused by",
+                "C contact",
+                "D held",
+                "E observed",
+                "F quickly",
+                "G slowly",
+                "H touch",
+                "I three",
+                "J twelve"
+              ],
+              "answer": "F quickly",
+              "explanation": "Cần trạng từ đứng sau did not move very. Cụm started very slowly đồng nghĩa với did not move very quickly, tương ứng lựa chọn F (quickly).\nBằng chứng: \"During twelve one-hour virtual reality sessions over a three-month period, Ms Considine started very slowly.\""
+            },
+            {
+              "id": "R10",
+              "displayNum": "3",
+              "options": [
+                "A afraid of",
+                "B amused by",
+                "C contact",
+                "D held",
+                "E observed",
+                "F quickly",
+                "G slowly",
+                "H touch",
+                "I three",
+                "J twelve"
+              ],
+              "answer": "E observed",
+              "explanation": "Cần động từ quá khứ đơn thay thế cho looked at, tương ứng lựa chọn E (observed).\nBằng chứng: \"First, she stood a long way from the virtual spider and just looked at it.\""
+            },
+            {
+              "id": "R11",
+              "displayNum": "4",
+              "options": [
+                "A afraid of",
+                "B amused by",
+                "C contact",
+                "D held",
+                "E observed",
+                "F quickly",
+                "G slowly",
+                "H touch",
+                "I three",
+                "J twelve"
+              ],
+              "answer": "A afraid of",
+              "explanation": "Cần cụm tính từ + giới từ đứng sau stop being. no longer frightening đồng nghĩa với không còn sợ hãi (afraid of), tương ứng lựa chọn A.\nBằng chứng: \"After just two sessions, Ms Considine reported that although she still saw spiders in her dreams, they were no longer frightening...\""
+            },
+            {
+              "id": "R12",
+              "displayNum": "5",
+              "options": [
+                "A afraid of",
+                "B amused by",
+                "C contact",
+                "D held",
+                "E observed",
+                "F quickly",
+                "G slowly",
+                "H touch",
+                "I three",
+                "J twelve"
+              ],
+              "answer": "C contact",
+              "explanation": "Cần danh từ kết hợp với making physical ... with (chú ý touch không đi với cấu trúc making physical touch with). Cụm chuẩn là making physical contact with, tương ứng lựa chọn C (contact).\nBằng chứng: \"The next stage was to introduce touch. A large toy spider was placed next to her. Ms Considine then reached out to touch the virtual spider... and at the same time her real hand touched the toy spider.\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const ID_KEY = "aiden_wb_identity_v1";
+const DRAFT_KEY = `aiden_wb_draft_${WORKBOOK_CONFIG.workbookId || WORKBOOK_CONFIG.shortTitle}`;
+const STATS_KEY = `aiden_wb_stats_${WORKBOOK_CONFIG.workbookId || WORKBOOK_CONFIG.shortTitle}`;
+
+const state = {
+  started: false,
+  submitted: false,
+  startedAt: null,
+  attemptNumber: 1,
+  classCode: "",
+  candidateName: "",
+  activeSectionId: WORKBOOK_CONFIG.sections[0] ? WORKBOOK_CONFIG.sections[0].id : "",
+  activeLeftTab: {},
+  answers: {},
+  checkedGroups: {},
+  transcriptUnlocked: {},
+  rubricChecks: {},
+  hlNotes: {},
+  hlSeq: 0,
+  hoverVocabOn: true,
+  pickedChip: null
+};
+
+function loadJSON(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function saveDraft() {
+  if (!state.started || state.submitted) return;
+  saveJSON(DRAFT_KEY, { answers: state.answers, rubricChecks: state.rubricChecks, scratchpad: document.getElementById("scratchpadInput").value, savedAt: Date.now() });
+}
+
+function getAllItems() {
+  const list = [];
+  WORKBOOK_CONFIG.sections.forEach(sec => {
+    if (sec.layout === "writing") {
+      list.push({ id: sec.writingId || `W_${sec.id}`, displayNum: "W", sectionId: sec.id, sectionLabel: sec.tabLabel, scoreBucket: sec.scoreBucket || "writing", type: "writing", sampleAnswer: sec.sampleAnswer || "" });
+    } else if (Array.isArray(sec.groups)) {
+      sec.groups.forEach(g => g.items.forEach(it => list.push({ ...it, sectionId: sec.id, sectionLabel: sec.tabLabel, scoreBucket: sec.scoreBucket || "reading", type: g.type })));
+    }
+  });
+  return list;
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+  }
+  return dp[m][n];
+}
+
+function checkItemStatus(q) {
+  const u = state.answers[q.id];
+  const isTextFill = ["fill", "table-fill", "flowchart-fill", "summary-fill", "form-fill", "note-fill"].includes(q.type) && !(Array.isArray(q.options) && q.options.length > 0);
+  if (isTextFill) {
+    const raw = typeof u === "string" ? u.trim() : "";
+    if (!raw) return "wrong";
+    const valid = Array.isArray(q.answer) ? q.answer : [q.answer];
+    const low = raw.toLowerCase();
+    if (valid.some(v => v.trim().toLowerCase() === low)) return "correct";
+    if (low.length >= 4 && valid.some(v => {
+      const tv = v.trim().toLowerCase();
+      return tv.length >= 4 && levenshtein(low, tv) <= (tv.length >= 7 ? 2 : 1);
+    })) return "near";
+    return "wrong";
+  }
+  return checkObjectiveCorrect(q) ? "correct" : "wrong";
+}
+
+function checkObjectiveCorrect(q) {
+  const u = state.answers[q.id];
+  if (["fill", "table-fill", "flowchart-fill", "summary-fill", "form-fill", "note-fill"].includes(q.type)) {
+    if (Array.isArray(q.options) && q.options.length > 0) return u === q.answer;
+    const valid = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase());
+  }
+  if (q.type === "multi" || q.type === "hottext") return (Array.isArray(u) ? [...u].sort().join(",") : "") === [...q.answer].sort().join(",");
+  if (q.type === "dnd-gap" || q.type === "reorder") return Array.isArray(u) && u.length === q.answer.length && u.every((x, i) => x === q.answer[i]);
+  if (q.type === "match") return u && q.pairs.every((p, i) => u[i] === p.right);
+  if (q.type === "categorize") return u && Object.keys(q.answer).every(cat => [...(u[cat] || [])].sort().join(",") === [...q.answer[cat]].sort().join(","));
+  return u === q.answer;
+}
+
+function initLobby() {
+  document.title = WORKBOOK_CONFIG.title;
+  document.getElementById("brandHeader").textContent = WORKBOOK_CONFIG.title;
+  document.getElementById("lobbyTitle").textContent = WORKBOOK_CONFIG.shortTitle;
+  document.getElementById("lobbyInstruction").innerHTML = `<strong>Instruction:</strong> ${WORKBOOK_CONFIG.instruction}`;
+
+  const savedId = loadJSON(ID_KEY);
+  if (savedId) {
+    document.getElementById("classCodeInput").value = savedId.classCode || "";
+    document.getElementById("candidateNameInput").value = savedId.candidateName || "";
+  }
+
+  const stats = loadJSON(STATS_KEY);
+  const draft = loadJSON(DRAFT_KEY);
+  const strip = document.getElementById("lobbyHistoryStrip");
+  if (stats || (draft && draft.answers && Object.keys(draft.answers).length)) {
+    const parts = [];
+    if (stats) {
+      state.attemptNumber = (stats.attempts || 0) + 1;
+      parts.push(`Attempts completed: ${stats.attempts}`);
+      if (stats.totalObj > 0) parts.push(`Best Score: ${stats.bestOk} / ${stats.totalObj}`);
+    }
+    if (draft && draft.answers && Object.keys(draft.answers).length) {
+      parts.push("Saved draft ready to resume");
+      document.getElementById("btnClearDraft").classList.remove("hidden");
+    }
+    strip.innerHTML = parts.map(p => `<span>${escapeHtml(p)}</span>`).join("<span>·</span>");
+    strip.classList.remove("hidden");
+  }
+
+  document.getElementById("lobbyMetaBody").innerHTML = WORKBOOK_CONFIG.sections.map(sec => {
+    const count = sec.layout === "writing" ? "1 writing task" : `${(sec.groups || []).reduce((s, g) => s + g.items.length, 0)} items`;
+    return `<tr><td><strong>${escapeHtml(sec.tabLabel)}</strong></td><td>${escapeHtml(sec.formatLabel || "")}</td><td>${count}</td></tr>`;
+  }).join("");
+
+  document.getElementById("sectionTabs").innerHTML = WORKBOOK_CONFIG.sections.map((sec, idx) =>
+    `<button class="section-tab ${idx === 0 ? "active" : ""}" data-section="${sec.id}">${escapeHtml(sec.tabLabel)}</button>`
+  ).join("");
+  document.querySelectorAll(".section-tab").forEach(btn => { btn.onclick = () => switchSection(btn.dataset.section); });
+}
+
+document.getElementById("btnClearDraft").onclick = () => {
+  localStorage.removeItem(DRAFT_KEY);
+  document.getElementById("btnClearDraft").classList.add("hidden");
+  document.getElementById("lobbyHistoryStrip").innerHTML = "<span>Saved draft cleared.</span>";
+};
+
+function hashClassCode(str) {
+  let h = 2166136261;
+  const s = String(str || "").trim().toUpperCase();
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+document.getElementById("btnStartWorkbook").addEventListener("click", () => {
+  const code = document.getElementById("classCodeInput").value.trim().toUpperCase();
+  const name = document.getElementById("candidateNameInput").value.trim();
+  const errBox = document.getElementById("lobbyError");
+
+  const plainList = (WORKBOOK_CONFIG.allowedClassCodes || []).map(c => String(c).trim().toUpperCase());
+  const hashList = (WORKBOOK_CONFIG.allowedClassCodeHashes || []).map(h => String(h).trim().toLowerCase());
+  const isValidCode = !!code && (plainList.includes(code) || hashList.includes(hashClassCode(code)));
+  if (!isValidCode) {
+    errBox.textContent = code ? "Invalid Class Code. Check the code provided by your teacher." : "Please enter your Class Code.";
+    errBox.classList.add("visible");
+    return;
+  }
+  if (!name) {
+    errBox.textContent = "Please enter your Full Name.";
+    errBox.classList.add("visible");
+    return;
+  }
+
+  errBox.classList.remove("visible");
+  state.classCode = code;
+  state.candidateName = name;
+  saveJSON(ID_KEY, { classCode: code, candidateName: name });
+
+  const draft = loadJSON(DRAFT_KEY);
+  if (draft && draft.answers) {
+    state.answers = { ...draft.answers };
+    state.rubricChecks = { ...(draft.rubricChecks || {}) };
+    if (draft.scratchpad) document.getElementById("scratchpadInput").value = draft.scratchpad;
+  }
+
+  state.started = true;
+  state.startedAt = Date.now();
+  document.getElementById("lobbyScreen").classList.add("hidden");
+  document.getElementById("attemptPill").textContent = `Attempt #${state.attemptNumber}`;
+  document.getElementById("attemptPill").classList.remove("hidden");
+  document.getElementById("bottomBar").classList.remove("hidden");
+  document.getElementById("btnNotesToggle").classList.remove("hidden");
+
+  buildSectionsDOM();
+  const hasHover = WORKBOOK_CONFIG.sections.some(sec =>
+    (sec.leftTabs || []).some(t =>
+      (t.paragraphs || []).some(p => p.includes("vocab-hover")) ||
+      (t.tracks || []).some(tk => (tk.turns || []).some(tr => (tr.text || "").includes("vocab-hover")))
+    )
+  );
+  if (hasHover) document.getElementById("btnHoverVocab").classList.remove("hidden");
+  if (WORKBOOK_CONFIG.sections[0]) switchSection(WORKBOOK_CONFIG.sections[0].id);
+  updateBottomProgress();
+});
+
+function buildAudioHTML(a) {
+  return `
+    <div class="audio-dock" data-audio-sec="${a.id}">
+      <audio id="audio-${a.id}" preload="metadata" src="${escapeHtml(a.src)}"></audio>
+      <div class="audio-label-row">
+        <span>${escapeHtml(a.label || "Listening Audio")}</span>
+        <span id="audio-time-${a.id}">00:00 / 00:00</span>
+      </div>
+      <input type="range" class="audio-progress" id="audio-prog-${a.id}" min="0" max="100" value="0" step="0.1">
+      <div class="audio-controls-row">
+        <button class="audio-play-btn" data-audio-play="${a.id}">Play</button>
+        <button class="audio-skip-btn" data-audio-skip="${a.id}" data-delta="-5">-5s</button>
+        <button class="audio-skip-btn" data-audio-skip="${a.id}" data-delta="5">+5s</button>
+        <select class="audio-speed-select" data-audio-speed="${a.id}" aria-label="Playback speed">
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function buildSectionsDOM() {
+  const mount = document.getElementById("sectionsMount");
+  mount.innerHTML = WORKBOOK_CONFIG.sections.map(sec => {
+    const audioList = [];
+    if (sec.audio && sec.audio.src) audioList.push({ id: sec.id, ...sec.audio });
+    (sec.groups || []).forEach((g, gi) => { if (g.audio && g.audio.src) audioList.push({ id: `${sec.id}_g${gi}`, ...g.audio }); });
+
+    if (sec.layout === "single") {
+      return `
+        <section class="section-view" id="view-${sec.id}">
+          <div class="single-scroll"><div class="single-wrap">
+            ${audioList.map(buildAudioHTML).join("")}
+            <div class="skill-hl-zone" id="groups-${sec.id}"></div>
+          </div></div>
+        </section>`;
+    }
+
+    const tabs = sec.leftTabs || [];
+    state.activeLeftTab[sec.id] = tabs[0] ? tabs[0].key : "P1";
+    const tabsHTML = tabs.length > 1
+      ? `<div class="pane-tabs">${tabs.map((t, i) => `<button class="pane-tab-btn ${i === 0 ? "active" : ""}" data-left-sec="${sec.id}" data-left-key="${t.key}">${escapeHtml(t.label)}</button>`).join("")}</div>`
+      : `<span class="pane-header-title">${escapeHtml(tabs[0] ? tabs[0].label : sec.tabLabel)}</span>`;
+    const leftAudioHTML = audioList.length ? `<div class="pane-audio-stack">${audioList.map(buildAudioHTML).join("")}</div>` : "";
+    const wid = sec.writingId || `W_${sec.id}`;
+    const rightContent = sec.layout === "writing"
+      ? `<div class="pane-header"><span class="pane-header-title">Your Response</span><span class="pane-header-meta" id="wc-${wid}">${countWords(state.answers[wid] || "")} words</span></div>
+         <div class="pane-body"><textarea id="editor-${wid}" class="essay-editor" spellcheck="false" placeholder="Write your response here...">${escapeHtml(state.answers[wid] || "")}</textarea></div>`
+      : `<div class="pane-header"><span class="pane-header-title">Questions</span><span class="pane-header-meta">${(sec.groups || []).reduce((s, g) => s + g.items.length, 0)} items</span></div>
+         <div class="pane-body skill-hl-zone" id="groups-${sec.id}"></div>`;
+
+    return `
+      <section class="section-view" id="view-${sec.id}">
+        <div class="split-section">
+          <div class="split-left"><div class="pane-card">
+            <div class="pane-header">${tabsHTML}</div>
+            ${leftAudioHTML}
+            <div class="pane-body skill-hl-zone" id="left-body-${sec.id}"></div>
+          </div></div>
+          <div class="pane-resizer" title="Drag to resize, double-click to reset"></div>
+          <div class="split-right"><div class="pane-card">${rightContent}</div></div>
+        </div>
+      </section>`;
+  }).join("");
+
+  WORKBOOK_CONFIG.sections.forEach(sec => {
+    if (sec.audio && sec.audio.src) bindAudioDock(sec.id);
+    (sec.groups || []).forEach((g, gi) => { if (g.audio && g.audio.src) bindAudioDock(`${sec.id}_g${gi}`); });
+    if (sec.layout === "split" || sec.layout === "writing") initLeftPanePanels(sec);
+    if (sec.layout === "writing") {
+      const wid = sec.writingId || `W_${sec.id}`;
+      const ta = document.getElementById(`editor-${wid}`);
+      ta.addEventListener("input", () => {
+        state.answers[wid] = ta.value;
+        document.getElementById(`wc-${wid}`).textContent = `${countWords(ta.value)} words`;
+        updateBottomProgress();
+        saveDraft();
+      });
+    }
+  });
+
+  document.querySelectorAll("[data-left-sec]").forEach(btn => {
+    btn.onclick = () => {
+      const secId = btn.dataset.leftSec, key = btn.dataset.leftKey;
+      state.activeLeftTab[secId] = key;
+      document.querySelectorAll(`[data-left-sec="${secId}"]`).forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(`[data-panel-sec="${secId}"]`).forEach(p => p.classList.toggle("hidden", p.dataset.panelKey !== key));
+    };
+  });
+
+  bindResizers();
+  renderAllGroups();
+}
+
+function buildLeftTabHTML(secId, tab) {
+  if (tab.type === "passage") {
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}${(tab.paragraphs || []).map(p => `<p>${p}</p>`).join("")}`;
+  }
+  if (tab.type === "glossary") {
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<ul class="glossary-list">${(tab.entries || []).map(e => `<li><strong>${escapeHtml(e.word)}</strong> (<em>${escapeHtml(e.pos)}</em>): ${escapeHtml(e.meaning)}</li>`).join("")}</ul>`;
+  }
+  if (tab.type === "prompt") {
+    const rubric = Array.isArray(tab.selfChecklist) ? `
+      <div class="rubric-box">
+        <div class="rubric-title">Self-Assessment Checklist</div>
+        <ul class="rubric-list">
+          ${tab.selfChecklist.map((c, i) => {
+            const rk = `${secId}_r${i}`;
+            return `<li><label><input type="checkbox" data-rubric-key="${rk}" ${state.rubricChecks[rk] ? "checked" : ""}><span>${escapeHtml(c)}</span></label></li>`;
+          }).join("")}
+        </ul>
+      </div>` : "";
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}<p>${tab.lead || ""}</p>${tab.tableHTML || ""}${tab.diagramImage ? `<div class="diagram-box"><img class="diagram-img" src="${escapeHtml(tab.diagramImage)}" alt="Task diagram"><div class="diagram-hint">Click diagram to zoom</div></div>` : ""}${tab.bullets && tab.bullets.length ? `<p style="margin-top:12px;"><strong>${escapeHtml(tab.bulletsHeading || "Requirements:")}</strong></p><ul class="prompt-list">${tab.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}${rubric}`;
+  }
+  if (tab.type === "transcript") {
+    const unlocked = !tab.softLocked || !!state.transcriptUnlocked[secId];
+    if (!unlocked) {
+      return `
+        <div class="transcript-gate">
+          <p><strong>Listening First Recommended</strong><br>Nghe ít nhất 1 lần trước khi xem Transcript để tối ưu hiệu quả luyện nghe.</p>
+          <button class="btn-secondary" data-unlock-transcript="${secId}">Unlock Transcript</button>
+        </div>`;
+    }
+    return `${tab.title ? `<div class="passage-title">${escapeHtml(tab.title)}</div>` : ""}${(tab.tracks || []).map(tr => `
+      <div style="margin-bottom:18px;">
+        ${tr.heading ? `<div style="font-size:14px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border);">${escapeHtml(tr.heading)}</div>` : ""}
+        ${(tr.turns || []).map(t => `<p class="transcript-turn">${t.speaker ? `<span class="spk">${escapeHtml(t.speaker)}:</span>` : ""}${t.text}</p>`).join("")}
+      </div>`).join("")}`;
+  }
+  return "";
+}
+
+function initLeftPanePanels(sec) {
+  const el = document.getElementById(`left-body-${sec.id}`);
+  if (!el) return;
+  const activeKey = state.activeLeftTab[sec.id];
+  el.innerHTML = (sec.leftTabs || []).map(tab => `
+    <div class="pane-tab-panel ${tab.key === activeKey ? "" : "hidden"}" data-panel-sec="${sec.id}" data-panel-key="${tab.key}">
+      ${buildLeftTabHTML(sec.id, tab)}
+    </div>`).join("");
+  el.querySelectorAll("[data-unlock-transcript]").forEach(btn => {
+    btn.onclick = () => {
+      state.transcriptUnlocked[sec.id] = true;
+      const tTab = sec.leftTabs.find(t => t.type === "transcript");
+      const panel = el.querySelector(`[data-panel-key="${tTab.key}"]`);
+      if (panel) panel.innerHTML = buildLeftTabHTML(sec.id, tTab);
+    };
+  });
+  el.querySelectorAll("[data-rubric-key]").forEach(chk => {
+    chk.onchange = () => { state.rubricChecks[chk.dataset.rubricKey] = chk.checked; saveDraft(); };
+  });
+}
+
+function bindAudioDock(secId) {
+  const audio = document.getElementById(`audio-${secId}`);
+  const btn = document.querySelector(`[data-audio-play="${secId}"]`);
+  const prog = document.getElementById(`audio-prog-${secId}`);
+  const timeLbl = document.getElementById(`audio-time-${secId}`);
+  const fmt = s => isFinite(s) ? `${String(Math.floor(s/60)).padStart(2,"0")}:${String(Math.floor(s%60)).padStart(2,"0")}` : "00:00";
+
+  audio.addEventListener("loadedmetadata", () => { prog.max = audio.duration || 100; timeLbl.textContent = `00:00 / ${fmt(audio.duration)}`; });
+  audio.addEventListener("timeupdate", () => { prog.value = audio.currentTime; timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; });
+  audio.addEventListener("ended", () => { btn.textContent = "Play"; });
+  btn.onclick = () => {
+    if (audio.paused) audio.play().then(() => btn.textContent = "Pause").catch(() => {});
+    else { audio.pause(); btn.textContent = "Play"; }
+  };
+  prog.oninput = () => { audio.currentTime = Number(prog.value); };
+  document.querySelectorAll(`[data-audio-skip="${secId}"]`).forEach(sk => {
+    sk.onclick = () => { audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + Number(sk.dataset.delta))); };
+  });
+  const spd = document.querySelector(`[data-audio-speed="${secId}"]`);
+  if (spd) spd.onchange = () => { audio.playbackRate = Number(spd.value); };
+}
+
+function bindResizers() {
+  document.querySelectorAll(".pane-resizer").forEach(resizer => {
+    const container = resizer.parentElement;
+    resizer.addEventListener("pointerdown", e => {
+      resizer.classList.add("dragging");
+      resizer.setPointerCapture(e.pointerId);
+      const onMove = ev => {
+        const rect = container.getBoundingClientRect();
+        container.style.setProperty("--split-left", `${Math.min(74, Math.max(26, ((ev.clientX - rect.left) / rect.width) * 100))}%`);
+      };
+      const onUp = () => { resizer.classList.remove("dragging"); resizer.removeEventListener("pointermove", onMove); resizer.removeEventListener("pointerup", onUp); };
+      resizer.addEventListener("pointermove", onMove);
+      resizer.addEventListener("pointerup", onUp);
+    });
+    resizer.addEventListener("dblclick", () => container.style.setProperty("--split-left", "50%"));
+  });
+}
+
+function buildItemMap(g) { const m = {}; (g.items || []).forEach(it => { m[it.id] = it; }); return m; }
+
+function renderInlineToken(str, itemMap, isChecked) {
+  return String(str || "").replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, (_, id) => {
+    const q = itemMap[id];
+    if (!q) return "";
+    const val = state.answers[q.id] || "";
+    const hasOpts = Array.isArray(q.options) && q.options.length > 0;
+    let cls = "", nearTag = "";
+    if (isChecked) {
+      const st = checkItemStatus({ ...q, type: "fill" });
+      cls = st === "correct" ? "input-correct" : st === "near" ? "input-near" : "input-wrong";
+      if (st === "near" && !hasOpts) nearTag = `<span class="near-badge">Check spelling</span>`;
+    }
+    if (hasOpts) {
+      return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <select class="inline-select ${cls}" data-dd-qid="${q.id}"><option value="">Select</option>${q.options.map(o => `<option value="${escapeHtml(o)}" ${val === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></span>`;
+    }
+    return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <input class="inline-blank-input ${cls}" data-fill-qid="${q.id}" value="${escapeHtml(val)}" placeholder="answer">${nearTag}</span>`;
+  });
+}
+
+function renderTableFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `${g.tableTitle ? `<div class="task-table-title">${escapeHtml(g.tableTitle)}</div>` : ""}${g.tableSubtitle ? `<div class="task-table-sub">${escapeHtml(g.tableSubtitle)}</div>` : ""}<div style="overflow-x:auto;"><table class="task-table"><thead><tr>${(g.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${(g.rows || []).map(row => `<tr>${row.map(c => `<td>${renderInlineToken(c, itemMap, isChecked)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function renderFlowchartFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  const wordBox = Array.isArray(g.wordBox) && g.wordBox.length ? `<div class="word-box">${g.wordBox.map(w => `<span>${escapeHtml(w)}</span>`).join("")}</div>` : "";
+  return `${g.flowchartTitle ? `<div class="task-table-title">${escapeHtml(g.flowchartTitle)}</div>` : ""}${wordBox}<div class="fc-wrap">${(g.steps || []).map((st, idx) => `<div class="fc-step">${renderInlineToken(st, itemMap, isChecked)}</div>${idx < g.steps.length - 1 ? `<div class="fc-arrow">↓</div>` : ""}`).join("")}</div>`;
+}
+function renderSummaryFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  const wordBox = Array.isArray(g.wordBox) && g.wordBox.length ? `<div class="word-box">${g.wordBox.map(w => `<span>${escapeHtml(w)}</span>`).join("")}</div>` : "";
+  return `${g.summaryTitle ? `<div class="task-table-title">${escapeHtml(g.summaryTitle)}</div>` : ""}${wordBox}<div class="summary-box">${(g.paragraphs || []).map(p => `<p>${renderInlineToken(p, itemMap, isChecked)}</p>`).join("")}</div>`;
+}
+function renderFormFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `<div class="form-card">${g.formTitle ? `<div class="form-card-head">${escapeHtml(g.formTitle)}${g.formSubtitle ? `<div class="form-card-sub">${escapeHtml(g.formSubtitle)}</div>` : ""}</div>` : ""}<table class="form-table"><tbody>${(g.fields || []).map(f => `<tr><td class="form-label-cell">${escapeHtml(f.label)}</td><td>${renderInlineToken(f.value, itemMap, isChecked)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderNoteFillHTML(g, isChecked) {
+  const itemMap = buildItemMap(g);
+  return `<div class="note-card-box">${g.noteTitle ? `<div class="task-table-title" style="margin-bottom:10px;">${escapeHtml(g.noteTitle)}</div>` : ""}${(g.noteSections || []).map(ns => `${ns.heading ? `<div class="note-section-head">${escapeHtml(ns.heading)}</div>` : ""}<ul class="note-bullets">${(ns.bullets || []).map(b => typeof b === "string" ? `<li>${renderInlineToken(b, itemMap, isChecked)}</li>` : `<li>${renderInlineToken(b.text, itemMap, isChecked)}${b.sub && b.sub.length ? `<ul class="note-sub-bullets">${b.sub.map(s => `<li>${renderInlineToken(s, itemMap, isChecked)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`).join("")}</div>`;
+}
+
+function renderAllGroups() {
+  WORKBOOK_CONFIG.sections.forEach(sec => {
+    if (!sec.groups) return;
+    const mount = document.getElementById(`groups-${sec.id}`);
+    if (!mount) return;
+    mount.innerHTML = sec.groups.map((g, gi) => {
+      const gKey = `${sec.id}_g${gi}`;
+      const isChecked = !!state.checkedGroups[gKey];
+      const gDiag = g.diagramImage ? `<div class="diagram-box"><img class="diagram-img" src="${escapeHtml(g.diagramImage)}" alt="Task diagram"><div class="diagram-hint">Click diagram to zoom</div></div>` : "";
+      const objItems = g.type === "open" ? [] : g.items;
+      const okCount = isChecked ? objItems.filter(it => checkObjectiveCorrect({ ...it, type: g.type })).length : 0;
+      const nearCount = isChecked ? objItems.filter(it => checkItemStatus({ ...it, type: g.type }) === "near").length : 0;
+      const statusText = isChecked && objItems.length ? `Self-check: ${okCount} / ${objItems.length} correct${nearCount ? ` (${nearCount} spelling near-miss)` : ""}` : "";
+
+      const bodyHTML = g.type === "table-fill" ? renderTableFillHTML(g, isChecked)
+        : g.type === "flowchart-fill" ? renderFlowchartFillHTML(g, isChecked)
+        : g.type === "summary-fill" ? renderSummaryFillHTML(g, isChecked)
+        : g.type === "form-fill" ? renderFormFillHTML(g, isChecked)
+        : g.type === "note-fill" ? renderNoteFillHTML(g, isChecked)
+        : g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("");
+
+      return `
+      <div class="group-card">
+        <div class="group-head"><span class="group-title">${escapeHtml(g.title)}</span><span class="group-tag">${escapeHtml(g.tag || "")}</span></div>
+        <div class="group-body">
+          ${g.instruction ? `<div class="group-instruction">${g.instruction}</div>` : ""}
+          ${gDiag}
+          ${bodyHTML}
+        </div>
+        ${objItems.length ? `<div class="group-foot"><span class="group-status">${statusText}</span><div class="group-foot-actions"><button class="tool-btn" data-reset-group="${gKey}">Reset</button><button class="tool-btn active" data-check-group="${gKey}">Check Exercise</button></div></div>` : ""}
+      </div>`;
+    }).join("");
+  });
+  bindGroupEvents();
+  updateBottomProgress();
+}
+
+function renderItemHTML(type, q, isChecked) {
+  const sel = state.answers[q.id];
+  let cls = "", badge = "";
+  if (isChecked && type !== "open") {
+    const st = checkItemStatus({ ...q, type });
+    cls = st === "correct" ? "is-correct" : st === "near" ? "is-near" : "is-wrong";
+    badge = `<div class="q-check-tag">${st === "correct" ? "Correct" : st === "near" ? "Check spelling" : "Try again"}</div>`;
+  }
+  if (type === "mcq") return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => `<button class="opt-btn ${sel === o.key ? "selected" : ""}" data-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${escapeHtml(o.key)}</span><span>${o.text}</span></button>`).join("")}</div>${badge}</div>`;
+  if (type === "multi") { const arr = Array.isArray(sel) ? sel : []; return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="options-stack">${q.options.map(o => { const on = arr.includes(o.key); return `<button class="opt-btn ${on ? "selected" : ""}" data-multi-qid="${q.id}" data-val="${escapeHtml(o.key)}"><span class="opt-badge">${on ? "✓" : escapeHtml(o.key)}</span><span>${o.text}</span></button>`; }).join("")}</div>${badge}</div>`; }
+  if (type === "tfng" || type === "tf" || type === "ynng") { const choices = type === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : type === "ynng" ? ["YES", "NO", "NOT GIVEN"] : ["TRUE", "FALSE"]; return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><div class="pure-choices">${choices.map(c => `<button class="pure-btn ${sel === c ? "selected" : ""}" data-qid="${q.id}" data-val="${c}">${c}</button>`).join("")}</div>${badge}</div>`; }
+  if (type === "fill") return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <input class="inline-blank-input" data-fill-qid="${q.id}" value="${escapeHtml(sel || "")}" placeholder="type answer"> ${q.after || ""}</div>${badge}</div>`;
+  if (type === "dropdown") return `<div class="q-item ${cls}" id="qcard-${q.id}"><div class="sentence-line">${q.before || ""} <select class="inline-select" data-dd-qid="${q.id}"><option value="">Select answer</option>${q.options.map(o => `<option value="${escapeHtml(o)}" ${sel === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select> ${q.after || ""}</div>${badge}</div>`;
+  if (type === "match") {
+    const map = (sel && typeof sel === "object") ? sel : {};
+    const usedVals = Object.values(map);
+    const bank = q.bank || q.pairs.map(p => p.right).slice().sort();
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="match-list">${q.pairs.map((p, idx) => { const val = map[idx] || ""; return `<div class="match-row"><div class="match-prompt">${escapeHtml(p.left)}</div><div class="drop-slot ${val ? "filled" : ""}" data-match-slot="${q.id}" data-slot-idx="${idx}">${val ? escapeHtml(val) : "Drop or click to assign"}</div></div>`; }).join("")}</div><div class="chip-bank">${bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="match" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
+  }
+  if (type === "dnd-gap") {
+    const arr = Array.isArray(sel) ? sel : [];
+    const usedVals = arr.filter(Boolean);
+    let html = "";
+    q.parts.forEach((part, idx) => { html += escapeHtml(part); if (idx < q.parts.length - 1) { const val = arr[idx] || ""; html += `<span class="drop-slot inline-slot ${val ? "filled" : ""}" data-dnd-slot="${q.id}" data-slot-idx="${idx}">${val ? escapeHtml(val) : "______"}</span>`; } });
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="sentence-line">${html}</div><div class="chip-bank">${q.bank.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="dnd-gap" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
+  }
+  if (type === "categorize") {
+    const buckets = (sel && typeof sel === "object") ? sel : {};
+    const usedVals = Object.values(buckets).flat();
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="cat-grid">${q.categories.map(cat => `<div class="cat-bucket"><div class="cat-bucket-head">${escapeHtml(cat)}</div><div class="cat-bucket-body" data-cat-bucket="${q.id}" data-cat-name="${escapeHtml(cat)}">${(buckets[cat] || []).map(v => `<span class="word-chip" data-cat-remove="${q.id}" data-cat-name="${escapeHtml(cat)}" data-val="${escapeHtml(v)}">${escapeHtml(v)} ×</span>`).join("")}</div></div>`).join("")}</div><div class="chip-bank">${q.items.map(v => { const isUsed = usedVals.includes(v); const isPicked = state.pickedChip && state.pickedChip.qid === q.id && state.pickedChip.val === v; return `<span class="word-chip ${isUsed ? "used" : ""} ${isPicked ? "picked" : ""}" draggable="${!isUsed}" data-chip-qid="${q.id}" data-chip-type="categorize" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`; }).join("")}</div>${badge}</div>`;
+  }
+  if (type === "reorder") {
+    const arr = Array.isArray(sel) ? sel : [];
+    const bank = q.bank || q.chunks.slice().sort();
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="reorder-target">${arr.length ? arr.map((v, i) => `<span class="word-chip picked" data-reorder-remove="${q.id}" data-idx="${i}">${escapeHtml(v)}</span>`).join("") : `<span class="reorder-placeholder">Click chunks below in order...</span>`}</div><div class="chip-bank">${bank.map(v => `<span class="word-chip ${arr.includes(v) ? "used" : ""}" data-reorder-add="${q.id}" data-val="${escapeHtml(v)}">${escapeHtml(v)}</span>`).join("")}</div>${badge}</div>`;
+  }
+  if (type === "hottext") {
+    const arr = Array.isArray(sel) ? sel : [];
+    return `<div class="q-item ${cls}" id="qcard-${q.id}">${q.stem ? `<div class="q-stem">${q.stem}</div>` : ""}<div class="hottext-passage">${q.segments.map(seg => seg.clickable ? `<span class="hottext-span ${arr.includes(seg.key) ? "selected" : ""}" data-hottext-qid="${q.id}" data-val="${escapeHtml(seg.key)}">${escapeHtml(seg.text)}</span>` : escapeHtml(seg.text)).join("")}</div>${badge}</div>`;
+  }
+  if (type === "open") {
+    const val = sel || "";
+    return `<div class="q-item" id="qcard-${q.id}"><div class="q-stem">${q.stem}</div><textarea class="open-textarea" maxlength="1000" data-open-qid="${q.id}" placeholder="Type your response...">${escapeHtml(val)}</textarea><div class="char-counter" id="cc-${q.id}">${val.length} / 1000 characters</div></div>`;
+  }
+  return "";
+}
+
+function bindGroupEvents() {
+  document.querySelectorAll("[data-check-group]").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.checkGroup;
+      state.checkedGroups[key] = true;
+      const secId = key.split("_g")[0];
+      const sec = WORKBOOK_CONFIG.sections.find(s => s.id === secId);
+      if (sec && sec.leftTabs && sec.leftTabs.some(t => t.type === "transcript") && !state.transcriptUnlocked[secId]) {
+        state.transcriptUnlocked[secId] = true;
+        const tTab = sec.leftTabs.find(t => t.type === "transcript");
+        const panel = document.querySelector(`[data-panel-sec="${secId}"][data-panel-key="${tTab.key}"]`);
+        if (panel) panel.innerHTML = buildLeftTabHTML(secId, tTab);
+      }
+      renderAllGroups();
+    };
+  });
+  document.querySelectorAll("[data-reset-group]").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.resetGroup;
+      const [secId, gIdxStr] = key.split("_g");
+      const sec = WORKBOOK_CONFIG.sections.find(s => s.id === secId);
+      const grp = sec && sec.groups ? sec.groups[Number(gIdxStr)] : null;
+      if (grp) grp.items.forEach(it => delete state.answers[it.id]);
+      delete state.checkedGroups[key];
+      state.pickedChip = null;
+      renderAllGroups();
+      saveDraft();
+    };
+  });
+
+  document.querySelectorAll("[data-qid]").forEach(btn => { btn.onclick = () => { state.answers[btn.dataset.qid] = btn.dataset.val; renderAllGroups(); saveDraft(); }; });
+  document.querySelectorAll("[data-multi-qid]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.multiQid, val = btn.dataset.val;
+      const cur = Array.isArray(state.answers[id]) ? [...state.answers[id]] : [];
+      state.answers[id] = cur.includes(val) ? cur.filter(x => x !== val) : [...cur, val].sort();
+      renderAllGroups();
+      saveDraft();
+    };
+  });
+  document.querySelectorAll("[data-fill-qid]").forEach(inp => { inp.oninput = () => { state.answers[inp.dataset.fillQid] = inp.value; updateBottomProgress(); saveDraft(); }; });
+  document.querySelectorAll("[data-dd-qid]").forEach(sel => { sel.onchange = () => { state.answers[sel.dataset.ddQid] = sel.value; updateBottomProgress(); saveDraft(); }; });
+  document.querySelectorAll("[data-open-qid]").forEach(ta => {
+    ta.oninput = () => { state.answers[ta.dataset.openQid] = ta.value; const cc = document.getElementById(`cc-${ta.dataset.openQid}`); if (cc) cc.textContent = `${ta.value.length} / 1000 characters`; updateBottomProgress(); saveDraft(); };
+  });
+  document.querySelectorAll("[data-chip-qid]").forEach(chip => {
+    chip.ondragstart = e => { e.dataTransfer.setData("text/plain", JSON.stringify({ qid: chip.dataset.chipQid, val: chip.dataset.val })); };
+    chip.onclick = () => { const qid = chip.dataset.chipQid, val = chip.dataset.val; state.pickedChip = (state.pickedChip && state.pickedChip.qid === qid && state.pickedChip.val === val) ? null : { qid, val }; renderAllGroups(); };
+  });
+  document.querySelectorAll("[data-match-slot]").forEach(slot => {
+    const qid = slot.dataset.matchSlot, idx = slot.dataset.slotIdx;
+    slot.ondragover = e => e.preventDefault();
+    slot.ondrop = e => { e.preventDefault(); try { const d = JSON.parse(e.dataTransfer.getData("text/plain")); if (d.qid !== qid) return; state.answers[qid] = { ...(state.answers[qid] || {}), [idx]: d.val }; state.pickedChip = null; renderAllGroups(); saveDraft(); } catch (err) {} };
+    slot.onclick = () => { const map = { ...(state.answers[qid] || {}) }; if (state.pickedChip && state.pickedChip.qid === qid) { map[idx] = state.pickedChip.val; state.answers[qid] = map; state.pickedChip = null; renderAllGroups(); saveDraft(); } else if (map[idx]) { delete map[idx]; state.answers[qid] = map; renderAllGroups(); saveDraft(); } };
+  });
+  document.querySelectorAll("[data-dnd-slot]").forEach(slot => {
+    const qid = slot.dataset.dndSlot, idx = Number(slot.dataset.slotIdx);
+    slot.ondragover = e => e.preventDefault();
+    slot.ondrop = e => { e.preventDefault(); try { const d = JSON.parse(e.dataTransfer.getData("text/plain")); if (d.qid !== qid) return; const arr = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : []; arr[idx] = d.val; state.answers[qid] = arr; state.pickedChip = null; renderAllGroups(); saveDraft(); } catch (err) {} };
+    slot.onclick = () => { const arr = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : []; if (state.pickedChip && state.pickedChip.qid === qid) { arr[idx] = state.pickedChip.val; state.answers[qid] = arr; state.pickedChip = null; renderAllGroups(); saveDraft(); } else if (arr[idx]) { arr[idx] = ""; state.answers[qid] = arr; renderAllGroups(); saveDraft(); } };
+  });
+  document.querySelectorAll("[data-cat-bucket]").forEach(b => {
+    const qid = b.dataset.catBucket, cat = b.dataset.catName;
+    b.ondragover = e => e.preventDefault();
+    b.ondrop = e => { e.preventDefault(); try { const d = JSON.parse(e.dataTransfer.getData("text/plain")); if (d.qid !== qid) return; const obj = { ...(state.answers[qid] || {}) }; obj[cat] = [...(obj[cat] || []), d.val]; state.answers[qid] = obj; state.pickedChip = null; renderAllGroups(); saveDraft(); } catch (err) {} };
+    b.onclick = () => { if (state.pickedChip && state.pickedChip.qid === qid) { const obj = { ...(state.answers[qid] || {}) }; obj[cat] = [...(obj[cat] || []), state.pickedChip.val]; state.answers[qid] = obj; state.pickedChip = null; renderAllGroups(); saveDraft(); } };
+  });
+  document.querySelectorAll("[data-cat-remove]").forEach(chip => {
+    chip.onclick = e => { e.stopPropagation(); const qid = chip.dataset.catRemove, cat = chip.dataset.catName, val = chip.dataset.val; const obj = { ...(state.answers[qid] || {}) }; obj[cat] = (obj[cat] || []).filter(x => x !== val); state.answers[qid] = obj; renderAllGroups(); saveDraft(); };
+  });
+  document.querySelectorAll("[data-reorder-add]").forEach(chip => { chip.onclick = () => { const qid = chip.dataset.reorderAdd; state.answers[qid] = [...(Array.isArray(state.answers[qid]) ? state.answers[qid] : []), chip.dataset.val]; renderAllGroups(); saveDraft(); }; });
+  document.querySelectorAll("[data-reorder-remove]").forEach(chip => { chip.onclick = () => { const qid = chip.dataset.reorderRemove; const arr = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : []; arr.splice(Number(chip.dataset.idx), 1); state.answers[qid] = arr; renderAllGroups(); saveDraft(); }; });
+  document.querySelectorAll("[data-hottext-qid]").forEach(sp => {
+    sp.onclick = () => { const qid = sp.dataset.hottextQid, val = sp.dataset.val; const arr = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : []; state.answers[qid] = arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val].sort(); renderAllGroups(); saveDraft(); };
+  });
+}
+
+function switchSection(secId) {
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  document.querySelectorAll(".audio-play-btn").forEach(b => { b.textContent = "Play"; });
+  hidePopovers();
+  state.activeSectionId = secId;
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("reportScreen").classList.remove("active");
+  WORKBOOK_CONFIG.sections.forEach(s => { const el = document.getElementById(`view-${s.id}`); if (el) el.classList.toggle("active", s.id === secId); });
+  document.getElementById("bottomBar").classList.remove("hidden");
+  document.querySelectorAll(".section-tab").forEach(b => b.classList.toggle("active", b.dataset.section === secId));
+
+  const total = WORKBOOK_CONFIG.sections.length;
+  const multi = total > 1;
+  const idx = WORKBOOK_CONFIG.sections.findIndex(s => s.id === secId);
+  const isLast = idx >= total - 1;
+
+  document.getElementById("sectionTabs").classList.toggle("hidden", !multi);
+  document.getElementById("taskStepLabel").textContent = multi ? `Task ${idx + 1} of ${total}  ·` : "";
+  document.getElementById("taskStepLabel").classList.toggle("hidden", !multi);
+  document.getElementById("btnPrevSection").classList.toggle("hidden", !multi);
+  document.getElementById("btnPrevSection").disabled = idx <= 0;
+  document.getElementById("btnNextSection").classList.toggle("hidden", !multi || isLast);
+  document.getElementById("btnGoReview").classList.toggle("primary", !multi || isLast);
+}
+
+document.getElementById("btnPrevSection").onclick = () => { const i = WORKBOOK_CONFIG.sections.findIndex(s => s.id === state.activeSectionId); if (i > 0) switchSection(WORKBOOK_CONFIG.sections[i - 1].id); };
+document.getElementById("btnNextSection").onclick = () => { const i = WORKBOOK_CONFIG.sections.findIndex(s => s.id === state.activeSectionId); if (i < WORKBOOK_CONFIG.sections.length - 1) switchSection(WORKBOOK_CONFIG.sections[i + 1].id); };
+
+function isAnswered(q) {
+  const v = state.answers[q.id];
+  if (q.type === "match") return v && Object.keys(v).length === q.pairs.length;
+  if (q.type === "dnd-gap") return Array.isArray(v) && v.filter(Boolean).length === q.parts.length - 1;
+  if (q.type === "categorize") return v && Object.values(v).flat().length === q.items.length;
+  if (q.type === "reorder") return Array.isArray(v) && v.length === q.chunks.length;
+  if (Array.isArray(v)) return v.length > 0;
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+function formatUserResponse(q) {
+  const v = state.answers[q.id];
+  if (!isAnswered(q)) return "—";
+  if (q.type === "writing") return `${countWords(v)} words`;
+  if (q.type === "match") return q.pairs.map((p, i) => `${p.left} → ${v[i] || ""}`).join("; ");
+  if (q.type === "categorize") return Object.entries(v).map(([k, arr]) => `${k}: ${arr.join(", ")}`).join(" | ");
+  if (Array.isArray(v)) return v.join(" / ");
+  return String(v);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === "match") return q.pairs.map(p => `${p.left} → ${p.right}`).join("; ");
+  if (q.type === "categorize") return Object.entries(q.answer).map(([k, arr]) => `${k}: ${arr.join(", ")}`).join(" | ");
+  if (Array.isArray(q.answer)) return q.answer.join(" / ");
+  return String(q.answer || "");
+}
+
+function updateBottomProgress() {
+  const items = getAllItems();
+  document.getElementById("progressLabel").textContent = `${items.filter(isAnswered).length} / ${items.length} completed`;
+}
+
+document.getElementById("btnGoReview").onclick = () => {
+  WORKBOOK_CONFIG.sections.forEach(s => { const el = document.getElementById(`view-${s.id}`); if (el) el.classList.remove("active"); });
+  document.getElementById("bottomBar").classList.add("hidden");
+  document.getElementById("reviewScreen").classList.add("active");
+  const items = getAllItems();
+  const answered = items.filter(isAnswered).length;
+  document.getElementById("statAnswered").textContent = answered;
+  document.getElementById("statUnanswered").textContent = items.length - answered;
+  document.getElementById("reviewTableBody").innerHTML = items.map(q => `<tr><td><strong>${escapeHtml(q.displayNum)}</strong></td><td>${escapeHtml(q.sectionLabel)}</td><td>${isAnswered(q) ? "Completed" : "Remaining"}</td><td>${escapeHtml(formatUserResponse(q))}</td><td><button class="tool-btn" data-edit-sec="${q.sectionId}" data-edit-id="${q.id}" style="height:28px;">Edit</button></td></tr>`).join("");
+  document.querySelectorAll("[data-edit-sec]").forEach(btn => {
+    btn.onclick = () => { switchSection(btn.dataset.editSec); setTimeout(() => { const card = document.getElementById(`qcard-${btn.dataset.editId}`); if (card) card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 40); };
+  });
+};
+
+document.getElementById("btnBackToWorkbook").onclick = () => switchSection(state.activeSectionId);
+document.getElementById("btnFinalSubmit").onclick = () => {
+  const remaining = getAllItems().filter(q => !isAnswered(q)).length;
+  if (remaining > 0 && !confirm(`You still have ${remaining} incomplete item(s). Submit homework anyway?`)) return;
+  submitWorkbook();
+};
+
+async function submitWorkbook() {
+  state.submitted = true;
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  WORKBOOK_CONFIG.sections.forEach(s => { const el = document.getElementById(`view-${s.id}`); if (el) el.classList.remove("active"); });
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("bottomBar").classList.add("hidden");
+  document.getElementById("sectionTabs").classList.add("hidden");
+  document.getElementById("reportScreen").classList.add("active");
+
+  const items = getAllItems();
+  const objQs = items.filter(q => q.type !== "writing" && q.type !== "open");
+  const lQs = objQs.filter(q => q.scoreBucket === "listening");
+  const rQs = objQs.filter(q => q.scoreBucket !== "listening");
+  const writingQs = items.filter(q => q.type === "writing" || q.type === "open");
+
+  const lOk = lQs.filter(checkObjectiveCorrect).length;
+  const rOk = rQs.filter(checkObjectiveCorrect).length;
+  const totalOk = lOk + rOk;
+  const wrongQs = objQs.filter(q => !checkObjectiveCorrect(q));
+
+  const prevStats = loadJSON(STATS_KEY) || { attempts: 0, bestOk: 0, totalObj: objQs.length };
+  const newStats = { attempts: prevStats.attempts + 1, bestOk: Math.max(prevStats.bestOk, totalOk), totalObj: objQs.length, lastSubmittedAt: new Date().toISOString() };
+  saveJSON(STATS_KEY, newStats);
+  localStorage.removeItem(DRAFT_KEY);
+
+  const combinedWriting = writingQs.map(q => { const txt = (state.answers[q.id] || "").trim(); return writingQs.length > 1 ? `[${q.displayNum}] ${txt}` : txt; }).filter(Boolean).join("\n\n");
+  const elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+  const timeStr = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
+
+  document.getElementById("reportKicker").textContent = `Homework Recorded — Attempt #${state.attemptNumber}`;
+  document.getElementById("reportSummaryMeta").innerHTML = `<strong>Class Code:</strong> ${escapeHtml(state.classCode)} &nbsp;|&nbsp; <strong>Student:</strong> ${escapeHtml(state.candidateName)} &nbsp;|&nbsp; <strong>Time Spent:</strong> ${timeStr}`;
+  document.getElementById("repObjectiveScore").textContent = objQs.length ? `${totalOk} / ${objQs.length}` : "—";
+  document.getElementById("repBestScore").textContent = objQs.length ? `${newStats.bestOk} / ${objQs.length}` : `Attempt #${newStats.attempts}`;
+  document.getElementById("repWritingWords").textContent = `${countWords(combinedWriting)} words`;
+
+  const retryWrongBtn = document.getElementById("btnRetryWrong");
+  retryWrongBtn.classList.toggle("hidden", wrongQs.length === 0);
+  retryWrongBtn.textContent = `Retry Wrong Answers Only (${wrongQs.length})`;
+
+  document.getElementById("reportKeyTable").classList.toggle("hidden", objQs.length === 0);
+  document.getElementById("reportKeyBody").innerHTML = objQs.map(q => {
+    const ok = checkObjectiveCorrect(q);
+    return `<tr class="${ok ? "row-ok" : "row-err"}">
+      <td><strong>${escapeHtml(q.displayNum)}</strong></td>
+      <td>${escapeHtml(q.sectionLabel)}</td>
+      <td>${escapeHtml(formatUserResponse(q))}</td>
+      <td><strong>${escapeHtml(formatCorrectAnswer(q))}</strong></td>
+      <td class="${ok ? "res-ok" : "res-err"}">${ok ? "Correct" : "Incorrect"}</td>
+      <td style="white-space:pre-line;">${escapeHtml(q.explanation || "—")}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("reportWritingMount").innerHTML = writingQs.map(q => `<div class="group-card" style="padding:18px 20px;"><div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Submitted Response (${escapeHtml(q.sectionLabel)})</div><div style="white-space:pre-wrap; line-height:1.7; font-size:15px; margin-bottom:${q.sampleAnswer ? "14px" : "0"};">${escapeHtml(state.answers[q.id] || "(No response submitted)")}</div>${q.sampleAnswer ? `<div style="border-top:1px solid var(--border); padding-top:12px;"><div style="font-size:13px; font-weight:700; margin-bottom:6px;">Sample Answer</div><div style="line-height:1.65; font-size:14.5px; color:var(--ink-secondary); white-space:pre-line;">${escapeHtml(q.sampleAnswer)}</div></div>` : ""}</div>`).join("");
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    submissionType: "workbook",
+    attemptNumber: state.attemptNumber,
+    classCode: state.classCode,
+    candidateName: state.candidateName,
+    testTitle: `${WORKBOOK_CONFIG.shortTitle} (Attempt #${state.attemptNumber})`,
+    timeSpent: timeStr,
+    listeningScore: lQs.length ? `${lOk}/${lQs.length}` : "—",
+    readingScore: rQs.length ? `${rOk}/${rQs.length}` : "—",
+    totalObjectiveScore: `${totalOk}/${objQs.length}`,
+    writingWordCount: countWords(combinedWriting),
+    writingEssay: combinedWriting,
+    focusAlertsCount: 0,
+    focusAlertsLog: [],
+    answers: state.answers
+  };
+
+  const syncBox = document.getElementById("syncStatusBox");
+  if (!WORKBOOK_CONFIG.googleSheetWebhookUrl) {
+    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Webhook URL not configured. Use Print / Save PDF to keep a copy.`;
+  } else {
+    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Sending Attempt #${state.attemptNumber} to Aiden. dạy IELTS - Roster...`;
+    try {
+      await fetch(WORKBOOK_CONFIG.googleSheetWebhookUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Attempt #${state.attemptNumber} submitted to <em>Aiden. dạy IELTS - Roster</em>.`;
+    } catch (e) {
+      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Network error while syncing. Use Print / Save PDF and send to your teacher.`;
+    }
+  }
+}
+
+document.getElementById("btnRetryWrong").onclick = () => {
+  const objQs = getAllItems().filter(q => q.type !== "writing" && q.type !== "open");
+  const wrongQs = objQs.filter(q => !checkObjectiveCorrect(q));
+  wrongQs.forEach(q => { delete state.answers[q.id]; });
+  state.checkedGroups = {};
+  state.submitted = false;
+  state.attemptNumber += 1;
+  state.startedAt = Date.now();
+  document.getElementById("attemptPill").textContent = `Attempt #${state.attemptNumber}`;
+  renderAllGroups();
+  switchSection(wrongQs[0] ? wrongQs[0].sectionId : WORKBOOK_CONFIG.sections[0].id);
+};
+
+document.getElementById("btnRedoAll").onclick = () => {
+  state.answers = {};
+  state.checkedGroups = {};
+  state.rubricChecks = {};
+  state.submitted = false;
+  state.attemptNumber += 1;
+  state.startedAt = Date.now();
+  document.getElementById("attemptPill").textContent = `Attempt #${state.attemptNumber}`;
+  WORKBOOK_CONFIG.sections.forEach(sec => {
+    if (sec.layout === "writing") {
+      const wid = sec.writingId || `W_${sec.id}`;
+      const ta = document.getElementById(`editor-${wid}`);
+      if (ta) { ta.value = ""; document.getElementById(`wc-${wid}`).textContent = "0 words"; }
+    }
+  });
+  renderAllGroups();
+  switchSection(WORKBOOK_CONFIG.sections[0].id);
+};
+
+document.getElementById("btnHoverVocab").onclick = function() {
+  state.hoverVocabOn = !state.hoverVocabOn;
+  document.body.classList.toggle("hover-off", !state.hoverVocabOn);
+  this.textContent = state.hoverVocabOn ? "Hover Vocab: ON" : "Hover Vocab: OFF";
+  this.classList.toggle("active", !state.hoverVocabOn);
+};
+const tooltip = document.getElementById("vocabTooltip");
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest(".vocab-hover");
+  if (!t || !state.hoverVocabOn) return;
+  tooltip.textContent = t.dataset.meaning || "";
+  tooltip.classList.add("visible");
+  const r = t.getBoundingClientRect();
+  tooltip.style.top = `${Math.max(8, r.top - tooltip.offsetHeight - 8)}px`;
+  tooltip.style.left = `${Math.min(window.innerWidth - tooltip.offsetWidth - 12, Math.max(8, r.left))}px`;
+});
+document.addEventListener("mouseout", e => { if (e.target.closest(".vocab-hover")) tooltip.classList.remove("visible"); });
+
+const selToolbar = document.getElementById("selToolbar");
+const hlPopover = document.getElementById("hlPopover");
+const notesSidebar = document.getElementById("notesSidebar");
+const notesSidebarBody = document.getElementById("notesSidebarBody");
+let pendingRange = null, activeMark = null, justSelected = false;
+
+function hidePopovers() { selToolbar.classList.remove("visible"); hlPopover.classList.remove("visible"); document.getElementById("hlNoteEditorWrap").classList.add("hidden"); document.getElementById("hlActionRow").classList.remove("hidden"); activeMark = null; }
+function clampPopover(el, rect) { el.classList.add("visible"); const top = rect.top > el.offsetHeight + 14 ? rect.top - el.offsetHeight - 8 : rect.bottom + 8; el.style.top = `${Math.max(8, top)}px`; el.style.left = `${Math.min(window.innerWidth - el.offsetWidth - 12, Math.max(12, rect.left))}px`; }
+function unwrapMark(mark) { if (!mark || !mark.parentNode) return; if (mark.dataset.hlId) delete state.hlNotes[mark.dataset.hlId]; const p = mark.parentNode; while (mark.firstChild) p.insertBefore(mark.firstChild, mark); p.removeChild(mark); p.normalize(); renderNotesSidebar(); }
+function createHighlightFromRange(range) { const m = document.createElement("mark"); m.className = "user-hl"; m.dataset.hlId = `hl_${++state.hlSeq}`; try { range.surroundContents(m); } catch (e) { const f = range.extractContents(); m.appendChild(f); range.insertNode(m); } return m; }
+function renderNotesSidebar() {
+  const entries = Object.entries(state.hlNotes);
+  if (!entries.length) { notesSidebarBody.innerHTML = `<div class="notes-empty">Select text in any passage, transcript, prompt, or question to Highlight or attach a Note.</div>`; return; }
+  notesSidebarBody.innerHTML = entries.map(([id, item]) => `<div class="note-card"><div class="note-card-quote" data-jump-hl="${id}">"${escapeHtml(item.quote)}"</div><div class="note-card-text">${escapeHtml(item.note)}</div><div class="note-card-actions"><button class="tool-btn" data-edit-hl="${id}" style="height:24px; padding:0 8px; font-size:11.5px;">Edit</button><button class="tool-btn" data-del-hl="${id}" style="height:24px; padding:0 8px; font-size:11.5px;">Delete</button></div></div>`).join("");
+  notesSidebarBody.querySelectorAll("[data-jump-hl]").forEach(el => { el.onclick = () => { const m = document.querySelector(`mark.user-hl[data-hl-id="${el.dataset.jumpHl}"]`); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); }; });
+  notesSidebarBody.querySelectorAll("[data-edit-hl]").forEach(btn => { btn.onclick = () => { const m = document.querySelector(`mark.user-hl[data-hl-id="${btn.dataset.editHl}"]`); if (m) openHlPopover(m, true); }; });
+  notesSidebarBody.querySelectorAll("[data-del-hl]").forEach(btn => { btn.onclick = () => { const id = btn.dataset.delHl; const m = document.querySelector(`mark.user-hl[data-hl-id="${id}"]`); delete state.hlNotes[id]; if (m) m.classList.remove("has-note"); renderNotesSidebar(); }; });
+}
+function openHlPopover(mark, openEditor) {
+  selToolbar.classList.remove("visible"); activeMark = mark;
+  const existing = state.hlNotes[mark.dataset.hlId] ? state.hlNotes[mark.dataset.hlId].note : "";
+  const preview = document.getElementById("hlNotePreview");
+  preview.textContent = existing; preview.classList.toggle("hidden", !existing || openEditor);
+  document.getElementById("btnHlEditNote").textContent = existing ? "Edit Note" : "Note";
+  document.getElementById("hlNoteEditorWrap").classList.toggle("hidden", !openEditor);
+  document.getElementById("hlActionRow").classList.toggle("hidden", openEditor);
+  if (openEditor) document.getElementById("hlNoteInput").value = existing;
+  clampPopover(hlPopover, mark.getBoundingClientRect());
+  if (openEditor) document.getElementById("hlNoteInput").focus();
+}
+
+document.addEventListener("mouseup", e => {
+  if (!state.started || state.submitted) return;
+  if (e.target.closest(".sel-toolbar") || e.target.closest(".hl-popover")) return;
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) { selToolbar.classList.remove("visible"); pendingRange = null; return; }
+  const range = sel.getRangeAt(0);
+  const el = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  if (!el || !el.closest(".skill-hl-zone") || el.closest("input, textarea, select, button")) { selToolbar.classList.remove("visible"); pendingRange = null; return; }
+  pendingRange = range.cloneRange(); justSelected = true; setTimeout(() => { justSelected = false; }, 150);
+  hlPopover.classList.remove("visible"); clampPopover(selToolbar, range.getBoundingClientRect());
+});
+
+document.getElementById("btnSelHighlight").onmousedown = e => e.preventDefault();
+document.getElementById("btnSelNote").onmousedown = e => e.preventDefault();
+document.getElementById("btnSelHighlight").onclick = e => { e.stopPropagation(); if (!pendingRange) return; createHighlightFromRange(pendingRange); window.getSelection().removeAllRanges(); pendingRange = null; selToolbar.classList.remove("visible"); };
+document.getElementById("btnSelNote").onclick = e => { e.stopPropagation(); if (!pendingRange) return; const m = createHighlightFromRange(pendingRange); window.getSelection().removeAllRanges(); pendingRange = null; selToolbar.classList.remove("visible"); openHlPopover(m, true); };
+document.getElementById("btnHlUndo").onclick = () => { if (activeMark) unwrapMark(activeMark); hidePopovers(); };
+document.getElementById("btnHlEditNote").onclick = () => { if (activeMark) openHlPopover(activeMark, true); };
+document.getElementById("btnHlCancelNote").onclick = () => hidePopovers();
+document.getElementById("btnHlSaveNote").onclick = () => {
+  if (!activeMark) return;
+  const id = activeMark.dataset.hlId, txt = document.getElementById("hlNoteInput").value.trim();
+  if (txt) { state.hlNotes[id] = { quote: activeMark.textContent.trim().slice(0, 120), note: txt }; activeMark.classList.add("has-note"); notesSidebar.classList.add("open"); document.getElementById("btnNotesToggle").classList.add("active"); }
+  else { delete state.hlNotes[id]; activeMark.classList.remove("has-note"); }
+  renderNotesSidebar(); hidePopovers();
+};
+document.getElementById("btnNotesToggle").onclick = function() { this.classList.toggle("active", notesSidebar.classList.toggle("open")); };
+document.getElementById("btnCloseNotes").onclick = () => { notesSidebar.classList.remove("open"); document.getElementById("btnNotesToggle").classList.remove("active"); };
+document.getElementById("btnClearHighlights").onclick = () => { document.querySelectorAll("mark.user-hl").forEach(unwrapMark); state.hlNotes = {}; renderNotesSidebar(); hidePopovers(); };
+document.getElementById("scratchpadInput").oninput = saveDraft;
+
+document.addEventListener("click", e => {
+  const mark = e.target.closest("mark.user-hl");
+  if (mark) { e.stopPropagation(); openHlPopover(mark, false); return; }
+  const img = e.target.closest(".diagram-img");
+  if (img) { document.getElementById("zoomImg").src = img.src; document.getElementById("zoomModal").classList.add("open"); return; }
+  if (justSelected) { justSelected = false; return; }
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.toString().trim() && selToolbar.classList.contains("visible")) return;
+  if (!e.target.closest(".sel-toolbar") && !e.target.closest(".hl-popover")) hidePopovers();
+});
+document.getElementById("zoomModal").onclick = () => document.getElementById("zoomModal").classList.remove("open");
+document.addEventListener("keydown", e => { if (e.key === "Escape") { document.getElementById("zoomModal").classList.remove("open"); hidePopovers(); } });
+document.querySelectorAll(".font-btn").forEach(b => b.onclick = () => { document.body.dataset.font = b.dataset.size; document.querySelectorAll(".font-btn").forEach(x => x.classList.toggle("active", x === b)); });
+document.getElementById("btnDarkMode").onclick = function() { document.body.classList.toggle("dark-mode"); this.classList.toggle("active", document.body.classList.contains("dark-mode")); };
+
+function countWords(t) { return (t || "").trim() ? (t || "").trim().split(/\s+/).length : 0; }
+function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+initLobby();
+</script>
+</body>
+</html>
