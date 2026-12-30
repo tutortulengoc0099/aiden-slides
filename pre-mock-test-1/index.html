@@ -74,7 +74,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    gap: 16px;
+    gap: 14px;
     flex-shrink: 0;
     z-index: 30;
   }
@@ -90,31 +90,14 @@
     padding: 3px 8px;
     flex-shrink: 0;
   }
-  .lobby-head-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-  .lobby-logo {
-    height: 44px;
-    width: auto;
-    display: block;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 4px 10px;
-    flex-shrink: 0;
-  }
-  .brand-title { font-size: 16px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
+  .brand-title { font-size: 15.5px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
 
   .section-tabs { display: flex; align-items: center; gap: 6px; }
   .section-tab {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 6px;
-    padding: 6px 13px;
+    padding: 6px 12px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -123,17 +106,18 @@
   .section-tab:hover { background: var(--surface-hover); }
   .section-tab.active { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
 
-  .topbar-center { display: flex; align-items: center; gap: 14px; }
+  .topbar-center { display: flex; align-items: center; gap: 10px; }
   .timer-pill {
     border: 1.5px solid var(--border-strong);
     background: var(--surface-muted);
-    padding: 5px 14px;
+    padding: 5px 13px;
     border-radius: 6px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
   .timer-pill.low-time { background: var(--active-bg); color: var(--active-ink); }
+  .autosave-tag { font-size: 12px; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
 
   .topbar-right { display: flex; align-items: center; gap: 6px; }
   .tool-btn {
@@ -164,8 +148,137 @@
   .font-btn:last-child { border-right: none; }
   .font-btn.active { background: var(--active-bg); color: var(--active-ink); }
 
-  /* ===== MAIN WORKSPACE ===== */
-  .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  /* ===== MAIN WORKSPACE + COLLAPSIBLE NOTES SIDEBAR ===== */
+  .main-row {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .workspace { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+
+  /* Collapsible Right Notes Sidebar (aiden-interactive-slides pattern) */
+  .notes-sidebar {
+    width: 310px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-left: 1.5px solid var(--border-strong);
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .notes-sidebar.open { display: flex; }
+
+  .notes-sidebar-head {
+    padding: 12px 14px;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .notes-head-actions { display: flex; gap: 6px; }
+  .notes-mini-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .notes-mini-btn:hover { background: var(--surface-hover); }
+
+  .notes-sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-card {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 10px;
+    background: var(--surface-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note-quote {
+    font-size: 12px;
+    color: var(--ink-muted);
+    border-left: 2px solid var(--border-strong);
+    padding-left: 8px;
+    line-height: 1.45;
+  }
+  .note-input {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: var(--surface);
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .note-card-foot { display: flex; justify-content: flex-end; }
+
+  .scratch-box {
+    border-top: 1.5px solid var(--border);
+    padding: 10px 14px 12px;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .scratch-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; display: block; }
+  .scratch-area {
+    width: 100%;
+    height: 110px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: var(--surface-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+  }
+
+  /* Floating Selection Popover (Highlight / + Note) & Undo Highlight Popover */
+  .hl-popover {
+    display: none;
+    position: fixed;
+    z-index: 90;
+    background: var(--active-bg);
+    color: var(--active-ink);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px;
+    gap: 4px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .hl-popover.open { display: inline-flex; align-items: center; }
+  .hl-pop-btn {
+    border: none;
+    background: transparent;
+    color: var(--active-ink);
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hl-pop-btn:hover { background: rgba(255,255,255,0.16); }
 
   /* ===== START LOBBY ===== */
   .lobby-wrap { flex: 1; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 28px 20px; }
@@ -175,23 +288,39 @@
     background: var(--surface);
     border: 2px solid var(--border-strong);
     border-radius: 10px;
-    padding: 32px 36px;
+    padding: 30px 34px;
   }
-  .lobby-kicker { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 6px; }
-  .lobby-title { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+  .lobby-head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .lobby-logo { height: 42px; width: auto; display: block; background: #FFFFFF; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 4px 10px; }
+  .lobby-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+  .lobby-title { font-size: 25px; font-weight: 700; }
 
   .instruction-box {
     border: 1.5px solid var(--border-strong);
     background: var(--surface-muted);
-    padding: 14px 18px;
+    padding: 13px 16px;
     border-radius: 6px;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.6;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
-  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px; }
-  .meta-table th, .meta-table td { border: 1px solid var(--border); padding: 9px 13px; text-align: left; }
+  .resume-box {
+    display: none;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-muted);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .resume-box.visible { display: flex; }
+
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13.5px; }
+  .meta-table th, .meta-table td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
   .meta-table th { background: var(--surface-muted); font-weight: 700; }
 
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
@@ -218,7 +347,7 @@
   }
   .lobby-error.visible { display: block; }
 
-  .lobby-options { display: flex; gap: 18px; margin-bottom: 20px; font-size: 13.5px; color: var(--ink-secondary); }
+  .lobby-options { display: flex; gap: 18px; margin-bottom: 18px; font-size: 13.5px; color: var(--ink-secondary); }
   .lobby-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
   .btn-primary {
@@ -226,8 +355,8 @@
     color: var(--active-ink);
     border: 1.5px solid var(--border-strong);
     border-radius: 6px;
-    padding: 11px 22px;
-    font-size: 15px;
+    padding: 10px 20px;
+    font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -238,8 +367,8 @@
     color: var(--ink);
     border: 1.5px solid var(--border-strong);
     border-radius: 6px;
-    padding: 9px 18px;
-    font-size: 14px;
+    padding: 8px 16px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -249,7 +378,7 @@
   .test-view { flex: 1; min-height: 0; display: none; flex-direction: column; }
   .test-view.active { display: flex; }
 
-  /* LISTENING: STATIC TOP AUDIO DOCK + GROUPED SETS */
+  /* LISTENING */
   .listening-scroll { flex: 1; overflow-y: auto; padding: 24px 24px 48px; display: flex; justify-content: center; }
   .listening-wrap { width: 100%; max-width: 920px; height: fit-content; display: flex; flex-direction: column; gap: 18px; }
 
@@ -274,24 +403,31 @@
     cursor: pointer;
     flex-shrink: 0;
   }
+  .audio-play-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .audio-track-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .audio-label-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; gap: 10px; }
-  .audio-progress { width: 100%; accent-color: var(--ink); cursor: pointer; }
-  .audio-fallback { font-size: 12px; color: var(--ink-muted); }
-  .audio-fallback a { color: var(--ink); font-weight: 600; }
+  .audio-progress { width: 100%; accent-color: var(--ink); }
+  .audio-meta-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
 
-  /* SPLIT-SCREEN (READING & WRITING) */
-  .split-section {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    padding: 20px 24px;
-    overflow: hidden;
+  /* RESIZABLE SPLIT-SCREEN (READING & WRITING) */
+  .split-section { flex: 1; min-height: 0; display: flex; padding: 20px 24px; overflow: hidden; }
+  .split-left { flex: 0 0 50%; min-width: 280px; display: flex; flex-direction: column; min-height: 0; }
+  .split-right { flex: 1; min-width: 280px; display: flex; flex-direction: column; min-height: 0; }
+
+  .split-divider {
+    width: 14px;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
   }
+  .split-divider::after { content: ""; width: 3px; height: 44px; border-radius: 2px; background: var(--border); }
+  .split-divider:hover::after { background: var(--border-strong); }
 
   .pane-card {
+    flex: 1;
     background: var(--surface);
     border: 1.5px solid var(--border-strong);
     border-radius: 8px;
@@ -311,7 +447,7 @@
     flex-shrink: 0;
   }
   .pane-header-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-  .pane-header-meta { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
+  .pane-header-meta { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
 
   .pane-body {
     flex: 1;
@@ -331,7 +467,7 @@
     border-bottom: 1px solid var(--border);
   }
 
-  /* GROUPED QUESTION CARD (STRICT MONOCHROME) */
+  /* GROUPED QUESTION CARD */
   .group-card {
     background: var(--surface);
     border: 1.5px solid var(--border-strong);
@@ -416,7 +552,7 @@
   }
   .opt-btn.selected .opt-badge { background: var(--active-bg); color: var(--active-ink); }
 
-  /* Pure Choice Buttons (True / False / Not Given — NO leading label) */
+  /* Pure Buttons (True / False / Not Given) */
   .pure-choices { display: flex; gap: 8px; flex-wrap: wrap; }
   .pure-btn {
     padding: 8px 16px;
@@ -467,9 +603,6 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
   }
   .nav-pill-btn:hover:not(:disabled) { background: var(--surface-hover); }
   .nav-pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -506,7 +639,6 @@
     cursor: pointer;
     position: relative;
   }
-  .nav-tile:hover { border-color: var(--border-strong); }
   .nav-tile.answered { background: var(--active-bg); color: var(--active-ink); border-color: var(--border-strong); }
   .nav-tile.flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
   .nav-tile.answered.flagged::after { background: var(--active-ink); }
@@ -529,10 +661,14 @@
   .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
   .modal-text { font-size: 14.5px; line-height: 1.6; color: var(--ink-secondary); margin-bottom: 20px; }
 
-  /* ===== REVIEW & REPORT SCREENS ===== */
-  .review-wrap, .report-wrap { flex: 1; overflow-y: auto; padding: 32px 24px; display: none; justify-content: center; }
-  .review-wrap.active, .report-wrap.active { display: flex; }
-  .review-card { width: 100%; max-width: 860px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; padding: 30px 34px; height: fit-content; }
+  /* ===== REVIEW & COMPLETION SCREENS ===== */
+  .review-wrap, .done-wrap { flex: 1; overflow-y: auto; padding: 32px 24px; display: none; justify-content: center; }
+  .review-wrap.active, .done-wrap.active { display: flex; }
+  .done-wrap.active { align-items: center; }
+
+  .review-card { width: 100%; max-width: 840px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; padding: 30px 34px; height: fit-content; }
+  .done-card { width: 100%; max-width: 580px; background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; padding: 34px 36px; }
+
   .review-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 24px; }
   .stat-box { border: 1.5px solid var(--border); border-radius: 6px; padding: 14px; background: var(--surface-muted); text-align: center; }
   .stat-num { font-size: 22px; font-weight: 700; }
@@ -541,29 +677,22 @@
   .review-table th, .review-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
   .review-table th { background: var(--surface-muted); font-weight: 700; }
 
-  /* ===== FLOATING NOTEPAD ===== */
-  .notepad-modal {
-    display: none;
-    position: fixed;
-    top: 74px;
-    right: 24px;
-    width: 340px;
-    background: var(--surface);
-    border: 2px solid var(--border-strong);
-    border-radius: 8px;
-    z-index: 70;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  mark.user-hl {
+    background: var(--hl-yellow);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+    cursor: pointer;
   }
-  .notepad-modal.open { display: flex; flex-direction: column; }
-  .notepad-head { padding: 10px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface-muted); display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
-  .notepad-area { width: 100%; height: 210px; border: none; padding: 12px 14px; resize: vertical; background: var(--surface); font-size: 14px; line-height: 1.55; outline: none; }
 
-  mark.user-hl { background: var(--hl-yellow); color: inherit; padding: 0 2px; border-radius: 2px; }
   .hidden { display: none !important; }
 
   @media (max-width: 960px) {
-    .split-section, .form-grid { grid-template-columns: 1fr; overflow-y: auto; }
-    .topbar { flex-wrap: wrap; height: auto; padding: 10px 14px; }
+    .split-section { flex-direction: column; overflow-y: auto; gap: 14px; }
+    .split-left { flex: none; }
+    .split-divider { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .notes-sidebar { position: fixed; right: 0; top: 60px; bottom: 60px; z-index: 50; }
   }
 </style>
 </head>
@@ -573,8 +702,8 @@
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="topbar-left">
-      <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo">
-      <div class="brand-title" id="brandHeader">Aiden dạy IELTS - Pre - Mock Test 1</div>
+      <img src="pre-mock-test-1/assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="brand-logo">
+      <div class="brand-title">Aiden dạy IELTS - Pre - Mock Test 1</div>
       <nav class="section-tabs hidden" id="sectionTabs">
         <button class="section-tab active" data-section="listening">a. Listening</button>
         <button class="section-tab" data-section="reading">b. Reading</button>
@@ -584,11 +713,11 @@
 
     <div class="topbar-center hidden" id="topbarCenter">
       <div class="timer-pill" id="timerDisplay">45:00</div>
+      <span class="autosave-tag" id="autosaveTag">Saved</span>
     </div>
 
     <div class="topbar-right">
-      <button class="tool-btn hidden" id="btnHighlighter">Highlight</button>
-      <button class="tool-btn hidden" id="btnNotepad">Notepad</button>
+      <button class="tool-btn hidden" id="btnNotesToggle" title="Toggle Notes Sidebar">Notes</button>
       <div class="font-group">
         <button class="font-btn" data-size="S">S</button>
         <button class="font-btn active" data-size="M">M</button>
@@ -598,162 +727,193 @@
     </div>
   </header>
 
-  <!-- WORKSPACE -->
-  <main class="workspace">
+  <!-- MAIN ROW (WORKSPACE + COLLAPSIBLE NOTES SIDEBAR) -->
+  <div class="main-row">
+    <main class="workspace">
 
-    <!-- 1. START LOBBY -->
-    <section class="lobby-wrap" id="lobbyScreen">
-      <div class="lobby-card">
-        <div class="lobby-head-row">
-          <div>
-            <div class="lobby-kicker">Aiden dạy IELTS — Official Test Mode</div>
-            <h1 class="lobby-title" id="lobbyTitle" style="margin-bottom:0;"></h1>
+      <!-- 1. START LOBBY -->
+      <section class="lobby-wrap" id="lobbyScreen">
+        <div class="lobby-card">
+          <div class="lobby-head-row">
+            <div>
+              <div class="lobby-kicker">Aiden dạy IELTS — Official Test Mode</div>
+              <h1 class="lobby-title" id="lobbyTitle"></h1>
+            </div>
+            <img src="pre-mock-test-1/assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="lobby-logo">
           </div>
-          <img src="assets/images/aiden-logo-transparent.png" alt="Aiden dạy IELTS" class="lobby-logo">
-        </div>
-        <div class="instruction-box" id="lobbyInstruction"></div>
-        <table class="meta-table">
-          <thead>
-            <tr><th>Section</th><th>Task Format</th><th>Items</th></tr>
-          </thead>
-          <tbody id="lobbyMetaBody"></tbody>
-        </table>
 
-        <div class="form-grid">
-          <div class="field-group">
-            <label for="classCodeInput">Class Code (Required)</label>
-            <input id="classCodeInput" class="text-input" type="text" placeholder="Enter class code..." autocomplete="off">
-          </div>
-          <div class="field-group">
-            <label for="candidateNameInput">Full Name (Required)</label>
-            <input id="candidateNameInput" class="text-input" type="text" placeholder="Enter your full name...">
-          </div>
-        </div>
-        <div class="lobby-error" id="lobbyError"></div>
+          <div class="instruction-box" id="lobbyInstruction"></div>
 
-        <div class="lobby-options">
-          <label><input type="checkbox" id="chkFocusMode" checked> Enable Focus Monitor (Fullscreen + Popup alert on tab switch)</label>
-        </div>
-
-        <button class="btn-primary" id="btnStartTest">Enter Test</button>
-      </div>
-    </section>
-
-    <!-- 2A. SECTION A: LISTENING -->
-    <section class="test-view" id="listeningView">
-      <div class="listening-scroll">
-        <div class="listening-wrap">
-          <div class="audio-dock" id="audioDock">
-            <audio id="listeningAudio" preload="metadata"></audio>
-            <button class="audio-play-btn" id="btnAudioPlay">Play</button>
-            <div class="audio-track-info">
-              <div class="audio-label-row">
-                <span id="audioTitleLabel">Pre - Mock Test 1.wav</span>
-                <span id="audioTimeLabel">00:00 / 00:00</span>
-              </div>
-              <input type="range" class="audio-progress" id="audioProgress" min="0" max="100" value="0" step="0.1">
-              <div class="audio-fallback hidden" id="audioFallback"></div>
+          <div class="resume-box" id="resumeBox">
+            <span id="resumeText">An unfinished session was found on this browser.</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-primary" id="btnResumeSession" style="padding:7px 14px; font-size:13px;">Resume</button>
+              <button class="btn-secondary" id="btnDiscardSession" style="padding:7px 12px; font-size:13px;">Start Fresh</button>
             </div>
           </div>
-          <div id="listeningGroupsMount"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 2B. SECTION B: READING -->
-    <section class="test-view" id="readingView">
-      <div class="split-section">
-        <div class="pane-card">
-          <div class="pane-header">
-            <span class="pane-header-title">b. Reading Passage</span>
-            <span class="pane-header-meta" id="readingTimeMeta"></span>
-          </div>
-          <div class="pane-body" id="readingPassageMount"></div>
-        </div>
-        <div class="pane-card">
-          <div class="pane-header">
-            <span class="pane-header-title">Questions 1–7</span>
-            <span class="pane-header-meta">True / False / Not Given</span>
-          </div>
-          <div class="pane-body" id="readingGroupsMount"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2C. SECTION C: WRITING -->
-    <section class="test-view" id="writingView">
-      <div class="split-section">
-        <div class="pane-card">
-          <div class="pane-header">
-            <span class="pane-header-title">c. Writing Prompt</span>
-            <span class="pane-header-meta" id="writingTimeMeta"></span>
-          </div>
-          <div class="pane-body" id="writingPromptMount"></div>
-        </div>
-        <div class="pane-card">
-          <div class="pane-header">
-            <span class="pane-header-title">Your Essay</span>
-            <span class="pane-header-meta" id="writingWordCount">0 words</span>
-          </div>
-          <div class="pane-body">
-            <textarea id="essayTextarea" class="essay-editor" spellcheck="false" placeholder="Key in your essay here..."></textarea>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. REVIEW & SUBMIT -->
-    <section class="review-wrap" id="reviewScreen">
-      <div class="review-card">
-        <div class="lobby-kicker">Review &amp; Submit</div>
-        <h2 class="lobby-title" style="font-size:24px;">Check Your Answers Before Submitting</h2>
-        <div class="review-stats">
-          <div class="stat-box"><div class="stat-num" id="statAnswered">0</div><div class="stat-label">Answered</div></div>
-          <div class="stat-box"><div class="stat-num" id="statUnanswered">0</div><div class="stat-label">Unanswered</div></div>
-          <div class="stat-box"><div class="stat-num" id="statFlagged">0</div><div class="stat-label">Flagged</div></div>
-        </div>
-        <table class="review-table">
-          <thead><tr><th>Item</th><th>Section</th><th>Status</th><th>Your Response</th><th>Flag</th><th>Action</th></tr></thead>
-          <tbody id="reviewTableBody"></tbody>
-        </table>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <button class="btn-secondary" id="btnBackToTest">Back to Test</button>
-          <button class="btn-primary" id="btnFinalSubmit">Submit Final Test</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. POST-SUBMISSION REPORT -->
-    <section class="report-wrap" id="reportScreen">
-      <div class="review-card">
-        <div class="lobby-kicker">Submission Recorded</div>
-        <h2 class="lobby-title" style="font-size:24px;">Test Completed</h2>
-        <div class="instruction-box" id="reportSummaryMeta"></div>
-        <div class="instruction-box" id="syncStatusBox" style="margin-top:-10px;"></div>
-        <div class="review-stats">
-          <div class="stat-box"><div class="stat-num" id="repObjectiveScore">0 / 12</div><div class="stat-label">Auto-Graded (Listening &amp; Reading)</div></div>
-          <div class="stat-box"><div class="stat-num" id="repWritingWords">0 words</div><div class="stat-label">Writing (Manual Grading)</div></div>
-          <div class="stat-box"><div class="stat-num" id="repViolations">0</div><div class="stat-label">Focus Monitor Alerts</div></div>
-        </div>
-        <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-          <button class="btn-secondary" id="btnToggleKey">Show Answer Key &amp; Review</button>
-          <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
-          <button class="btn-secondary" id="btnExportJson">Download JSON Record</button>
-        </div>
-        <div id="answerKeySection" class="hidden">
-          <table class="review-table">
-            <thead><tr><th>Item</th><th>Section</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead>
-            <tbody id="reportKeyBody"></tbody>
+          <table class="meta-table">
+            <thead>
+              <tr><th>Section</th><th>Task Format</th><th>Items</th><th>Pacing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>a. Listening</td><td>Audio + Multiple Choice (A/B/C)</td><td>5 questions</td><td>5–10 mins</td></tr>
+              <tr><td>b. Reading</td><td>Reading Passage + True / False / Not Given</td><td>7 questions</td><td>15–20 mins</td></tr>
+              <tr><td>c. Writing</td><td>Writing Prompt + Essay</td><td>80–120 words</td><td>20 mins</td></tr>
+            </tbody>
           </table>
-          <div class="group-card" style="padding:18px 20px;">
-            <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Submitted Writing Response</div>
-            <div id="reportEssayText" style="white-space:pre-wrap; line-height:1.7; font-size:15px;"></div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="classCodeInput">Class Code (Required)</label>
+              <input id="classCodeInput" class="text-input" type="text" placeholder="e.g. PRE-2026" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="candidateNameInput">Full Name (Required)</label>
+              <input id="candidateNameInput" class="text-input" type="text" placeholder="Enter your full name...">
+            </div>
+          </div>
+          <div class="lobby-error" id="lobbyError"></div>
+
+          <div class="lobby-options">
+            <label><input type="checkbox" id="chkFocusMode" checked> Enable Focus Mode</label>
+          </div>
+
+          <button class="btn-primary" id="btnStartTest">Enter Test</button>
+        </div>
+      </section>
+
+      <!-- 2A. SECTION A: LISTENING -->
+      <section class="test-view" id="listeningView">
+        <div class="listening-scroll">
+          <div class="listening-wrap">
+            <div class="audio-dock">
+              <audio id="listeningAudio" preload="metadata"></audio>
+              <button class="audio-play-btn" id="btnAudioPlay">Play</button>
+              <div class="audio-track-info">
+                <div class="audio-label-row">
+                  <span>Pre - Mock Test 1.wav</span>
+                  <span id="audioTimeLabel">00:00 / 00:00</span>
+                </div>
+                <input type="range" class="audio-progress" id="audioProgress" min="0" max="100" value="0" step="0.1" disabled>
+                <div class="audio-meta-row">
+                  <span id="audioPlayCountLabel">Plays used: 0 / 2</span>
+                </div>
+              </div>
+            </div>
+            <div id="listeningGroupsMount"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </main>
+      <!-- 2B. SECTION B: READING (RESIZABLE SPLIT-SCREEN + DIRECT HIGHLIGHT/+NOTE) -->
+      <section class="test-view" id="readingView">
+        <div class="split-section" id="readingSplit">
+          <div class="split-left">
+            <div class="pane-card">
+              <div class="pane-header">
+                <span class="pane-header-title">b. Reading Passage</span>
+                <span class="pane-header-meta">Select text to Highlight or + Note</span>
+              </div>
+              <div class="pane-body hl-zone" id="readingPassageMount"></div>
+            </div>
+          </div>
+          <div class="split-divider" data-splitter="readingSplit" title="Drag to resize panes (double-click to reset)"></div>
+          <div class="split-right">
+            <div class="pane-card">
+              <div class="pane-header">
+                <span class="pane-header-title">Questions 1–7</span>
+                <span class="pane-header-meta">True / False / Not Given</span>
+              </div>
+              <div class="pane-body hl-zone" id="readingGroupsMount"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2C. SECTION C: WRITING (RESIZABLE SPLIT-SCREEN + PASTE BLOCKED) -->
+      <section class="test-view" id="writingView">
+        <div class="split-section" id="writingSplit">
+          <div class="split-left">
+            <div class="pane-card">
+              <div class="pane-header">
+                <span class="pane-header-title">c. Writing Prompt</span>
+                <span class="pane-header-meta">Suggested: 20 mins</span>
+              </div>
+              <div class="pane-body hl-zone" id="writingPromptMount"></div>
+            </div>
+          </div>
+          <div class="split-divider" data-splitter="writingSplit" title="Drag to resize panes (double-click to reset)"></div>
+          <div class="split-right">
+            <div class="pane-card">
+              <div class="pane-header">
+                <span class="pane-header-title">Your Essay</span>
+                <span class="pane-header-meta" id="writingWordCount">0 words (Target: 80–120)</span>
+              </div>
+              <div class="pane-body">
+                <textarea id="essayTextarea" class="essay-editor" spellcheck="false" placeholder="Key in your essay here..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. REVIEW & SUBMIT -->
+      <section class="review-wrap" id="reviewScreen">
+        <div class="review-card">
+          <div class="lobby-kicker">Review &amp; Submit</div>
+          <h2 class="lobby-title" style="font-size:24px; margin-bottom:10px;">Check Your Answers Before Submitting</h2>
+          <div class="review-stats">
+            <div class="stat-box"><div class="stat-num" id="statAnswered">0</div><div class="stat-label">Answered</div></div>
+            <div class="stat-box"><div class="stat-num" id="statUnanswered">0</div><div class="stat-label">Unanswered</div></div>
+            <div class="stat-box"><div class="stat-num" id="statFlagged">0</div><div class="stat-label">Flagged</div></div>
+          </div>
+          <table class="review-table">
+            <thead><tr><th>Item</th><th>Section</th><th>Status</th><th>Your Response</th><th>Flag</th><th>Action</th></tr></thead>
+            <tbody id="reviewTableBody"></tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn-secondary" id="btnBackToTest">Back to Test</button>
+            <button class="btn-primary" id="btnFinalSubmit">Submit Final Test</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CLEAN COMPLETION SCREEN (ENGLISH, NO SCORE/KEY/JSON/SUBMISSION ID) -->
+      <section class="done-wrap" id="doneScreen">
+        <div class="done-card">
+          <div class="lobby-kicker">Aiden dạy IELTS — Test Submitted</div>
+          <h2 class="lobby-title" style="font-size:24px; margin-bottom:12px;">You have completed the test</h2>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-secondary); margin-bottom:18px;">
+            Your responses have been recorded and sent automatically to your teacher. Your teacher will grade the Writing section and provide detailed feedback after the test.
+          </p>
+          <div class="instruction-box" id="doneMetaBox" style="margin-bottom:14px;"></div>
+          <div class="instruction-box" id="syncStatusBox" style="margin-bottom:0;"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- COLLAPSIBLE NOTES SIDEBAR (aiden-interactive-slides STYLE) -->
+    <aside class="notes-sidebar" id="notesSidebar">
+      <div class="notes-sidebar-head">
+        <span>Notes &amp; Highlights</span>
+        <div class="notes-head-actions">
+          <button class="notes-mini-btn" id="btnClearHighlights">Clear HL</button>
+          <button class="notes-mini-btn" id="btnCloseNotes">Close</button>
+        </div>
+      </div>
+      <div class="notes-sidebar-body" id="notesListBody">
+        <div style="font-size:12.5px; color:var(--ink-muted);" id="notesEmptyHint">
+          Select any text in the passage or questions and choose <strong>Highlight</strong> or <strong>+ Note</strong>.
+        </div>
+      </div>
+      <div class="scratch-box">
+        <label class="scratch-label" for="scratchArea">General Scratchpad</label>
+        <textarea class="scratch-area" id="scratchArea" placeholder="Outline or rough notes..."></textarea>
+      </div>
+    </aside>
+  </div>
 
   <!-- BOTTOM BAR -->
   <footer class="bottombar hidden" id="bottomBar">
@@ -767,6 +927,17 @@
     </div>
   </footer>
 
+</div>
+
+<!-- FLOATING SELECTION POPOVER (Highlight / + Note) -->
+<div class="hl-popover" id="hlSelectPop">
+  <button class="hl-pop-btn" id="popBtnHighlight">Highlight</button>
+  <button class="hl-pop-btn" id="popBtnAddNote">+ Note</button>
+</div>
+
+<!-- FLOATING UNDO HIGHLIGHT POPOVER -->
+<div class="hl-popover" id="hlUndoPop">
+  <button class="hl-pop-btn" id="popBtnUndoHL">Undo Highlight</button>
 </div>
 
 <!-- NAVIGATOR POPOVER -->
@@ -793,30 +964,23 @@
   </div>
 </div>
 
-<!-- FLOATING NOTEPAD -->
-<div class="notepad-modal" id="notepadModal">
-  <div class="notepad-head">
-    <span>Scratchpad / Notes</span>
-    <button class="tool-btn" id="btnCloseNotepad" style="height:26px;">Close</button>
-  </div>
-  <textarea class="notepad-area" placeholder="Write rough notes or essay outline here..."></textarea>
-</div>
-
 <script>
+const STORAGE_KEY = "aiden_testmode_pre_mt1_v2";
+
 const TEST_CONFIG = {
   title: "Aiden dạy IELTS - Pre - Mock Test 1",
   shortTitle: "Pre - Mock Test 1",
   instruction: "The test taker DOES NOT do anything if he/she is NOT asked to do so. Teacher does not provide any further instruction.",
   durationSeconds: 45 * 60,
+  maxAudioPlays: 2,
+  writingTarget: "80–120",
   allowedClassCodes: ["PRE-2026", "PRE-MT1", "PRE"],
   googleSheetWebhookUrl: "https://script.google.com/macros/s/AKfycbw4l6aMIiEJAeAQTmFe1M2NLMhuf1_2W9noh_eXi42VMB0fhULX2HcyE40skyKDRMrZiA/exec",
   audio: {
     label: "Pre - Mock Test 1.wav",
-    src: "assets/audio/pre-mock-test-1.wav",
-    driveFallbackUrl: "https://drive.google.com/file/d/1LaHujuOS0ylOupuKZwc_d2eq9VEaYg41/view?usp=drivesdk"
+    src: "assets/audio/Pre - Mock Test 1.wav"
   },
   reading: {
-    timeLabel: "15–20 minutes",
     passageTitle: "READING PASSAGE: THE JOURNEY OF A YOUNG CHEF",
     paragraphs: [
       "Lucas Miller was born in Canada but now lives in France. He moved to the capital city of Paris at the age of 14 because he knew he wanted to be a professional pastry chef. It wasn't possible to train properly in his small hometown because there were no specialized culinary schools. There was a local bakery in his town, where he learnt the basics of baking bread and making cakes, but there weren't any professional kitchens to practice advanced dessert arts. Lucas quickly found top restaurants and a famous mentor when he arrived in France, and he is now a successful and well-known cooking star. He has done really well in many national culinary competitions and his dream is to win a Michelin star one day.",
@@ -825,7 +989,6 @@ const TEST_CONFIG = {
     ]
   },
   writing: {
-    timeLabel: "20 minutes",
     title: "WRITING: FOOD IN YOUR COUNTRY",
     lead: "Use the information from this unit to write an essay about a meal that is popular in your country or one that you enjoy.",
     bullets: [
@@ -843,19 +1006,17 @@ const TEST_CONFIG = {
       type: "mcq",
       items: [
         {
-          id: "L1",
-          displayNum: "1",
+          id: "L1", displayNum: "1",
           stem: "1. How did Alex first find out about the Apex Training seminar?",
           options: [
             { key: "A", text: "She read a post on a social media website." },
-            { key: "B", text: "She was invited by his university professor." },
+            { key: "B", text: "She was invited by her university professor." },
             { key: "C", text: "She heard about it from an older cousin." }
           ],
           answer: "C"
         },
         {
-          id: "L2",
-          displayNum: "2",
+          id: "L2", displayNum: "2",
           stem: "2. Chloe would like to focus on a seminar topic that covers",
           options: [
             { key: "A", text: "online presentation skills." },
@@ -865,8 +1026,7 @@ const TEST_CONFIG = {
           answer: "B"
         },
         {
-          id: "L3",
-          displayNum: "3",
+          id: "L3", displayNum: "3",
           stem: "3. How much does the writing seminar cost if they register before tonight?",
           options: [
             { key: "A", text: "$40" },
@@ -876,8 +1036,7 @@ const TEST_CONFIG = {
           answer: "A"
         },
         {
-          id: "L4",
-          displayNum: "4",
+          id: "L4", displayNum: "4",
           stem: "4. The standard registration fee does NOT include",
           options: [
             { key: "A", text: "printed learning booklets." },
@@ -887,8 +1046,7 @@ const TEST_CONFIG = {
           answer: "B"
         },
         {
-          id: "L5",
-          displayNum: "5",
+          id: "L5", displayNum: "5",
           stem: "5. What time will the two classmates meet tomorrow to complete the registration?",
           options: [
             { key: "A", text: "9:00 am" },
@@ -903,58 +1061,23 @@ const TEST_CONFIG = {
       section: "reading",
       title: "Questions 1–7",
       tag: "True / False / Not Given",
-      instruction: "Do the following statements agree with the information given in the reading passage? Select <strong>TRUE</strong> if the statement agrees with the information, <strong>FALSE</strong> if the statement contradicts the information, or <strong>NOT GIVEN</strong> if there is no information on this.",
+      instruction: "Do the following statements agree with the information given in the reading passage? Select <strong>TRUE</strong> (agrees), <strong>FALSE</strong> (contradicts), or <strong>NOT GIVEN</strong> (no information).",
       type: "tfng",
       items: [
-        {
-          id: "R1",
-          displayNum: "1",
-          stem: "Lucas learnt to make cakes before he started baking bread.",
-          answer: "NOT GIVEN"
-        },
-        {
-          id: "R2",
-          displayNum: "2",
-          stem: "There were many high-quality culinary schools in Lucas's hometown.",
-          answer: "FALSE"
-        },
-        {
-          id: "R3",
-          displayNum: "3",
-          stem: "It took Lucas a long time to find a cooking mentor after he moved to France.",
-          answer: "FALSE"
-        },
-        {
-          id: "R4",
-          displayNum: "4",
-          stem: "Lucas has already won a Michelin star for his restaurant.",
-          answer: "FALSE"
-        },
-        {
-          id: "R5",
-          displayNum: "5",
-          stem: "Lucas visits local food markets at least three times a week.",
-          answer: "NOT GIVEN"
-        },
-        {
-          id: "R6",
-          displayNum: "6",
-          stem: "Lucas believes that using fresh ingredients is essential for making great food.",
-          answer: "TRUE"
-        },
-        {
-          id: "R7",
-          displayNum: "7",
-          stem: "In his free time, Lucas prefers being around his family to using technology related to cooking.",
-          answer: "TRUE"
-        }
+        { id: "R1", displayNum: "1", stem: "Lucas learnt to make cakes before he started baking bread.", answer: "NOT GIVEN" },
+        { id: "R2", displayNum: "2", stem: "There were many high-quality culinary schools in Lucas's hometown.", answer: "FALSE" },
+        { id: "R3", displayNum: "3", stem: "It took Lucas a long time to find a cooking mentor after he moved to France.", answer: "FALSE" },
+        { id: "R4", displayNum: "4", stem: "Lucas has already won a Michelin star for his restaurant.", answer: "FALSE" },
+        { id: "R5", displayNum: "5", stem: "Lucas visits local food markets at least three times a week.", answer: "NOT GIVEN" },
+        { id: "R6", displayNum: "6", stem: "Lucas believes that using fresh ingredients is essential for making great food.", answer: "TRUE" },
+        { id: "R7", displayNum: "7", stem: "In his free time, Lucas prefers being around his family to using technology related to cooking.", answer: "TRUE" }
       ]
     }
   ]
 };
 
 const SECTIONS_ORDER = ["listening", "reading", "writing"];
-const state = {
+let state = {
   started: false,
   submitted: false,
   classCode: "",
@@ -965,41 +1088,72 @@ const state = {
   timerId: null,
   answers: {},
   flagged: {},
-  highlighterOn: false,
+  notes: [],
+  scratchText: "",
+  audioPlaysUsed: 0,
+  audioCurrentlyPlaying: false,
   violations: []
 };
 
+function saveDraft() {
+  if (!state.started || state.submitted) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      classCode: state.classCode,
+      candidateName: state.candidateName,
+      focusMode: state.focusMode,
+      activeSection: state.activeSection,
+      remainingSeconds: state.remainingSeconds,
+      answers: state.answers,
+      flagged: state.flagged,
+      notes: state.notes,
+      scratchText: state.scratchText,
+      audioPlaysUsed: state.audioPlaysUsed,
+      violations: state.violations
+    }));
+  } catch (e) {}
+}
+
 function getAllItems() {
   const list = [];
-  TEST_CONFIG.groups.forEach(g => {
-    g.items.forEach(it => list.push({ ...it, section: g.section, type: g.type }));
-  });
-  list.push({ id: "W1", displayNum: "W", section: "writing", sectionLabel: "c. Writing", type: "writing" });
+  TEST_CONFIG.groups.forEach(g => g.items.forEach(it => list.push({ ...it, section: g.section, type: g.type })));
+  list.push({ id: "W1", displayNum: "W", section: "writing", type: "writing" });
   return list;
 }
 
 function initLobby() {
-  document.title = TEST_CONFIG.title;
-  document.getElementById("brandHeader").textContent = TEST_CONFIG.title;
   document.getElementById("lobbyTitle").textContent = TEST_CONFIG.shortTitle;
   document.getElementById("lobbyInstruction").innerHTML = `<strong>Instruction:</strong> ${TEST_CONFIG.instruction}`;
-
-  const lCount = TEST_CONFIG.groups.filter(g => g.section === "listening").reduce((s, g) => s + g.items.length, 0);
-  const rCount = TEST_CONFIG.groups.filter(g => g.section === "reading").reduce((s, g) => s + g.items.length, 0);
-  document.getElementById("lobbyMetaBody").innerHTML = `
-    <tr><td>a. Listening</td><td>Audio + Multiple Choice (A, B, or C)</td><td>${lCount} questions</td></tr>
-    <tr><td>b. Reading</td><td>Split-Screen Passage + True / False / Not Given (${TEST_CONFIG.reading.timeLabel})</td><td>${rCount} questions</td></tr>
-    <tr><td>c. Writing</td><td>Split-Screen Prompt + Essay Editor (${TEST_CONFIG.writing.timeLabel})</td><td>1 essay task</td></tr>
-  `;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && saved.candidateName && saved.remainingSeconds > 0) {
+        document.getElementById("resumeText").innerHTML =
+          `Unfinished session found for <strong>${escapeHtml(saved.candidateName)}</strong> (${escapeHtml(saved.classCode)}) — ${Math.floor(saved.remainingSeconds / 60)}m remaining.`;
+        document.getElementById("resumeBox").classList.add("visible");
+      }
+    }
+  } catch (e) {}
 }
 
-document.getElementById("btnStartTest").addEventListener("click", () => {
+document.getElementById("btnResumeSession").onclick = () => {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  Object.assign(state, saved, { started: true, submitted: false });
+  enterTestUI();
+};
+
+document.getElementById("btnDiscardSession").onclick = () => {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("resumeBox").classList.remove("visible");
+};
+
+document.getElementById("btnStartTest").onclick = () => {
   const code = document.getElementById("classCodeInput").value.trim().toUpperCase();
   const name = document.getElementById("candidateNameInput").value.trim();
   const errBox = document.getElementById("lobbyError");
-
   if (!code || !TEST_CONFIG.allowedClassCodes.includes(code)) {
-    errBox.textContent = code ? `Invalid Class Code "${code}". Check the code provided by your teacher.` : "Please enter your Class Code.";
+    errBox.textContent = code ? `Invalid Class Code "${code}". Check with your teacher.` : "Please enter your Class Code.";
     errBox.classList.add("visible");
     return;
   }
@@ -1008,77 +1162,81 @@ document.getElementById("btnStartTest").addEventListener("click", () => {
     errBox.classList.add("visible");
     return;
   }
-
   errBox.classList.remove("visible");
+  localStorage.removeItem(STORAGE_KEY);
   state.classCode = code;
   state.candidateName = name;
   state.focusMode = document.getElementById("chkFocusMode").checked;
   state.started = true;
+  enterTestUI();
+};
 
+function enterTestUI() {
   if (state.focusMode && document.documentElement.requestFullscreen) {
     document.documentElement.requestFullscreen().catch(() => {});
   }
-
   document.getElementById("lobbyScreen").classList.add("hidden");
   document.getElementById("sectionTabs").classList.remove("hidden");
   document.getElementById("topbarCenter").classList.remove("hidden");
   document.getElementById("bottomBar").classList.remove("hidden");
-  document.getElementById("btnHighlighter").classList.remove("hidden");
-  document.getElementById("btnNotepad").classList.remove("hidden");
+  document.getElementById("btnNotesToggle").classList.remove("hidden");
 
   setupAudio();
   renderStaticPanes();
   renderGroups();
-  switchSection("listening");
+  renderNotesSidebar();
+  setupSplitters();
+  switchSection(state.activeSection || "listening");
   startTimer();
-});
+  saveDraft();
+}
 
+// ===== AUDIO (MAX PLAYS, NO SCRUB/SPEED) =====
 function setupAudio() {
   const audio = document.getElementById("listeningAudio");
   const playBtn = document.getElementById("btnAudioPlay");
   const prog = document.getElementById("audioProgress");
   const timeLbl = document.getElementById("audioTimeLabel");
-  const fb = document.getElementById("audioFallback");
+  const playLbl = document.getElementById("audioPlayCountLabel");
 
-  document.getElementById("audioTitleLabel").textContent = TEST_CONFIG.audio.label || "Listening Audio";
-  if (TEST_CONFIG.audio.src) audio.src = TEST_CONFIG.audio.src;
+  audio.src = TEST_CONFIG.audio.src;
+  const fmt = sec => isFinite(sec) ? `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}` : "00:00";
 
-  if (TEST_CONFIG.audio.driveFallbackUrl) {
-    fb.innerHTML = `Backup audio link: <a href="${TEST_CONFIG.audio.driveFallbackUrl}" target="_blank" rel="noopener">Open in Google Drive</a>`;
-    fb.classList.remove("hidden");
-  }
-
-  const fmt = sec => {
-    if (!isFinite(sec)) return "00:00";
-    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  const refreshPlayUI = () => {
+    playLbl.textContent = `Plays used: ${state.audioPlaysUsed} / ${TEST_CONFIG.maxAudioPlays}`;
+    if (state.audioPlaysUsed >= TEST_CONFIG.maxAudioPlays && audio.paused) {
+      playBtn.disabled = true;
+      playBtn.textContent = "Limit Reached";
+    }
   };
+  refreshPlayUI();
 
-  audio.addEventListener("loadedmetadata", () => {
-    prog.max = audio.duration || 100;
-    timeLbl.textContent = `00:00 / ${fmt(audio.duration)}`;
-  });
-  audio.addEventListener("timeupdate", () => {
-    prog.value = audio.currentTime;
-    timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
-  });
-  audio.addEventListener("ended", () => { playBtn.textContent = "Play"; });
+  audio.addEventListener("loadedmetadata", () => { prog.max = audio.duration || 100; timeLbl.textContent = `00:00 / ${fmt(audio.duration)}`; });
+  audio.addEventListener("timeupdate", () => { prog.value = audio.currentTime; timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; });
+  audio.addEventListener("ended", () => { state.audioCurrentlyPlaying = false; playBtn.textContent = "Play"; refreshPlayUI(); saveDraft(); });
 
-  playBtn.addEventListener("click", () => {
-    if (audio.paused) { audio.play().then(() => playBtn.textContent = "Pause").catch(() => {}); }
-    else { audio.pause(); playBtn.textContent = "Play"; }
-  });
-  prog.addEventListener("input", () => { audio.currentTime = Number(prog.value); });
+  playBtn.onclick = () => {
+    if (audio.paused) {
+      if (!state.audioCurrentlyPlaying) {
+        if (state.audioPlaysUsed >= TEST_CONFIG.maxAudioPlays) return;
+        state.audioPlaysUsed++;
+        state.audioCurrentlyPlaying = true;
+        saveDraft();
+      }
+      audio.play().then(() => { playBtn.textContent = "Pause"; refreshPlayUI(); }).catch(() => {});
+    } else {
+      audio.pause();
+      playBtn.textContent = "Resume";
+    }
+  };
 }
 
+// ===== STATIC PANES + PASTE BLOCK =====
 function renderStaticPanes() {
-  document.getElementById("readingTimeMeta").textContent = `Suggested: ${TEST_CONFIG.reading.timeLabel}`;
   document.getElementById("readingPassageMount").innerHTML = `
     <div class="passage-title">${TEST_CONFIG.reading.passageTitle}</div>
     ${TEST_CONFIG.reading.paragraphs.map(p => `<p>${p}</p>`).join("")}
   `;
-
-  document.getElementById("writingTimeMeta").textContent = `Suggested: ${TEST_CONFIG.writing.timeLabel}`;
   document.getElementById("writingPromptMount").innerHTML = `
     <div class="passage-title">${TEST_CONFIG.writing.title}</div>
     <p>${TEST_CONFIG.writing.lead}</p>
@@ -1087,13 +1245,172 @@ function renderStaticPanes() {
   `;
 
   const ta = document.getElementById("essayTextarea");
+  ta.value = state.answers["W1"] || "";
+  document.getElementById("writingWordCount").textContent = `${countWords(ta.value)} words (Target: ${TEST_CONFIG.writingTarget})`;
   ta.addEventListener("input", () => {
     state.answers["W1"] = ta.value;
-    document.getElementById("writingWordCount").textContent = `${countWords(ta.value)} words`;
+    document.getElementById("writingWordCount").textContent = `${countWords(ta.value)} words (Target: ${TEST_CONFIG.writingTarget})`;
     updateBottomSummary();
+    saveDraft();
+  });
+  ta.addEventListener("paste", e => {
+    if (state.focusMode) {
+      e.preventDefault();
+      recordViolation("Attempted to paste external text into the Writing editor.");
+    }
+  });
+
+  const sc = document.getElementById("scratchArea");
+  sc.value = state.scratchText || "";
+  sc.addEventListener("input", () => { state.scratchText = sc.value; saveDraft(); });
+}
+
+// ===== RESIZABLE SPLITTERS (DOUBLE-CLICK TO RESET) =====
+function setupSplitters() {
+  document.querySelectorAll("[data-splitter]").forEach(bar => {
+    let dragging = false;
+    const container = document.getElementById(bar.dataset.splitter);
+    const leftPane = container.querySelector(".split-left");
+    bar.addEventListener("mousedown", () => { dragging = true; document.body.style.cursor = "col-resize"; });
+    document.addEventListener("mousemove", e => {
+      if (!dragging) return;
+      const rect = container.getBoundingClientRect();
+      const pct = Math.min(70, Math.max(30, ((e.clientX - rect.left) / rect.width) * 100));
+      leftPane.style.flex = `0 0 ${pct}%`;
+    });
+    document.addEventListener("mouseup", () => { dragging = false; document.body.style.cursor = ""; });
+    bar.addEventListener("dblclick", () => { leftPane.style.flex = "0 0 50%"; });
   });
 }
 
+// ===== STREAMLINED HIGHLIGHT & + NOTE (aiden-interactive-slides PATTERN) =====
+const hlSelectPop = document.getElementById("hlSelectPop");
+const hlUndoPop = document.getElementById("hlUndoPop");
+let pendingRange = null;
+let pendingUndoMark = null;
+
+function hidePopovers() {
+  hlSelectPop.classList.remove("open");
+  hlUndoPop.classList.remove("open");
+}
+
+document.addEventListener("mouseup", () => {
+  if (!state.started || state.submitted) return;
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+    hlSelectPop.classList.remove("open");
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  const el = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  if (!el || !el.closest(".hl-zone")) return;
+
+  pendingRange = range.cloneRange();
+  const rect = range.getBoundingClientRect();
+  hlSelectPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 180, rect.left + rect.width / 2 - 75))}px`;
+  hlSelectPop.style.top = `${Math.max(66, rect.top - 42)}px`;
+  hlUndoPop.classList.remove("open");
+  hlSelectPop.classList.add("open");
+});
+
+function wrapPendingSelection() {
+  if (!pendingRange) return null;
+  const text = pendingRange.toString().trim();
+  try {
+    const mark = document.createElement("mark");
+    mark.className = "user-hl";
+    pendingRange.surroundContents(mark);
+    window.getSelection().removeAllRanges();
+    pendingRange = null;
+    return text;
+  } catch (e) {
+    pendingRange = null;
+    return text;
+  }
+}
+
+document.getElementById("popBtnHighlight").onclick = () => {
+  wrapPendingSelection();
+  hidePopovers();
+};
+
+document.getElementById("popBtnAddNote").onclick = () => {
+  const quote = wrapPendingSelection();
+  hidePopovers();
+  if (quote) {
+    state.notes.unshift({ id: Date.now(), quote: quote.slice(0, 120), text: "" });
+    saveDraft();
+    renderNotesSidebar();
+    openNotesSidebar(true);
+  }
+};
+
+document.addEventListener("click", e => {
+  if (e.target.closest(".hl-popover")) return;
+  if (e.target.matches("mark.user-hl")) {
+    pendingUndoMark = e.target;
+    const rect = e.target.getBoundingClientRect();
+    hlUndoPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 140, rect.left))}px`;
+    hlUndoPop.style.top = `${Math.max(66, rect.top - 40)}px`;
+    hlSelectPop.classList.remove("open");
+    hlUndoPop.classList.add("open");
+  } else {
+    hlUndoPop.classList.remove("open");
+  }
+});
+
+document.getElementById("popBtnUndoHL").onclick = () => {
+  if (pendingUndoMark && pendingUndoMark.parentNode) {
+    const m = pendingUndoMark, p = m.parentNode;
+    while (m.firstChild) p.insertBefore(m.firstChild, m);
+    p.removeChild(m);
+  }
+  pendingUndoMark = null;
+  hidePopovers();
+};
+
+function openNotesSidebar(forceOpen) {
+  const sb = document.getElementById("notesSidebar");
+  const btn = document.getElementById("btnNotesToggle");
+  const open = typeof forceOpen === "boolean" ? forceOpen : !sb.classList.contains("open");
+  sb.classList.toggle("open", open);
+  btn.classList.toggle("active", open);
+}
+
+document.getElementById("btnNotesToggle").onclick = () => openNotesSidebar();
+document.getElementById("btnCloseNotes").onclick = () => openNotesSidebar(false);
+document.getElementById("btnClearHighlights").onclick = () => {
+  document.querySelectorAll("mark.user-hl").forEach(m => {
+    const p = m.parentNode;
+    while (m.firstChild) p.insertBefore(m.firstChild, m);
+    p.removeChild(m);
+  });
+};
+
+function renderNotesSidebar() {
+  const body = document.getElementById("notesListBody");
+  if (!state.notes.length) {
+    body.innerHTML = `<div style="font-size:12.5px; color:var(--ink-muted);">Select any text in the passage or questions and choose <strong>Highlight</strong> or <strong>+ Note</strong>.</div>`;
+    return;
+  }
+  body.innerHTML = state.notes.map((n, idx) => `
+    <div class="note-card">
+      <div class="note-quote">“${escapeHtml(n.quote)}”</div>
+      <textarea class="note-input" data-note-idx="${idx}" placeholder="Add your note...">${escapeHtml(n.text)}</textarea>
+      <div class="note-card-foot">
+        <button class="notes-mini-btn" data-del-note="${idx}">Delete</button>
+      </div>
+    </div>
+  `).join("");
+  body.querySelectorAll("[data-note-idx]").forEach(ta => {
+    ta.oninput = () => { state.notes[Number(ta.dataset.noteIdx)].text = ta.value; saveDraft(); };
+  });
+  body.querySelectorAll("[data-del-note]").forEach(b => {
+    b.onclick = () => { state.notes.splice(Number(b.dataset.delNote), 1); saveDraft(); renderNotesSidebar(); };
+  });
+}
+
+// ===== RENDER GROUPS =====
 function renderGroups() {
   ["listening", "reading"].forEach(sec => {
     const mount = document.getElementById(sec === "listening" ? "listeningGroupsMount" : "readingGroupsMount");
@@ -1112,7 +1429,12 @@ function renderGroups() {
     `).join("");
   });
 
-  bindGroupEvents();
+  document.querySelectorAll("[data-qid]").forEach(btn => {
+    btn.onclick = () => { state.answers[btn.dataset.qid] = btn.dataset.val; renderGroups(); saveDraft(); };
+  });
+  document.querySelectorAll("[data-flag]").forEach(btn => {
+    btn.onclick = () => { state.flagged[btn.dataset.flag] = !state.flagged[btn.dataset.flag]; renderGroups(); saveDraft(); };
+  });
   updateBottomSummary();
 }
 
@@ -1124,7 +1446,7 @@ function renderItemHTML(type, q) {
   if (type === "mcq") {
     return `
       <div class="q-item" id="qcard-${q.id}">
-        <div class="q-item-top"><div class="q-stem">${q.stem}</div>${flagBtn}</div>
+        <div class="q-item-top"><div class="q-stem hl-zone">${q.stem}</div>${flagBtn}</div>
         <div class="options-stack">
           ${q.options.map(o => `
             <button class="opt-btn ${sel === o.key ? "selected" : ""}" data-qid="${q.id}" data-val="${o.key}">
@@ -1135,54 +1457,40 @@ function renderItemHTML(type, q) {
       </div>
     `;
   }
-
-  if (type === "tfng" || type === "tf") {
-    const choices = type === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : ["TRUE", "FALSE"];
-    return `
-      <div class="q-item" id="qcard-${q.id}">
-        <div class="q-item-top"><div class="q-stem">${q.stem}</div>${flagBtn}</div>
-        <div class="pure-choices">
-          ${choices.map(c => `<button class="pure-btn ${sel === c ? "selected" : ""}" data-qid="${q.id}" data-val="${c}">${c}</button>`).join("")}
-        </div>
+  return `
+    <div class="q-item" id="qcard-${q.id}">
+      <div class="q-item-top"><div class="q-stem">${q.stem}</div>${flagBtn}</div>
+      <div class="pure-choices">
+        ${["TRUE", "FALSE", "NOT GIVEN"].map(c => `<button class="pure-btn ${sel === c ? "selected" : ""}" data-qid="${q.id}" data-val="${c}">${c}</button>`).join("")}
       </div>
-    `;
-  }
-
-  return "";
-}
-
-function bindGroupEvents() {
-  document.querySelectorAll("[data-qid]").forEach(btn => {
-    btn.onclick = () => { state.answers[btn.dataset.qid] = btn.dataset.val; renderGroups(); };
-  });
-  document.querySelectorAll("[data-flag]").forEach(btn => {
-    btn.onclick = () => { state.flagged[btn.dataset.flag] = !state.flagged[btn.dataset.flag]; renderGroups(); };
-  });
+    </div>
+  `;
 }
 
 function switchSection(sec) {
+  hidePopovers();
+  if (state.activeSection === "listening" && sec !== "listening") {
+    const audio = document.getElementById("listeningAudio");
+    if (audio && !audio.paused) { audio.pause(); document.getElementById("btnAudioPlay").textContent = "Resume"; }
+  }
   state.activeSection = sec;
   document.getElementById("reviewScreen").classList.remove("active");
   document.getElementById("listeningView").classList.toggle("active", sec === "listening");
   document.getElementById("readingView").classList.toggle("active", sec === "reading");
   document.getElementById("writingView").classList.toggle("active", sec === "writing");
   document.getElementById("bottomBar").classList.remove("hidden");
-
   document.querySelectorAll(".section-tab").forEach(b => b.classList.toggle("active", b.dataset.section === sec));
   const idx = SECTIONS_ORDER.indexOf(sec);
   document.getElementById("btnPrevSection").disabled = idx === 0;
   document.getElementById("btnNextSection").disabled = idx === SECTIONS_ORDER.length - 1;
+  saveDraft();
 }
 
 document.querySelectorAll(".section-tab").forEach(b => b.onclick = () => switchSection(b.dataset.section));
 document.getElementById("btnPrevSection").onclick = () => { const i = SECTIONS_ORDER.indexOf(state.activeSection); if (i > 0) switchSection(SECTIONS_ORDER[i - 1]); };
 document.getElementById("btnNextSection").onclick = () => { const i = SECTIONS_ORDER.indexOf(state.activeSection); if (i < SECTIONS_ORDER.length - 1) switchSection(SECTIONS_ORDER[i + 1]); };
 
-function isAnswered(id) {
-  const v = state.answers[id];
-  return typeof v === "string" && v.trim().length > 0;
-}
-
+function isAnswered(id) { return typeof state.answers[id] === "string" && state.answers[id].trim().length > 0; }
 function updateBottomSummary() {
   const items = getAllItems();
   const ans = items.filter(q => isAnswered(q.id)).length;
@@ -1201,6 +1509,7 @@ function startTimer() {
     if (state.submitted) return;
     state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
     draw();
+    if (state.remainingSeconds % 5 === 0) saveDraft();
     if (state.remainingSeconds === 0) submitFinalTest();
   }, 1000);
 }
@@ -1216,46 +1525,33 @@ document.getElementById("btnOpenNavigator").onclick = () => {
   ];
   document.getElementById("navPopoverContent").innerHTML = secs.map(s => {
     const sub = items.filter(x => x.section === s.key);
-    return `
-      <div class="nav-pop-section">
-        <div class="nav-pop-section-title">${s.label}</div>
-        <div class="nav-grid">
-          ${sub.map(q => `<button class="nav-tile ${isAnswered(q.id) ? "answered" : ""} ${state.flagged[q.id] ? "flagged" : ""}" data-jid="${q.id}" data-jsec="${q.section}">${q.displayNum}</button>`).join("")}
-        </div>
-      </div>
-    `;
+    return `<div class="nav-pop-section"><div class="nav-pop-section-title">${s.label}</div><div class="nav-grid">
+      ${sub.map(q => `<button class="nav-tile ${isAnswered(q.id) ? "answered" : ""} ${state.flagged[q.id] ? "flagged" : ""}" data-jid="${q.id}" data-jsec="${q.section}">${q.displayNum}</button>`).join("")}
+    </div></div>`;
   }).join("");
-  document.querySelectorAll("[data-jid]").forEach(b => b.onclick = () => {
-    navPop.classList.remove("open");
-    jumpTo(b.dataset.jid, b.dataset.jsec);
-  });
+  document.querySelectorAll("[data-jid]").forEach(b => b.onclick = () => { navPop.classList.remove("open"); jumpTo(b.dataset.jid, b.dataset.jsec); });
   navPop.classList.toggle("open");
 };
 document.getElementById("btnCloseNavigator").onclick = () => navPop.classList.remove("open");
 
 function jumpTo(id, sec) {
   switchSection(sec);
-  if (sec !== "writing") {
-    setTimeout(() => {
-      const el = document.getElementById(`qcard-${id}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 40);
-  }
+  if (sec !== "writing") setTimeout(() => { const el = document.getElementById(`qcard-${id}`); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 40);
 }
 
 // Review & Submit
 document.getElementById("btnGoReview").onclick = () => {
   navPop.classList.remove("open");
+  hidePopovers();
   ["listeningView", "readingView", "writingView"].forEach(id => document.getElementById(id).classList.remove("active"));
   document.getElementById("bottomBar").classList.add("hidden");
   document.getElementById("reviewScreen").classList.add("active");
 
   const items = getAllItems();
   const answered = items.filter(q => isAnswered(q.id)).length;
-  const flagged = items.filter(q => state.flagged[q.id]).length;
   document.getElementById("statAnswered").textContent = answered;
   document.getElementById("statUnanswered").textContent = items.length - answered;
-  document.getElementById("statFlagged").textContent = flagged;
+  document.getElementById("statFlagged").textContent = items.filter(q => state.flagged[q.id]).length;
 
   document.getElementById("reviewTableBody").innerHTML = items.map(q => {
     const ans = isAnswered(q.id);
@@ -1269,7 +1565,6 @@ document.getElementById("btnGoReview").onclick = () => {
       <td><button class="tool-btn" data-rid="${q.id}" data-rsec="${q.section}" style="height:28px;">Edit</button></td>
     </tr>`;
   }).join("");
-
   document.querySelectorAll("[data-rid]").forEach(b => b.onclick = () => jumpTo(b.dataset.rid, b.dataset.rsec));
 };
 
@@ -1283,20 +1578,23 @@ document.getElementById("btnFinalSubmit").onclick = () => {
 async function submitFinalTest() {
   state.submitted = true;
   clearInterval(state.timerId);
+  localStorage.removeItem(STORAGE_KEY);
+  hidePopovers();
+  openNotesSidebar(false);
   const audio = document.getElementById("listeningAudio");
   if (audio) audio.pause();
   document.getElementById("focusModal").classList.remove("open");
   ["listeningView", "readingView", "writingView", "reviewScreen"].forEach(id => document.getElementById(id).classList.remove("active"));
   document.getElementById("bottomBar").classList.add("hidden");
   document.getElementById("sectionTabs").classList.add("hidden");
-  document.getElementById("reportScreen").classList.add("active");
+  document.getElementById("btnNotesToggle").classList.add("hidden");
+  document.getElementById("doneScreen").classList.add("active");
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 
   const items = getAllItems();
   const lQs = items.filter(q => q.section === "listening");
   const rQs = items.filter(q => q.section === "reading");
   const objQs = [...lQs, ...rQs];
-
   const lOk = lQs.filter(q => state.answers[q.id] === q.answer).length;
   const rOk = rQs.filter(q => state.answers[q.id] === q.answer).length;
   const totalOk = lOk + rOk;
@@ -1304,27 +1602,11 @@ async function submitFinalTest() {
   const elapsed = TEST_CONFIG.durationSeconds - state.remainingSeconds;
   const timeStr = `${Math.floor(elapsed / 60)}m ${elapsed % 60}s`;
 
-  document.getElementById("reportSummaryMeta").innerHTML = `
-    <strong>Class Code:</strong> ${escapeHtml(state.classCode)} &nbsp;|&nbsp;
-    <strong>Candidate:</strong> ${escapeHtml(state.candidateName)} &nbsp;|&nbsp;
+  document.getElementById("doneMetaBox").innerHTML = `
+    <strong>Class Code:</strong> ${escapeHtml(state.classCode)}<br>
+    <strong>Full Name:</strong> ${escapeHtml(state.candidateName)}<br>
     <strong>Time Spent:</strong> ${timeStr}
   `;
-  document.getElementById("repObjectiveScore").textContent = `${totalOk} / ${objQs.length}`;
-  document.getElementById("repWritingWords").textContent = `${countWords(essay)} words`;
-  document.getElementById("repViolations").textContent = state.violations.length;
-
-  document.getElementById("reportKeyBody").innerHTML = objQs.map(q => {
-    const ok = state.answers[q.id] === q.answer;
-    return `<tr>
-      <td><strong>${q.displayNum}</strong></td>
-      <td>${q.section === "listening" ? "a. Listening" : "b. Reading"}</td>
-      <td>${escapeHtml(state.answers[q.id] || "—")}</td>
-      <td><strong>${escapeHtml(q.answer)}</strong></td>
-      <td>${ok ? "Correct" : "Incorrect"}</td>
-    </tr>`;
-  }).join("");
-
-  document.getElementById("reportEssayText").textContent = essay || "(No essay submitted)";
 
   const payload = {
     timestamp: new Date().toISOString(),
@@ -1332,6 +1614,7 @@ async function submitFinalTest() {
     candidateName: state.candidateName,
     testTitle: TEST_CONFIG.shortTitle,
     timeSpent: timeStr,
+    audioPlaysUsed: state.audioPlaysUsed,
     listeningScore: `${lOk}/${lQs.length}`,
     readingScore: `${rOk}/${rQs.length}`,
     totalObjectiveScore: `${totalOk}/${objQs.length}`,
@@ -1343,64 +1626,21 @@ async function submitFinalTest() {
   };
 
   const syncBox = document.getElementById("syncStatusBox");
-  if (!TEST_CONFIG.googleSheetWebhookUrl) {
-    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Webhook URL not configured yet. Deploy Apps Script on <em>Aiden. dạy IELTS - Roster</em> and paste URL into <code>googleSheetWebhookUrl</code>, or use Download JSON Record.`;
-  } else {
-    syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Sending results to Aiden. dạy IELTS - Roster...`;
-    try {
-      await fetch(TEST_CONFIG.googleSheetWebhookUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Results submitted to <em>Aiden. dạy IELTS - Roster</em>.`;
-    } catch (e) {
-      syncBox.innerHTML = `<strong>Roster Sync Status:</strong> Network error while syncing. Download JSON Record and send to your teacher.`;
-    }
+  syncBox.textContent = "Submitting your test to the class roster...";
+  try {
+    await fetch(TEST_CONFIG.googleSheetWebhookUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    syncBox.innerHTML = `<strong>Status:</strong> Your results have been submitted. You may now close this window.`;
+  } catch (e) {
+    syncBox.innerHTML = `<strong>Status:</strong> Network error while submitting. Please keep this window open and inform your teacher immediately.`;
   }
 }
 
-document.getElementById("btnToggleKey").onclick = () => document.getElementById("answerKeySection").classList.toggle("hidden");
-document.getElementById("btnExportJson").onclick = () => {
-  const blob = new Blob([JSON.stringify({
-    test: TEST_CONFIG.shortTitle,
-    classCode: state.classCode,
-    candidate: state.candidateName,
-    submittedAt: new Date().toISOString(),
-    answers: state.answers,
-    violations: state.violations
-  }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${state.classCode}-${state.candidateName.replace(/\s+/g, "_")}.json`;
-  a.click();
-};
-
-// Universal Tools
-document.getElementById("btnHighlighter").onclick = function() {
-  state.highlighterOn = !state.highlighterOn;
-  this.classList.toggle("active", state.highlighterOn);
-};
-document.addEventListener("mouseup", () => {
-  if (!state.highlighterOn || !state.started || state.submitted) return;
-  const sel = window.getSelection();
-  if (!sel || sel.isCollapsed) return;
-  const range = sel.getRangeAt(0);
-  const el = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
-  if (!el || (!el.closest("#readingPassageMount") && !el.closest(".q-stem"))) return;
-  try { const m = document.createElement("mark"); m.className = "user-hl"; range.surroundContents(m); sel.removeAllRanges(); } catch (e) {}
-});
-
-const notepadModal = document.getElementById("notepadModal");
-document.getElementById("btnNotepad").onclick = function() {
-  notepadModal.classList.toggle("open");
-  this.classList.toggle("active", notepadModal.classList.contains("open"));
-};
-document.getElementById("btnCloseNotepad").onclick = () => {
-  notepadModal.classList.remove("open");
-  document.getElementById("btnNotepad").classList.remove("active");
-};
+// Font & Dark Mode
 document.querySelectorAll(".font-btn").forEach(b => b.onclick = () => {
   document.body.dataset.font = b.dataset.size;
   document.querySelectorAll(".font-btn").forEach(x => x.classList.toggle("active", x === b));
@@ -1414,6 +1654,7 @@ document.getElementById("btnDarkMode").onclick = function() {
 function recordViolation(reason) {
   if (!state.started || state.submitted || !state.focusMode) return;
   state.violations.push({ time: new Date().toLocaleTimeString(), reason });
+  saveDraft();
   document.getElementById("focusModalTitle").textContent = `Focus Violation #${state.violations.length}`;
   document.getElementById("focusModalText").textContent = `${reason} This event has been logged to your test record.`;
   document.getElementById("focusModal").classList.add("open");
