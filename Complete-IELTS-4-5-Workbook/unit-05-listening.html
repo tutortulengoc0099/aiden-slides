@@ -409,6 +409,14 @@
   .sentence-line { font-size: calc(15px * var(--scale)); line-height: 2.05; font-weight: 400; }
   .inline-select, .inline-blank-input { border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface); padding: 3px 9px; font-size: calc(14.5px * var(--scale)); font-weight: 500; margin: 0 4px; }
   .inline-blank-input { width: 160px; }
+  .task-table-title { font-size: calc(14.5px * var(--scale)); font-weight: 700; margin-bottom: 6px; }
+  .task-table-sub { font-size: calc(13.5px * var(--scale)); color: var(--ink-secondary); margin-bottom: 10px; }
+  .task-table { width: 100%; border-collapse: collapse; font-size: calc(14.5px * var(--scale)); line-height: 1.65; }
+  .task-table th, .task-table td { border: 1.5px solid var(--border-strong); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .task-table th { background: var(--surface-muted); font-weight: 700; }
+  .task-table .inline-blank-input { width: 135px; max-width: 100%; margin: 2px 3px; }
+  .inline-blank-input.input-correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+  .inline-blank-input.input-wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-ink); }
 
   .match-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
@@ -754,13 +762,45 @@ const WORKBOOK_CONFIG = {
             "src": "assets/audio/track-12.mp3"
           },
           "instruction": "Listen to Track 12 and complete the table. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER</strong> for each answer.",
-          "type": "fill",
+          "type": "table-fill",
+          "tableTitle": "Natural History day: morning events",
+          "tableSubtitle": "All events begin at 9.30. You must attend one of these.",
+          "headers": [
+            "Name of event",
+            "Theme or topic",
+            "Type of event",
+            "Location"
+          ],
+          "rows": [
+            [
+              "Dogs might fly",
+              "Animal {{L1}}",
+              "Lecture and {{L2}}",
+              "Room 27"
+            ],
+            [
+              "Flowers talk",
+              "How plants might {{L3}}",
+              "Video presentation",
+              "{{L4}}"
+            ],
+            [
+              "A world in your {{L5}}",
+              "Local animal and plant life",
+              "{{L6}}",
+              "Local park"
+            ],
+            [
+              "I'm not touching that",
+              "Snakes and other {{L7}}",
+              "Workshop",
+              "{{L8}} lab"
+            ]
+          ],
           "items": [
             {
               "id": "L1",
-              "displayNum": "L1",
-              "before": "<strong>Dogs might fly</strong> (Room 27) — Theme: Animal 1.",
-              "after": "",
+              "displayNum": "1",
               "answer": [
                 "evolution"
               ],
@@ -768,9 +808,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L2",
-              "displayNum": "L2",
-              "before": "Dogs might fly — Type of event: Lecture and 2.",
-              "after": "",
+              "displayNum": "2",
               "answer": [
                 "group discussion"
               ],
@@ -778,9 +816,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L3",
-              "displayNum": "L3",
-              "before": "<strong>Flowers talk</strong> (Video presentation) — Theme: How plants might 3.",
-              "after": "",
+              "displayNum": "3",
               "answer": [
                 "communicate"
               ],
@@ -788,9 +824,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L4",
-              "displayNum": "L4",
-              "before": "Flowers talk — Location: 4.",
-              "after": "",
+              "displayNum": "4",
               "answer": [
                 "Main hall",
                 "the main hall"
@@ -799,9 +833,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L5",
-              "displayNum": "L5",
-              "before": "<strong>A world in your 5.</strong>",
-              "after": "(Local park — Local animal and plant life)",
+              "displayNum": "5",
               "answer": [
                 "garden"
               ],
@@ -809,9 +841,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L6",
-              "displayNum": "L6",
-              "before": "A world in your garden — Type of event: 6.",
-              "after": "",
+              "displayNum": "6",
               "answer": [
                 "Nature walk",
                 "a nature walk"
@@ -820,9 +850,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L7",
-              "displayNum": "L7",
-              "before": "<strong>I'm not touching that</strong> (Workshop) — Theme: Snakes and other 7.",
-              "after": "",
+              "displayNum": "7",
               "answer": [
                 "reptiles"
               ],
@@ -830,9 +858,7 @@ const WORKBOOK_CONFIG = {
             },
             {
               "id": "L8",
-              "displayNum": "L8",
-              "before": "I'm not touching that — Location: 8.",
-              "after": "lab",
+              "displayNum": "8",
               "answer": [
                 "Biology"
               ],
@@ -1472,7 +1498,7 @@ function renderAllGroups() {
         <div class="group-body">
           ${g.instruction ? `<div class="group-instruction">${g.instruction}</div>` : ""}
           ${gDiag}
-          ${g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
+          ${g.type === "table-fill" ? renderTableFillHTML(g, isChecked) : g.items.map(it => renderItemHTML(g.type, it, isChecked)).join("")}
         </div>
         ${objItems.length ? `
         <div class="group-foot">
@@ -1487,6 +1513,31 @@ function renderAllGroups() {
   });
   bindGroupEvents();
   updateBottomProgress();
+}
+
+function renderTableFillHTML(g, isChecked) {
+  const itemMap = {};
+  (g.items || []).forEach(it => { itemMap[it.id] = it; });
+  const renderCell = cell => String(cell || "").replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, (_, id) => {
+    const q = itemMap[id];
+    if (!q) return "";
+    const val = state.answers[q.id] || "";
+    let cls = "";
+    if (isChecked) cls = checkObjectiveCorrect({ ...q, type: "fill" }) ? "input-correct" : "input-wrong";
+    return `<span id="qcard-${q.id}" style="white-space:nowrap;"><strong>${escapeHtml(q.displayNum)}</strong> <input class="inline-blank-input ${cls}" data-fill-qid="${q.id}" value="${escapeHtml(val)}" placeholder="answer"></span>`;
+  });
+  return `
+    ${g.tableTitle ? `<div class="task-table-title">${escapeHtml(g.tableTitle)}</div>` : ""}
+    ${g.tableSubtitle ? `<div class="task-table-sub">${escapeHtml(g.tableSubtitle)}</div>` : ""}
+    <div style="overflow-x:auto;">
+      <table class="task-table">
+        <thead><tr>${(g.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${(g.rows || []).map(row => `<tr>${row.map(c => `<td>${renderCell(c)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 
 function renderItemHTML(type, q, isChecked) {
@@ -1683,7 +1734,7 @@ function formatCorrectAnswer(q) {
 
 function checkObjectiveCorrect(q) {
   const u = state.answers[q.id];
-  if (q.type === "fill") { const valid = Array.isArray(q.answer) ? q.answer : [q.answer]; return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase()); }
+  if (q.type === "fill" || q.type === "table-fill") { const valid = Array.isArray(q.answer) ? q.answer : [q.answer]; return typeof u === "string" && valid.some(v => v.trim().toLowerCase() === u.trim().toLowerCase()); }
   if (q.type === "multi" || q.type === "hottext") return (Array.isArray(u) ? [...u].sort().join(",") : "") === [...q.answer].sort().join(",");
   if (q.type === "dnd-gap" || q.type === "reorder") return Array.isArray(u) && u.length === q.answer.length && u.every((x, i) => x === q.answer[i]);
   if (q.type === "match") return u && q.pairs.every((p, i) => u[i] === p.right);
